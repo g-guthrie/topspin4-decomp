@@ -6,7 +6,7 @@ extern void fn_881A7A20(void *);
 extern void fn_881A7FF8(void *);
 extern void fn_881A84E8(void *);
 extern void fn_881A88D8(void *);
-extern void fn_8887B5A8(void *);
+extern void ts4_ball_update_8887B5A8(void *);
 extern void fn_8887C748(void *);
 
 int ts4_return_0_88878DA0(void)

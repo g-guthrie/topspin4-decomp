@@ -57,10 +57,17 @@ TS4_ASSERT_OFFSET(Ts4BallSys, f_028, 0x28);
 
 /* Per-player ball link (Player+0xB4). q5: Q5Shot; rt1: Rt1BallLink. */
 typedef struct Ts4BallLink {
-    char pad_0000[0x88];
-    struct Ts4BallPrediction *prediction;        /* +0x088 V 8866BD00 */
+    char pad_0000[0x7C];
+    void *items_begin;                           /* +0x07C V 88660520 (8-byte items, one per prediction sample) */
+    void *items_end;                             /* +0x080 V 88660520 */
+    char pad_0084[0x4];
+    struct Ts4BallPrediction *prediction;        /* +0x088 V 8866BD00 88660520 */
+    int prediction_id;                           /* +0x08C V 88660520 (compared with the cursor's id) */
 } Ts4BallLink;
+TS4_ASSERT_OFFSET(Ts4BallLink, items_begin, 0x7C);
+TS4_ASSERT_OFFSET(Ts4BallLink, items_end, 0x80);
 TS4_ASSERT_OFFSET(Ts4BallLink, prediction, 0x88);
+TS4_ASSERT_OFFSET(Ts4BallLink, prediction_id, 0x8C);
 
 /* Cached closed-form constants of the flight model: a view of Ball+0x150 (0x48 bytes). bm: ts4_bm_arc.
  * Every field is read by the byte-matched ts4_bm_ball_arc1_position_888AB558 through this view. */

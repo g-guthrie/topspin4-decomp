@@ -52266,6 +52266,23 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"ts4_school_play_add_points_888FBD40": 364},
     },
+    {
+        "source": "src/xbox360/q5s_ball_r6_phys_params.cpp",
+        "object": "q5s_ball_r6_phys_params.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {
+            "?set_mode@BallPhysWrap@@QAAXH@Z": 340,
+            "?apply_kind2@BallPhysWrap@@QAAXPAUBallParams@@@Z": 348,
+            "?apply_kind7@BallPhysWrap@@QAAXPAUBallParams@@@Z": 412,
+            "?reset@BallPhysWrap@@QAAXXZ": 496,
+        },
+    },
+    {
+        "source": "src/xbox360/q5s_ball_r6_update.cpp",
+        "object": "q5s_ball_r6_update.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"?update@BallUpdater@@QAAXXZ": 296},
+    },
 )
 
 

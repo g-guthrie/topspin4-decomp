@@ -11,7 +11,7 @@ typedef struct Player { char p[0x4c]; Info *info; char p1[0x74 - 0x50]; Anim *an
 typedef struct MatchSt { char p[0x93]; unsigned char game_won; } MatchSt;
 typedef struct Ctx { char p[4]; Player **first; Player **last; char p1[0x30 - 0xc]; MatchSt *match; } Ctx;
 typedef struct Obj { char p[4]; Ctx *ctx; SideData *data; } Obj;
-void fn_8867AC60(Player *p);
+void ts4_rules_update_zone_flags_8867AC60(Player *p);
 static __inline Side *at(Rel *t, int i) { return (Side *)((char *)t + t->offset) + i; }
 void ts4_set_celebration_anims_886870C8(Obj *o)
 {
@@ -36,7 +36,7 @@ void ts4_set_celebration_anims_886870C8(Obj *o)
                 { unsigned int *ip = &a->idle; *ip = 0xC1DF4081; }
             }
             (*it)->anim->restart = 1;
-            fn_8867AC60(*it);
+            ts4_rules_update_zone_flags_8867AC60(*it);
         }
     }
 }

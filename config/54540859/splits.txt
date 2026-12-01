@@ -56768,3 +56768,20 @@ src/xbox360/q5s_math_quat_unpack.c:
 src/xbox360/q5s_math_color_sync.c:
 	.text       start:0x8827AD68 end:0x8827AE94
 	.text       start:0x8827B5E0 end:0x8827B70C
+
+src/xbox360/q5s_ball_r6_phys_params.cpp:
+	.pdata      start:0x8812D6F8 end:0x8812D700
+	.pdata      start:0x8812D700 end:0x8812D708
+	.pdata      start:0x8812D710 end:0x8812D718
+	.pdata      start:0x8812D718 end:0x8812D720
+	.text       start:0x888792F8 end:0x88879454
+	.text       start:0x88879458 end:0x888795F4
+	.text       start:0x88879688 end:0x888799CC
+
+src/xbox360/q5s_rules_r6_zone_flags.cpp:
+	.pdata      start:0x88123950 end:0x88123958
+	.text       start:0x8867AC60 end:0x8867AD54
+
+src/xbox360/q5s_ball_r6_update.cpp:
+	.pdata      start:0x8812D7C0 end:0x8812D7C8
+	.text       start:0x8887B5A8 end:0x8887B6D0

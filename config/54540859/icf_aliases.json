@@ -307,6 +307,20 @@
    "address": "0x888D87A8",
    "kind": "cxx",
    "evidence": "0x888D87A8 matches byte for byte as the C++ member ?setup@Q5R5Slots@@QAAXH_N@Z (LTCG, /Oc); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_rules_update_zone_flags_8867AC60",
+   "canonical": "?update_zone_flags@RulesZoneProbe@@QAAXXZ",
+   "address": "0x8867AC60",
+   "kind": "cxx",
+   "evidence": "0x8867AC60 matches byte for byte as the C++ member ?update_zone_flags@RulesZoneProbe@@QAAXXZ (/Oc); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_ball_update_8887B5A8",
+   "canonical": "?update@BallUpdater@@QAAXXZ",
+   "address": "0x8887B5A8",
+   "kind": "cxx",
+   "evidence": "0x8887B5A8 matches byte for byte as the C++ member ?update@BallUpdater@@QAAXXZ (/Oc); C callers cannot spell the decorated name."
   }
  ]
 }

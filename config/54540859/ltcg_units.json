@@ -7113,5 +7113,24 @@
    "ts4_tint_sync_8827AD68": 300,
    "ts4_tint_sync_8827B5E0": 300
   }
+ },
+ {
+  "source": "src/xbox360/q5s_rules_r6_zone_flags.cpp",
+  "object": "q5s_rules_r6_zone_flags.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/me_ts4_vec_with_offset_8867A908.c",
+   "flags(/Ob1):src/xbox360/w6b_ctx_a7c0.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_vec_with_offset_8867A908"
+  ],
+  "symbols": {
+   "?update_zone_flags@RulesZoneProbe@@QAAXXZ": 244
+  }
  }
 ]

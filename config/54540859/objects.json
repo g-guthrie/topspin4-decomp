@@ -16240,6 +16240,18 @@
       "src/xbox360/q5s_math_color_sync.c": {
         "status": "Matching",
         "source": "xbox360/q5s_math_color_sync.c"
+      },
+      "src/xbox360/q5s_ball_r6_phys_params.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_ball_r6_phys_params.cpp"
+      },
+      "src/xbox360/q5s_rules_r6_zone_flags.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_rules_r6_zone_flags.cpp"
+      },
+      "src/xbox360/q5s_ball_r6_update.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_ball_r6_update.cpp"
       }
     }
   }
