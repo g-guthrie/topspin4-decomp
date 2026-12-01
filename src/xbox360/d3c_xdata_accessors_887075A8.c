@@ -115,7 +115,7 @@ static u32 ts4_if_addr_ts4_handle_forward_88150770_88731540(void *handle, void *
 /* Resolve the xdata view (type hash 0x37f8e895), convert it and hand it to the session sink. */
 typedef struct Ts4SessionSink { char pad[0x10]; char sub[4]; } Ts4SessionSink;
 extern Ts4SessionSink *lbl_88D45AD4;
-extern void fn_88169350(u32 *out, Ts4XdataRef *r);
+extern void ts4_xdata_get_u32_88169350(u32 *out, Ts4XdataRef *r);
 extern void fn_88732788(void *sink, u32 value);
 static void ts4_if_call_seq_ts4_handle_forward_88150770_88734000(Ts4Handle16 handle)
 {
@@ -124,7 +124,7 @@ static void ts4_if_call_seq_ts4_handle_forward_88150770_88734000(Ts4Handle16 han
     Ts4XdataRef r;
     fn_88150770(&r, &handle, &hash);
     if (!ts4_xdata_ref_invalid(&r)) {
-        fn_88169350(&tmp, &r);
+        ts4_xdata_get_u32_88169350(&tmp, &r);
         fn_88732788(lbl_88D45AD4->sub, tmp);
     }
 }

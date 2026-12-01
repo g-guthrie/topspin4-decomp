@@ -342,6 +342,13 @@
    "address": "0x880D1F18",
    "kind": "icf",
    "evidence": "0x881BA630 materializes 0x880D1F18 twice (lis r10 at +0x40 for the header store, lis r6 at +0x7C after the ts4_memset call); cl keeps one symbol's address in a saved register (r27) across the call (28 instructions off), so the control block's derived class has its own vtable that the linker folded with the base vtable at 0x880D1F18 (/OPT:ICF)."
+  },
+  {
+   "alias": "ts4_two_vec_owner_dtor_88178378",
+   "canonical": "??1Ts4TwoVecOwner@@QAA@XZ",
+   "address": "0x88178378",
+   "kind": "cxx",
+   "evidence": "Matched C++ destructor; C callers (d5g_vector_assign_8817AA88.c, me_ts4_vector_grow_append_881788A0.c, me_ts4_elem36_vec_reserve_881798E0.c) cannot spell the decorated name."
   }
  ]
 }

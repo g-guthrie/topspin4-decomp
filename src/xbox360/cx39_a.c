@@ -278,7 +278,7 @@ typedef struct Cx39GStr { char *p; u32 a, b, c; } Cx39GStr;
 typedef struct Cx39GS12 { char *p; u32 a, b; } Cx39GS12;
 extern u8 lbl_880D3598[], lbl_880D359C[];
 extern void fn_8892E0B8(void *o, Cx39GVec *out);
-extern void fn_88169350(u32 *out, Cx39GS3 *in);
+extern void ts4_xdata_get_u32_88169350(u32 *out, Cx39GS3 *in);
 extern void fn_88150600(void *dst, void *src);
 typedef struct Cx39GOwn { u8 pad[0x1c]; Cx39GS12 s1c; u8 pad2[0x2c - 0x28]; int w2c; } Cx39GOwn;
 void ts4_pick_name_88967840(Cx39GOwn *self)
@@ -294,7 +294,7 @@ void ts4_pick_name_88967840(Cx39GOwn *self)
         v.cap = 0;
         fn_8892E0B8((void *)(long)(o + 0x18), &v);
         c = *v.begin;
-        fn_88169350(&h, &c);
+        ts4_xdata_get_u32_88169350(&h, &c);
         if (h == 0xBC1789F5)
             s = (const char *)lbl_880D3598;
         else if (h == 0x69CCB0F7)

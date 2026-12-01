@@ -46,14 +46,14 @@ int ts4_cstr_equals_881CB1A0(const char *s, struct CStr **o)
 }
 
 struct Pool { char pad[0x80c]; char *cur; };
-void fn_881898E8(void *a, char **b);
+void ts4_u32_vec_push_back_881898E8(void *a, char **b);
 void ts4_pool_append_cstr_88280110(struct Pool *self, const char *s)
 {
     int n = (int)strlen(s) + 1;
     char *tmp;
     memcpy(self->cur, s, n);
     tmp = self->cur;
-    fn_881898E8((char *)self + 0x800, &tmp);
+    ts4_u32_vec_push_back_881898E8((char *)self + 0x800, &tmp);
     self->cur += n;
 }
 

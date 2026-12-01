@@ -112,7 +112,7 @@ int ts4_str_index_of_88605A58(const char *s, char c)
 
 /* 0x88616100: allocate a node from the pool at +0x10, tag it with state 1 and the pool's current value, link it into the list at +4 */
 extern void *ts4_if_call_seq_u32_off1000_882829A0(void *);
-extern void fn_881898E8(void *, void *);
+extern void ts4_u32_vec_push_back_881898E8(void *, void *);
 typedef struct Cx30Nd { u8 pad[0x10]; u32 f10; u32 f14; } Cx30Nd;
 typedef struct Cx30Pool { u8 pad[0x1018]; u32 f1018; u32 f101c; } Cx30Pool;
 int ts4_pool_push_node_88616100(Cx30Pool *p)
@@ -122,7 +122,7 @@ int ts4_pool_push_node_88616100(Cx30Pool *p)
     u32 v = p->f101c;
     e->f14 = v;
     e->f10 = 1;
-    fn_881898E8((u8 *)p + 4, &tmp);
+    ts4_u32_vec_push_back_881898E8((u8 *)p + 4, &tmp);
     p->f1018 = (u32)(unsigned long)tmp;
     return 1;
 }

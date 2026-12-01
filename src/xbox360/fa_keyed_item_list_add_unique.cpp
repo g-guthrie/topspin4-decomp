@@ -5,7 +5,7 @@
 extern "C" {
 extern void *lbl_88D45B38;   /* shared allocator heap, placeholder name */
 void *ts4_node_dispatch_with_target_88613268(void *heap, int size, int align, int flags, int tag);
-void fn_881898E8(void *vector, void *element_ptr);   /* push_back-like */
+void ts4_u32_vec_push_back_881898E8(void *vector, void *element_ptr);   /* push_back-like */
 extern int lbl_880D56BC;
 extern int lbl_880D56C8;
 extern int lbl_880D56D4;
@@ -294,7 +294,7 @@ extern "C" void NAME(ts4_item_vector *vec, unsigned *key) \
         if ((*it)->key == k) return; \
     NAME##_item *tmp = new(lbl_88D45B38, 8, 4, 0, 2) NAME##_item(k); \
     NAME##_item *item = tmp; \
-    fn_881898E8(vec, &item); \
+    ts4_u32_vec_push_back_881898E8(vec, &item); \
 }
 
 /* Swing_DLL.xex 0x8861C648 */ TS4_KEYED_ITEM_ADD_UNIQUE(ts4_keyed_item_list_add_unique_8861C648, lbl_880F8FE4)

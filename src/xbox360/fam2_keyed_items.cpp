@@ -1,13 +1,13 @@
 /* Family FAM2: keyed-item pointer-vector thunks (Swing_DLL.xex).
    Items are 8-byte objects (vtable, key) allocated with the shared allocator; the vector holds item pointers.
    ADD_UNIQUE: scan [begin,end) for an item whose key equals *key; if none, allocate one and append it
-   (fn_881898E8, push_back-like). ADD_OR_REMOVE: the same when *mode_flag == 1, otherwise remove the key with
+   (ts4_u32_vec_push_back_881898E8, push_back-like). ADD_OR_REMOVE: the same when *mode_flag == 1, otherwise remove the key with
    ts4_vec_remove_key_881507F0. Same shapes as fa_keyed_item_list_add_unique.cpp / fa_keyed_item_add_if_mode.cpp;
    instances differ only in the item vtable. */
 extern "C" {
 extern void *lbl_88D45B38; /* shared allocator heap */
 void *ts4_node_dispatch_with_target_88613268(void *heap, int size, int align, int flags, int tag);
-void fn_881898E8(void *vector, void *element_ptr);
+void ts4_u32_vec_push_back_881898E8(void *vector, void *element_ptr);
 void ts4_vec_remove_key_881507F0(void *vector, unsigned key);
 extern int lbl_880EFF20; /* item vtable */
 extern int lbl_880EFF14; /* item vtable */
@@ -60,14 +60,14 @@ extern "C" void ts4_keyed_item_add_unique_##A(ts4_item_vector *vec, unsigned *ke
         if ((*it)->key == k) return; \
     itemu_##A *tmp = new(lbl_88D45B38, 8, 4, 0, 2) itemu_##A(k); \
     itemu_##A *item = tmp; \
-    fn_881898E8(vec, &item); \
+    ts4_u32_vec_push_back_881898E8(vec, &item); \
 }
 
 #define TS4_KEYED_ITEM_ADD_OR_REMOVE(A, VTBL) \
 struct item_##A { void *vtbl; unsigned key; \
     item_##A(unsigned k) { key = k; vtbl = &VTBL; } }; \
 static __forceinline void push_##A(ts4_item_vector *vec, item_##A *item) \
-{ fn_881898E8(vec, &item); } \
+{ ts4_u32_vec_push_back_881898E8(vec, &item); } \
 extern "C" void ts4_keyed_item_add_or_remove_##A(ts4_item_vector *vec, unsigned *key, unsigned char *mode_flag) \
 { \
     if (*mode_flag == 1) { \

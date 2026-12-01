@@ -75,7 +75,7 @@ ts4_word ts4_loop_call_seq_u32_off0_88150378();
 ts4_word fn_88161620();
 ts4_word ts4_bstr_concat_rev_881640A8();
 ts4_word fn_8816CAA0();
-ts4_word fn_881898E8();
+ts4_word ts4_u32_vec_push_back_881898E8();
 ts4_word ts4_wstring_assign_cstr_8819AE68();
 ts4_word ts4_if_call_seq_u32_off0_8819C190();
 ts4_word ts4_small_string512_ctor_881A50F0();
@@ -740,7 +740,7 @@ ts4_word ts4_loop_get_u32_off40_8887B418(ts4_word a0, ts4_word a1, ts4_word a2)
     return t4;
 }
 
-/* Swing_DLL.xex 0x8887C3B8: loop_call_seq u32@0x40, u32@0x44, u32@0x0, u32@0x14, u32@0x0, fn_881898E8 */
+/* Swing_DLL.xex 0x8887C3B8: loop_call_seq u32@0x40, u32@0x44, u32@0x0, u32@0x14, u32@0x0, ts4_u32_vec_push_back_881898E8 */
 ts4_word ts4_loop_call_seq_u32_off40_8887C3B8(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3)
 {
     ts4_word lv3;
@@ -763,7 +763,7 @@ ts4_word ts4_loop_call_seq_u32_off40_8887C3B8(ts4_word a0, ts4_word a1, ts4_word
                 loc50[0] = (ts4_word)a1;
                 p8 = (ts4_word)a0;
                 if ((ts4_word)a1 != 0) {
-                    t7 = fn_881898E8((ts4_word)(t4 + 40), (ts4_word)(ts4_word)&loc50[0]);
+                    t7 = ts4_u32_vec_push_back_881898E8((ts4_word)(t4 + 40), (ts4_word)(ts4_word)&loc50[0]);
                     p8 = (ts4_word)t7;
                 }
                 return p8;
@@ -776,7 +776,7 @@ ts4_word ts4_loop_call_seq_u32_off40_8887C3B8(ts4_word a0, ts4_word a1, ts4_word
     return a0;
 }
 
-/* Swing_DLL.xex 0x8887C438: loop_call_seq u32@0x40, u32@0x44, u32@0x0, u32@0x14, u32@0x0, fn_881898E8 */
+/* Swing_DLL.xex 0x8887C438: loop_call_seq u32@0x40, u32@0x44, u32@0x0, u32@0x14, u32@0x0, ts4_u32_vec_push_back_881898E8 */
 ts4_word ts4_loop_call_seq_u32_off40_8887C438(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3)
 {
     ts4_word lv3;
@@ -799,7 +799,7 @@ ts4_word ts4_loop_call_seq_u32_off40_8887C438(ts4_word a0, ts4_word a1, ts4_word
                 loc50[0] = (ts4_word)a1;
                 p8 = (ts4_word)a0;
                 if ((ts4_word)a1 != 0) {
-                    t7 = fn_881898E8((ts4_word)(t4 + 28), (ts4_word)(ts4_word)&loc50[0]);
+                    t7 = ts4_u32_vec_push_back_881898E8((ts4_word)(t4 + 28), (ts4_word)(ts4_word)&loc50[0]);
                     p8 = (ts4_word)t7;
                 }
                 return p8;

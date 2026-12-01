@@ -130,12 +130,12 @@ void ts4_string_append_range_8819B2A0(char **self, char *from, u32 count)
 struct cw5_rep { void *owner; u32 len; u32 pad8; int refs; };
 
 /* 0x8819B390: make the string unique (copy when shared), drop one reference, return data */
-void fn_8819B530(char **self, u32 len);
+void ts4_string_fork_8819B530(char **self, u32 len);
 char *ts4_string_make_unique_8819B390(char **self)
 {
     struct cw5_rep *r = (struct cw5_rep *)(*self - 0x10);
     if (r->refs > 1) {
-        fn_8819B530(self, r->len);
+        ts4_string_fork_8819B530(self, r->len);
         r = (struct cw5_rep *)(*self - 0x10);
     }
     if (--r->refs == 0) r->refs = -1;

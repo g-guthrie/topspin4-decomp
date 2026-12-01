@@ -20,7 +20,7 @@ u32 ts4_crc32_cstr_seed_88608590(int a, u32 b);
 void fn_8887CB88(void *p);
 void fn_88472130(void *p);
 void fn_88471F10(void *p);
-void fn_881898E8(void *dst, void *src);
+void ts4_u32_vec_push_back_881898E8(void *dst, void *src);
 void fn_88881B20(void *p);
 void ts4_if_call_seq_u32_off8_88473208(void *p, int a, int b, int c);
 void ts4_if_call_seq_u32_off8_884742C0(void *p);
@@ -84,11 +84,11 @@ void ts4_acquire_child_ref_88879BD0(CxEnt *e)
 /* ---- forward a by-address argument to a sub-list (0x8887C098, 0x8887C0D0) ---- */
 void ts4_add_to_list_28_8887C098(char *t, void *a)
 {
-    if (a) fn_881898E8(t + 0x28, &a);
+    if (a) ts4_u32_vec_push_back_881898E8(t + 0x28, &a);
 }
 void ts4_add_to_list_1c_8887C0D0(char *t, void *a)
 {
-    if (a) fn_881898E8(t + 0x1c, &a);
+    if (a) ts4_u32_vec_push_back_881898E8(t + 0x1c, &a);
 }
 
 /* ---- pointer-vector helpers (0x8887E110 free all, 0x8887E1A8 remove by key, 0x88879D28 clear two) ---- */

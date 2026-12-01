@@ -126,7 +126,7 @@ ts4_word ts4_if_call_seq_u32_off0_8816D140();
 ts4_word ts4_dc34_erase_88178AA8();
 ts4_word ts4_call_seq_u32_off0_8817B998();
 ts4_word fn_8817DF90();
-ts4_word fn_8817E150();
+ts4_word ts4_bitvec_at_8817E150();
 ts4_word ts4_if_call_seq_u32_off4_8817E430();
 ts4_word fn_8817EA90();
 ts4_word ts4_dc14_erase_8817EE38();

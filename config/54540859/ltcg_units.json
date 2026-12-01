@@ -7949,5 +7949,296 @@
   "symbols": {
    "ts4_glue_view_last_item_8883D1B8": 224
   }
+ },
+ {
+  "source": "src/xbox360/q5s_cont_r6_bit_copy.cpp",
+  "object": "q5s_cont_r6_bit_copy.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_bit_copy_backward_88170FB8": 204,
+   "ts4_bit_copy_88171960": 212
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_cont_r6_bitvec_at.cpp",
+  "object": "q5s_cont_r6_bitvec_at.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/q5s_cont_bititer.cpp",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_bit_iter_add_8816FE78"
+  ],
+  "symbols": {
+   "ts4_bitvec_at_8817E150": 164
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_cont_r6_event_alloc.cpp",
+  "object": "q5s_cont_r6_event_alloc.obj",
+  "context": [
+   "src/xbox360/cx11_core_b.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_node_dispatch_8860DCF8"
+  ],
+  "symbols": {
+   "ts4_event_alloc_88181240": 184
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_cont_r6_event_alloc30.cpp",
+  "object": "q5s_cont_r6_event_alloc30.obj",
+  "context": [
+   "src/xbox360/cx11_core_b.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_node_dispatch_8860DCF8"
+  ],
+  "symbols": {
+   "ts4_event_alloc_payload30_881800D8": 224
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_cont_r6_item44_sort.c",
+  "object": "q5s_cont_r6_item44_sort.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/fk_001.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_get_u32_off0_88185EB8"
+  ],
+  "symbols": {
+   "ts4_item44_unguarded_insert_88186DE0": 264,
+   "ts4_item44_insertion_sort_88186348": 364,
+   "ts4_item44_push_heap_88187508": 300,
+   "ts4_item44_adjust_heap_88187378": 400
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_cont_r6_slot_reset.c",
+  "object": "q5s_cont_r6_slot_reset.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_slot_table_reset_8817BD20": 180
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_cont_r6_span_array_copy.c",
+  "object": "q5s_cont_r6_span_array_copy.obj",
+  "context": [
+   "src/xbox360/copy_offset_span12.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_copy_offset_span12"
+  ],
+  "symbols": {
+   "ts4_copy_span_array_88171E58": 244
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_cont_r6_str_fork.cpp",
+  "object": "q5s_cont_r6_str_fork.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_string_fork_8819B530": 196
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_cont_r6_text.cpp",
+  "object": "q5s_cont_r6_text.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_text_erase_88160798": 176
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_cont_r6_two_vec_dtor.cpp",
+  "object": "q5s_cont_r6_two_vec_dtor.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/cx26_core_b.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_destroy_owned_object"
+  ],
+  "symbols": {
+   "??1Ts4TwoVecOwner@@QAA@XZ": 232
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_cont_r6_u32_push.c",
+  "object": "q5s_cont_r6_u32_push.obj",
+  "context": [
+   "src/xbox360/fk_000.c",
+   "flags(/Ob1):src/xbox360/cx26_core_b.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_if_call_seq_u32_lbl_88D45B38_88162340",
+   "ts4_destroy_owned_object"
+  ],
+  "symbols": {
+   "ts4_u32_vec_push_back_881898E8": 240
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_cont_r6_xdata_hash.cpp",
+  "object": "q5s_cont_r6_xdata_hash.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/q5s_eng_crc.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_crc32_cstr_seed_88608590"
+  ],
+  "symbols": {
+   "ts4_xdata_read_string_hash_881895D0": 96
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_cont_r6_xdata_u32.cpp",
+  "object": "q5s_cont_r6_xdata_u32.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_xdata_get_u32_88169350": 204
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_math_r6_near_equal.c",
+  "object": "q5s_math_r6_near_equal.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_vec4_near_equal_88188548": 256
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_ctrl_r6_wheel.c",
+  "object": "q5s_ctrl_r6_wheel.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_ctrl_wheel_pick_88670370": 388
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_pres_r6_streamdecl.c",
+  "object": "q5s_pres_r6_streamdecl.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/me_ts4_raw_buf_regrow_8841C5E8.c",
+   "src/xbox360/cx13_core_a.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "fn_8841C5E8",
+   "ts4_node_dispatch_with_target_88613268"
+  ],
+  "symbols": {
+   "ts4_pres_build_stream_decl_88891030": 336
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_pres_r6_speaker.cpp",
+  "object": "q5s_pres_r6_speaker.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "?preload_all@PresSpeaker@@QAAXPAX@Z": 360,
+   "?announce@PresSpeaker@@QAAXXZ": 340
+  }
  }
 ]

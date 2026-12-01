@@ -305,7 +305,7 @@ ts4_word fn_88164AE8();
 ts4_word fn_88164BE0();
 ts4_word fn_8816D1A8();
 ts4_word fn_8817C5D8();
-ts4_word fn_881898E8();
+ts4_word ts4_u32_vec_push_back_881898E8();
 ts4_word fn_881B9148();
 ts4_word fn_88287FA0();
 ts4_word fn_882882A0();
@@ -465,7 +465,7 @@ ts4_word ts4_get_u32_off0_889C12D8(ts4_word a0, ts4_word a1)
     t2 = ts4_find_service((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a1) + 0)));
     t5 = ((ts4_word (*)(ts4_word, ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(t2) + 0))) + 76))))((ts4_word)t2, (ts4_word)0);
     loc50[0] = (ts4_word)(((*(ts4_word *)((char *)(ts4_word)(t5) + 0)) + t5) + 1024);
-    t7 = fn_881898E8((ts4_word)(a0 + 40), (ts4_word)(ts4_word)&loc50[0]);
+    t7 = ts4_u32_vec_push_back_881898E8((ts4_word)(a0 + 40), (ts4_word)(ts4_word)&loc50[0]);
     return t7;
 }
 

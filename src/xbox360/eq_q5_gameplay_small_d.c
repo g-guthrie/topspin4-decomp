@@ -344,7 +344,7 @@ void ts4_queue_device_job_888DA288(int pad)
 typedef struct Q5Handle { void *tree; u32 node_id; u32 extra; } Q5Handle;
 extern void *fn_88627EC0(void *object, Q5Handle h);
 extern Q5Handle *ts4_handle_forward_88150770(Q5Handle *out, Q5Handle *handle, u32 *type_hash);
-extern void fn_881895D0(u32 *out, Q5Handle h);
+extern void ts4_xdata_read_string_hash_881895D0(u32 *out, Q5Handle h);
 extern void *ts4_glue_handle_resolve_88923530(u32 pool, Q5Handle h, u32 type_hash); /* pool: 32-bit target address */
 extern void fn_888E6A28(void *self, void *arg);
 
@@ -363,7 +363,7 @@ void ts4_bind_read_fe11d138_888B8F58(Q5HBind34 *self, Q5Handle h)
     key = 0xfe11d138;
     ts4_handle_forward_88150770(&child, &h, &key);
     v = 0;
-    fn_881895D0(&v, child);
+    ts4_xdata_read_string_hash_881895D0(&v, child);
     self->value = v;
 }
 

@@ -13,7 +13,7 @@ typedef long long ts4_s64;
 #endif
 typedef unsigned long ts4_word;
 
-ts4_word fn_88178378();
+ts4_word ts4_two_vec_owner_dtor_88178378();
 ts4_word fn_88179F80();
 ts4_word fn_8817B380();
 ts4_word ts4_destroy_owned_object();
@@ -82,7 +82,7 @@ ts4_word ts4_vector_assign_8817AA88(ts4_word a0, ts4_word a1, ts4_word a2, ts4_w
             t47 = *(ts4_word *)((char *)(ts4_word)(a0) + 4);
             lv48 = (ts4_word)t46;
             while ((ts4_word)lv48 != (ts4_word)t47) {
-                fn_88178378((ts4_word)lv48);
+                ts4_two_vec_owner_dtor_88178378((ts4_word)lv48);
                 p50 = (ts4_word)(lv48 + 36);
                 lv48 = p50;
             }
@@ -96,7 +96,7 @@ ts4_word ts4_vector_assign_8817AA88(ts4_word a0, ts4_word a1, ts4_word a2, ts4_w
                 t26 = *(ts4_word *)((char *)(ts4_word)(a0) + 4);
                 lv27 = (ts4_word)t25;
                 while ((ts4_word)lv27 != (ts4_word)t26) {
-                    fn_88178378((ts4_word)lv27);
+                    ts4_two_vec_owner_dtor_88178378((ts4_word)lv27);
                     p29 = (ts4_word)(lv27 + 36);
                     lv27 = p29;
                 }

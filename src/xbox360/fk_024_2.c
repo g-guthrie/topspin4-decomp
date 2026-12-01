@@ -132,7 +132,7 @@ ts4_word ts4_pres_session_remove_pair_888905C0();
 ts4_word ts4_loop_get_u32_off8_88890670();
 ts4_word ts4_if_call_seq_u32_off8_88890AE0();
 ts4_word ts4_pres_session_clear_88890CB0();
-ts4_word fn_88891030();
+ts4_word ts4_pres_build_stream_decl_88891030();
 ts4_word ts4_xmltok_normal_update_position_88892AD0();
 ts4_word ts4_xmltok_get_encoding_index_88894BA8();
 ts4_word ts4_xmltok_init_unknown_encoding_88899C70();

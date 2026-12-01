@@ -278,14 +278,14 @@ void ts4_child_set_pair_58_888AE788(char *self, u32 key, float *a, float *b)
     }
 }
 
-extern void fn_881898E8(void *vec, void *elem);
+extern void ts4_u32_vec_push_back_881898E8(void *vec, void *elem);
 /* 0x888AE990: add key to the pointer vector at +0xBC unless it is already present */
 void ts4_ptr_vec_add_unique_888AE990(char *self, u32 key)
 {
     char *v = self + 0xbc;
     u32 *end = (u32 *)CX34_PTR(self, 0xc0);
     u32 *p = fn_881ABC10((u32 *)CX34_PTR(self, 0xbc), end, &key);
-    if (end == p) fn_881898E8(v, &key);
+    if (end == p) ts4_u32_vec_push_back_881898E8(v, &key);
 }
 
 extern char *lbl_88D45B1C;
@@ -483,7 +483,7 @@ int ts4_collect_children_by_ids_888AF8A0(char *self, u32 *ida, u32 *idb, char *o
             if (*ida == *r) {
                 u32 *c2 = *p;
                 u32 *r2 = ((Cx34FnRet2)CX34_VT(c2, 0x28))(t1, c2);
-                if (*idb == *r2) fn_881898E8(out, p);
+                if (*idb == *r2) ts4_u32_vec_push_back_881898E8(out, p);
             }
         }
     }

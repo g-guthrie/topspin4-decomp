@@ -47,7 +47,7 @@ extern Q5bRef *ts4_handle_forward0_88610948(Q5bRef *out, Q5bRef *node);
 extern q5b_u32 *ts4_handle_release_881506A0(q5b_u32 *out, Q5bRef *node);
 extern Q5bRef *ts4_handle_forward_88150770(Q5bRef *out, Q5bRef *node, q5b_u32 *hash);
 extern Q5bRef *ts4_handle_forward_88610A48(Q5bRef *out, Q5bRef *node, q5b_u32 *hash);
-extern void fn_88169350(q5b_u32 *out, Q5bRef *view);
+extern void ts4_xdata_get_u32_88169350(q5b_u32 *out, Q5bRef *view);
 extern float ts4_if_get_u32_off0_8816CCE0(Q5bRef *view);
 extern q5b_u8 ts4_gp0_xdata_get_bool_88163C60(Q5bRef *view);
 extern void fn_88707908(Q5bRef child);
@@ -89,7 +89,7 @@ Q5B_INLINE q5b_u32 q5b_id_of(Q5bRef *node)
     q5b_u32 key;
     Q5bRef v;
     ts4_handle_forward_88150770(&v, node, &h);
-    fn_88169350(&key, &v);
+    ts4_xdata_get_u32_88169350(&key, &v);
     return key;
 }
 
@@ -169,10 +169,10 @@ void ts4_load_child_params_888BB670(Q5bChildOwner *self)
             q5b_u32 h = 0x72926b09u, id, key;
             Q5bRef v, t;
             ts4_handle_forward_88150770(&v, &cur, &h);
-            fn_88169350(&id, &v);
+            ts4_xdata_get_u32_88169350(&id, &v);
             h = Q5B_VIEW_ID;
             v = *ts4_handle_forward_88150770(&t, &cur, &h);
-            fn_88169350(&key, &v);
+            ts4_xdata_get_u32_88169350(&key, &v);
             ts4_bind_child_by_id_888BB5A8(self, id, key);
         } else if (q5b_type_of(&cur) == 0x7a2e57f2u) {
             q5b_u32 key = q5b_id_of(&cur);

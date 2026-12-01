@@ -76,7 +76,7 @@ int ts4_gp0_xdata_get_int32_88163D18(struct Gp0XHandle *handle)
     return *(int *)tree->vt->get_value_ptr(tree, handle, handle->node_id, 4);
 }
 
-void fn_88169350(gp0_u32 *out, struct Gp0XHandle *handle);
+void ts4_xdata_get_u32_88169350(gp0_u32 *out, struct Gp0XHandle *handle);
 
 /* Swing_DLL.xex 0x88165E20: u32 attribute read with default: returns *default_value for an unresolved handle (id 0xFFFFF), else reads the node. */
 gp0_u32 *ts4_gp0_xdata_get_u32_or_default_88165E20(gp0_u32 *out, struct Gp0XHandle *handle, gp0_u32 *default_value)
@@ -85,6 +85,6 @@ gp0_u32 *ts4_gp0_xdata_get_u32_or_default_88165E20(gp0_u32 *out, struct Gp0XHand
         *out = *default_value;
         return out;
     }
-    fn_88169350(out, handle);
+    ts4_xdata_get_u32_88169350(out, handle);
     return out;
 }

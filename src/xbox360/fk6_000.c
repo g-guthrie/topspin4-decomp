@@ -45,7 +45,7 @@ extern char lbl_88D4BFE4[];
 extern char ts4_get_u32_lbl_88D4BD54_88AFF040[];
 ts4_word KeTlsSetValue();
 ts4_word fn_8816D1A8();
-ts4_word fn_881898E8();
+ts4_word ts4_u32_vec_push_back_881898E8();
 ts4_word fn_88198D48();
 ts4_word fn_8822BF98();
 ts4_word fn_88423730();
@@ -879,7 +879,7 @@ ts4_word ts4_loop_get_ts4_object_finalize_887D3BB0(ts4_word a0, ts4_word a1, ts4
             p18 = (ts4_word)(*(ts4_word *)lbl_88C6C220);
         }
         if ((ts4_word)p7 == (ts4_word)p18) {
-            fn_881898E8((ts4_word)a0, (ts4_word)(ts4_word)&loc50[0]);
+            ts4_u32_vec_push_back_881898E8((ts4_word)a0, (ts4_word)(ts4_word)&loc50[0]);
         }
         p21 = (ts4_word)(lv10 + 4);
         lv10 = p21;

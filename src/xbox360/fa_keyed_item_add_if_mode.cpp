@@ -1,12 +1,12 @@
 /* Family A: conditional "add keyed item if absent" thunks (Swing_DLL.xex).
    If *mode_flag == 1: scan the pointer vector [begin,end) for an element whose
    field +4 equals *key; if none, allocate an 8-byte object (vtable, key) with the
-   shared allocator and append its pointer via fn_881898E8 (push_back-like).
+   shared allocator and append its pointer via ts4_u32_vec_push_back_881898E8 (push_back-like).
    Otherwise forward the key value to fn_881507F0(vector, key). */
 extern "C" {
 extern void *lbl_88D45B38;   /* shared allocator heap, placeholder name */
 void *ts4_node_dispatch_with_target_88613268(void *heap, int size, int align, int flags, int tag);
-void fn_881898E8(void *vector, void *element_ptr);   /* push_back-like */
+void ts4_u32_vec_push_back_881898E8(void *vector, void *element_ptr);   /* push_back-like */
 void fn_881507F0(void *vector, unsigned key);
 extern int lbl_880D6B1C;   /* per-instance vtable, placeholder name */
 extern int lbl_880D6B28;   /* per-instance vtable, placeholder name */
@@ -92,7 +92,7 @@ inline void *operator new(unsigned, void *heap, int size, int align, int flags, 
 struct NAME##_item { void *vtbl; unsigned key; \
     NAME##_item(unsigned k) { key = k; vtbl = &VTBL; } }; \
 static __forceinline void NAME##_push(ts4_item_vector *vec, NAME##_item *item) \
-{ fn_881898E8(vec, &item); } \
+{ ts4_u32_vec_push_back_881898E8(vec, &item); } \
 extern "C" void NAME(ts4_item_vector *vec, unsigned *key, unsigned char *mode_flag) \
 { \
     if (*mode_flag == 1) { \

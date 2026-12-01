@@ -340,7 +340,7 @@ typedef struct Q5BitIt { u32 *word; u32 bit; } Q5BitIt;
 typedef struct Q5BitVec { Q5BitIt first; Q5BitIt last; } Q5BitVec;
 typedef struct Q5BitRef { u32 *word; u32 mask; } Q5BitRef;
 typedef struct Q5BitOwner { char pad[8]; Q5BitVec bits; } Q5BitOwner;
-extern Q5BitRef *fn_8817E150(Q5BitRef *out, Q5BitVec *v, u32 idx);
+extern Q5BitRef *ts4_bitvec_at_8817E150(Q5BitRef *out, Q5BitVec *v, u32 idx);
 static __inline u32 q5_bits_size(const Q5BitVec *v)
 {
     return (u32)((v->last.word - v->first.word) * 32) - v->first.bit + v->last.bit;
@@ -352,7 +352,7 @@ int ts4_bits_test_888C1368(Q5BitOwner *self, u32 idx)
 {
     if (idx < q5_bits_size(&self->bits)) {
         Q5BitRef t;
-        Q5BitRef *r = fn_8817E150(&t, &self->bits, idx);
+        Q5BitRef *r = ts4_bitvec_at_8817E150(&t, &self->bits, idx);
         return (*r->word & r->mask) != 0;
     }
     return 0;
