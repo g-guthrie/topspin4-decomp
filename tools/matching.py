@@ -52191,6 +52191,69 @@ MATCHING_UNITS = (
         "object": "q5s_anim_xform.obj",
         "symbols": {"ts4_anim_mat_from_quat_8864E310": 144},
     },
+    {
+        "source": "src/xbox360/q5s_input_fileopen.cpp",
+        "object": "q5s_input_fileopen.obj",
+        "symbols": {
+            "?CreateFile@Q5sFileFs@@QAA?AUQ5sStreamRef@@ABUQ5sPathStr@@H@Z": 192,
+            "?OpenFile@Q5sFileFs@@QAA?AUQ5sStreamRef@@PBDH@Z": 192,
+        },
+    },
+    {
+        "source": "src/xbox360/q5s_input_ring.c",
+        "object": "q5s_input_ring.obj",
+        "symbols": {"ts4_ring_release_next_8890CB18": 160},
+    },
+    {
+        "source": "src/xbox360/q5s_input_threadreg.c",
+        "object": "q5s_input_threadreg.obj",
+        "symbols": {"ts4_io_threads_init_88884A58": 200},
+    },
+    {
+        "source": "src/xbox360/q5s_input_axis.c",
+        "object": "q5s_input_axis.obj",
+        "symbols": {"ts4_pad_axis_value_8890D5F0": 208},
+    },
+    {
+        "source": "src/xbox360/q5s_input_rawfile.cpp",
+        "object": "q5s_input_rawfile.obj",
+        "symbols": {"?Create@Q5sRawFs@@QAA?AUQ5sRawRef@@HPBDH@Z": 252},
+    },
+    {
+        "source": "src/xbox360/q5s_input_dirlist.cpp",
+        "object": "q5s_input_dirlist.obj",
+        "symbols": {"?List@Q5sDirFs@@QAA_NPBDPAUQ5sDirList@@@Z": 264},
+    },
+    {
+        "source": "src/xbox360/q5s_input_padprompt.c",
+        "object": "q5s_input_padprompt.obj",
+        "symbols": {"ts4_pad_prompt_update_88917380": 272},
+    },
+    {
+        "source": "src/xbox360/q5s_input_jobsave.c",
+        "object": "q5s_input_jobsave.obj",
+        "symbols": {
+            "ts4_start_job_with_title_888874E8": 296,
+            "ts4_start_enumerate_888877F8": 304,
+        },
+    },
+    {
+        "source": "src/xbox360/q5s_input_jobqueue.c",
+        "object": "q5s_input_jobqueue.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_job_queue_kick_88885A78": 320},
+    },
+    {
+        "source": "src/xbox360/q5s_input_langhash.c",
+        "object": "q5s_input_langhash.obj",
+        "symbols": {"ts4_language_table_hash_88885E20": 636},
+    },
+    {
+        "source": "src/xbox360/q5s_input_xdreset.cpp",
+        "object": "q5s_input_xdreset.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_xdata_flush_buffer_88911A00": 368},
+    },
 )
 
 

@@ -11,8 +11,8 @@ typedef struct {
     char pad[0x20]; Sub *sub; char p24[4]; u32 *p28; u32 *p2c; u32 *p30; u32 *p34; u32 f38; u32 f3c;
     u32 *p40; u32 *p44; char p48[4]; u32 *p4c; char p50[0x16d-0x50]; u8 b16d;
 } O;
-extern char *fn_881A9BE8(char *first, char *last, char *dest);
-static void bv_clear(BV *v) { v->last = fn_881A9BE8(v->last, v->last, v->first); }
+extern char *ts4_rec30_copy_881A9BE8(char *first, char *last, char *dest);
+static void bv_clear(BV *v) { v->last = ts4_rec30_copy_881A9BE8(v->last, v->last, v->first); }
 static E8 *e8_erase(EV *v, E8 *dst, E8 *first) {
     int n = v->last - first; E8 *p = dst; E8 *s = first;
     while (n > 0) { p->a = s->a; p->b = s->b; p->c = s->c; p->d = s->d; n--; p++; s++; }

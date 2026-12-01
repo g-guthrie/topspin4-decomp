@@ -52,7 +52,7 @@ Cx43Rec *ts4_ctor_889B11B0(Cx43Rec *o)
 
 /* 0x889BCA90 */
 extern u32 fn_8857C8C8(void);
-extern void fn_88884A58(void *p);
+extern void ts4_io_threads_init_88884A58(void *p);
 extern u32 lbl_88D3CD40;
 extern u32 lbl_88D459B4;
 extern u32 lbl_88D45B14;
@@ -69,7 +69,7 @@ void ts4_set_defaults_889BCA90(void)
     a[3] = 0xC8;
     a[4] = 0xBAC5C692;
     a[5] = 8;
-    fn_88884A58(a);
+    ts4_io_threads_init_88884A58(a);
 }
 #endif
 

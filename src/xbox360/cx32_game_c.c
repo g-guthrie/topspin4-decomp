@@ -18,7 +18,7 @@ void *ts4_node_dispatch_with_target_88613268(void *heap, u32 size, u32 align, u3
 void ts4_if_get_u32_lbl_88C32048_8857A1E0(int h);
 int ts4_loop_call_seq_fn_88563230_88884B20(void *fn, void *arg, void *name, u32 stack);
 void ts4_if_call_seq_u32_off0_88886CB8(void *p);
-void fn_888871D0(void *p);
+void ts4_io_op_pair_888871D0(void *p);
 void ts4_copy_bytes(void *dst, const void *src, u32 n);
 void fn_88568BC0(void *dst, const void *src, u32 n);
 void *ts4_pad_record_find_88614938(void *a, int b);
@@ -108,7 +108,7 @@ void ts4_start_job_with_two_names_888872B8(Cx32Svc *s, Cx32Out *o, Cx32Job *j, c
         } while (e != (Cx32Slot *)(lbl_88D3EB60 + 0x32c8));
         ts4_if_get_u32_lbl_88C32048_8857A1E0(h);
     }
-    s->h44 = ts4_loop_call_seq_fn_88563230_88884B20((void *)fn_888871D0, node, lbl_880DEF64, 0x20000);
+    s->h44 = ts4_loop_call_seq_fn_88563230_88884B20((void *)ts4_io_op_pair_888871D0, node, lbl_880DEF64, 0x20000);
 }
 
 /* enumerate content and report the result record (0x888876F0) */

@@ -83,7 +83,7 @@ ts4_word fn_881A84E8();
 ts4_word fn_881A88D8();
 ts4_word fn_881A8AB0();
 ts4_word ts4_destroy_owned_range_881A8D28();
-ts4_word fn_881A9BE8();
+ts4_word ts4_rec30_copy_881A9BE8();
 ts4_word ts4_rec5c_vec_clear_881AB108();
 ts4_word fn_881B9148();
 ts4_word fn_88419DE8();

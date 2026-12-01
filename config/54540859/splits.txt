@@ -56409,3 +56409,78 @@ src/xbox360/q5s_eng_rec5c_clear.c:
 src/xbox360/q5s_eng_msgbuf_put.c:
 	.pdata      start:0x88120370 end:0x88120378
 	.text       start:0x885F89D8 end:0x885F8A58
+
+src/xbox360/q5s_engb_xdata_publish.cpp:
+	.pdata      start:0x88122750 end:0x88122758
+	.text       start:0x8863C708 end:0x8863CE54
+
+src/xbox360/q5s_engb_record_assign.cpp:
+	.pdata      start:0x8810ACD0 end:0x8810ACD8
+	.text       start:0x881B8B68 end:0x881B8EE4
+
+src/xbox360/q5s_engb_rec30_copy.cpp:
+	.text       start:0x881A9BE8 end:0x881A9E98
+
+src/xbox360/q5s_engb_node_bind.cpp:
+	.pdata      start:0x88122720 end:0x88122728
+	.text       start:0x8863C218 end:0x8863C48C
+
+src/xbox360/q5s_engb_rec1a0_assign.cpp:
+	.pdata      start:0x8810EC00 end:0x8810EC08
+	.text       start:0x882697B0 end:0x88269A24
+
+src/xbox360/q5s_input_padrec.c:
+	.pdata      start:0x8812DB70 end:0x8812DB78
+	.text       start:0x88886548 end:0x888865E8
+
+src/xbox360/q5s_input_fileopen.cpp:
+	.pdata      start:0x8812DB90 end:0x8812DB98
+	.pdata      start:0x8812DB98 end:0x8812DBA0
+	.text       start:0x88886760 end:0x888868E0
+
+src/xbox360/q5s_input_ring.c:
+	.pdata      start:0x88130198 end:0x881301A0
+	.text       start:0x8890CB18 end:0x8890CBB8
+
+src/xbox360/q5s_input_threadreg.c:
+	.pdata      start:0x8812DA80 end:0x8812DA88
+	.text       start:0x88884A58 end:0x88884B20
+
+src/xbox360/q5s_input_axis.c:
+	.text       start:0x8890D5F0 end:0x8890D6C0
+
+src/xbox360/q5s_input_ioops.c:
+	.pdata      start:0x8812DBF8 end:0x8812DC00
+	.pdata      start:0x8812DC00 end:0x8812DC08
+	.text       start:0x888870F0 end:0x888871CC
+	.text       start:0x888871D0 end:0x888872B8
+
+src/xbox360/q5s_input_rawfile.cpp:
+	.pdata      start:0x8812DB48 end:0x8812DB50
+	.text       start:0x888861A0 end:0x8888629C
+
+src/xbox360/q5s_input_dirlist.cpp:
+	.pdata      start:0x8812DBB0 end:0x8812DBB8
+	.text       start:0x88886A18 end:0x88886B20
+
+src/xbox360/q5s_input_padprompt.c:
+	.pdata      start:0x881304C0 end:0x881304C8
+	.text       start:0x88917380 end:0x88917490
+
+src/xbox360/q5s_input_jobsave.c:
+	.pdata      start:0x8812DC18 end:0x8812DC20
+	.pdata      start:0x8812DC30 end:0x8812DC38
+	.text       start:0x888874E8 end:0x88887610
+	.text       start:0x888877F8 end:0x88887928
+
+src/xbox360/q5s_input_jobqueue.c:
+	.pdata      start:0x8812DB18 end:0x8812DB20
+	.text       start:0x88885A78 end:0x88885BB8
+
+src/xbox360/q5s_input_langhash.c:
+	.pdata      start:0x8812DB30 end:0x8812DB38
+	.text       start:0x88885E20 end:0x8888609C
+
+src/xbox360/q5s_input_xdreset.cpp:
+	.pdata      start:0x88130320 end:0x88130328
+	.text       start:0x88911A00 end:0x88911B70

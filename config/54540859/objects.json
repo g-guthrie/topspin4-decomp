@@ -15904,6 +15904,78 @@
       "src/xbox360/q5s_eng_msgbuf_put.c": {
         "status": "Matching",
         "source": "xbox360/q5s_eng_msgbuf_put.c"
+      },
+      "src/xbox360/q5s_engb_xdata_publish.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_engb_xdata_publish.cpp"
+      },
+      "src/xbox360/q5s_engb_record_assign.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_engb_record_assign.cpp"
+      },
+      "src/xbox360/q5s_engb_rec30_copy.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_engb_rec30_copy.cpp"
+      },
+      "src/xbox360/q5s_engb_node_bind.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_engb_node_bind.cpp"
+      },
+      "src/xbox360/q5s_engb_rec1a0_assign.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_engb_rec1a0_assign.cpp"
+      },
+      "src/xbox360/q5s_input_padrec.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_input_padrec.c"
+      },
+      "src/xbox360/q5s_input_fileopen.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_input_fileopen.cpp"
+      },
+      "src/xbox360/q5s_input_ring.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_input_ring.c"
+      },
+      "src/xbox360/q5s_input_threadreg.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_input_threadreg.c"
+      },
+      "src/xbox360/q5s_input_axis.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_input_axis.c"
+      },
+      "src/xbox360/q5s_input_ioops.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_input_ioops.c"
+      },
+      "src/xbox360/q5s_input_rawfile.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_input_rawfile.cpp"
+      },
+      "src/xbox360/q5s_input_dirlist.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_input_dirlist.cpp"
+      },
+      "src/xbox360/q5s_input_padprompt.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_input_padprompt.c"
+      },
+      "src/xbox360/q5s_input_jobsave.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_input_jobsave.c"
+      },
+      "src/xbox360/q5s_input_jobqueue.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_input_jobqueue.c"
+      },
+      "src/xbox360/q5s_input_langhash.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_input_langhash.c"
+      },
+      "src/xbox360/q5s_input_xdreset.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_input_xdreset.cpp"
       }
     }
   }

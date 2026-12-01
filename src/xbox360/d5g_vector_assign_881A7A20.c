@@ -13,7 +13,7 @@ typedef long long ts4_s64;
 #endif
 typedef unsigned long ts4_word;
 
-ts4_word fn_881A9BE8();
+ts4_word ts4_rec30_copy_881A9BE8();
 #ifndef _MSC_VER
 #define memcpy ts4_host_memcpy
 #endif
@@ -78,9 +78,9 @@ ts4_word ts4_vector_assign_881A7A20(ts4_word a0, ts4_word a1, ts4_word a2, ts4_w
         } else {
             t10 = *(ts4_word *)((char *)(ts4_word)(a0) + 4);
             if ((ts4_word)((int)(t10 - t6) / (int)48) >= n1) {
-                fn_881A9BE8((ts4_word)t5, (ts4_word)t7, (ts4_word)t6);
+                ts4_rec30_copy_881A9BE8((ts4_word)t5, (ts4_word)t7, (ts4_word)t6);
             } else {
-                fn_881A9BE8((ts4_word)t5, (ts4_word)(((((int)(t10 - t6) / (int)48) + (((int)(t10 - t6) / (int)48) << 1)) << 4) + t5), (ts4_word)t6);
+                ts4_rec30_copy_881A9BE8((ts4_word)t5, (ts4_word)(((((int)(t10 - t6) / (int)48) + (((int)(t10 - t6) / (int)48) << 1)) << 4) + t5), (ts4_word)t6);
                 t12 = *(ts4_word *)((char *)(ts4_word)(a0) + 4);
                 t13 = *(ts4_word *)((char *)(ts4_word)(a0) + 0);
                 t14 = *(ts4_word *)((char *)(ts4_word)(a1) + 0);

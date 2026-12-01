@@ -19,7 +19,7 @@ void fn_8862BF38(void *object, struct TS4TripleArg value, unsigned int word);
 void ts4_call_seq_u32_lbl_88D45B20_886496F0(char *name);
 extern char lbl_880C88D9[];
 void ts4_type_register_88638D10(void *object);
-void fn_8863C218(void *object, int arg, struct TS4TripleArg value);
+void ts4_node_bind_handle_publish_8863C218(void *object, int arg, struct TS4TripleArg value);
 extern void *lbl_88D45914;
 void ts4_loop_call_seq_u32_off20_888C3220(void *object);
 void ts4_if_call_seq_u32_off0_886F7B38(void *object, struct TS4TripleArg value);
@@ -63,7 +63,7 @@ void ts4_triple_ctor_then_init_88638E80(void *self, struct TS4TripleArg value)
 void ts4_triple_forward_member_8863C6D0(void *self, int arg, int unused, struct TS4TripleArg value)
 {
     (void)unused;
-    fn_8863C218(*(void **)((char *)self + 4), arg, value);
+    ts4_node_bind_handle_publish_8863C218(*(void **)((char *)self + 4), arg, value);
 }
 
 /* Base-construct, then notify the global manager if one exists. */

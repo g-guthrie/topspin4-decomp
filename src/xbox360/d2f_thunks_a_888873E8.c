@@ -217,7 +217,7 @@ ts4_word fn_888F7160();
 ts4_word fn_88901010();
 ts4_word fn_88907570();
 ts4_word ts4_slots_each_get_88908B38();
-ts4_word fn_8890CB18();
+ts4_word ts4_ring_release_next_8890CB18();
 ts4_word fn_8890F370();
 ts4_word fn_8890F428();
 ts4_word fn_88914A70();

@@ -6,12 +6,12 @@ typedef struct Obj {
     u8 pad0[0x28]; int *p28; int *p2c; int *p30; int *p34; u8 pad38[8]; int *p40; u8 pad44[8]; int *p4c;
     u8 pad50[0x10]; int x60; int pad64; Sub30 s[4]; u8 pad128[0x38]; Vec v;
 } Obj;
-void *fn_881A9BE8(void *first, void *last, void *dest);
+void *ts4_rec30_copy_881A9BE8(void *first, void *last, void *dest);
 void ts4_if_call_seq_u32_off18_888D7480(Sub30 *s);
 void ts4_block_reset_888DA698(Obj *o)
 {
     Vec *v = &o->v;
-    v->last = fn_881A9BE8(v->last, v->last, v->first);
+    v->last = ts4_rec30_copy_881A9BE8(v->last, v->last, v->first);
     ts4_if_call_seq_u32_off18_888D7480(&o->s[0]);
     ts4_if_call_seq_u32_off18_888D7480(&o->s[1]);
     ts4_if_call_seq_u32_off18_888D7480(&o->s[2]);
