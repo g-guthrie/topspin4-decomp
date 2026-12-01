@@ -178,7 +178,7 @@ ts4_word fn_88616F58();
 ts4_word fn_88617788();
 ts4_word ts4_loop_call_seq_u32_off4_886178A0();
 ts4_word fn_88617D88();
-ts4_word fn_88618998();
+ts4_word ts4_id_registry_find_88618998();
 ts4_word ts4_if_call_seq_u8_off68_886195A0();
 ts4_word fn_88619628();
 ts4_word fn_8861A370();
@@ -2449,13 +2449,13 @@ ts4_word ts4_call_seq_fn_88619628_886203D8(ts4_word a0, ts4_word a1)
     *(volatile ts4_word *)((char *)(ts4_word)(a0) + 396) = (ts4_word)(*(volatile ts4_word *)((char *)(ts4_word)(a1) + 92));
     *(volatile ts4_word *)((char *)(ts4_word)(a0) + 388) = (ts4_word)0;
     t4 = *(volatile ts4_word *)lbl_88D45B38;
-    t6 = fn_88618998((ts4_word)t4, (ts4_word)(*(volatile ts4_word *)((char *)(ts4_word)(a1) + 88)));
+    t6 = ts4_id_registry_find_88618998((ts4_word)t4, (ts4_word)(*(volatile ts4_word *)((char *)(ts4_word)(a1) + 88)));
     *(volatile ts4_word *)((char *)(ts4_word)(a0) + 380) = (ts4_word)t6;
     t8 = ts4_node_dispatch_8860DCF8((ts4_word)t6, (ts4_word)((*(volatile ts4_word *)((char *)(ts4_word)(a0) + 392)) << 2), (ts4_word)4, (ts4_word)2);
     *(volatile ts4_word *)((char *)(ts4_word)(a0) + 384) = (ts4_word)t8;
     ts4_memset((ts4_word)t8, (ts4_word)0, (ts4_word)((*(volatile ts4_word *)((char *)(ts4_word)(a0) + 392)) << 2));
     t11 = *(volatile ts4_word *)lbl_88D45B38;
-    t13 = fn_88618998((ts4_word)t11, (ts4_word)(*(volatile ts4_word *)((char *)(ts4_word)(a1) + 84)));
+    t13 = ts4_id_registry_find_88618998((ts4_word)t11, (ts4_word)(*(volatile ts4_word *)((char *)(ts4_word)(a1) + 84)));
     *(volatile ts4_word *)((char *)(ts4_word)(a0) + 376) = (ts4_word)t13;
     return t13;
 }

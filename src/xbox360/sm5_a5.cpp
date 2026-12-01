@@ -11,7 +11,7 @@ extern char lbl_880F3388[], lbl_88C47630[], lbl_88C6C948[], lbl_880D85CC[], lbl_
 extern void *lbl_88D45B38;
 extern float lbl_8814B910;
 extern double floor(float);
-extern void fn_88703AC0(u64, u64);
+extern void ts4_rend_xdata_int_child_nonzero_88703AC0(u64, u64);
 extern void fn_88707360(void *, int, int, int);
 extern void fn_88290568(void *, int, void *, int, int);
 extern void ts4_if_call_seq_fn_881F04B8_886131F0(void *, void *, u32);

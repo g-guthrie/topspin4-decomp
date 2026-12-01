@@ -95,7 +95,7 @@ ts4_word ts4_pad_record_find_88614938();
 ts4_word fn_88617D88();
 ts4_word fn_8861B128();
 ts4_word fn_886220F8();
-ts4_word fn_8862EA10();
+ts4_word ts4_slot_acquire_8862EA10();
 ts4_word fn_88638FC8();
 ts4_word fn_887EB4A0();
 ts4_word ts4_member_field_addr_8883B318();
@@ -1203,7 +1203,7 @@ ts4_word ts4_call_seq_u32_off1c_88889578(ts4_word a0)
     return t7;
 }
 
-/* Swing_DLL.xex 0x8888A490: if_call_seq u32@0xc, fn_8862EA10, u32@0x4, u32@0xc, fn_88889F50 */
+/* Swing_DLL.xex 0x8888A490: if_call_seq u32@0xc, ts4_slot_acquire_8862EA10, u32@0x4, u32@0xc, fn_88889F50 */
 ts4_word ts4_if_call_seq_u32_offc_8888A490(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4, ts4_word a5, ts4_word a6, ts4_word a7)
 {
     ts4_word t1;
@@ -1216,7 +1216,7 @@ ts4_word ts4_if_call_seq_u32_offc_8888A490(ts4_word a0, ts4_word a1, ts4_word a2
     (void)a7;
     t1 = *(ts4_word *)((char *)(ts4_word)(a2) + 12);
     if ((ts4_word)t1 == 0) {
-        t2 = fn_8862EA10();
+        t2 = ts4_slot_acquire_8862EA10();
         *(ts4_word *)((char *)(ts4_word)(t2) + 4) = (ts4_word)0;
         *(ts4_word *)((char *)(ts4_word)(a2) + 12) = (ts4_word)t2;
     }

@@ -25,7 +25,7 @@ struct Q5sBlendFirst { char bytes[8]; };
 struct Q5sBlendSecond { char bytes[8]; };
 struct Q5sBlendPair : Q5sBlendFirst, Q5sBlendSecond {};
 
-extern "C" void fn_88262B00(Q5sBlendSelf *s, void *child, void *a, void *b, int off);
+extern "C" void ts4_node_type_dispatch_88262B00(Q5sBlendSelf *s, void *child, void *a, void *b, int off);
 
 /* Swing_DLL.xex 0x886C4D10: weight w = node->weights[off]. w == 0 forwards only the first child, w == 1.0f
  * (bit test) only the second; otherwise the accumulator weight is scaled by (1 - w) for the first child and
@@ -34,11 +34,11 @@ extern "C" void ts4_blend_pair_forward_886C4D10(Q5sBlendSelf *s, Q5sBlendNode *n
 {
     Q5sU32 bits = *(Q5sU32 *)(n->weights + off);
     if (bits == 0) {
-        fn_88262B00(s, (char *)n + n->rel, a, b, off);
+        ts4_node_type_dispatch_88262B00(s, (char *)n + n->rel, a, b, off);
     } else if (bits == 0x3f800000u) {
         Q5sBlendPair *p = (Q5sBlendPair *)((char *)n + n->rel);
         __assume(p != 0);
-        fn_88262B00(s, static_cast<Q5sBlendSecond *>(p), a, b, off);
+        ts4_node_type_dispatch_88262B00(s, static_cast<Q5sBlendSecond *>(p), a, b, off);
     } else {
         float w = *(float *)(n->weights + off);
         float saved = s->acc->weight;
@@ -46,8 +46,8 @@ extern "C" void ts4_blend_pair_forward_886C4D10(Q5sBlendSelf *s, Q5sBlendNode *n
         __assume(p != 0);
         Q5sBlendSecond *second = p;
         s->acc->weight = (1.0f - w) * saved;
-        fn_88262B00(s, static_cast<Q5sBlendFirst *>(p), a, b, off);
+        ts4_node_type_dispatch_88262B00(s, static_cast<Q5sBlendFirst *>(p), a, b, off);
         s->acc->weight = saved * w;
-        fn_88262B00(s, second, a, b, off);
+        ts4_node_type_dispatch_88262B00(s, second, a, b, off);
     }
 }

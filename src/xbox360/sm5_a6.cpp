@@ -13,13 +13,13 @@ extern void *lbl_88D45B38;
 extern float lbl_8814B910;
 extern double floor(float);
 extern char *g_ts4_session_context;
-extern void fn_88703AC0(u64, u64);
+extern void ts4_rend_xdata_int_child_nonzero_88703AC0(u64, u64);
 extern void ts4_if_call_seq_fn_881F04B8_886131F0(void *, void *, u32);
 extern void fn_885651F8(void *);
 extern void fn_887DD110(void *, u32, u8, int);
 extern void fn_88150600(void *, void *);
 /* Swing_DLL.xex 0x88713C18 */
-void ts4_forward_virtual16_result_88713C18(VT *s) { R12 *r = &(R12&)s->m16(); fn_88703AC0(r->a, (u64)r->b << 32); }
+void ts4_forward_virtual16_result_88713C18(VT *s) { R12 *r = &(R12&)s->m16(); ts4_rend_xdata_int_child_nonzero_88703AC0(r->a, (u64)r->b << 32); }
 /* Swing_DLL.xex 0x887789F8 */
 int ts4_forward_virtual7_to_child_887789F8(char *s, int a, int i) { int o = *(int*)(s+0x18); if (o) return ((VT*)o)->m7(a, ((int*)lbl_88C47630)[i]); return ((VT*)*(VT**)(s+0x10))->m7(a, i); }
 /* Swing_DLL.xex 0x887DF0C0 */

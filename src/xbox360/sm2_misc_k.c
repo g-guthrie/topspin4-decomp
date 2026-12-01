@@ -15,7 +15,7 @@ extern void fn_88413970(void *p);
 extern char *lbl_88D45B1C;
 extern char **lbl_88D45B00;
 extern void *lbl_88D45B38;
-extern void *fn_88618998(void *a, void *b);
+extern void *ts4_id_registry_find_88618998(void *a, void *b);
 extern const float lbl_88001A20;
 extern char *lbl_88D45AD4;
 
@@ -34,7 +34,7 @@ void ts4_vcall_global_slot2_886598F8(void)
 void *ts4_call_with_global_88618BB8(void *a)
 {
     void *r = 0;
-    if (lbl_88D45B38) r = fn_88618998(lbl_88D45B38, a);
+    if (lbl_88D45B38) r = ts4_id_registry_find_88618998(lbl_88D45B38, a);
     return r;
 }
 /* bit array test / clear / toggle */

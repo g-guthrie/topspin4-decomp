@@ -16,7 +16,7 @@ typedef struct Tsu {
 } Tsu;
 extern void *lbl_88D45B38;
 void *fn_88562DC0(void *dst, const void *src, unsigned int n);
-void *fn_88618998(void *reg, u32 id);
+void *ts4_id_registry_find_88618998(void *reg, u32 id);
 void ts4_tsu_cleanup_end(void *session);
 void ts4_if_call_seq_u32_off8_88280958(void *list);
 static __inline Rec58 *copy_recs(Rec58 *first, Rec58 *last, Rec58 *dest)
@@ -40,7 +40,7 @@ void fn_88621080(Tsu *t)
 {
     RecVec *r;
     ByteVec *v;
-    fn_88618998(lbl_88D45B38, 0x0FB36679);
+    ts4_id_registry_find_88618998(lbl_88D45B38, 0x0FB36679);
     ts4_tsu_cleanup_end(t->session);
     t->session = 0;
     ts4_if_call_seq_u32_off8_88280958(t->list150);

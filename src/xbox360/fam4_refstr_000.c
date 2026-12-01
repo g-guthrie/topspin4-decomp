@@ -79,12 +79,12 @@ ts4_word fn_881F1668();
 ts4_word ts4_call_seq_lbl_880E9660_881F41E8();
 ts4_word fn_881F6930();
 ts4_word ts4_strvec_clear_881FB5C8();
-ts4_word fn_881FBC60();
+ts4_word ts4_rcpool_clear_881FBC60();
 ts4_word ts4_if_get_u32_lbl_88D3E418_882016F8();
 ts4_word fn_88201BA0();
 ts4_word fn_88202900();
-ts4_word fn_88204320();
-ts4_word fn_88204478();
+ts4_word ts4_strlist_clear_88204320();
+ts4_word ts4_strpool34_clear_88204478();
 ts4_word fn_885938B0();
 ts4_word fn_88627EC0();
 ts4_word fn_887A3F38();
@@ -778,7 +778,7 @@ void ts4_if_call_seq_lbl_880E97F0_881F8F40(ts4_word a0)
     *(volatile ts4_word *)((char *)(ts4_word)(a0) + 24) = (ts4_word)0;
     t14 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 20);
     if ((ts4_word)t14 != 0) {
-        fn_881FBC60((ts4_word)t14);
+        ts4_rcpool_clear_881FBC60((ts4_word)t14);
         fn_881992A8((ts4_word)0, (ts4_word)t14);
     }
     *(volatile ts4_word *)((char *)(ts4_word)(a0) + 20) = (ts4_word)0;
@@ -913,7 +913,7 @@ void ts4_if_call_seq_u32_off6c_882019D0(ts4_word a0)
     }
     t8 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 64);
     ts4_str_release((ts4_word)t8);
-    fn_88204478((ts4_word)(a0 + 32));
+    ts4_strpool34_clear_88204478((ts4_word)(a0 + 32));
     ts4_node_list_run_8818A530((ts4_word)(*(volatile ts4_word *)((char *)(ts4_word)(a0) + 36)));
     *(volatile ts4_word *)((char *)(ts4_word)(a0) + 36) = (ts4_word)0;
     *(volatile ts4_word *)((char *)(ts4_word)(a0) + 32) = (ts4_word)0;
@@ -922,7 +922,7 @@ void ts4_if_call_seq_u32_off6c_882019D0(ts4_word a0)
     *(volatile ts4_word *)((char *)(ts4_word)(a0) + 32) = (ts4_word)0;
     t14 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 28);
     ts4_str_release((ts4_word)t14);
-    fn_88204320((ts4_word)(a0 + 20));
+    ts4_strlist_clear_88204320((ts4_word)(a0 + 20));
     ts4_destroy_owned_object((ts4_word)(*(volatile ts4_word *)((char *)(ts4_word)(a0) + 20)));
     ts4_if_call_seq_u32_off0_881F0598((ts4_word)(a0 + 16));
     ts4_free_list_release_881E1D70((ts4_word)(a0 + 12));

@@ -321,6 +321,27 @@
    "address": "0x8887B5A8",
    "kind": "cxx",
    "evidence": "0x8887B5A8 matches byte for byte as the C++ member ?update@BallUpdater@@QAAXXZ (/Oc); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_key8_equal_882736E8",
+   "canonical": "?equals@Ts4Key8@@QBA_NABU1@@Z",
+   "address": "0x882736E8",
+   "kind": "cxx",
+   "evidence": "0x882736E8 matches byte for byte only as the C++ member Ts4Key8::equals (LTCG /Oc, pool primer context); C callers (fam4_v_000.c) cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_eng_record_dtor_881B83E8",
+   "canonical": "??1Ts4EngRecordD@@QAA@XZ",
+   "address": "0x881B83E8",
+   "kind": "cxx",
+   "evidence": "0x881B83E8 matches byte for byte only as the out-of-line C++ destructor Ts4EngRecordD::~Ts4EngRecordD (LTCG /Oc, pool primer context); the C caller me_ts4_pooled_delete_881B8360.c cannot spell the decorated name."
+  },
+  {
+   "alias": "lbl_880D1F18_icf_b",
+   "canonical": "lbl_880D1F18",
+   "address": "0x880D1F18",
+   "kind": "icf",
+   "evidence": "0x881BA630 materializes 0x880D1F18 twice (lis r10 at +0x40 for the header store, lis r6 at +0x7C after the ts4_memset call); cl keeps one symbol's address in a saved register (r27) across the call (28 instructions off), so the control block's derived class has its own vtable that the linker folded with the base vtable at 0x880D1F18 (/OPT:ICF)."
   }
  ]
 }

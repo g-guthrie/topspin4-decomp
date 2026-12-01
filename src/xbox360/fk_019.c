@@ -56,7 +56,7 @@ ts4_word fn_88176CD0();
 ts4_word fn_881B8360();
 ts4_word fn_881B9148();
 ts4_word fn_8825D450();
-ts4_word fn_8826B328();
+ts4_word ts4_handle_vec_release_clear_8826B328();
 ts4_word fn_88278450();
 ts4_word ts4_msg_list_pop_882784F0();
 ts4_word fn_884022C0();
@@ -77,7 +77,7 @@ ts4_word fn_8860BBD8();
 ts4_word fn_8860D250();
 ts4_word ts4_node_dispatch_with_target_88613268();
 ts4_word fn_88617D88();
-ts4_word fn_88618998();
+ts4_word ts4_id_registry_find_88618998();
 ts4_word ts4_anim_scale_pose_records_88644A48();
 ts4_word fn_88644AE0();
 ts4_word ts4_apply_scale_88644BD0();
@@ -361,7 +361,7 @@ ts4_word ts4_get_u32_off24_88646FC8(ts4_word a0)
     return fn_88646928((ts4_word)a0, (ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 36)));
 }
 
-/* Swing_DLL.xex 0x88647200: if_addr lbl_880F7AEC, u32@lbl_88D45B38, fn_8860D250, u32@lbl_88C6CE84, fn_88618998, u32@0x4 */
+/* Swing_DLL.xex 0x88647200: if_addr lbl_880F7AEC, u32@lbl_88D45B38, fn_8860D250, u32@lbl_88C6CE84, ts4_id_registry_find_88618998, u32@0x4 */
 ts4_word ts4_if_addr_lbl_880F7AEC_88647200(ts4_word a0)
 {
     ts4_word loc50[3];
@@ -377,7 +377,7 @@ ts4_word ts4_if_addr_lbl_880F7AEC_88647200(ts4_word a0)
     t1 = *(ts4_word *)lbl_88D45B38;
     t2 = fn_8860D250((ts4_word)t1);
     loc50[1] = (ts4_word)t2;
-    t4 = fn_88618998((ts4_word)t1, (ts4_word)(*(ts4_word *)lbl_88C6CE84));
+    t4 = ts4_id_registry_find_88618998((ts4_word)t1, (ts4_word)(*(ts4_word *)lbl_88C6CE84));
     loc50[2] = (ts4_word)t4;
     t5 = loc50[0];
     ((ts4_word (*)(ts4_word))((*(ts4_word *)((char *)(ts4_word)(t5) + 4))))((ts4_word)(ts4_word)&loc50[0]);
@@ -2134,12 +2134,12 @@ ts4_word ts4_call_seq_fn_8890DDA8_8866C878(ts4_word a0)
     return t3;
 }
 
-/* Swing_DLL.xex 0x8866D330: call_seq fn_8826B328, u32@0x4 */
+/* Swing_DLL.xex 0x8866D330: call_seq ts4_handle_vec_release_clear_8826B328, u32@0x4 */
 ts4_word ts4_call_seq_fn_8826B328_8866D330(ts4_word a0)
 {
     ts4_word t1;
 
-    t1 = fn_8826B328((ts4_word)(a0 + 12));
+    t1 = ts4_handle_vec_release_clear_8826B328((ts4_word)(a0 + 12));
     *(ts4_word *)((char *)(ts4_word)(a0) + 4) = (ts4_word)0;
     return t1;
 }

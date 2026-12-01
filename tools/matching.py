@@ -52283,6 +52283,48 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"?update@BallUpdater@@QAAXXZ": 296},
     },
+    {
+        "source": "src/xbox360/q5s_rend_xdata_color.c",
+        "object": "q5s_rend_xdata_color.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {
+            "ts4_rend_xdata_color_886F86F8": 312,
+            "ts4_rend_xdata_color_886F8830": 312,
+            "ts4_rend_xdata_color_886F8968": 312,
+            "ts4_rend_xdata_vec3_886F8AA0": 248,
+            "ts4_rend_xdata_vec3_8877D628": 248,
+        },
+    },
+    {
+        "source": "src/xbox360/q5s_rend_xdata_vec.c",
+        "object": "q5s_rend_xdata_vec.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_rend_xdata_vector_xyz_886F8B98": 308},
+    },
+    {
+        "source": "src/xbox360/q5s_rend_handle_kind.cpp",
+        "object": "q5s_rend_handle_kind.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_rend_handle_value_width_88778DC8": 160},
+    },
+    {
+        "source": "src/xbox360/q5s_rend_xdata_write.c",
+        "object": "q5s_rend_xdata_write.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_rend_xdata_write_vec3_88707ED0": 280},
+    },
+    {
+        "source": "src/xbox360/q5s_rend_ref_release.cpp",
+        "object": "q5s_rend_ref_release.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_rend_ref_holder_release_88778AD0": 156},
+    },
+    {
+        "source": "src/xbox360/q5s_rend_name_index.c",
+        "object": "q5s_rend_name_index.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_rend_resolve_name_index_886FEB18": 260},
+    },
 )
 
 

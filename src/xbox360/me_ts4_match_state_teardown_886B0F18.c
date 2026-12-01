@@ -22,7 +22,7 @@ typedef struct Rally {
 typedef struct Body { char p[0x1068]; unsigned int state_hash; } Body;
 void fn_8890DDA8(void *slot);
 void ga3_pool_destroy_88691798(void *pool);
-void fn_8826B328(void *p);
+void ts4_handle_vec_release_clear_8826B328(void *p);
 void ts4_if_call_seq_fn_8890DDA8_886906E8(Five *f);
 void ts4_destroy_two_subs_88671A98(void *s);
 void ts4_object_finalize(void *o);
@@ -42,7 +42,7 @@ void ts4_match_state_teardown_886B0F18(Rally *self)
     fn_8890DDA8(self->slot[0]);
     ((Body *)self->fx)->state_hash = 0xD32429A6;
     ga3_pool_destroy_88691798(self->pool);
-    fn_8826B328(self->f94);
+    ts4_handle_vec_release_clear_8826B328(self->f94);
     t = self->triple;
     fn_8890DDA8(t->c);
     fn_8890DDA8(t->b);

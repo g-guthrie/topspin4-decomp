@@ -127,7 +127,7 @@ typedef struct WVt { void *s[26]; u32 (*f68)(WSelf *); } WVt;
 struct WSelf { const WVt *vt; u8 pad4[0x60]; u8 b64; u8 pad65[3]; u32 f68; u8 b6c; u8 pad6d[3]; u32 f70; u32 f74; u8 b78; };
 typedef struct WMsg { u8 pad0[4]; u32 key; u32 f8; u8 bc; u8 padd[3]; u32 f10; } WMsg;
 extern void *lbl_88D45B38;
-extern u32 fn_88618998(void *reg, u32 id);
+extern u32 ts4_id_registry_find_88618998(void *reg, u32 id);
 
 /* 0x88619C18: record the message value; for the two known message keys reset the pending result fields, then optionally forward to slot 26 */
 u32 ts4_msg_handle_88619C18(WSelf *self, WMsg *m, u8 skip)
@@ -140,7 +140,7 @@ u32 ts4_msg_handle_88619C18(WSelf *self, WMsg *m, u8 skip)
         if (k == 0xBC959F53) {
             u32 z = 0;
             u32 r = z;
-            if (((volatile WMsg *)m)->f10 != 0) r = fn_88618998(lbl_88D45B38, m->f10);
+            if (((volatile WMsg *)m)->f10 != 0) r = ts4_id_registry_find_88618998(lbl_88D45B38, m->f10);
             self->f74 = r;
             self->f70 = z;
             self->b6c = z;

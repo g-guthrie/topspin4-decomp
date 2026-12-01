@@ -44,7 +44,7 @@ extern void ts4_if_call_seq_fn_881F04B8_886131F0(void *, void *, u32);
 extern void fn_885651F8(void *);
 extern char *lbl_88D45908;
 extern void *lbl_88D45A70, *lbl_88D45AD8;
-extern void fn_887036B0(void *, void *, u64);
+extern void ts4_rend_xdata_dispatch_by_id_887036B0(void *, void *, u64);
 extern void fn_88731AF0(void *, void *, u64);
 extern void fn_8874AAB0(void *, void *, u64);
 extern void *lbl_88D45AC8, *lbl_88D45AC4, *lbl_88D45AB4, *lbl_88D45AB0;
@@ -482,13 +482,13 @@ void ts4_set_entry_bitfield_d_mask_8890C6B8(char *s, int i, u32 v) { ((ts4_sm3_b
 void ts4_set_entry_bitfield_x_mask_8890C828(char *s, int i, u32 v) { ((ts4_sm3_bits_ent2 *)(s + 0x48c))[i].x = v; *(u64 *)(s + 0x18) |= 0x8000000000000000ULL >> (u32)(i + 0x20); }
 
 /* 0x88711C70: if the global object exists, call helper(global, self, high word of arg << 32) */
-void ts4_forward_high_word_global_88711C70(void *self, u64 a) { if (lbl_88D45A70) fn_887036B0(lbl_88D45A70, self, (u64)*(u32 *)&a << 32); }
+void ts4_forward_high_word_global_88711C70(void *self, u64 a) { if (lbl_88D45A70) ts4_rend_xdata_dispatch_by_id_887036B0(lbl_88D45A70, self, (u64)*(u32 *)&a << 32); }
 
 /* 0x88711CB8: if the global object exists, call helper(global, self, high word of arg << 32) */
-void ts4_forward_high_word_global_88711CB8(void *self, u64 a) { if (lbl_88D45A70) fn_887036B0(lbl_88D45A70, self, (u64)*(u32 *)&a << 32); }
+void ts4_forward_high_word_global_88711CB8(void *self, u64 a) { if (lbl_88D45A70) ts4_rend_xdata_dispatch_by_id_887036B0(lbl_88D45A70, self, (u64)*(u32 *)&a << 32); }
 
 /* 0x88711D00: if the global object exists, call helper(global, self, high word of arg << 32) */
-void ts4_forward_high_word_global_88711D00(void *self, u64 a) { if (lbl_88D45A70) fn_887036B0(lbl_88D45A70, self, (u64)*(u32 *)&a << 32); }
+void ts4_forward_high_word_global_88711D00(void *self, u64 a) { if (lbl_88D45A70) ts4_rend_xdata_dispatch_by_id_887036B0(lbl_88D45A70, self, (u64)*(u32 *)&a << 32); }
 
 /* 0x88733FB8: if the global object exists, call helper(global, self, high word of arg << 32) */
 void ts4_forward_high_word_global_88733FB8(void *self, u64 a) { if (lbl_88D45AD8) fn_88731AF0(lbl_88D45AD8, self, (u64)*(u32 *)&a << 32); }

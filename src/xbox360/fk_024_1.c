@@ -95,7 +95,7 @@ ts4_word ts4_pad_record_find_88614938();
 ts4_word fn_88617D88();
 ts4_word fn_8861B128();
 ts4_word fn_886220F8();
-ts4_word fn_8862EA10();
+ts4_word ts4_slot_acquire_8862EA10();
 ts4_word fn_88638FC8();
 ts4_word fn_887EB4A0();
 ts4_word ts4_member_field_addr_8883B318();

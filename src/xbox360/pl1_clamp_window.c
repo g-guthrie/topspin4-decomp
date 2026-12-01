@@ -1,5 +1,5 @@
 /* Swing_DLL.xex 0x886D6D18: clamp a 2D window (start, start-(x-y)) into [0, len-1] with the fsel table select,
- * optionally pick the first key whose time is >= the clamped start, then forward to fn_88262B00.
+ * optionally pick the first key whose time is >= the clamped start, then forward to ts4_node_type_dispatch_88262B00.
  * LTCG route (pp1_pool_primer.c last). One dead local sets the (rel, base) operand order of the key-table add. */
 static const float pl1_zero = 0.0f;
 #ifdef _MSC_VER
@@ -24,7 +24,7 @@ typedef struct Node {
     Hdr h58;
 } Node;
 typedef struct Inner { u32 f0; u32 f4; Node *n; u8 flag; } Inner;
-extern void fn_88262B00(u32 *a, u32 b, void *ctx, float *out, float *rec);
+extern void ts4_node_type_dispatch_88262B00(u32 *a, u32 b, void *ctx, float *out, float *rec);
 static __inline float pmax(float a, float b) { return (a - b >= pl1_zero) ? a : b; }
 static __inline float pmin(float a, float b) { return (a - b >= pl1_zero) ? b : a; }
 void ts4_clamp_window_apply_886D6D18(Inner *in, void *ctx, float *rec, V2 *v, float f)
@@ -57,5 +57,5 @@ void ts4_clamp_window_apply_886D6D18(Inner *in, void *ctx, float *rec, V2 *v, fl
         }
     }
     n->f0 = 0.0f;
-    fn_88262B00(&in->f4, in->f4, ctx, out, rec);
+    ts4_node_type_dispatch_88262B00(&in->f4, in->f4, ctx, out, rec);
 }

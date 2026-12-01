@@ -18,7 +18,7 @@ ts4_word fn_8818EB10();
 ts4_word ts4_dispatch2_88199068();
 ts4_word fn_881992A8();
 ts4_word fn_881F8DF8();
-ts4_word fn_881FBC60();
+ts4_word ts4_rcpool_clear_881FBC60();
 ts4_word ts4_call_seq_fn_881FBB40_881FB860();
 
 /* Swing_DLL.xex 0x881F8C48: if_call_seq lbl_880E97F0, u32@0x4, u32@0x0, u32@0x8, fn_8818EB10, u32@0x10 */
@@ -83,7 +83,7 @@ ts4_word ts4_if_call_seq_lbl_880E97F0_881F8C48(ts4_word a0, ts4_word a1)
     }
     t12 = *(ts4_word *)((char *)(ts4_word)(a0) + 20);
     if ((ts4_word)t12 != 0) {
-        fn_881FBC60((ts4_word)t12);
+        ts4_rcpool_clear_881FBC60((ts4_word)t12);
         fn_881992A8((ts4_word)0, (ts4_word)t12);
     }
     *(ts4_word *)((char *)(ts4_word)(a0) + 20) = (ts4_word)p11;

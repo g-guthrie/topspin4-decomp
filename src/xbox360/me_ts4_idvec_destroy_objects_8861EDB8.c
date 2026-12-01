@@ -12,7 +12,7 @@ typedef struct IdVec { u32 *first; u32 *last; u32 *end; } IdVec;
 typedef struct Owner { char pad[0x38]; IdVec ids; } Owner;
 extern void *lbl_88D45B38;
 void *fn_88562DC0(void *dst, const void *src, unsigned int n);
-Obj *fn_88618998(void *reg, u32 id);
+Obj *ts4_id_registry_find_88618998(void *reg, u32 id);
 void fn_8860D460(void *reg, u32 *id);
 static __inline u32 *copy_ids(u32 *first, u32 *last, u32 *dest)
 {
@@ -31,7 +31,7 @@ void fn_8861EDB8(Owner *o)
     if (first != last) {
         u32 *slot = last - 1;
         for (;;) {
-            Obj *p = fn_88618998(lbl_88D45B38, *slot);
+            Obj *p = ts4_id_registry_find_88618998(lbl_88D45B38, *slot);
             if (p) {
                 p->vt->shutdown(p);
                 p->vt->destroy(p, 1);

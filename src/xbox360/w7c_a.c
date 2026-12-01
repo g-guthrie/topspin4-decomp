@@ -186,7 +186,7 @@ void ts4_clear_three_vectors_886C3978(W7c886C3978_Holder *self)
 typedef unsigned int W7c88671430_U32;
 extern void *fn_88562DC0(void *dst, void *src, W7c88671430_U32 n);
 extern void ts4_object_finalize(void *p);
-extern void fn_8826B328(void *p);
+extern void ts4_handle_vec_release_clear_8826B328(void *p);
 typedef struct W7c88671430_Vec { char *first; char *last; } W7c88671430_Vec;
 static __inline char *w7c88671430_copy(char *first, char *last, char *dest)
 {
@@ -211,7 +211,7 @@ void ts4_destroy_88671430(struct W7c88671430_Self *s)
     ts4_object_finalize((char *)s + 0x100);
     ts4_object_finalize((char *)s + 0x10c);
     ts4_object_finalize((char *)s + 0x118);
-    fn_8826B328((char *)s + 0xc);
+    ts4_handle_vec_release_clear_8826B328((char *)s + 0xc);
     v = &s->v;
     v->last = w7c88671430_copy(v->last, v->last, v->first);
     s->f30 = 0;

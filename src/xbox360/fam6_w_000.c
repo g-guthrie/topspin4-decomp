@@ -118,7 +118,7 @@ ts4_word fn_885EB698();
 ts4_word fn_88605620();
 ts4_word ts4_handle_fwd_slot68_8860A9E0();
 ts4_word ts4_handle_fwd_slot5c_8860AB08();
-ts4_word fn_8860FF08();
+ts4_word ts4_checked_handle_from_ref_8860FF08();
 ts4_word fn_886115C0();
 ts4_word ts4_node_dispatch_default_88613350();
 ts4_word fn_88614F48();
@@ -2611,7 +2611,7 @@ void ts4_if_call_seq_lbl_880DAF20_888E00D8(void)
     return;
 }
 
-/* Swing_DLL.xex 0x888E75B8: loop_set u32@0x0, u32@0x8, u32@0x4, lbl_880D8234, ts4_if_set_u32_off0_8862C0E8, fn_8860FF08 */
+/* Swing_DLL.xex 0x888E75B8: loop_set u32@0x0, u32@0x8, u32@0x4, lbl_880D8234, ts4_if_set_u32_off0_8862C0E8, ts4_checked_handle_from_ref_8860FF08 */
 ts4_word ts4_loop_set_u32_off0_888E75B8(ts4_word a0, ts4_word a1)
 {
     unsigned char b80;
@@ -2649,7 +2649,7 @@ ts4_word ts4_loop_set_u32_off0_888E75B8(ts4_word a0, ts4_word a1)
         loca0[2] = (ts4_word)0;
         loca0[1] = (ts4_word)((983040) | 65535);
         loca0[3] = (ts4_word)((983040) | 65535);
-        fn_8860FF08((ts4_word)(ts4_word)&loca0[0], (ts4_word)(ts4_word)&loc80[0]);
+        ts4_checked_handle_from_ref_8860FF08((ts4_word)(ts4_word)&loca0[0], (ts4_word)(ts4_word)&loc80[0]);
         do {
             ts4_handle_forward_cached_8860FE90((ts4_word)(ts4_word)&loc60[0], (ts4_word)(ts4_word)&loca0[0]);
             t8 = loc60[0];
