@@ -1,6 +1,6 @@
 /* Family LG1: table builder (region 0x887A7244). Opens a builder on the data block of obj->+0x3C
- * (fn_881B18E0 with the block and its +0x48 area), adds 54 named entries with an empty value through
- * cx49_luaobj_set_named_888368B0, then closes it with fn_881B19A0. ts4_callback_table_build_887BAF90 does the same with
+ * (ts4_lua_ref_attach_881B18E0 with the block and its +0x48 area), adds 54 named entries with an empty value through
+ * cx49_luaobj_set_named_888368B0, then closes it with ts4_lua_ref_reset_881B19A0. ts4_callback_table_build_887BAF90 does the same with
  * fn_88836968, registering 64 named callbacks (each wrapped by ts4_lua_call_thunk_881B1860). Field meanings are unknown. */
 
 typedef struct lg1_builder_ctx {
@@ -30,9 +30,9 @@ typedef struct lg1_table_source {
     lg1_data_block *block; /* +0x3C */
 } lg1_table_source;
 
-void fn_881B18E0(lg1_builder_ctx *ctx, lg1_data_block *block, char *area);
+void ts4_lua_ref_attach_881B18E0(lg1_builder_ctx *ctx, lg1_data_block *block, char *area);
 void cx49_luaobj_set_named_888368B0(lg1_builder_ctx *ctx, const char *name, lg1_entry_value *value);
-void fn_881B19A0(lg1_builder_ctx *ctx);
+void ts4_lua_ref_reset_881B19A0(lg1_builder_ctx *ctx);
 typedef void (*lg1_fn)(void);
 typedef struct lg1_callback_cell {
     lg1_fn fn;
@@ -181,7 +181,7 @@ void ts4_name_table_build_887AA670(void *self, lg1_table_source *source)
     (void)self;
     ctx.f8 = 0;
     ctx.f10 = 0;
-    fn_881B18E0(&ctx, block, area);
+    ts4_lua_ref_attach_881B18E0(&ctx, block, area);
     value.f0 = 0;
     value.f8 = 0;
     cx49_luaobj_set_named_888368B0(&ctx, lbl_880EED64, &value);
@@ -344,7 +344,7 @@ void ts4_name_table_build_887AA670(void *self, lg1_table_source *source)
     value.f0 = 0;
     value.f8 = 0;
     cx49_luaobj_set_named_888368B0(&ctx, lbl_880EF2D8, &value);
-    fn_881B19A0(&ctx);
+    ts4_lua_ref_reset_881B19A0(&ctx);
 }
 
 /* Register the 64 named callbacks of source. Swing_DLL.xex 0x887BAF90 */
@@ -357,7 +357,7 @@ void ts4_callback_table_build_887BAF90(void *self, lg1_table_source *source)
     (void)self;
     ctx.f8 = 0;
     ctx.f10 = 0;
-    fn_881B18E0(&ctx, block, area);
+    ts4_lua_ref_attach_881B18E0(&ctx, block, area);
     cell.fn = fn_88789F10;
     fn_88836968(&ctx, lbl_880E3688, ts4_lua_call_thunk_881B1860, 0, 0, &cell, 4);
     cell.fn = fn_887ABA30;
@@ -486,5 +486,5 @@ void ts4_callback_table_build_887BAF90(void *self, lg1_table_source *source)
     fn_88836968(&ctx, lbl_880EF2BC, ts4_lua_call_thunk_881B1860, 0, 0, &cell, 4);
     cell.fn = fn_887A5C00;
     fn_88836968(&ctx, lbl_880EF2D8, ts4_lua_call_thunk_881B1860, 0, 0, &cell, 4);
-    fn_881B19A0(&ctx);
+    ts4_lua_ref_reset_881B19A0(&ctx);
 }

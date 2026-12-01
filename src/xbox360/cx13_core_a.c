@@ -196,7 +196,7 @@ void ts4_service_slot_release_88611D80(void *self)
 /* ---- node dispatch ---- */
 extern u8 *ts4_input_thread_slot_data_88883CD0(u32 key);
 extern u32 ts4_if_call_seq_fn_88883CD0_8860D208(void);
-extern u32 fn_8860DC50(void *n, u32 a, u32 mode);
+extern u32 ts4_handler_node_dispatch_8860DC50(void *n, u32 a, u32 mode);
 extern u32 ts4_node_dispatch_8860DCF8(void *n, u32 a, u32 b, u32 c);
 typedef struct FNode FNode;
 struct FNode { u8 pad0[0x20]; u8 f20; u8 pad21[3]; FNode *f24; u8 pad28[0x40 - 0x28]; FNode *next; };
@@ -214,11 +214,11 @@ void ts4_node_dispatch_default_88613350(FNode *self, u32 a)
         n = (FNode *)(cx13_uptr)ts4_if_call_seq_fn_88883CD0_8860D208();
     else
         n = self->f24;
-    if (fn_8860DC50(n, a, mode) == 0 && n != 0) {
+    if (ts4_handler_node_dispatch_8860DC50(n, a, mode) == 0 && n != 0) {
         n = n->next;
         if ((int)(cx13_uptr)n != 0) {
             while (n != 0) {
-                u32 r = fn_8860DC50(n, a, mode);
+                u32 r = ts4_handler_node_dispatch_8860DC50(n, a, mode);
                 n = n->next;
                 if (r == 0) continue;
                 break;

@@ -228,7 +228,7 @@ ts4_word ts4_tagged_value_reset_881A2508();
 ts4_word fn_881A4B80(ts4_word, float);
 ts4_word fn_881A4C18(ts4_word, float);
 ts4_word fn_881AA7A0();
-ts4_word fn_881B19A0();
+ts4_word ts4_lua_ref_reset_881B19A0();
 ts4_word fn_881C60C8();
 ts4_word fn_881E0970();
 ts4_word fn_881EC8C8();
@@ -1097,7 +1097,7 @@ ts4_word ts4_loop_get_u32_off0_881C8D98(ts4_word a0, ts4_word a1, ts4_word a2, t
     return 0;
 }
 
-/* Swing_DLL.xex 0x881CDFE0: call_seq fn_88837880, ts4_call_seq_u32_off10_88837820, fn_881B19A0, ts4_call_seq_u32_off10_88837820, fn_881B19A0, ts4_call_seq_u32_off10_88837820 */
+/* Swing_DLL.xex 0x881CDFE0: call_seq fn_88837880, ts4_call_seq_u32_off10_88837820, ts4_lua_ref_reset_881B19A0, ts4_call_seq_u32_off10_88837820, ts4_lua_ref_reset_881B19A0, ts4_call_seq_u32_off10_88837820 */
 ts4_word ts4_call_seq_fn_88837880_881CDFE0(ts4_word a0, ts4_word a1, ts4_word a2)
 {
     ts4_word loc50[8];
@@ -1117,21 +1117,21 @@ ts4_word ts4_call_seq_fn_88837880_881CDFE0(ts4_word a0, ts4_word a1, ts4_word a2
     fn_88837880((ts4_word)(ts4_word)&loc50[0], (ts4_word)a0, (ts4_word)a1);
     t2 = ts4_call_seq_u32_off10_88837820((ts4_word)(ts4_word)&locb0[0], (ts4_word)(ts4_word)&loc50[0], (ts4_word)1);
     t4 = ((float)(*(double *)((char *)(ts4_word)(t2) + 16)));
-    fn_881B19A0((ts4_word)(ts4_word)&locb0[0]);
+    ts4_lua_ref_reset_881B19A0((ts4_word)(ts4_word)&locb0[0]);
     t6 = ts4_call_seq_u32_off10_88837820((ts4_word)(ts4_word)&loc70[0], (ts4_word)(ts4_word)&loc50[0], (ts4_word)2);
     t8 = ((float)(*(double *)((char *)(ts4_word)(t6) + 16)));
-    fn_881B19A0((ts4_word)(ts4_word)&loc70[0]);
+    ts4_lua_ref_reset_881B19A0((ts4_word)(ts4_word)&loc70[0]);
     t10 = ts4_call_seq_u32_off10_88837820((ts4_word)(ts4_word)&loc90[0], (ts4_word)(ts4_word)&loc50[0], (ts4_word)3);
     t12 = ((float)(*(double *)((char *)(ts4_word)(t10) + 16)));
-    fn_881B19A0((ts4_word)(ts4_word)&loc90[0]);
+    ts4_lua_ref_reset_881B19A0((ts4_word)(ts4_word)&loc90[0]);
     t14 = ts4_call_seq_u32_off10_88837820((ts4_word)(ts4_word)&locd0[0], (ts4_word)(ts4_word)&loc50[0], (ts4_word)4);
     t16 = ((float)(*(double *)((char *)(ts4_word)(t14) + 16)));
-    fn_881B19A0((ts4_word)(ts4_word)&locd0[0]);
+    ts4_lua_ref_reset_881B19A0((ts4_word)(ts4_word)&locd0[0]);
     *(volatile float *)((char *)(ts4_word)(a2) + 0) = t4;
     *(volatile float *)((char *)(ts4_word)(a2) + 4) = t8;
     *(volatile float *)((char *)(ts4_word)(a2) + 8) = t12;
     *(volatile float *)((char *)(ts4_word)(a2) + 12) = t16;
-    fn_881B19A0((ts4_word)(ts4_word)&loc50[0]);
+    ts4_lua_ref_reset_881B19A0((ts4_word)(ts4_word)&loc50[0]);
     return 1;
 }
 

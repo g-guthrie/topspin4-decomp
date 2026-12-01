@@ -11,7 +11,7 @@ u32 ts4_if_call_seq_u32_lbl_88D45B38_881B67B0(void);
 u32 ts4_if_call_seq_u32_lbl_88D45B38_881B6008(void);
 u32 ts4_if_call_seq_u32_lbl_88D45B38_881B63C0(void);
 u32 ts4_if_call_seq_u32_lbl_88D45B38_881B6720(void);
-u32 fn_881B5EA8(void);
+u32 ts4_obj48_new_mode2_881B5EA8(void);
 u32 ts4_if_call_seq_u32_lbl_88D45B38_881B5E18(void);
 u32 ts4_if_call_seq_u32_lbl_88D45B38_881B6098(void);
 u32 ts4_if_call_seq_u32_lbl_88D45B38_881B6690(void);
@@ -41,7 +41,7 @@ u32 ts4_dispatch_by_name_hash_887FC940(u32 hash)
     case 0x3BE08B6B: return ts4_if_call_seq_u32_lbl_88D45B38_881B6008();
     case 0x56DA68D7: return ts4_if_call_seq_u32_lbl_88D45B38_881B63C0();
     case 0x64BA8393: return ts4_if_call_seq_u32_lbl_88D45B38_881B6720();
-    case 0x6B081491: return fn_881B5EA8();
+    case 0x6B081491: return ts4_obj48_new_mode2_881B5EA8();
     case 0x8E635CBB: return ts4_if_call_seq_u32_lbl_88D45B38_881B5E18();
     case 0x87AD70EC: return ts4_if_call_seq_u32_lbl_88D45B38_881B6098();
     case 0x90DCE917: return ts4_if_call_seq_u32_lbl_88D45B38_881B6690();

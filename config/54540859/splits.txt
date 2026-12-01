@@ -56560,3 +56560,122 @@ src/xbox360/q5s_rend_xdata_query.c:
 
 src/xbox360/q5s_rend_handle_vec.c:
 	.text       start:0x886F79F8 end:0x886F7A70
+
+src/xbox360/q5s_eng_current_dtor.c:
+	.pdata      start:0x8810A090 end:0x8810A098
+	.text       start:0x881A5480 end:0x881A5504
+
+src/xbox360/q5s_eng_vec24_erase.c:
+	.pdata      start:0x8810A2A0 end:0x8810A2A8
+	.text       start:0x881A7998 end:0x881A7A1C
+
+src/xbox360/q5s_eng_refptr_release.cpp:
+	.pdata      start:0x8810B100 end:0x8810B108
+	.text       start:0x881C23E8 end:0x881C246C
+
+src/xbox360/q5s_eng_format_text.c:
+	.pdata      start:0x88120C90 end:0x88120C98
+	.text       start:0x88606318 end:0x8860639C
+
+src/xbox360/q5s_eng_pool_list_clear.c:
+	.pdata      start:0x8810C420 end:0x8810C428
+	.text       start:0x881F77B8 end:0x881F7844
+
+src/xbox360/q5s_eng_luaobj_reset.c:
+	.pdata      start:0x8810A740 end:0x8810A748
+	.text       start:0x881B19A0 end:0x881B1A34
+
+src/xbox360/q5s_eng_node_dispatch.c:
+	.pdata      start:0x881210B8 end:0x881210C0
+	.text       start:0x8860DC50 end:0x8860DCF4
+
+src/xbox360/q5s_eng_xvariant_assign.c:
+	.pdata      start:0x8810B278 end:0x8810B280
+	.text       start:0x881C6168 end:0x881C6208
+
+src/xbox360/q5s_eng_locked_vec3_set.cpp:
+	.pdata      start:0x88122490 end:0x88122498
+	.text       start:0x88636FA0 end:0x8863703C
+
+src/xbox360/q5s_eng_mgr_find_id.cpp:
+	.pdata      start:0x88120F58 end:0x88120F60
+	.text       start:0x8860BB30 end:0x8860BBD4
+
+src/xbox360/q5s_eng_path_prefix.cpp:
+	.pdata      start:0x88121498 end:0x881214A0
+	.text       start:0x88613DF8 end:0x88613E9C
+
+src/xbox360/q5s_eng_obj48_new.c:
+	.pdata      start:0x8810AA80 end:0x8810AA88
+	.pdata      start:0x8810AB68 end:0x8810AB70
+	.text       start:0x881B5EA8 end:0x881B5F54
+	.text       start:0x881B7238 end:0x881B72E4
+
+src/xbox360/q5s_eng_wstr_from_cstr.c:
+	.pdata      start:0x8810A428 end:0x8810A430
+	.text       start:0x881AB4F0 end:0x881AB59C
+
+src/xbox360/q5s_eng_path_root.c:
+	.pdata      start:0x881218E0 end:0x881218E8
+	.text       start:0x8861BB18 end:0x8861BBA0
+
+src/xbox360/q5s_eng_strtab_erase.c:
+	.pdata      start:0x8810BF90 end:0x8810BF98
+	.text       start:0x881EDF80 end:0x881EE02C
+
+src/xbox360/q5s_eng_fixstr_substr.c:
+	.pdata      start:0x8810A028 end:0x8810A030
+	.text       start:0x881A4E18 end:0x881A4ECC
+
+src/xbox360/q5s_eng_pool12_free.cpp:
+	.pdata      start:0x8810A038 end:0x8810A040
+	.pdata      start:0x8810E688 end:0x8810E690
+	.text       start:0x881A4F30 end:0x881A501C
+	.text       start:0x8825D938 end:0x8825DA24
+
+src/xbox360/q5s_eng_luaobj_attach.c:
+	.pdata      start:0x8810A738 end:0x8810A740
+	.text       start:0x881B18E0 end:0x881B199C
+
+src/xbox360/q5s_eng_svc_size_sum.cpp:
+	.pdata      start:0x881210F8 end:0x88121100
+	.text       start:0x8860E208 end:0x8860E2C4
+
+src/xbox360/q5s_eng_strpool_clear.cpp:
+	.pdata      start:0x8810C0C0 end:0x8810C0C8
+	.text       start:0x881F0608 end:0x881F06C8
+
+src/xbox360/q5s_eng_bitflag_set.c:
+	.pdata      start:0x8810BDF0 end:0x8810BDF8
+	.text       start:0x881E88D0 end:0x881E8990
+
+src/xbox360/q5s_world_r5_body_hit.c:
+	.pdata      start:0x8812EEB8 end:0x8812EEC0
+	.text       start:0x888CCCC8 end:0x888CCDF0
+
+src/xbox360/q5s_world_r5_flags.cpp:
+	.pdata      start:0x8812EC10 end:0x8812EC18
+	.text       start:0x888C7890 end:0x888C7958
+
+src/xbox360/q5s_world_r5_kind_hash.cpp:
+	.pdata      start:0x8812EB28 end:0x8812EB30
+	.text       start:0x888C53D8 end:0x888C54C0
+
+src/xbox360/q5s_world_r5_lists.c:
+	.text       start:0x888D3850 end:0x888D3908
+
+src/xbox360/q5s_world_r5_recent.cpp:
+	.pdata      start:0x8812ED90 end:0x8812ED98
+	.text       start:0x888CA778 end:0x888CA89C
+
+src/xbox360/q5s_world_r5_slot_setup.cpp:
+	.pdata      start:0x8812F358 end:0x8812F360
+	.text       start:0x888D87A8 end:0x888D88B4
+
+src/xbox360/q5s_world_r5_timeline.c:
+	.pdata      start:0x8812EF90 end:0x8812EF98
+	.text       start:0x888CEAA8 end:0x888CEBA8
+
+src/xbox360/q5s_world_r5_trigger.c:
+	.pdata      start:0x8812EB30 end:0x8812EB38
+	.text       start:0x888C54E0 end:0x888C55F4

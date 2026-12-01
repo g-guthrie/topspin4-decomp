@@ -17,7 +17,7 @@ void *NAME(Cx30Own *o) \
     o->f2c = o->f178->vt[0xe](o->f178, r) + o->f2c; \
     return r; \
 }
-extern void *fn_8860DC50(void *);
+extern void *ts4_handler_node_dispatch_8860DC50(void *);
 CX30_ADD_NODE(ts4_owner_add_node_886202C0, ts4_node_dispatch_8860DCF8)
-CX30_ADD_NODE(ts4_owner_add_node_88620330, fn_8860DC50)
+CX30_ADD_NODE(ts4_owner_add_node_88620330, ts4_handler_node_dispatch_8860DC50)
 

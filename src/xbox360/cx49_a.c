@@ -69,7 +69,7 @@ typedef struct Cx49Tmp {
 } Cx49Tmp;
 extern void fn_88837880(Cx49Tmp *t, void *obj, const char *key);
 extern void ts4_call_seq_u32_off10_88837820(Cx49Tmp *t, void *obj, int idx);
-extern void fn_881B19A0(Cx49Tmp *t);
+extern void ts4_lua_ref_reset_881B19A0(Cx49Tmp *t);
 
 
 
@@ -81,11 +81,11 @@ int cx49_get_index_int_88837E58(void *obj, int idx)
     int r;
     ts4_call_seq_u32_off10_88837820(&t, obj, idx);
     if (t.kind != 3) {
-        fn_881B19A0(&t);
+        ts4_lua_ref_reset_881B19A0(&t);
         return -1;
     }
     r = (int)(u32)t.v.n;
-    fn_881B19A0(&t);
+    ts4_lua_ref_reset_881B19A0(&t);
     return r;
 }
 
@@ -96,11 +96,11 @@ u32 cx49_get_bool_88837ED0(void *obj, const char *key, u32 def)
     u8 r;
     fn_88837880(&t, obj, key);
     if (t.kind != 1) {
-        fn_881B19A0(&t);
+        ts4_lua_ref_reset_881B19A0(&t);
         return def;
     }
     r = (t.v.b != 0);
-    fn_881B19A0(&t);
+    ts4_lua_ref_reset_881B19A0(&t);
     return r;
 }
 

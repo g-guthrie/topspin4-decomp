@@ -96,7 +96,7 @@ ts4_word fn_8816D1A8();
 ts4_word ts4_find_by_key_or_default_8816D220();
 ts4_word fn_881ABB20();
 ts4_word fn_881AD260();
-ts4_word fn_881B19A0();
+ts4_word ts4_lua_ref_reset_881B19A0();
 ts4_word fn_881B91A0();
 ts4_word fn_882160A8();
 ts4_word fn_8822BF98();
@@ -2072,7 +2072,7 @@ ts4_word ts4_if_call_seq_fn_887BAB70_887BADD0(ts4_word a0, ts4_word a1)
         loc60[4] = (ts4_word)0;
         fn_881ABB20((ts4_word)(ts4_word)&loc50[0], (ts4_word)a0, (ts4_word)(ts4_word)&loc60[0]);
         ts4_call_seq_u32_off18_88837CB0((ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)&loc60[0]);
-        fn_881B19A0((ts4_word)(ts4_word)&loc60[0]);
+        ts4_lua_ref_reset_881B19A0((ts4_word)(ts4_word)&loc60[0]);
         fn_887BA228((ts4_word)(ts4_word)&loc80[0]);
         return 1;
     }
@@ -2103,7 +2103,7 @@ ts4_word ts4_if_call_seq_fn_887BAB70_887BAEB0(ts4_word a0, ts4_word a1)
         loc60[4] = (ts4_word)0;
         fn_882160A8((ts4_word)(ts4_word)&loc50[0], (ts4_word)a0, (ts4_word)(ts4_word)&loc60[0]);
         ts4_call_seq_u32_off18_88837CB0((ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)&loc60[0]);
-        fn_881B19A0((ts4_word)(ts4_word)&loc60[0]);
+        ts4_lua_ref_reset_881B19A0((ts4_word)(ts4_word)&loc60[0]);
         fn_887BA228((ts4_word)(ts4_word)&loc80[0]);
         return 1;
     }

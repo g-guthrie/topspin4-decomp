@@ -114,7 +114,7 @@ ts4_word ts4_if_get_u32_off5c_888C6FE0();
 ts4_word fn_888CB3F0();
 ts4_word fn_888CC2C8();
 ts4_word fn_888CC890();
-ts4_word fn_888CCCC8();
+ts4_word ts4_world_find_body_hit();
 ts4_word ts4_reset_four_slots_888CEBA8();
 ts4_word fn_888D3330();
 ts4_word fn_888D3648();

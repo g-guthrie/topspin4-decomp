@@ -113,7 +113,7 @@ ts4_word ts4_if_get_u32_off5c_888C6FE0();
 ts4_word fn_888CB3F0();
 ts4_word fn_888CC2C8();
 ts4_word fn_888CC890();
-ts4_word fn_888CCCC8();
+ts4_word ts4_world_find_body_hit();
 ts4_word ts4_reset_four_slots_888CEBA8();
 ts4_word fn_888D3330();
 ts4_word fn_888D3648();
@@ -804,7 +804,7 @@ ts4_word ts4_if_call_seq_u32_off68_888CCB50(ts4_word a0, ts4_word a1, ts4_word a
     return p3;
 }
 
-/* Swing_DLL.xex 0x888CCE88: if_call_seq fn_888CCCC8, ts4_if_get_u32_off5c_888C6FE0 */
+/* Swing_DLL.xex 0x888CCE88: if_call_seq ts4_world_find_body_hit, ts4_if_get_u32_off5c_888C6FE0 */
 ts4_word ts4_if_call_seq_fn_888CCCC8_888CCE88(ts4_word a0, ts4_word a1)
 {
     ts4_word loc50[6];
@@ -817,7 +817,7 @@ ts4_word ts4_if_call_seq_fn_888CCCC8_888CCE88(ts4_word a0, ts4_word a1)
     loc50[3] = (ts4_word)0;
     loc50[4] = (ts4_word)0;
     loc50[5] = (ts4_word)0;
-    t1 = fn_888CCCC8((ts4_word)a0, (ts4_word)a1, (ts4_word)(ts4_word)&loc50[0]);
+    t1 = ts4_world_find_body_hit((ts4_word)a0, (ts4_word)a1, (ts4_word)(ts4_word)&loc50[0]);
     if ((ts4_word)(t1 & 0xff) != 0) {
         t2 = loc50[5];
         ts4_if_get_u32_off5c_888C6FE0((ts4_word)t2);

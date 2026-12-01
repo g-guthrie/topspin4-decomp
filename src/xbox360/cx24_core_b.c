@@ -8,7 +8,7 @@ struct VBox { struct VNode *node; };
 struct VTmp { u8 b[0x20]; };
 struct VRes { u8 pad[0x10]; double d; };
 extern struct VRes *ts4_call_seq_u32_off10_888377C0(struct VTmp *out, void *a, void *b);
-extern void fn_881B19A0(struct VTmp *t);
+extern void ts4_lua_ref_reset_881B19A0(struct VTmp *t);
 #define CX24_VPTR(n) (((n)->flags & 0x20) ? *(u8 **)(n)->data : (n)->data)
 
 
@@ -21,7 +21,7 @@ float ts4_variant_get_float_881C8168(struct VBox *self)
         u8 *a = n->data;
         struct VRes *v = ts4_call_seq_u32_off10_888377C0(&t, a, a + 0x20);
         r = (float)v->d;
-        fn_881B19A0(&t);
+        ts4_lua_ref_reset_881B19A0(&t);
         return r;
     }
     return *(float *)CX24_VPTR(n);
@@ -45,7 +45,7 @@ u8 ts4_variant_get_bool_881C4A88(struct VBox *self)
             r = 0;
         else
             r = 1;
-        fn_881B19A0(&t);
+        ts4_lua_ref_reset_881B19A0(&t);
         return r;
     }
     return *CX24_VPTR(n);

@@ -59,7 +59,7 @@ ts4_word fn_881935D8();
 ts4_word fn_881992A8();
 ts4_word ts4_string_append_range_8819B2A0();
 ts4_word fn_881AAF10();
-ts4_word fn_881B19A0();
+ts4_word ts4_lua_ref_reset_881B19A0();
 ts4_word fn_881C36D0();
 ts4_word ts4_counted_ptr_assign_881C38D0();
 ts4_word fn_881C5950();
@@ -292,13 +292,13 @@ void ts4_if_call_seq_u32_off3c_881C57A8(ts4_word a0)
     return;
 }
 
-/* Swing_DLL.xex 0x881C6008: call_seq fn_881B19A0, u32@0x14, ts4_str_release_fn, u32@0x10, ts4_str_release_fn */
+/* Swing_DLL.xex 0x881C6008: call_seq ts4_lua_ref_reset_881B19A0, u32@0x14, ts4_str_release_fn, u32@0x10, ts4_str_release_fn */
 void ts4_call_seq_fn_881B19A0_881C6008(ts4_word a0)
 {
     ts4_word t2;
     ts4_word t4;
 
-    fn_881B19A0((ts4_word)(a0 + 24));
+    ts4_lua_ref_reset_881B19A0((ts4_word)(a0 + 24));
     t2 = *(ts4_word *)((char *)(ts4_word)(a0) + 20);
     ts4_str_release((ts4_word)t2);
     t4 = *(ts4_word *)((char *)(ts4_word)(a0) + 16);

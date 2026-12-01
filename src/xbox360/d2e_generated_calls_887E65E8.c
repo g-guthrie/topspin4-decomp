@@ -87,8 +87,8 @@ ts4_word ts4_rec30_copy_881A9BE8();
 ts4_word ts4_rec5c_vec_clear_881AB108();
 ts4_word ts4_find_record_by_key_881AD020();
 ts4_word fn_881AD8E0();
-ts4_word fn_881B18E0();
-ts4_word fn_881B19A0();
+ts4_word ts4_lua_ref_attach_881B18E0();
+ts4_word ts4_lua_ref_reset_881B19A0();
 ts4_word fn_8846F580();
 ts4_word fn_88474078();
 ts4_word fn_88474B90();
@@ -238,11 +238,11 @@ ts4_word ts4_if_get_fn_88804058_888083C0(ts4_word a0)
     t13 = *(ts4_word *)((char *)(ts4_word)(t12) + 0);
     loc60[2] = (ts4_word)0;
     loc60[4] = (ts4_word)0;
-    fn_881B18E0((ts4_word)(ts4_word)&loc60[0], (ts4_word)t12, (ts4_word)(t13 + 72));
+    ts4_lua_ref_attach_881B18E0((ts4_word)(ts4_word)&loc60[0], (ts4_word)t12, (ts4_word)(t13 + 72));
     loc50[0] = (ts4_word)0;
     loc50[2] = (ts4_word)0;
     cx49_luaobj_set_named_888368B0((ts4_word)(ts4_word)&loc60[0], (ts4_word)(ts4_word)lbl_880E3658, (ts4_word)(ts4_word)&loc50[0]);
-    fn_881B19A0((ts4_word)(ts4_word)&loc60[0]);
+    ts4_lua_ref_reset_881B19A0((ts4_word)(ts4_word)&loc60[0]);
     t17 = *(unsigned char *)((char *)(ts4_word)(a0) + 65);
     if ((ts4_word)t17 == 1) {
         ts4_get_u32_off0_888352B8((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 60)));

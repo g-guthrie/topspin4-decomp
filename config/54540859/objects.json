@@ -16040,6 +16040,122 @@
       "src/xbox360/q5s_rend_handle_vec.c": {
         "status": "Matching",
         "source": "xbox360/q5s_rend_handle_vec.c"
+      },
+      "src/xbox360/q5s_eng_current_dtor.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_current_dtor.c"
+      },
+      "src/xbox360/q5s_eng_vec24_erase.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_vec24_erase.c"
+      },
+      "src/xbox360/q5s_eng_refptr_release.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_refptr_release.cpp"
+      },
+      "src/xbox360/q5s_eng_format_text.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_format_text.c"
+      },
+      "src/xbox360/q5s_eng_pool_list_clear.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_pool_list_clear.c"
+      },
+      "src/xbox360/q5s_eng_luaobj_reset.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_luaobj_reset.c"
+      },
+      "src/xbox360/q5s_eng_node_dispatch.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_node_dispatch.c"
+      },
+      "src/xbox360/q5s_eng_xvariant_assign.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_xvariant_assign.c"
+      },
+      "src/xbox360/q5s_eng_locked_vec3_set.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_locked_vec3_set.cpp"
+      },
+      "src/xbox360/q5s_eng_mgr_find_id.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_mgr_find_id.cpp"
+      },
+      "src/xbox360/q5s_eng_path_prefix.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_path_prefix.cpp"
+      },
+      "src/xbox360/q5s_eng_obj48_new.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_obj48_new.c"
+      },
+      "src/xbox360/q5s_eng_wstr_from_cstr.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_wstr_from_cstr.c"
+      },
+      "src/xbox360/q5s_eng_path_root.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_path_root.c"
+      },
+      "src/xbox360/q5s_eng_strtab_erase.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_strtab_erase.c"
+      },
+      "src/xbox360/q5s_eng_fixstr_substr.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_fixstr_substr.c"
+      },
+      "src/xbox360/q5s_eng_pool12_free.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_pool12_free.cpp"
+      },
+      "src/xbox360/q5s_eng_luaobj_attach.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_luaobj_attach.c"
+      },
+      "src/xbox360/q5s_eng_svc_size_sum.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_svc_size_sum.cpp"
+      },
+      "src/xbox360/q5s_eng_strpool_clear.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_strpool_clear.cpp"
+      },
+      "src/xbox360/q5s_eng_bitflag_set.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_bitflag_set.c"
+      },
+      "src/xbox360/q5s_world_r5_body_hit.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_world_r5_body_hit.c"
+      },
+      "src/xbox360/q5s_world_r5_flags.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_world_r5_flags.cpp"
+      },
+      "src/xbox360/q5s_world_r5_kind_hash.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_world_r5_kind_hash.cpp"
+      },
+      "src/xbox360/q5s_world_r5_lists.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_world_r5_lists.c"
+      },
+      "src/xbox360/q5s_world_r5_recent.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_world_r5_recent.cpp"
+      },
+      "src/xbox360/q5s_world_r5_slot_setup.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_world_r5_slot_setup.cpp"
+      },
+      "src/xbox360/q5s_world_r5_timeline.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_world_r5_timeline.c"
+      },
+      "src/xbox360/q5s_world_r5_trigger.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_world_r5_trigger.c"
       }
     }
   }

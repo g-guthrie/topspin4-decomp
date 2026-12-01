@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 
 extern u8 *ts4_find_char_88173D98(u8 *begin, u8 *end, int ch);
-extern void fn_881A4F30(void *node);
+extern void ts4_pool12_free_881A4F30(void *node);
 extern void ts4_destroy_owned_object(void *p);
 
 typedef struct ByteRange_881A4ED0 { u8 *first; u8 *last; } ByteRange_881A4ED0;
@@ -33,7 +33,7 @@ void ts4_list_clear_881A5088(List_881A5088 *l)
     while (n != head) {
         ListNode_881A5088 *cur = n;
         n = n->next;
-        fn_881A4F30(cur);
+        ts4_pool12_free_881A4F30(cur);
         head = l->head;
     }
     head->next = head;

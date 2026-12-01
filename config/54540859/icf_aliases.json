@@ -293,6 +293,20 @@
    "address": "0x88265E30",
    "kind": "cxx",
    "evidence": "0x88265E30 matches byte for byte as the C++ template member ?find@?$Ts4SelfRelArray@UTs4Rec12@@@@QAAPAUTs4Rec12@@PBI@Z (/Oc, src/xbox360/q5s_eng_selfrel_find.cpp); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_world_recent_touch_888CA778",
+   "canonical": "?touch@Q5R5Recent@@QAAXI@Z",
+   "address": "0x888CA778",
+   "kind": "cxx",
+   "evidence": "0x888CA778 matches byte for byte as the C++ member ?touch@Q5R5Recent@@QAAXI@Z (LTCG, /Oc); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_world_slots_setup_888D87A8",
+   "canonical": "?setup@Q5R5Slots@@QAAXH_N@Z",
+   "address": "0x888D87A8",
+   "kind": "cxx",
+   "evidence": "0x888D87A8 matches byte for byte as the C++ member ?setup@Q5R5Slots@@QAAXH_N@Z (LTCG, /Oc); C callers cannot spell the decorated name."
   }
  ]
 }

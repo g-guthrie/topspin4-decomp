@@ -14,13 +14,13 @@ typedef struct Cx49LuaObject {
     Cx49LuaGlue *glue;
 } Cx49LuaObject;
 
-extern void fn_881B19A0(Cx49LuaObject *o);
+extern void ts4_lua_ref_reset_881B19A0(Cx49LuaObject *o);
 
 /* Move o onto another state's object list (no-op when it is already there). */
 TS4_FORCEINLINE void cx49_rebind(Cx49LuaObject *o, Cx49LuaGlue *g)
 {
     if (g != o->glue) {
-        fn_881B19A0(o);
+        ts4_lua_ref_reset_881B19A0(o);
         o->glue = g;
         o->next = g->last;
         g->last = o;

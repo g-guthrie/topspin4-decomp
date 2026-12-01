@@ -5,7 +5,7 @@ typedef unsigned char u8;
 /* ---- vector erase (move the tail down, destroy the leftover) ---- */
 typedef struct Cx27E38 { u8 b[0x38]; } Cx27E38;
 typedef struct Cx27V38 { u32 p0; Cx27E38 *end; } Cx27V38;
-extern void fn_881C6168(Cx27E38 *dst, Cx27E38 *src);
+extern void ts4_xvariant_assign_881C6168(Cx27E38 *dst, Cx27E38 *src);
 extern void ts4_call_seq_fn_881B19A0_881C6008(Cx27E38 *p);
 
 /* 0x882140F0: erase [dst, first) shifting the tail down; returns dst */
@@ -18,7 +18,7 @@ Cx27E38 *ts4_vec38_erase_882140F0(Cx27V38 *v, Cx27E38 *dst, Cx27E38 *first)
     int off;
     if (n > 0) off = (char *)first - (char *)dst;
     while (n > 0) {
-        fn_881C6168(p, (Cx27E38 *)((char *)p + off));
+        ts4_xvariant_assign_881C6168(p, (Cx27E38 *)((char *)p + off));
         n--;
         p++;
     }

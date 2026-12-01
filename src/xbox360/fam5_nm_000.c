@@ -30,7 +30,7 @@ ts4_word ts4_string_append_range_8819B2A0();
 ts4_word fn_8819B818();
 ts4_word ts4_string_trim_trailing_backslashes_8819BC18();
 ts4_word fn_881ABC10();
-ts4_word fn_881E88D0();
+ts4_word ts4_flag_set_881E88D0();
 ts4_word fn_881EC8C8();
 ts4_word fn_882253A0();
 ts4_word ts4_vector_realloc_insert_88263908();
@@ -81,7 +81,7 @@ void ts4_if_get_u16_off20_881D0828(ts4_word a0, ts4_word a1, ts4_word a2, ts4_wo
     if ((ts4_word)t9 != 0) {
         return;
     }
-    fn_881E88D0((ts4_word)t2, (ts4_word)(*(ts4_word *)((char *)(ts4_word)(a1) + 1756)), (ts4_word)0);
+    ts4_flag_set_881E88D0((ts4_word)t2, (ts4_word)(*(ts4_word *)((char *)(ts4_word)(a1) + 1756)), (ts4_word)0);
     return;
 }
 

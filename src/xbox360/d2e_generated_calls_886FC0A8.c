@@ -98,7 +98,7 @@ ts4_word ts4_small_string512_ctor_881A50F0();
 ts4_word ts4_byte_string_assign_881A52D8();
 ts4_word fn_881AA7A0();
 ts4_word fn_881AAE70();
-ts4_word fn_881AB4F0();
+ts4_word ts4_wstr_ctor_cstr_881AB4F0();
 ts4_word ts4_find_record_by_key_881AC778();
 ts4_word fn_881D4050();
 ts4_word ts4_call_seq_lbl_880E9660_881F41E8();

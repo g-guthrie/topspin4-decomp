@@ -263,7 +263,7 @@ u32 ts4_resolve_88201EB8(Cx25cRes *o, u32 key, u8 flag, u32 extra)
 typedef struct Cx25cTmp { u32 w0; u32 w1; int kind; u32 w3; const char *data; u32 w5; u32 w6; u32 w7; } Cx25cTmp;
 extern void fn_881F4D38(void *o, void *stream);
 extern void fn_88837880(Cx25cTmp *t, void *stream, const char *key);
-extern void fn_881B19A0(Cx25cTmp *t);
+extern void ts4_lua_ref_reset_881B19A0(Cx25cTmp *t);
 extern void ts4_loop_call_seq_u8_off0_8819B148(void *dst, const char *s);
 extern char lbl_880E9AB0[];
 extern char lbl_880E1084[];
@@ -277,11 +277,11 @@ u32 ts4_read_name_882013C0(void *self, void *stream)
     fn_881F4D38(self, stream);
     fn_88837880(&t, stream, lbl_880E9AB0);
     if (t.kind != 4) {
-        fn_881B19A0(&t);
+        ts4_lua_ref_reset_881B19A0(&t);
         ts4_loop_call_seq_u8_off0_8819B148((char *)self + 0x24, lbl_880C1320);
     } else {
         s = t.data + 0x18;
-        fn_881B19A0(&t);
+        ts4_lua_ref_reset_881B19A0(&t);
         ts4_loop_call_seq_u8_off0_8819B148((char *)self + 0x24, s);
     }
     return 1;
@@ -294,11 +294,11 @@ u32 ts4_set_name_from_config_88206BC8(void *self, void *cfg)
     const char *s;
     fn_88837880(&t, cfg, lbl_880E1084);
     if (t.kind != 4) {
-        fn_881B19A0(&t);
+        ts4_lua_ref_reset_881B19A0(&t);
         ts4_loop_call_seq_u8_off0_8819B148((char *)self + 0xc, lbl_880C1320);
     } else {
         s = t.data + 0x18;
-        fn_881B19A0(&t);
+        ts4_lua_ref_reset_881B19A0(&t);
         ts4_loop_call_seq_u8_off0_8819B148((char *)self + 0xc, s);
     }
     return 1;

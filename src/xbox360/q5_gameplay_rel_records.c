@@ -15,7 +15,7 @@ typedef struct Q5RecUser { char pad0[0x28]; Q5RecData *data; } Q5RecUser;
 
 extern void *lbl_88D45B18;
 /* 0x88636FA0: copies the three records into the system (first word pair of each is read). */
-extern void fn_88636FA0(void *sys, const void *first, const void *third, const void *second);
+extern void ts4_locked_triple_set_88636FA0(void *sys, const void *first, const void *third, const void *second);
 
 /* Swing_DLL.xex 0x8888AC30 */
 void ts4_submit_rel_records_8888AC30(Q5RecUser *self)
@@ -26,5 +26,5 @@ void ts4_submit_rel_records_8888AC30(Q5RecUser *self)
     const void *second = q5_rel(&n->second);
     (void)op1_pad0;
     (void)op1_pad1;
-    fn_88636FA0(lbl_88D45B18, q5_rel(&n->first), third, second);
+    ts4_locked_triple_set_88636FA0(lbl_88D45B18, q5_rel(&n->first), third, second);
 }

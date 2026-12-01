@@ -71,7 +71,7 @@ struct VBox { struct VNode *node; };
 struct VTmp { u8 b[0x20]; };
 struct VRes { u8 pad[0x10]; double d; };
 extern struct VRes *ts4_call_seq_u32_off10_888377C0(struct VTmp *out, void *a, void *b);
-extern void fn_881B19A0(struct VTmp *t);
+extern void ts4_lua_ref_reset_881B19A0(struct VTmp *t);
 #define CX24_VPTR(n) (((n)->flags & 0x20) ? *(u8 **)(n)->data : (n)->data)
 
 u8 ts4_variant_get_u8_881C7ED0(struct VBox *self)
@@ -83,7 +83,7 @@ u8 ts4_variant_get_u8_881C7ED0(struct VBox *self)
         u8 *a = n->data;
         struct VRes *v = ts4_call_seq_u32_off10_888377C0(&t, a, a + 0x20);
         r = (u8)(u32)v->d;
-        fn_881B19A0(&t);
+        ts4_lua_ref_reset_881B19A0(&t);
         return r;
     }
     return *CX24_VPTR(n);
@@ -98,7 +98,7 @@ u16 ts4_variant_get_u16_881C7F70(struct VBox *self)
         u8 *a = n->data;
         struct VRes *v = ts4_call_seq_u32_off10_888377C0(&t, a, a + 0x20);
         r = (u16)(u32)v->d;
-        fn_881B19A0(&t);
+        ts4_lua_ref_reset_881B19A0(&t);
         return r;
     }
     return *(u16 *)CX24_VPTR(n);
@@ -113,7 +113,7 @@ int ts4_variant_get_int_881C8070(struct VBox *self)
         u8 *a = n->data;
         struct VRes *v = ts4_call_seq_u32_off10_888377C0(&t, a, a + 0x20);
         r = (int)(u32)v->d;
-        fn_881B19A0(&t);
+        ts4_lua_ref_reset_881B19A0(&t);
         return r;
     }
     return *(int *)CX24_VPTR(n);
@@ -128,7 +128,7 @@ double ts4_variant_get_double_881C8258(struct VBox *self)
         u8 *a = n->data;
         struct VRes *v = ts4_call_seq_u32_off10_888377C0(&t, a, a + 0x20);
         r = v->d;
-        fn_881B19A0(&t);
+        ts4_lua_ref_reset_881B19A0(&t);
         return r;
     }
     return *(double *)CX24_VPTR(n);
@@ -144,7 +144,7 @@ u8 *ts4_variant_get_ptr_881C8348(struct VBox *self)
         u8 *a = n->data;
         struct VRes *v = ts4_call_seq_u32_off10_888377C0(&t, a, a + 0x20);
         r = ((struct VRes2 *)v)->p + 0x18;
-        fn_881B19A0(&t);
+        ts4_lua_ref_reset_881B19A0(&t);
         return r;
     }
     return *(u8 **)CX24_VPTR(n);
@@ -172,7 +172,7 @@ void *ts4_variant_get_text_881C83D8(void *out, struct VBox *self)
         u8 *a = n->data;
         struct VRes2 *v = (struct VRes2 *)ts4_call_seq_u32_off10_888377C0(&t, a, a + 0x20);
         ts4_assign_text_from_c_string(out, v->p + 0x18);
-        fn_881B19A0(&t);
+        ts4_lua_ref_reset_881B19A0(&t);
     } else {
         fn_8818EB10(out, CX24_VPTR(n));
     }
@@ -192,7 +192,7 @@ void *ts4_variant_get_string_881C84A0(void *out, struct VBox *self)
         u8 *a = n->data;
         struct VRes2 *v = (struct VRes2 *)ts4_call_seq_u32_off10_888377C0(&t, a, a + 0x20);
         ts4_string_from_wide_default_owner_8819AC38(out, v->p + 0x18);
-        fn_881B19A0(&t);
+        ts4_lua_ref_reset_881B19A0(&t);
     } else {
         ts4_string_copy_with_owner_8819ACC8(out, CX24_VPTR(n));
     }
