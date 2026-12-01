@@ -92,7 +92,7 @@ ts4_word ts4_if_call_seq_ts4_object_finalize_886A8020();
 ts4_word ga4_tree_collect_886AB320();
 ts4_word fn_886ABAE8();
 ts4_word fn_886AD278();
-ts4_word fn_886B0250();
+ts4_word ts4_swing_mode_category_select_886B0250();
 ts4_word fn_886B6448();
 ts4_word fn_886B7208();
 ts4_word fn_886BEEE8();

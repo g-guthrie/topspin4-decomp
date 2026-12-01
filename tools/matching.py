@@ -52361,6 +52361,12 @@ MATCHING_UNITS = (
             "ts4_polyline_clip_y_descending_88179C68": 284,
         },
     },
+    {
+        "source": "src/xbox360/q5s_shot_r7_slot_reset.cpp",
+        "object": "q5s_shot_r7_slot_reset.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"?reset@Q5sR7ShotSlots@@QAAXXZ": 272},
+    },
 )
 
 

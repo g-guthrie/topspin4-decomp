@@ -1,5 +1,5 @@
 /* Top Spin 4 (Xbox 360, Swing_DLL.xex) - Q5 gameplay: forward the current and the last
- * element of a keyframe list, or the owner's default pair, to fn_88692670.
+ * element of a keyframe list, or the owner's default pair, to ts4_line_owner_set_ground_88692670.
  * (src/xbox360/w6b_d.c carries an older near-miss of the same function.) */
 #include "ts4_vector.h"
 
@@ -22,7 +22,7 @@ typedef struct Q5fKeyOwner {
     Q5fKeyList *list24;         /* +0x24 */
 } Q5fKeyOwner;
 
-void fn_88692670(void *arg, __vector4 a, __vector4 b);
+void ts4_line_owner_set_ground_88692670(void *arg, __vector4 a, __vector4 b);
 
 static __inline Q5fKeyElem *q5f_key_current(Q5fKeyList *l)
 {
@@ -50,7 +50,7 @@ void ts4_call_with_range_endpoints_8869FCF0(Q5fKeyOwner *self, void *arg)
     Q5fKeyElem *cur = q5f_key_current(l);
     Q5fKeyElem *last = q5f_key_last(l);
     if (cur != 0 && last != 0)
-        fn_88692670(arg, cur->v[0], last->v[0]);
+        ts4_line_owner_set_ground_88692670(arg, cur->v[0], last->v[0]);
     else
-        fn_88692670(arg, self->def20->a, self->def20->b);
+        ts4_line_owner_set_ground_88692670(arg, self->def20->a, self->def20->b);
 }

@@ -134,7 +134,7 @@ struct Ts4RxOwner {
 extern float lbl_8814B910;      /* 0.5f */
 
 void fn_88660690(struct Ts4RxLookup *out, ts4_u32 key);
-ts4_u8 fn_88660520(struct Ts4RxLookup *lookup);
+ts4_u8 ts4_cursor_link_complete_88660520(struct Ts4RxLookup *lookup);
 void fn_8866D4D8(struct Ts4RxOwner *self, void *side, struct Ts4RxPlayer *player);
 void fn_886A4978(struct Ts4RxPlayer *player, int flag);
 void ts4_loop_call_seq_u32_off2c_8890E988(void *list);
@@ -189,7 +189,7 @@ void ts4_rx_resolve_886A4AE0(struct Ts4RxOwner *self)
     b->target_3bc = -1;
     fn_88660690(&la, a->key_b4);
     fn_88660690(&lb, b->key_b4);
-    ok = fn_88660520(&la) && fn_88660520(&lb);
+    ok = ts4_cursor_link_complete_88660520(&la) && ts4_cursor_link_complete_88660520(&lb);
     m = a->match;
     if (!ts4_rx_in_state(m, a, 0x280AE84D) && !ts4_rx_in_state(m, a, 0x2C59FAEA) && (ts4_bool)ok) {
         if (self->ctx->flow->serve_phase) {

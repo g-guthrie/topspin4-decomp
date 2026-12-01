@@ -129,7 +129,7 @@ typedef struct W6dSel {
     W6dList *list24;       /* +0x24 */
 } W6dSel;
 
-void fn_88692670(void *arg, __vector4 a, __vector4 b);
+void ts4_line_owner_set_ground_88692670(void *arg, __vector4 a, __vector4 b);
 
 static __inline W6dElem *w6d_first(W6dList *l)
 {

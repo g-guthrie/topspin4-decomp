@@ -201,29 +201,6 @@
    ]
   },
   {
-   "function": "ts4_cursor_grid_complete_88660520",
-   "address": "0x88660520",
-   "size": 156,
-   "checker": "fn_equiv/5",
-   "seed": 1,
-   "trials": 515,
-   "valid": 514,
-   "discarded": 1,
-   "blocks": 5,
-   "blocks_covered": 5,
-   "coverage": 1.0,
-   "verdict": "EQUIVALENT",
-   "source": "src/xbox360/eq_q5a_gameplay_small_i.c",
-   "source_sha256": "f030c659a43a0828da6edb94a500030484d34a2c3623f664e06a091e442f4b5d",
-   "flags": [
-    "/Oc"
-   ],
-   "trials_requested": 1000,
-   "spec_flags": [
-    "/Oc"
-   ]
-  },
-  {
    "function": "ts4_shot_stat_count_88667C98",
    "address": "0x88667C98",
    "size": 172,

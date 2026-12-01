@@ -91,7 +91,7 @@ ts4_word fn_886A6F78();
 ts4_word ga4_tree_collect_886AB320();
 ts4_word fn_886ABAE8();
 ts4_word fn_886AD278();
-ts4_word fn_886B0250();
+ts4_word ts4_swing_mode_category_select_886B0250();
 ts4_word fn_886B6448();
 ts4_word fn_886B7208();
 ts4_word fn_886BEEE8();
@@ -949,10 +949,10 @@ ts4_word ts4_tailcall_fn_886AD278_886AD748(ts4_word a0, ts4_word a1)
     return fn_886AD278((ts4_word)a0, (ts4_word)a1, (ts4_word)(a0 + 96), (ts4_word)1, (ts4_word)1);
 }
 
-/* Swing_DLL.xex 0x886B0410: tailcall fn_886B0250 */
+/* Swing_DLL.xex 0x886B0410: tailcall ts4_swing_mode_category_select_886B0250 */
 ts4_word ts4_tailcall_fn_886B0250_886B0410(ts4_word a0)
 {
-    return fn_886B0250((ts4_word)a0, (ts4_word)0);
+    return ts4_swing_mode_category_select_886B0250((ts4_word)a0, (ts4_word)0);
 }
 
 /* Swing_DLL.xex 0x886B1268: call_seq ts4_reset_entries_8866EBC0, u32@0x7c, u8@0x42, u32@0x5c, u32@0x20, u32@0x24 */

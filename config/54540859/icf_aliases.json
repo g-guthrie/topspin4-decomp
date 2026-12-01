@@ -384,6 +384,27 @@
    "address": "0x881B55F0",
    "kind": "cxx",
    "evidence": "0x881B55F0 matches byte for byte as the C++ member ?update@EngFloatCmpNode@@QAAXXZ (LTCG /Oc, pool primer context): virtual eval/send calls and the if/else send pair give the target's load order."
+  },
+  {
+   "alias": "ts4_rules_script_reset_8886EE08",
+   "canonical": "?reset@Q5sR7ScriptRules@@QAAXXZ",
+   "address": "0x8886EE08",
+   "kind": "cxx",
+   "evidence": "0x8886EE08 matches byte for byte (fn_check_ltcg /Oc, contexts as listed, 0x881AC4B0 left opaque) as the C++ member ?reset@Q5sR7ScriptRules@@QAAXXZ."
+  },
+  {
+   "alias": "ts4_cursor_link_complete_88660520",
+   "canonical": "?link_complete@Q5sR7Cursor@@QAA_NXZ",
+   "address": "0x88660520",
+   "kind": "cxx",
+   "evidence": "0x88660520 matches byte for byte as the C++ member ?link_complete@Q5sR7Cursor@@QAA_NXZ (LTCG, /Oc, flags(/Ob1) context q5s_shot_r7_ctx_603c0.c which itself byte-matches 0x886603C0); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_shot_slots_reset_8866FDD0",
+   "canonical": "?reset@Q5sR7ShotSlots@@QAAXXZ",
+   "address": "0x8866FDD0",
+   "kind": "cxx",
+   "evidence": "0x8866FDD0 matches byte for byte (fn_check /Oc) as the C++ member ?reset@Q5sR7ShotSlots@@QAAXXZ; C callers cannot spell the decorated name."
   }
  ]
 }

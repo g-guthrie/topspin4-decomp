@@ -139,7 +139,7 @@ ts4_word ts4_pending_pop_first_88908258();
 ts4_word fn_88908B80();
 ts4_word ts4_window_and_range_contains_8890F008();
 ts4_word ts4_hub_delete_all_88912090();
-ts4_word fn_889124A8();
+ts4_word ts4_input_register_callback_889124A8();
 ts4_word ts4_raise_high_water_88915DC8();
 ts4_word fn_88917490();
 ts4_word fn_88917CF0();
@@ -1805,10 +1805,10 @@ ts4_word ts4_if_call_seq_u32_off50_88911CF0(ts4_word a0, ts4_word a1, ts4_word a
     return t6;
 }
 
-/* Swing_DLL.xex 0x889125C0: tailcall fn_889124A8 */
+/* Swing_DLL.xex 0x889125C0: tailcall ts4_input_register_callback_889124A8 */
 ts4_word ts4_tailcall_fn_889124A8_889125C0(ts4_word a0, ts4_word a1, ts4_word a2)
 {
-    return fn_889124A8((ts4_word)a0, (ts4_word)a1, (ts4_word)a2, (ts4_word)0, (ts4_word)0, (ts4_word)0);
+    return ts4_input_register_callback_889124A8((ts4_word)a0, (ts4_word)a1, (ts4_word)a2, (ts4_word)0, (ts4_word)0, (ts4_word)0);
 }
 
 /* Swing_DLL.xex 0x88912AC0: call_seq lbl_880D72B0, u32@0x4, u32@0x0, u32@0x8, u32@0xc, u32@0x10 */
