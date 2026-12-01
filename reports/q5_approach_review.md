@@ -41,9 +41,9 @@ Near-miss work since then:
 - Last parallel near-miss round (six solvers, slices of 40, 41, 66, 63, 142 and 142 drafts): 74 functions
   were claimed before the stop and 8 matched (11%). All 8 were at 1 to 4 off. The 11-30 slice gave
   0 matches in 5 serious attempts.
-- This consolidation session, one solver, 25-minute box per function: 5 attempted, 1 matched
-  (0x887C7BD0, 1 off), 1 improved (0x886F8F18, 18 to 14 off), 3 unchanged
-  (0x8876DCB8, 0x88703D18, 0x88701E80). About 0.8 matches per hour.
+- This consolidation session, one solver, at most 25 minutes per function: 7 attempted, 1 matched
+  (0x887C7BD0, 1 off), 1 improved (0x886F8F18, 18 to 14 off), 5 unchanged
+  (0x8876DCB8, 0x88703D18, 0x88701E80, 0x887011A8, 0x886F1A70). About 0.5 matches per hour.
 
 The fleet figure cannot be divided per solver, but with any plausible solver count the ready pool pays several times better per solver-hour than the near-miss residue. The residue
 is hard for a reason: every draft at 1-3 off has already had 2 or 3 solver passes and a permuter run.
@@ -120,5 +120,5 @@ space (at least 2 GB) before starting a build.
   `cl2_d.c`, `cl2_e.c`, three `me_ts4_*` files that declare `strlen`/`memset`, `q5s_sweep_8877C3E8.c`
   with an unguarded `__forceinline`). They predate this batch and still match; the host test needs
   either the guards or an agreed warning set.
-- The four functions left open in section 2 are recorded with their exact state in the draft headers under
+- The six functions left open in section 2 are recorded with their exact state in the draft headers under
   `src/xbox360/drafts/`.

@@ -1,4 +1,4 @@
-/* nearmiss: 8 off; register numbering only: target numbers the lbl_88D45AD4 address (lis r11) before the 0 stored to the out slot (li r9), ours the reverse. Tried: decl/statement order, inline find helper, C++ ctor-initialised out pointer, plain route. */
+/* nearmiss: 8 off; register numbering only: target numbers the lbl_88D45AD4 address (lis r11) before the 0 stored to the out slot (li r9), ours the reverse. Tried: decl/statement order, inline find helper, C++ ctor-initialised out pointer, plain route. 2026-12-01: an owner_of(handle) helper taking the handle by value or by address gives 9 off. */
 /* Renderer: display layers of the object an xdata handle resolves to. LTCG route, /Oc. */
 #include "include/ts4/render.h"
 
