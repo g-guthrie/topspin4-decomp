@@ -5,7 +5,7 @@ typedef struct Vec { Item *first; Item *last; Item *end; } Vec;
 Item *ts4_if_call_seq_u32_lbl_88D45B38_88263C98(Item **cap, unsigned n);
 void ts4_destroy_owned_object(void *p);
 void ts4_assign_formatted_text(Item *d, int v);
-void fn_88150600(Item *d, const Item *s);
+void ts4_string_assign_string_88150600(Item *d, const Item *s);
 void ts4_loop_call_seq_u32_off0_88150378(Item *f, Item *l);
 static __inline Item *ucopy(const Item *f, const Item *l, Item *d)
 {
@@ -18,7 +18,7 @@ static __inline Item *copy(const Item *f, const Item *l, Item *d)
 {
     int n;
     for (n = l - f; 0 < n; --n, ++f, ++d)
-        fn_88150600(d, f);
+        ts4_string_assign_string_88150600(d, f);
     return d;
 }
 

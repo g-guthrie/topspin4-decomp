@@ -59,7 +59,7 @@ extern unsigned int strlen(const char *);
 #else
 #include <string.h>
 #endif
-extern void fn_88150600(void *, void *);
+extern void ts4_string_assign_string_88150600(void *, void *);
 extern void ts4_string_append_range_8816C930(void *, const char *, const char *);
 extern char lbl_880EA2AC[];
 
@@ -69,7 +69,7 @@ int ts4_append_path_887CC320(char *self, char **p, void *dst)
     if (self[0x370] == 1) {
         char *s;
         char *e;
-        fn_88150600(dst, self + 0x364);
+        ts4_string_assign_string_88150600(dst, self + 0x364);
         ts4_string_append_range_8816C930(dst, lbl_880EA2AC, lbl_880EA2AC + 2);
         s = *p;
         e = s + strlen(s);

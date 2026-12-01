@@ -17,7 +17,7 @@ extern void ts4_rend_xdata_int_child_nonzero_88703AC0(u64, u64);
 extern void ts4_if_call_seq_fn_881F04B8_886131F0(void *, void *, u32);
 extern void fn_885651F8(void *);
 extern void fn_887DD110(void *, u32, u8, int);
-extern void fn_88150600(void *, void *);
+extern void ts4_string_assign_string_88150600(void *, void *);
 /* Swing_DLL.xex 0x88713C18 */
 void ts4_forward_virtual16_result_88713C18(VT *s) { R12 *r = &(R12&)s->m16(); ts4_rend_xdata_int_child_nonzero_88703AC0(r->a, (u64)r->b << 32); }
 /* Swing_DLL.xex 0x887789F8 */

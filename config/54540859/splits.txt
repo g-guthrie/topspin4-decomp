@@ -57800,3 +57800,193 @@ src/xbox360/q5s_eng_r9_words5b_insert.c:
 src/xbox360/q5s_glue_r9_release_request.c:
 	.pdata      start:0x88128598 end:0x881285A0
 	.text       start:0x88796240 end:0x887963F0
+
+src/xbox360/q5s_anim_r10_bone_pose_sample.c:
+	.pdata      start:0x881229E8 end:0x881229F0
+	.text       start:0x88647080 end:0x8864718C
+
+src/xbox360/q5s_cam_r10_tracker_apply.c:
+	.pdata      start:0x8812E768 end:0x8812E770
+	.text       start:0x888B48C0 end:0x888B48FC
+
+src/xbox360/q5s_cont_r10_item16_insert.cpp:
+	.pdata      start:0x88108140 end:0x88108148
+	.text       start:0x8816F920 end:0x8816FA88
+
+src/xbox360/q5s_cont_r10_string_assign.c:
+	.pdata      start:0x88106C60 end:0x88106C68
+	.text       start:0x88150600 end:0x881506A0
+
+src/xbox360/q5s_cont_r10_string_fill.c:
+	.pdata      start:0x88108770 end:0x88108778
+	.text       start:0x88178080 end:0x88178148
+
+src/xbox360/q5s_cont_r10_string_rfind.cpp:
+	.pdata      start:0x88107890 end:0x88107898
+	.text       start:0x88162BB8 end:0x88162C5C
+
+src/xbox360/q5s_eng_r10_bank_open.cpp:
+	.pdata      start:0x881224A8 end:0x881224B0
+	.text       start:0x88637208 end:0x886373BC
+
+src/xbox360/q5s_eng_r10_file_copy.cpp:
+	.pdata      start:0x88121868 end:0x88121870
+	.text       start:0x8861AF28 end:0x8861B0F4
+
+src/xbox360/q5s_eng_r10_guarded_pool_alloc.cpp:
+	.pdata      start:0x8810B000 end:0x8810B008
+	.pdata      start:0x8810B048 end:0x8810B050
+	.pdata      start:0x8810B438 end:0x8810B440
+	.pdata      start:0x8810B448 end:0x8810B450
+	.text       start:0x881BD7A8 end:0x881BD828
+	.text       start:0x881BDBE0 end:0x881BDC4C
+	.text       start:0x881CB110 end:0x881CB1A0
+	.text       start:0x881CB220 end:0x881CB2EC
+
+src/xbox360/q5s_eng_r10_kv8_partial_sort.cpp:
+	.pdata      start:0x8810EBD0 end:0x8810EBD8
+	.text       start:0x882690E0 end:0x882691C4
+
+src/xbox360/q5s_eng_r10_lua_pad_set.c:
+	.pdata      start:0x8810BF20 end:0x8810BF28
+	.text       start:0x881ED3F0 end:0x881ED4C8
+
+src/xbox360/q5s_eng_r10_query_cancel.cpp:
+	.pdata      start:0x8810CCC0 end:0x8810CCC8
+	.text       start:0x882108C8 end:0x882109B4
+
+src/xbox360/q5s_eng_r10_ranked_list_sort.cpp:
+	.pdata      start:0x8810BFC8 end:0x8810BFD0
+	.text       start:0x881EE620 end:0x881EE704
+
+src/xbox360/q5s_eng_r10_rec3c_pool_init.c:
+	.pdata      start:0x8810ED30 end:0x8810ED38
+	.text       start:0x8826AD10 end:0x8826AE38
+
+src/xbox360/q5s_eng_r10_rec50_pool_init.c:
+	.pdata      start:0x8810ED40 end:0x8810ED48
+	.text       start:0x8826AF48 end:0x8826B078
+
+src/xbox360/q5s_eng_r10_rec68_partial_sort.cpp:
+	.pdata      start:0x8810F148 end:0x8810F150
+	.text       start:0x88271360 end:0x88271474
+
+src/xbox360/q5s_eng_r10_sb18_resize.cpp:
+	.pdata      start:0x8810B108 end:0x8810B110
+	.text       start:0x881C2470 end:0x881C2590
+
+src/xbox360/q5s_eng_r10_state_push.c:
+	.pdata      start:0x881215D8 end:0x881215E0
+	.pdata      start:0x881215E0 end:0x881215E8
+	.text       start:0x88615F50 end:0x88616054
+	.text       start:0x88616058 end:0x886160FC
+
+src/xbox360/q5s_eng_r10_table_erase.cpp:
+	.pdata      start:0x8810BD68 end:0x8810BD70
+	.pdata      start:0x8810BD70 end:0x8810BD78
+	.pdata      start:0x8810BD78 end:0x8810BD80
+	.text       start:0x881E4FC0 end:0x881E5230
+
+src/xbox360/q5s_eng_r10_table_pool_init.c:
+	.pdata      start:0x8810ED48 end:0x8810ED50
+	.text       start:0x8826B078 end:0x8826B184
+
+src/xbox360/q5s_eng_r10_u32vecvec_insert.c:
+	.pdata      start:0x8810A9E8 end:0x8810A9F0
+	.text       start:0x881B4810 end:0x881B4A00
+
+src/xbox360/q5s_glue_r10_coach_list.cpp:
+	.pdata      start:0x8812C820 end:0x8812C828
+	.text       start:0x8884BAB8 end:0x8884BBB0
+
+src/xbox360/q5s_glue_r10_named_ids.c:
+	.pdata      start:0x88129DB8 end:0x88129DC0
+	.text       start:0x887EAB90 end:0x887EAC80
+
+src/xbox360/q5s_glue_r10_player_xpath.c:
+	.pdata      start:0x8812C830 end:0x8812C838
+	.text       start:0x8884BF60 end:0x8884C024
+
+src/xbox360/q5s_glue_r10_ref_list_add.cpp:
+	.pdata      start:0x88130A80 end:0x88130A88
+	.text       start:0x889273A8 end:0x889274A8
+
+src/xbox360/q5s_math_r10_transpose_to_record.c:
+	.pdata      start:0x8810F5B8 end:0x8810F5C0
+	.text       start:0x8827AE98 end:0x8827AFA4
+
+src/xbox360/q5s_pres_r10_crowd_applause.c:
+	.pdata      start:0x8812DE70 end:0x8812DE78
+	.text       start:0x8888D930 end:0x8888DA1C
+
+src/xbox360/q5s_pub_r10_resolve_set_items.c:
+	.pdata      start:0x8812F7C0 end:0x8812F7C8
+	.text       start:0x888E3568 end:0x888E3674
+
+src/xbox360/q5s_swan_r9_set_enabled.c:
+	.pdata      start:0x88125370 end:0x88125378
+	.text       start:0x886E7CC8 end:0x886E7E6C
+
+src/xbox360/q5s_world_r9_chain_query.c:
+	.pdata      start:0x8812EF58 end:0x8812EF60
+	.text       start:0x888CDE10 end:0x888CDF14
+
+src/xbox360/q5s_world_r9_channels_reset.cpp:
+	.text       start:0x888C4F28 end:0x888C5120
+
+src/xbox360/q5s_world_r9_columns.c:
+	.pdata      start:0x8812EA90 end:0x8812EA98
+	.text       start:0x888C34C0 end:0x888C3674
+
+src/xbox360/q5s_world_r9_copy_three.c:
+	.pdata      start:0x8812F0A0 end:0x8812F0A8
+	.text       start:0x888D1C70 end:0x888D1E84
+
+src/xbox360/q5s_world_r9_countdowns.cpp:
+	.text       start:0x888C4458 end:0x888C45E4
+
+src/xbox360/q5s_world_r9_hashsvc.c:
+	.pdata      start:0x8812EF10 end:0x8812EF18
+	.pdata      start:0x8812EF20 end:0x8812EF28
+	.text       start:0x888CD560 end:0x888CD6D0
+	.text       start:0x888CD7A0 end:0x888CD920
+
+src/xbox360/q5s_world_r9_mark_all.c:
+	.pdata      start:0x8812EFC0 end:0x8812EFC8
+	.text       start:0x888CEDF8 end:0x888CEFD8
+
+src/xbox360/q5s_world_r9_pad_active.c:
+	.pdata      start:0x8812F1F8 end:0x8812F200
+	.text       start:0x888D6608 end:0x888D6690
+
+src/xbox360/q5s_world_r9_root_query.cpp:
+	.pdata      start:0x8812EF08 end:0x8812EF10
+	.text       start:0x888CD3D8 end:0x888CD560
+
+src/xbox360/q5s_world_r9_rumble.c:
+	.pdata      start:0x8812EB68 end:0x8812EB70
+	.text       start:0x888C5C90 end:0x888C5D80
+
+src/xbox360/q5s_world_r9_select.cpp:
+	.pdata      start:0x8812ECD0 end:0x8812ECD8
+	.text       start:0x888C8EB8 end:0x888C903C
+
+src/xbox360/q5s_world_r9_slot_scan.cpp:
+	.pdata      start:0x8812F478 end:0x8812F480
+	.text       start:0x888DC088 end:0x888DC238
+
+src/xbox360/q5s_world_r9_slots_sync.cpp:
+	.pdata      start:0x8812ED28 end:0x8812ED30
+	.text       start:0x888C9B30 end:0x888C9D18
+
+src/xbox360/q5s_world_r9_summary.cpp:
+	.pdata      start:0x8812EFF8 end:0x8812F000
+	.text       start:0x888CF488 end:0x888CF64C
+
+src/xbox360/q5s_world_r9_track_reset.cpp:
+	.pdata      start:0x8812F0E8 end:0x8812F0F0
+	.text       start:0x888D3020 end:0x888D3280
+
+src/xbox360/q5s_world_r9_xform_shift.cpp:
+	.pdata      start:0x8812F238 end:0x8812F240
+	.text       start:0x888D6A30 end:0x888D6AB8

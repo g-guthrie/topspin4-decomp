@@ -58,7 +58,7 @@ extern char lbl_88D45878[];
 extern char lbl_88D4588C[];
 extern char lbl_88D458A0[];
 extern char lbl_88D45B38[];
-ts4_word fn_88150600();
+ts4_word ts4_string_assign_string_88150600();
 ts4_word fn_88155A40();
 ts4_word ts4_list_destroy_88157B78();
 ts4_word ts4_byte_string_assign_88158908();
@@ -876,12 +876,12 @@ ts4_word ts4_call_seq_u32_off48_8815EBE0(ts4_word a0)
     return t12;
 }
 
-/* Swing_DLL.xex 0x8815ED08: call_seq fn_88150600, fn_88150600, fn_88150600, u32@0x24, u32@0x24, u32@0x28 */
+/* Swing_DLL.xex 0x8815ED08: call_seq ts4_string_assign_string_88150600, ts4_string_assign_string_88150600, ts4_string_assign_string_88150600, u32@0x24, u32@0x24, u32@0x28 */
 ts4_word ts4_call_seq_fn_88150600_8815ED08(ts4_word a0, ts4_word a1)
 {
-    fn_88150600((ts4_word)a0, (ts4_word)a1);
-    fn_88150600((ts4_word)(a0 + 12), (ts4_word)(a1 + 12));
-    fn_88150600((ts4_word)(a0 + 24), (ts4_word)(a1 + 24));
+    ts4_string_assign_string_88150600((ts4_word)a0, (ts4_word)a1);
+    ts4_string_assign_string_88150600((ts4_word)(a0 + 12), (ts4_word)(a1 + 12));
+    ts4_string_assign_string_88150600((ts4_word)(a0 + 24), (ts4_word)(a1 + 24));
     *(ts4_word *)((char *)(ts4_word)(a0) + 36) = (ts4_word)(*(ts4_word *)((char *)(ts4_word)(a1) + 36));
     *(ts4_word *)((char *)(ts4_word)(a0) + 40) = (ts4_word)(*(ts4_word *)((char *)(ts4_word)(a1) + 40));
     *(ts4_word *)((char *)(ts4_word)(a0) + 44) = (ts4_word)(*(ts4_word *)((char *)(ts4_word)(a1) + 44));

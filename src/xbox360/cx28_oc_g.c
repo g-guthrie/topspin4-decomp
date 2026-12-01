@@ -1,7 +1,7 @@
 /* CX28 /Oc batch g: vector erase/clear helpers (Swing_DLL.xex). */
 typedef unsigned int cx28_u32;
 
-extern void fn_88150600(void *dst, void *src);
+extern void ts4_string_assign_string_88150600(void *dst, void *src);
 
 typedef struct cx28_e60 {
     char sub0[0x24];
@@ -26,15 +26,15 @@ cx28_e60 *ts4_cx28_vec60_erase_88161C20(cx28_vec60 *v, cx28_e60 *dst, cx28_e60 *
     if (n > 0)
         s = first;
     while (n > 0) {
-        fn_88150600(p->sub0, s->sub0);
-        fn_88150600(p->sub0 + 0xc, s->sub0 + 0xc);
-        fn_88150600(p->sub0 + 0x18, s->sub0 + 0x18);
+        ts4_string_assign_string_88150600(p->sub0, s->sub0);
+        ts4_string_assign_string_88150600(p->sub0 + 0xc, s->sub0 + 0xc);
+        ts4_string_assign_string_88150600(p->sub0 + 0x18, s->sub0 + 0x18);
         p->w24 = s->w24;
         p->w28 = s->w28;
         p->w2c = s->w2c;
-        fn_88150600(p->sub30, s->sub30);
-        fn_88150600(p->sub30 + 0xc, s->sub30 + 0xc);
-        fn_88150600(p->sub30 + 0x18, s->sub30 + 0x18);
+        ts4_string_assign_string_88150600(p->sub30, s->sub30);
+        ts4_string_assign_string_88150600(p->sub30 + 0xc, s->sub30 + 0xc);
+        ts4_string_assign_string_88150600(p->sub30 + 0x18, s->sub30 + 0x18);
         p->w54 = s->w54;
         p->w58 = s->w58;
         p->w5c = s->w5c;

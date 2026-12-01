@@ -4,7 +4,7 @@ typedef unsigned int u32;
 
 typedef struct Elem_88150310 { u8 bytes[12]; } Elem_88150310;
 typedef struct Vec_88150310 { u32 pad; Elem_88150310 *end; } Vec_88150310;
-extern void fn_88150600(Elem_88150310 *dst, Elem_88150310 *src);
+extern void ts4_string_assign_string_88150600(Elem_88150310 *dst, Elem_88150310 *src);
 extern void ts4_loop_call_seq_u32_off0_88150378(Elem_88150310 *first, Elem_88150310 *last);
 
 /* Erases [first, last): shifts the tail down element by element, destroys the leftovers and shrinks the vector. */
@@ -14,7 +14,7 @@ Elem_88150310 *ts4_vector_erase_range_88150310(Vec_88150310 *v, Elem_88150310 *f
     int n = v->end - last;
     if (n > 0) {
         do {
-            fn_88150600(d, (Elem_88150310 *)((char *)d + ((char *)last - (char *)first)));
+            ts4_string_assign_string_88150600(d, (Elem_88150310 *)((char *)d + ((char *)last - (char *)first)));
             ++d;
         } while (--n > 0);
     }

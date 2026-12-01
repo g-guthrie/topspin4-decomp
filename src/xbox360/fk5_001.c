@@ -173,7 +173,7 @@ extern char lbl_88D45B30[];
 extern char lbl_88D45B38[];
 extern char ts4_if_call_seq_u32_off90_888A8198[];
 ts4_word RtlInitializeCriticalSection();
-ts4_word fn_88150600();
+ts4_word ts4_string_assign_string_88150600();
 ts4_word fn_881643D0();
 ts4_word ts4_xdata_get_u32_88169350();
 ts4_word fn_8816CAA0();
@@ -2816,7 +2816,7 @@ ts4_word ts4_if_call_seq_u32_off24_88777AF0(ts4_word a0)
         t6 = ts4_glue_handle_resolve_alt_88923458((ts4_word)t5, *(ts4_args3 *)&loc50[0], (ts4_word)64);
         *(volatile ts4_word *)((char *)(ts4_word)(a0) + 60) = (ts4_word)t6;
     }
-    fn_88150600((ts4_word)(a0 + 64), (ts4_word)(a0 + 36));
+    ts4_string_assign_string_88150600((ts4_word)(a0 + 64), (ts4_word)(a0 + 36));
     t9 = ts4_find_service((ts4_word)((4227596288) | 37830));
     t10 = *(volatile ts4_word *)((char *)(ts4_word)(t9) + 28);
     t11 = *(volatile ts4_word *)((char *)(ts4_word)(t9) + 32);

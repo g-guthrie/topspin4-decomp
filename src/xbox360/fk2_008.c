@@ -188,7 +188,7 @@ extern char ts4_session_field_getter_vcall8_88938D28[];
 ts4_word RtlInitializeCriticalSection();
 ts4_word fn_88150310();
 ts4_word ts4_loop_call_seq_u32_off0_88150378();
-ts4_word fn_88150600();
+ts4_word ts4_string_assign_string_88150600();
 ts4_word ts4_handle_release_881506A0();
 ts4_word fn_88154D40();
 ts4_word ts4_list_destroy_88157B78();
@@ -2756,15 +2756,15 @@ ts4_word ts4_call_seq_fn_88617D88_8896BD28(ts4_word a0)
     *(ts4_word *)((char *)(ts4_word)(a0) + 36) = (ts4_word)0;
     *(ts4_word *)lbl_88D45898 = (ts4_word)a0;
     ts4_assign_formatted_text((ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880C1320);
-    fn_88150600((ts4_word)(a0 + 44), (ts4_word)(ts4_word)&loc50[0]);
+    ts4_string_assign_string_88150600((ts4_word)(a0 + 44), (ts4_word)(ts4_word)&loc50[0]);
     t8 = loc50[0];
     ts4_destroy_owned_object((ts4_word)t8);
     ts4_assign_formatted_text((ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880C1320);
-    fn_88150600((ts4_word)(a0 + 56), (ts4_word)(ts4_word)&loc50[0]);
+    ts4_string_assign_string_88150600((ts4_word)(a0 + 56), (ts4_word)(ts4_word)&loc50[0]);
     t12 = loc50[0];
     ts4_destroy_owned_object((ts4_word)t12);
     ts4_assign_formatted_text((ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880C1320);
-    fn_88150600((ts4_word)(a0 + 68), (ts4_word)(ts4_word)&loc50[0]);
+    ts4_string_assign_string_88150600((ts4_word)(a0 + 68), (ts4_word)(ts4_word)&loc50[0]);
     t16 = loc50[0];
     ts4_destroy_owned_object((ts4_word)t16);
     *(ts4_word *)((char *)(ts4_word)(a0) + 104) = (ts4_word)0;
@@ -2821,7 +2821,7 @@ ts4_word ts4_if_call_seq_fn_88947D60_8897E958(ts4_word a0, ts4_word a1)
             *(ts4_word *)((char *)(ts4_word)(t3) + 20) = (ts4_word)(*(ts4_word *)((char *)(ts4_word)(a1) + 20));
             *(ts4_word *)((char *)(ts4_word)(t3) + 24) = (ts4_word)(*(ts4_word *)((char *)(ts4_word)(a1) + 24));
             *(ts4_word *)((char *)(ts4_word)(t3) + 28) = (ts4_word)(*(ts4_word *)((char *)(ts4_word)(a1) + 28));
-            fn_88150600((ts4_word)(t3 + 4), (ts4_word)(a1 + 4));
+            ts4_string_assign_string_88150600((ts4_word)(t3 + 4), (ts4_word)(a1 + 4));
             p13 = (ts4_word)t3;
         } else {
             p13 = (ts4_word)0;

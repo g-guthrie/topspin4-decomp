@@ -52538,6 +52538,65 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"ts4_glue_release_request_88796240": 432},
     },
+    {
+        "source": "src/xbox360/q5s_cont_r10_item16_insert.cpp",
+        "object": "q5s_cont_r10_item16_insert.obj",
+        "symbols": {"ts4_item16_vec_insert_8816F920": 360},
+    },
+    {
+        "source": "src/xbox360/q5s_cont_r10_string_assign.c",
+        "object": "q5s_cont_r10_string_assign.obj",
+        "symbols": {"ts4_string_assign_string_88150600": 160},
+    },
+    {
+        "source": "src/xbox360/q5s_cont_r10_string_fill.c",
+        "object": "q5s_cont_r10_string_fill.obj",
+        "symbols": {"ts4_string_fill_range_88178080": 200},
+    },
+    {
+        "source": "src/xbox360/q5s_eng_r10_u32vecvec_insert.c",
+        "object": "q5s_eng_r10_u32vecvec_insert.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_vector_u32vec_insert_n_881B4810": 496},
+    },
+    {
+        "source": "src/xbox360/q5s_world_r9_channels_reset.cpp",
+        "object": "q5s_world_r9_channels_reset.obj",
+        "symbols": {"ts4_world_channels_reset_888C4F28": 504},
+    },
+    {
+        "source": "src/xbox360/q5s_world_r9_columns.c",
+        "object": "q5s_world_r9_columns.obj",
+        "symbols": {"ts4_world_map_columns_888C34C0": 436},
+    },
+    {
+        "source": "src/xbox360/q5s_world_r9_countdowns.cpp",
+        "object": "q5s_world_r9_countdowns.obj",
+        "symbols": {"ts4_world_tick_countdowns_888C4458": 396},
+    },
+    {
+        "source": "src/xbox360/q5s_world_r9_hashsvc.c",
+        "object": "q5s_world_r9_hashsvc.obj",
+        "symbols": {
+            "ts4_world_hash_service_reset_888CD560": 368,
+            "ts4_world_hash_service_fill4_888CD7A0": 384,
+        },
+    },
+    {
+        "source": "src/xbox360/q5s_world_r9_select.cpp",
+        "object": "q5s_world_r9_select.obj",
+        "symbols": {"ts4_world_select_item_888C8EB8": 388},
+    },
+    {
+        "source": "src/xbox360/q5s_world_r9_slots_sync.cpp",
+        "object": "q5s_world_r9_slots_sync.obj",
+        "symbols": {"ts4_world_slots_sync_888C9B30": 488},
+    },
+    {
+        "source": "src/xbox360/q5s_world_r9_summary.cpp",
+        "object": "q5s_world_r9_summary.obj",
+        "symbols": {"ts4_world_summarise_records_888CF488": 452},
+    },
 )
 
 

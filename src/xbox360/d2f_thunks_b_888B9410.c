@@ -293,7 +293,7 @@ extern char ts4_addr_lbl_8803A308_88AFF620[];
 ts4_word RtlInitializeCriticalSection();
 ts4_word ts4_vector_erase_range_88150310();
 ts4_word ts4_loop_call_seq_u32_off0_88150378();
-ts4_word fn_88150600();
+ts4_word ts4_string_assign_string_88150600();
 ts4_word fn_88154D40();
 ts4_word ts4_list_destroy_88157B78();
 ts4_word fn_88159870();

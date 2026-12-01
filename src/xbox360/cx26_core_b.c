@@ -22,14 +22,14 @@ void ts4_destroy_owned_object(void *p)
     }
 }
 
-extern void fn_88150600(void *d, void *s);
+extern void ts4_string_assign_string_88150600(void *d, void *s);
 /* 0x88185D08: copy 0x5c-byte elements [first,last) to dest; returns the end of dest */
 typedef struct Cx26E5c { u32 w[0x17]; } Cx26E5c;
 Cx26E5c *ts4_copy_e5c_88185D08(Cx26E5c *first, Cx26E5c *last, Cx26E5c *d)
 {
     int n = ((char *)last - (char *)first) / 0x5c;
     for (; n > 0; n--) {
-        fn_88150600(d, first);
+        ts4_string_assign_string_88150600(d, first);
         d->w[3] = first->w[3];
         d->w[4] = first->w[4];
         d->w[5] = first->w[5];

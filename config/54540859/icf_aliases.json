@@ -412,6 +412,13 @@
    "address": "0x88181BF0",
    "kind": "cxx",
    "evidence": "0x88181BF0 matches byte for byte only as the implicit C++ copy constructor of Ts4Item5C (member-wise copy with array members); the C caller 0x8817EF28 cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_world_slots_scan_888DC088",
+   "canonical": "?scan@Q5R5Slots@@QAAXXZ",
+   "address": "0x888DC088",
+   "kind": "cxx",
+   "evidence": "0x888DC088 matches byte for byte as the C++ member ?scan@Q5R5Slots@@QAAXXZ (LTCG, /Oc); it calls ?setup@Q5R5Slots@@QAAXH_N@Z on this."
   }
  ]
 }

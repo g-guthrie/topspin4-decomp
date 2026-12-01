@@ -9,7 +9,7 @@ typedef unsigned char u8;
 
 typedef struct Dc14 { u32 f0; u8 sub[0xc]; u32 f10; } Dc14;
 typedef struct Dc14V { u32 p0; Dc14 *end; } Dc14V;
-extern void fn_88150600(void *dst, void *src);
+extern void ts4_string_assign_string_88150600(void *dst, void *src);
 extern void ts4_loop_call_seq_u32_0x4_88181670(Dc14 *a, Dc14 *b);
 DC_INL void dc_cpy_u32(u32 *d, u32 *s) { *d = *s; }
 
@@ -22,7 +22,7 @@ Dc14 *ts4_dc14_erase_8817EE38(Dc14V *v, Dc14 *dst, Dc14 *first)
     if (n > 0) s = first;
     while (n > 0) {
         p->f0 = s->f0;
-        fn_88150600(p->sub, s->sub);
+        ts4_string_assign_string_88150600(p->sub, s->sub);
         dc_cpy_u32(&p->f10, &s->f10);
         n--;
         p++;
@@ -68,8 +68,8 @@ Dc20 *ts4_dc20_copy_881660A0(Dc20 *first, Dc20 *last, Dc20 *dst)
     Dc20 *s = first;
     Dc20 *p = dst;
     while (n > 0) {
-        fn_88150600(p->s0, s->s0);
-        fn_88150600(p->s1, s->s1);
+        ts4_string_assign_string_88150600(p->s0, s->s0);
+        ts4_string_assign_string_88150600(p->s1, s->s1);
         dc_cpy_u32(&p->w18, &s->w18);
         p->w1c = s->w1c;
         n--;
@@ -103,7 +103,7 @@ Dc28 *ts4_dc28_copy_8817B310(Dc28 *first, Dc28 *last, Dc28 *dst)
 }
 
 typedef struct Dc30 { u8 s0[0xc]; u8 s1[0xc]; u8 s2[0xc]; u32 w24, w28, w2c; } Dc30;
-DC_INL void dc_call_88150600(void *d, void *s) { fn_88150600(d, s); }
+DC_INL void dc_call_88150600(void *d, void *s) { ts4_string_assign_string_88150600(d, s); }
 
 /* 0x88165FC8 */
 Dc30 *ts4_dc30_copy_88165FC8(Dc30 *first, Dc30 *last, Dc30 *dst)
@@ -112,8 +112,8 @@ Dc30 *ts4_dc30_copy_88165FC8(Dc30 *first, Dc30 *last, Dc30 *dst)
     Dc30 *s = first;
     Dc30 *p = dst;
     while (n > 0) {
-        fn_88150600(p, s);
-        fn_88150600(p->s1, s->s1);
+        ts4_string_assign_string_88150600(p, s);
+        ts4_string_assign_string_88150600(p->s1, s->s1);
         dc_call_88150600(p->s2, s->s2);
         p->w24 = s->w24;
         p->w28 = s->w28;

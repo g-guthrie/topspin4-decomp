@@ -52,7 +52,7 @@ extern char lbl_880D41AC[];
 extern void ts4_assign_formatted_text(void *, void *);
 extern void *ts4_member_field_addr_8883B388(void *, int);
 extern void ts4_destroy_owned_object(void *);
-extern void fn_88150600(void *, void *);
+extern void ts4_string_assign_string_88150600(void *, void *);
 extern void *g_ts4_tsu_notification_object;
 extern void ts4_set_state_887E2BE0(void *, ts4_script_u32);
 

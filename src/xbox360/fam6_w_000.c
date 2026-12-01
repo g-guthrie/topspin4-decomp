@@ -87,7 +87,7 @@ ts4_word KeTlsGetValue();
 ts4_word NtWaitForSingleObjectEx();
 ts4_word NtWriteFile();
 ts4_word NtWriteFileGather();
-ts4_word fn_88150600();
+ts4_word ts4_string_assign_string_88150600();
 ts4_word fn_881643D0();
 ts4_word ts4_xdata_get_u32_88169350();
 ts4_word fn_8816CAA0();
@@ -817,7 +817,7 @@ void ts4_if_call_seq_lbl_880DAE20_8862CB00(void)
     return;
 }
 
-/* Swing_DLL.xex 0x8862F850: if_call_seq fn_88150600, u32@0x0, u32@0x4, u8@0x0, u32@0x0, u32@0x4 */
+/* Swing_DLL.xex 0x8862F850: if_call_seq ts4_string_assign_string_88150600, u32@0x0, u32@0x4, u8@0x0, u32@0x0, u32@0x4 */
 ts4_word ts4_if_call_seq_fn_88150600_8862F850(ts4_word a0, ts4_args3 sp1, ts4_word a3, ts4_word a4, ts4_word a5, ts4_word a6, ts4_word a7)
 {
     unsigned char b80;
@@ -853,7 +853,7 @@ ts4_word ts4_if_call_seq_fn_88150600_8862F850(ts4_word a0, ts4_args3 sp1, ts4_wo
         t18 = fn_8816CAA0((ts4_word)a3, (ts4_word)(ts4_word)&loc50[0]);
         return t18;
     }
-    t7 = fn_88150600((ts4_word)a3, (ts4_word)a0);
+    t7 = ts4_string_assign_string_88150600((ts4_word)a3, (ts4_word)a0);
     return t7;
 }
 
@@ -2010,7 +2010,7 @@ ts4_word ts4_if_call_seq_u32_lbl_88D458F0_887966E0(void)
     return 0;
 }
 
-/* Swing_DLL.xex 0x88798080: if_call_seq fn_88150600, u32@0x2c, u32@0x28, u32@0x24, u32@0x0, ts4_if_set_u32_off0_8862C0E8 */
+/* Swing_DLL.xex 0x88798080: if_call_seq ts4_string_assign_string_88150600, u32@0x2c, u32@0x28, u32@0x24, u32@0x0, ts4_if_set_u32_off0_8862C0E8 */
 ts4_word ts4_if_call_seq_fn_88150600_88798080(ts4_word a0, ts4_word a1)
 {
     unsigned char b80;
@@ -2026,7 +2026,7 @@ ts4_word ts4_if_call_seq_fn_88150600_88798080(ts4_word a0, ts4_word a1)
     ts4_word t10;
     ts4_word t11;
 
-    t1 = fn_88150600((ts4_word)(a0 + 40), (ts4_word)a1);
+    t1 = ts4_string_assign_string_88150600((ts4_word)(a0 + 40), (ts4_word)a1);
     t2 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 44);
     t3 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 40);
     if ((int)(t2 - t3) != 0) {

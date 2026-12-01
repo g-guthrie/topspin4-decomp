@@ -65,7 +65,7 @@ extern char lbl_88D458DC[];
 extern char lbl_88D45B1C[];
 extern char lbl_88D45B20[];
 ts4_word fn_88150310();
-ts4_word fn_88150600();
+ts4_word ts4_string_assign_string_88150600();
 ts4_word ts4_guarded_update_88151560();
 ts4_word ts4_create_linked_object_881542F8();
 ts4_word ts4_list_destroy_88157B78();
@@ -731,7 +731,7 @@ ts4_word ts4_call_seq_u32_off4_88940520(ts4_word a0)
     *(ts4_word *)((char *)(ts4_word)(a0) + 20) = (ts4_word)0;
     *(ts4_word *)((char *)(ts4_word)(a0) + 24) = (ts4_word)0;
     ts4_assign_formatted_text((ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880C1320);
-    fn_88150600((ts4_word)(a0 + 8), (ts4_word)(ts4_word)&loc50[0]);
+    ts4_string_assign_string_88150600((ts4_word)(a0 + 8), (ts4_word)(ts4_word)&loc50[0]);
     t4 = loc50[0];
     ts4_destroy_owned_object((ts4_word)t4);
     *(ts4_word *)((char *)(ts4_word)(a0) + 0) = (ts4_word)0;
@@ -1482,17 +1482,17 @@ ts4_word ts4_get_u32_off1c_88966E08(ts4_word a0)
     return ts4_call_seq_fn_881599B8_88994B28((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 28)));
 }
 
-/* Swing_DLL.xex 0x88975D68: call_seq fn_88150600, fn_88150600, fn_88150600, fn_88150600, fn_88150600, fn_88150600 */
+/* Swing_DLL.xex 0x88975D68: call_seq ts4_string_assign_string_88150600, ts4_string_assign_string_88150600, ts4_string_assign_string_88150600, ts4_string_assign_string_88150600, ts4_string_assign_string_88150600, ts4_string_assign_string_88150600 */
 ts4_word ts4_call_seq_fn_88150600_88975D68(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4, ts4_word a5, ts4_word a6, ts4_word a7)
 {
     ts4_word t20;
 
-    fn_88150600((ts4_word)a0, (ts4_word)a1);
-    fn_88150600((ts4_word)(a0 + 12), (ts4_word)a2);
-    fn_88150600((ts4_word)(a0 + 24), (ts4_word)a3);
-    fn_88150600((ts4_word)(a0 + 36), (ts4_word)a4);
-    fn_88150600((ts4_word)(a0 + 48), (ts4_word)a5);
-    fn_88150600((ts4_word)(a0 + 72), (ts4_word)a7);
+    ts4_string_assign_string_88150600((ts4_word)a0, (ts4_word)a1);
+    ts4_string_assign_string_88150600((ts4_word)(a0 + 12), (ts4_word)a2);
+    ts4_string_assign_string_88150600((ts4_word)(a0 + 24), (ts4_word)a3);
+    ts4_string_assign_string_88150600((ts4_word)(a0 + 36), (ts4_word)a4);
+    ts4_string_assign_string_88150600((ts4_word)(a0 + 48), (ts4_word)a5);
+    ts4_string_assign_string_88150600((ts4_word)(a0 + 72), (ts4_word)a7);
     *(unsigned char *)((char *)(ts4_word)(a0) + 85) = (unsigned char)1;
     *(unsigned char *)((char *)(ts4_word)(a0) + 84) = (unsigned char)0;
     *(unsigned char *)((char *)(ts4_word)(a0) + 86) = (unsigned char)1;

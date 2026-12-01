@@ -53,7 +53,7 @@ typedef struct Cx27E54 {
     u32 f28, f2c, f30, f34, f38, f3c; u8 pad40[0xc]; u8 f4c, f4d, pad4e[2]; u32 f50;
 } Cx27E54;
 extern void ts4_counted_ptr_assign_881C38D0(void *dst, void *src);
-extern void fn_88150600(void *dst, void *src);
+extern void ts4_string_assign_string_88150600(void *dst, void *src);
 
 /* 0x882181E0: copy [first,last) to dst, return the end of the destination */
 Cx27E54 *ts4_e54_copy_882181E0(Cx27E54 *first, Cx27E54 *last, Cx27E54 *dst)
@@ -66,7 +66,7 @@ Cx27E54 *ts4_e54_copy_882181E0(Cx27E54 *first, Cx27E54 *last, Cx27E54 *dst)
         ts4_counted_ptr_assign_881C38D0(&dst->c0, &first->c0);
         ts4_counted_ptr_assign_881C38D0(&dst->c1, &first->c1);
         ts4_counted_ptr_assign_881C38D0(&dst->c2, &first->c2);
-        fn_88150600(dst->pad18, first->pad18);
+        ts4_string_assign_string_88150600(dst->pad18, first->pad18);
         dst->f24 = first->f24;
         dst->f28 = first->f28;
         dst->f2c = first->f2c;
@@ -74,7 +74,7 @@ Cx27E54 *ts4_e54_copy_882181E0(Cx27E54 *first, Cx27E54 *last, Cx27E54 *dst)
         dst->f34 = first->f34;
         dst->f38 = first->f38;
         dst->f3c = first->f3c;
-        fn_88150600(dst->pad40, first->pad40);
+        ts4_string_assign_string_88150600(dst->pad40, first->pad40);
         dst->f4c = first->f4c;
         dst->f4d = first->f4d;
         dst->f50 = first->f50;
@@ -98,7 +98,7 @@ Cx27E54 *ts4_e54_copy_back_882186A8(Cx27E54 *first, Cx27E54 *last, Cx27E54 *dst)
         ts4_counted_ptr_assign_881C38D0(&dst->c0, &last->c0);
         ts4_counted_ptr_assign_881C38D0(&dst->c1, &last->c1);
         ts4_counted_ptr_assign_881C38D0(&dst->c2, &last->c2);
-        fn_88150600(dst->pad18, last->pad18);
+        ts4_string_assign_string_88150600(dst->pad18, last->pad18);
         dst->f24 = last->f24;
         dst->f28 = last->f28;
         dst->f2c = last->f2c;
@@ -106,7 +106,7 @@ Cx27E54 *ts4_e54_copy_back_882186A8(Cx27E54 *first, Cx27E54 *last, Cx27E54 *dst)
         dst->f34 = last->f34;
         dst->f38 = last->f38;
         dst->f3c = last->f3c;
-        fn_88150600(dst->pad40, last->pad40);
+        ts4_string_assign_string_88150600(dst->pad40, last->pad40);
         dst->f4c = last->f4c;
         dst->f4d = last->f4d;
         dst->f50 = last->f50;
@@ -273,7 +273,7 @@ void ts4_e54_fill_88217A18(Cx27E54 *first, Cx27E54 *last, Cx27E54 *val)
         ts4_counted_ptr_assign_881C38D0(&first->c0, &val->c0);
         ts4_counted_ptr_assign_881C38D0(&first->c1, &val->c1);
         ts4_counted_ptr_assign_881C38D0(&first->c2, &val->c2);
-        fn_88150600(first->pad18, val->pad18);
+        ts4_string_assign_string_88150600(first->pad18, val->pad18);
         first->f24 = val->f24;
         first->f28 = val->f28;
         first->f2c = val->f2c;
@@ -281,7 +281,7 @@ void ts4_e54_fill_88217A18(Cx27E54 *first, Cx27E54 *last, Cx27E54 *val)
         first->f34 = val->f34;
         first->f38 = val->f38;
         first->f3c = val->f3c;
-        fn_88150600(first->pad40, val->pad40);
+        ts4_string_assign_string_88150600(first->pad40, val->pad40);
         first->f4c = val->f4c;
         first->f4d = val->f4d;
         first->f50 = val->f50;

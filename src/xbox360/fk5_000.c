@@ -373,7 +373,7 @@ ts4_word fn_88721B58();
 ts4_word ts4_rend_four_vec_block_dtor_88755B50();
 ts4_word fn_88837880();
 ts4_word fn_88887BE0();
-ts4_word fn_888C34C0();
+ts4_word ts4_world_map_columns_888C34C0();
 ts4_word fn_888C7368();
 ts4_word fn_8892EE88();
 #ifndef _MSC_VER
@@ -569,7 +569,7 @@ void ts4_if_call_seq_u32_off24_8817BDD8(ts4_word a0, ts4_word a1, ts4_word a2)
             *(volatile ts4_word *)((char *)(ts4_word)(a0) + 340) = (ts4_word)0;
             fn_888C7368((ts4_word)a1, (ts4_word)(*(volatile ts4_word *)((char *)(ts4_word)(a0) + 0)));
             t6 = *(volatile ts4_word *)((char *)(ts4_word)(a1) + 28);
-            fn_888C34C0((ts4_word)(a0 + 356), (ts4_word)(*(volatile ts4_word *)((char *)(ts4_word)(a1) + 0)), (ts4_word)(t6 & 0xffff));
+            ts4_world_map_columns_888C34C0((ts4_word)(a0 + 356), (ts4_word)(*(volatile ts4_word *)((char *)(ts4_word)(a1) + 0)), (ts4_word)(t6 & 0xffff));
             memset((ts4_word)(*(volatile ts4_word *)((char *)(ts4_word)(a0) + 328)), (ts4_word)0, (ts4_word)104);
         } else {
             *(volatile ts4_word *)((char *)(ts4_word)(a0) + 340) = (ts4_word)a1;

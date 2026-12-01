@@ -155,8 +155,8 @@ int ts4_find_pattern_8821FA90(Cw10Range *r)
     return -1;
 }
 
-/* 0x88213CC8: erase one 0x10-byte element: shift the tail down (word + fn_88150600 on the +0xc part), drop the last, destroy its owned object */
-extern void fn_88150600(void *dst, void *src);
+/* 0x88213CC8: erase one 0x10-byte element: shift the tail down (word + ts4_string_assign_string_88150600 on the +0xc part), drop the last, destroy its owned object */
+extern void ts4_string_assign_string_88150600(void *dst, void *src);
 typedef struct Cw10E10 { u32 w0; void *w4; u32 w8; u32 wc; } Cw10E10;
 typedef struct Cw10V10 { u32 pad; Cw10E10 *end; } Cw10V10;
 Cw10E10 *ts4_vec10_erase_88213CC8(Cw10V10 *v, Cw10E10 *pos)
@@ -167,7 +167,7 @@ Cw10E10 *ts4_vec10_erase_88213CC8(Cw10V10 *v, Cw10E10 *pos)
         int n = v->end - src;
         for (; n > 0; --n) {
             dest->w0 = src->w0;
-            fn_88150600(&dest->w4, &src->w4);
+            ts4_string_assign_string_88150600(&dest->w4, &src->w4);
             src++;
             dest++;
         }

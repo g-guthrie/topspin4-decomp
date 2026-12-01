@@ -63,7 +63,7 @@ extern char lbl_88D49310[];
 extern char lbl_88D49350[];
 ts4_word KeGetCurrentProcessType();
 ts4_word ts4_loop_call_seq_u32_off0_88150378();
-ts4_word fn_88150600();
+ts4_word ts4_string_assign_string_88150600();
 ts4_word fn_881519D0();
 ts4_word ts4_pool_spin_lock_8815E358();
 ts4_word ts4_call_seq_u32_off0_8815E810();
@@ -251,7 +251,7 @@ ts4_word ts4_call_seq_fn_8816D1A8_8815E908(ts4_word a0, ts4_word a1, ts4_word a2
     *(ts4_word *)((char *)(ts4_word)(a0) + 24) = (ts4_word)a4;
     *(ts4_word *)((char *)(ts4_word)(a0) + 28) = (ts4_word)a5;
     ts4_assign_formatted_text((ts4_word)(ts4_word)&loc50[0], (ts4_word)a6);
-    fn_88150600((ts4_word)(a0 + 4), (ts4_word)(ts4_word)&loc50[0]);
+    ts4_string_assign_string_88150600((ts4_word)(a0 + 4), (ts4_word)(ts4_word)&loc50[0]);
     t6 = loc50[0];
     ts4_destroy_owned_object((ts4_word)t6);
     return a0;

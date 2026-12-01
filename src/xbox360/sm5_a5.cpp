@@ -22,7 +22,7 @@ extern void ts4_if_set_u32_off0_8862BE08(void *, void *);
 extern void ts4_xdata_get_u32_88169350(void *, void *);
 extern void fn_887934A8(void *);
 extern int ts4_glue_handle_resolve_88923530(u64, u64, u32);
-extern void fn_88150600(void *, void *);
+extern void ts4_string_assign_string_88150600(void *, void *);
 extern int fn_887CE478(void *, void *, int);
 extern void fn_887DD110(void *, u32, int, int);
 extern void ts4_if_call_seq_NtSetEvent_8857C1F8(void *);

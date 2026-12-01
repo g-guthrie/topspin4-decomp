@@ -85,7 +85,7 @@ extern char lbl_88D45A6C[];
 extern char lbl_88D45AD4[];
 extern char lbl_88D45B1C[];
 extern char lbl_88D45B38[];
-ts4_word fn_88150600();
+ts4_word ts4_string_assign_string_88150600();
 ts4_word fn_881519D0();
 ts4_word fn_8816D1A8();
 ts4_word ts4_if_atomic_interlocked_dec_881876D0();

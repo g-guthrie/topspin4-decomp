@@ -82,7 +82,7 @@ extern void fn_88887A00(u32);
 extern void *ts4_find_service(u32 id);
 extern void fn_888CB3F0(void *svc, int a, u32 b);
 extern void ts4_rec_copy_88187900(void *dst, void *src);
-extern void fn_888C8EB8(void *, int);
+extern void ts4_world_select_item_888C8EB8(void *, int);
 extern void fn_888C9040(void *);
 extern void ts4_hash_service_str2_888C8970(void *, int, u32);
 extern u32 *ts4_member_field_addr_8883B578(void *, int);

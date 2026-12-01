@@ -75,7 +75,7 @@ extern char lbl_88D45B20[];
 extern char lbl_88D45B34[];
 extern char lbl_88D45B38[];
 ts4_word XNotifyPositionUI();
-ts4_word fn_88150600();
+ts4_word ts4_string_assign_string_88150600();
 ts4_word fn_8816D1A8();
 ts4_word fn_881705B0();
 ts4_word ts4_if_atomic_interlocked_dec_881876D0();

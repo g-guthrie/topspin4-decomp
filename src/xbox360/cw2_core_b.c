@@ -7,7 +7,7 @@ void ts4_u32vec_assign_881BD170(void *, void *);
 void fn_88166108(void *, void *);
 void ts4_destroy_rec30_range_88166178(void *, void *);
 void fn_88162CC8(void *, void *);
-void fn_88150600(void *, void *);
+void ts4_string_assign_string_88150600(void *, void *);
 
 /* 0x28-byte element: five words, one byte, one word, one 12-byte sub-object */
 struct Cw2E28 {
@@ -48,7 +48,7 @@ void ts4_cw2_vec28_clear_88160E20(struct Cw2Vec28 *v)
     v->end = dst;
 }
 
-/* 0x30-byte element: a sub-object copied by fn_88162CC8, then three 12-byte sub-objects copied by fn_88150600 */
+/* 0x30-byte element: a sub-object copied by fn_88162CC8, then three 12-byte sub-objects copied by ts4_string_assign_string_88150600 */
 struct Cw2E30 {
     char a[0xc];
     char b[0xc];
@@ -65,9 +65,9 @@ static struct Cw2E30 *cw2_copy30(struct Cw2E30 *first, struct Cw2E30 *last, stru
     int n = last - first;
     for (; n > 0; --n) {
         fn_88162CC8(dst, first);
-        fn_88150600(dst->b, first->b);
-        fn_88150600(dst->c, first->c);
-        fn_88150600(dst->d, first->d);
+        ts4_string_assign_string_88150600(dst->b, first->b);
+        ts4_string_assign_string_88150600(dst->c, first->c);
+        ts4_string_assign_string_88150600(dst->d, first->d);
         ++first;
         ++dst;
     }

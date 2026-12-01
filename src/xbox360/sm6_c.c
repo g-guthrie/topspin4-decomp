@@ -55,10 +55,10 @@ void ts4_vector_word3_assign_88218FE0(void *, void *);
 typedef struct { u8 a; char x[0xc]; char y[0xc]; char z[0xc]; } e28_fill_t;
 /* Swing_DLL.xex 0x8815CCB8: assign a value into every 0x28-byte element of a range */
 void ts4_fill_range_8815CCB8(char *first, char *last, char *val) { for (; first != last; first += 0x28) { *first = *val; ts4_byte_string_assign_88158908(first + 4, val + 4); ts4_byte_string_assign_88158908(first + 0x10, val + 0x10); ts4_vector_word3_assign_88218FE0(first + 0x1c, val + 0x1c); } }
-void fn_88150600(void *, void *);
+void ts4_string_assign_string_88150600(void *, void *);
 typedef struct { int pad; char *end; } v0c_b_t;
 /* Swing_DLL.xex 0x88160DB0: erase one 0xC-byte element, moving the tail down and destroying the last */
-char *ts4_vec_erase_0c_88160DB0(v0c_b_t *v, char *pos) { char *next = pos + 0xc; if (next != v->end) { int n = (v->end - next) / 0xc; char *p = pos; for (; n > 0; n--) { fn_88150600(p, p + 0xc); p += 0xc; } } v->end -= 0xc; ts4_destroy_owned_object(*(int *)v->end); return pos; }
+char *ts4_vec_erase_0c_88160DB0(v0c_b_t *v, char *pos) { char *next = pos + 0xc; if (next != v->end) { int n = (v->end - next) / 0xc; char *p = pos; for (; n > 0; n--) { ts4_string_assign_string_88150600(p, p + 0xc); p += 0xc; } } v->end -= 0xc; ts4_destroy_owned_object(*(int *)v->end); return pos; }
 /* Swing_DLL.xex 0x88166838: uninitialized copy of 0x20-byte text pairs */
 char *ts4_uninit_copy_text2_88166838(char *first, char *last, char *dst) { for (; first != last; first += 0x20, dst += 0x20) { if (dst) { ts4_assign_formatted_text(dst, *(int *)first); ts4_assign_formatted_text(dst + 0xc, *(int *)(first + 0xc)); *(int *)(dst + 0x18) = *(int *)(first + 0x18); *(int *)(dst + 0x1c) = *(int *)(first + 0x1c); } } return dst; }
 

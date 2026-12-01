@@ -31,7 +31,7 @@ typedef struct Ts4RendChannelDef {
 extern char lbl_880C1320[];     /* "" */
 extern void fn_8876FBD0(void *self, Ts4RendChannelDef *def, void *table);       /* base bind */
 extern void ts4_assign_formatted_text(Ts4RendText *dst, const char *src);
-extern void fn_88150600(void *dst, Ts4RendText *src);                           /* text assign */
+extern void ts4_string_assign_string_88150600(void *dst, Ts4RendText *src);                           /* text assign */
 extern void ts4_destroy_owned_object(void *p);
 extern void *ts4_find_service(unsigned int id);
 
@@ -52,7 +52,7 @@ TS4_REND_FI void ts4_rend_set_name(void *dst, const char *name)
 {
     Ts4RendText text;
     ts4_assign_formatted_text(&text, name);
-    fn_88150600(dst, &text);
+    ts4_string_assign_string_88150600(dst, &text);
     ts4_destroy_owned_object(text.p);
 }
 

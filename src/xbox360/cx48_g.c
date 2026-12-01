@@ -5,7 +5,7 @@ typedef unsigned char u8;
 extern const char lbl_880C1320[];
 extern void fn_8876FBD0(void *self, void *rec);
 extern void *ts4_assign_formatted_text(void *self, const char *text);
-extern void fn_88150600(void *dst, void *src);
+extern void ts4_string_assign_string_88150600(void *dst, void *src);
 extern void ts4_destroy_owned_object(void *obj);
 typedef struct Cx48Rec { u8 pad[0x14]; int n0; int pad18; int n1; } Cx48Rec;
 
@@ -14,7 +14,7 @@ typedef struct Cx48Rec { u8 pad[0x14]; int n0; int pad18; int n1; } Cx48Rec;
     { const char *name; int *own = (OWN); u32 tmp; \
       name = *own != -1 ? (char *)own + *own : lbl_880C1320; \
       ts4_assign_formatted_text(&tmp, name); \
-      fn_88150600((DST), &tmp); \
+      ts4_string_assign_string_88150600((DST), &tmp); \
       ts4_destroy_owned_object((void *)(unsigned long)tmp); }
 
 /* 0x88777A60 */

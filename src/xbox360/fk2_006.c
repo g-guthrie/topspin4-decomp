@@ -104,7 +104,7 @@ extern char lbl_88D45B1C[];
 extern char lbl_88D45B38[];
 ts4_word RtlEnterCriticalSection();
 ts4_word ts4_loop_call_seq_u32_off0_88150378();
-ts4_word fn_88150600();
+ts4_word ts4_string_assign_string_88150600();
 ts4_word fn_88166BC0();
 ts4_word fn_8816CAA0();
 ts4_word fn_881705B0();
@@ -581,7 +581,7 @@ ts4_word ts4_if_call_seq_lbl_880E4BBC_887CBE40(ts4_word a0, ts4_word a1, ts4_wor
     return t4;
 }
 
-/* Swing_DLL.xex 0x887CC8F8: if_call_seq memcpy, u8@0x370, ts4_assign_formatted_text, fn_88150600, ts4_destroy_owned_object, u32@0x360 */
+/* Swing_DLL.xex 0x887CC8F8: if_call_seq memcpy, u8@0x370, ts4_assign_formatted_text, ts4_string_assign_string_88150600, ts4_destroy_owned_object, u32@0x360 */
 ts4_word ts4_if_call_seq_memcpy_887CC8F8(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4)
 {
     ts4_word p10;
@@ -595,7 +595,7 @@ ts4_word ts4_if_call_seq_memcpy_887CC8F8(ts4_word a0, ts4_word a1, ts4_word a2, 
     p10 = (ts4_word)0;
     if ((ts4_word)t2 == 0) {
         ts4_assign_formatted_text((ts4_word)(ts4_word)&loc50[0], (ts4_word)a3);
-        fn_88150600((ts4_word)(a0 + 868), (ts4_word)(ts4_word)&loc50[0]);
+        ts4_string_assign_string_88150600((ts4_word)(a0 + 868), (ts4_word)(ts4_word)&loc50[0]);
         t5 = loc50[0];
         ts4_destroy_owned_object((ts4_word)t5);
         *(ts4_word *)((char *)(ts4_word)(a0) + 864) = (ts4_word)a2;

@@ -86,7 +86,7 @@ ts4_word RtlInitUnicodeString();
 ts4_word RtlInitializeCriticalSection();
 ts4_word RtlLeaveCriticalSection();
 ts4_word RtlUnicodeStringToAnsiString();
-ts4_word fn_88150600();
+ts4_word ts4_string_assign_string_88150600();
 ts4_word ts4_small_string256_ctor_88163B90();
 ts4_word ts4_fixed_string_append_8816CF48();
 ts4_word ts4_byte_string_assign_8816D090();
@@ -3109,12 +3109,12 @@ ts4_word ts4_if_call_seq_u32_off210_88785838(ts4_word a0, ts4_word a1, ts4_word 
     return p7;
 }
 
-/* Swing_DLL.xex 0x8879D968: call_seq fn_88150600, u8@0x83, u8@0x84, u8@0x80, u8@0x81, u8@0x82 */
+/* Swing_DLL.xex 0x8879D968: call_seq ts4_string_assign_string_88150600, u8@0x83, u8@0x84, u8@0x80, u8@0x81, u8@0x82 */
 ts4_word ts4_call_seq_fn_88150600_8879D968(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4)
 {
     ts4_word t2;
 
-    fn_88150600((ts4_word)(a0 + 88), (ts4_word)a1);
+    ts4_string_assign_string_88150600((ts4_word)(a0 + 88), (ts4_word)a1);
     *(unsigned char *)((char *)(ts4_word)(a0) + 131) = (unsigned char)a2;
     *(unsigned char *)((char *)(ts4_word)(a0) + 132) = (unsigned char)a3;
     *(unsigned char *)((char *)(ts4_word)(a0) + 128) = (unsigned char)a4;

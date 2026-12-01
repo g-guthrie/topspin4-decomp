@@ -239,7 +239,7 @@ extern void ts4_loop_call_seq_u32_off18_88165F68(Cx39FD30 *begin, Cx39FD30 *end)
 extern void ts4_cw2_vec30_clear_88160F30(void *v);
 extern void ts4_cx28_vec60_erase_88161C20(void *v, u32 *dst, u32 *first);
 extern void ts4_cx28_vec54_clear_88161128(void *v);
-extern void fn_88150600(void *dst, void *src);
+extern void ts4_string_assign_string_88150600(void *dst, void *src);
 CX39_INL void dv_clear_F(Cx39FDV *v)
 {
     Cx39FD30 *p = ts4_dc30_copy_88165FC8(v->end, v->end, v->begin);
@@ -260,7 +260,7 @@ void ts4_reset_owner_8897CCB8(Cx39FOwn *o)
     {
         u32 t[4];
         ts4_assign_formatted_text(t, (const char *)lbl_880C1320);
-        fn_88150600(o->sbc, t);
+        ts4_string_assign_string_88150600(o->sbc, t);
         ts4_destroy_owned_object((void *)(unsigned long)t[0]);
     }
     o->bf8 = z;
@@ -279,7 +279,7 @@ typedef struct Cx39GS12 { char *p; u32 a, b; } Cx39GS12;
 extern u8 lbl_880D3598[], lbl_880D359C[];
 extern void fn_8892E0B8(void *o, Cx39GVec *out);
 extern void ts4_xdata_get_u32_88169350(u32 *out, Cx39GS3 *in);
-extern void fn_88150600(void *dst, void *src);
+extern void ts4_string_assign_string_88150600(void *dst, void *src);
 typedef struct Cx39GOwn { u8 pad[0x1c]; Cx39GS12 s1c; u8 pad2[0x2c - 0x28]; int w2c; } Cx39GOwn;
 void ts4_pick_name_88967840(Cx39GOwn *self)
 {
@@ -304,7 +304,7 @@ void ts4_pick_name_88967840(Cx39GOwn *self)
         {
             Cx39GS12 t;
             ts4_assign_formatted_text(&t, s);
-            fn_88150600(&self->s1c, &t);
+            ts4_string_assign_string_88150600(&self->s1c, &t);
             ts4_destroy_owned_object(t.p);
         }
 done:
@@ -378,7 +378,7 @@ extern void fn_88942520(void *self, u32 k);
 extern const char *ts4_if_get_fn_88150770_886F7C08(Cx39ITri value, u32 key, const char *dflt);
 extern void ts4_assign_formatted_text(void *dst, const char *text);
 extern void ts4_destroy_owned_object(void *p);
-extern void fn_88150600(void *dst, void *src);
+extern void ts4_string_assign_string_88150600(void *dst, void *src);
 void ts4_init_texts_88972BF0(Cx39IObj *self, Cx39ITri value)
 {
     Cx39IStr t;
@@ -392,16 +392,16 @@ void ts4_init_texts_88972BF0(Cx39IObj *self, Cx39ITri value)
     }
     fn_88942520(self, k);
     ts4_assign_formatted_text(&t, ts4_if_get_fn_88150770_886F7C08(value, 0x30E3F0F8, (const char *)lbl_880C1320));
-    fn_88150600(self->s1c, &t);
+    ts4_string_assign_string_88150600(self->s1c, &t);
     ts4_destroy_owned_object(t.p);
     ts4_assign_formatted_text(&t, ts4_if_get_fn_88150770_886F7C08(value, 0x227340FB, (const char *)lbl_880C1320));
-    fn_88150600(self->s28, &t);
+    ts4_string_assign_string_88150600(self->s28, &t);
     ts4_destroy_owned_object(t.p);
     ts4_assign_formatted_text(&t, ts4_if_get_fn_88150770_886F7C08(value, 0x4FED7CB6, (const char *)lbl_880C1320));
-    fn_88150600(self->s34, &t);
+    ts4_string_assign_string_88150600(self->s34, &t);
     ts4_destroy_owned_object(t.p);
     ts4_assign_formatted_text(&t, ts4_if_get_fn_88150770_886F7C08(value, 0xA07CD45D, (const char *)lbl_880C1320));
-    fn_88150600(self->s40, &t);
+    ts4_string_assign_string_88150600(self->s40, &t);
     ts4_destroy_owned_object(t.p);
 }
 

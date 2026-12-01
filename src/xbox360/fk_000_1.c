@@ -58,7 +58,7 @@ extern char lbl_88D45878[];
 extern char lbl_88D4588C[];
 extern char lbl_88D458A0[];
 extern char lbl_88D45B38[];
-ts4_word fn_88150600();
+ts4_word ts4_string_assign_string_88150600();
 ts4_word fn_88155A40();
 ts4_word ts4_list_destroy_88157B78();
 ts4_word ts4_byte_string_assign_88158908();
