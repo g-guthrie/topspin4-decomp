@@ -7,7 +7,7 @@ extern void ts4_boxes_minmax_886C9688(void *p);
 extern void ts4_reset_sub_886C5C28(void *p);
 extern void fn_88279F40(void *p, float a, float b);
 extern void ts4_tracker_owner_free_88262730(void *p);
-extern void *fn_886F3798(void *p);
+extern void *ts4_rend_key_pair_bind_886F3798(void *p);
 
 void *ts4_store_double_result_8841E388(char *p, double *out)
 {

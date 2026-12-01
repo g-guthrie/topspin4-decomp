@@ -152,7 +152,7 @@ extern void fn_88773198(Ts4Object *object);
 extern void fn_88771B70(Ts4Object *object);
 extern void fn_88771B00(Ts4Object *object);
 extern void fn_88773AB8(Ts4Object *object);
-extern void fn_887726F0(Ts4Object *object);
+extern void ts4_rend_vec7_object_dtor_887726F0(Ts4Object *object);
 extern void fn_88737B40(Ts4Object *object);
 extern void fn_88721E38(Ts4Object *object);
 extern void fn_8872F300(Ts4Object *object);
@@ -427,7 +427,7 @@ TS4_DTOR(ts4_dtor_wrapper_88219A28, fn_88773198, ts4_tsu_cleanup_end) /* Swing_D
 TS4_DTOR(ts4_dtor_wrapper_88219A78, fn_88771B70, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x88219A78 */
 TS4_DTOR(ts4_dtor_wrapper_88219AC8, fn_88771B00, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x88219AC8 */
 TS4_DTOR(ts4_dtor_wrapper_88219B18, fn_88773AB8, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x88219B18 */
-TS4_DTOR(ts4_dtor_wrapper_88219BD0, fn_887726F0, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x88219BD0 */
+TS4_DTOR(ts4_dtor_wrapper_88219BD0, ts4_rend_vec7_object_dtor_887726F0, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x88219BD0 */
 TS4_DTOR(ts4_dtor_wrapper_8821ACD0, fn_88737B40, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x8821ACD0 */
 TS4_DTOR(ts4_dtor_wrapper_8821AEA8, fn_88721E38, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x8821AEA8 */
 TS4_DTOR(ts4_dtor_wrapper_8821AEF8, fn_8872F300, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x8821AEF8 */

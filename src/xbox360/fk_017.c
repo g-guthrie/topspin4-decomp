@@ -32,7 +32,7 @@ ts4_word fn_886074E8();
 ts4_word ts4_find_handler_slot2_88607740();
 ts4_word ts4_crc32_cstr_seed_88608590();
 ts4_word ts4_hash_normalized_path_886090A0();
-ts4_word fn_886095B8();
+ts4_word ts4_trigger_edge_886095B8();
 ts4_word fn_8860A168();
 ts4_word ts4_input_thread_slot_data_88883CD0();
 #ifndef _MSC_VER
@@ -1175,10 +1175,10 @@ ts4_word ts4_get_u32_offc_88609458(ts4_word a0, ts4_word a1)
     return t1;
 }
 
-/* Swing_DLL.xex 0x88609880: get fn_886095B8 */
+/* Swing_DLL.xex 0x88609880: get ts4_trigger_edge_886095B8 */
 ts4_word ts4_get_fn_886095B8_88609880(ts4_word a0, ts4_word a1)
 {
-    return fn_886095B8((ts4_word)a0, (ts4_word)(*(ts4_word *)((char *)(ts4_word)((a1 << 2)) + a0)));
+    return ts4_trigger_edge_886095B8((ts4_word)a0, (ts4_word)(*(ts4_word *)((char *)(ts4_word)((a1 << 2)) + a0)));
 }
 
 /* Swing_DLL.xex 0x88609890: get u32@0x24, u32@0x0, u32@0x38 */

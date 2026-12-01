@@ -120,7 +120,7 @@ ts4_word fn_88638418();
 ts4_word fn_88638770();
 ts4_word fn_88638918();
 ts4_word ts4_if_get_u32_off84_886389E8();
-ts4_word fn_8863A8F0();
+ts4_word ts4_rec50_find_by_name_8863A8F0();
 ts4_word ts4_view_look_at_8863AA58();
 ts4_word fn_8863AE08();
 ts4_word fn_8863B6E8();

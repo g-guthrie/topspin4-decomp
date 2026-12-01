@@ -125,7 +125,7 @@ void fn_88628098(void);
 void fn_8862BA88(void);
 void ts4_type_register_88638D10(void);
 void fn_88639C88(void);
-void fn_8863A8F0(void);
+void ts4_rec50_find_by_name_8863A8F0(void);
 void fn_8863FB00(void);
 void ts4_flush_queue_88655BC8(void);
 void fn_886580B8(void);
@@ -146,7 +146,7 @@ void fn_886F6128(void);
 void fn_886F9C80(void);
 void fn_88703D18(void);
 void fn_887071D0(void);
-void fn_887074E0(void);
+void ts4_rend_set_ps_const_block_887074E0(void);
 void ts4_get_u32_off0_88719768(void);
 void fn_88731410(void);
 void ts4_reset_render_state_8873B6E8(void);
@@ -311,7 +311,7 @@ TS4_FORWARD(8862DB50, fn_8862BA88)
 TS4_FORWARD(88638580, fn_888860A0)
 TS4_FORWARD(88638E78, ts4_type_register_88638D10)
 TS4_FORWARD(88639E80, fn_88639C88)
-TS4_FORWARD(8863A9D8, fn_8863A8F0)
+TS4_FORWARD(8863A9D8, ts4_rec50_find_by_name_8863A8F0)
 TS4_FORWARD(8863FBA0, fn_8863FB00)
 TS4_FORWARD(88644718, fn_88420A90)
 TS4_FORWARD(8864B458, fn_889BD8B0)
@@ -344,7 +344,7 @@ TS4_FORWARD(886FBCD8, fn_886F6128)
 TS4_FORWARD(886FC358, fn_886F6128)
 TS4_FORWARD(886FD550, fn_886F6128)
 TS4_FORWARD(88703D80, fn_88703D18)
-TS4_FORWARD(88707788, fn_887074E0)
+TS4_FORWARD(88707788, ts4_rend_set_ps_const_block_887074E0)
 TS4_FORWARD(88713968, fn_887071D0)
 TS4_FORWARD(88718280, fn_8825DA28)
 TS4_FORWARD(8871B690, ts4_get_u32_off0_88719768)

@@ -52325,6 +52325,42 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"ts4_rend_resolve_name_index_886FEB18": 260},
     },
+    {
+        "source": "src/xbox360/q5s_rend_vec3_sum.c",
+        "object": "q5s_rend_vec3_sum.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_rend_sum_vec3_children_886F9F00": 196},
+    },
+    {
+        "source": "src/xbox360/q5s_rend_source_vec3.c",
+        "object": "q5s_rend_source_vec3.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_rend_source_vec3_886FB518": 208},
+    },
+    {
+        "source": "src/xbox360/q5s_rend_bind_target.c",
+        "object": "q5s_rend_bind_target.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_rend_bind_render_target_887534F0": 312},
+    },
+    {
+        "source": "src/xbox360/q5s_math_r7_ball_frame.c",
+        "object": "q5s_math_r7_ball_frame.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {
+            "ts4_ball_to_world_frame_889C0FE8": 372,
+            "ts4_ball_to_local_frame_889C1160": 372,
+        },
+    },
+    {
+        "source": "src/xbox360/q5s_math_r7_crossing.c",
+        "object": "q5s_math_r7_crossing.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {
+            "ts4_polyline_clip_y_ascending_88179B48": 284,
+            "ts4_polyline_clip_y_descending_88179C68": 284,
+        },
+    },
 )
 
 

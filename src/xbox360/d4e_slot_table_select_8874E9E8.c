@@ -4,7 +4,7 @@ typedef unsigned char u8;
 
 extern char lbl_88D45AD4[];
 extern u32 fn_88707360();
-extern void fn_8874B730();
+extern void ts4_rend_pass_set_viewport_rect_8874B730();
 
 typedef struct Ts4SlotEntry {
     char pad[0xa0];
@@ -36,7 +36,7 @@ u32 ts4_select_slot_entry_8874E9E8(char *self, int index, u32 arg)
         Ts4SlotEntry *entry = owner->table->entries + index;
         *(int *)(self + 8) = index;
         *(u32 *)(self + 4) = entry->value;
-        fn_8874B730(owner->sink, entry->blob, entry->flag);
+        ts4_rend_pass_set_viewport_rect_8874B730(owner->sink, entry->blob, entry->flag);
         return fn_88707360((*(Ts4SlotOwner **)lbl_88D45AD4)->notify, index, arg, 0);
     }
     return (u32)(unsigned long)self;

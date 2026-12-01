@@ -122,7 +122,7 @@ ts4_word ts4_if_call_seq_fn_888380A8_881B2518();
 ts4_word ts4_if_call_seq_fn_888380A8_881B25F0();
 ts4_word fn_881B26C8();
 ts4_word fn_881B2808();
-ts4_word fn_881B3268();
+ts4_word ts4_reader_read_handle_881B3268();
 ts4_word ts4_loop_call_seq_u32_off4_881B6840();
 ts4_word ts4_loop_call_seq_u32_off0_881B68A8();
 ts4_word fn_881B9148();
@@ -3145,7 +3145,7 @@ ts4_word ts4_if_call_seq_u32_off0_8880A478(ts4_word a0, ts4_word a1)
     loc70[6] = (ts4_word)0;
     loc70[2] = (ts4_word)0;
     loc70[4] = (ts4_word)0;
-    fn_881B3268((ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)&loc60[0]);
+    ts4_reader_read_handle_881B3268((ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)&loc60[0]);
     ts4_if_call_seq_fn_888380A8_881B2518((ts4_word)a0, (ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)&loc70[0]);
     ts4_call_seq_u32_off18_88837CB0((ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)&loc70[0]);
     ts4_lua_ref_reset_881B19A0((ts4_word)(ts4_word)&loc70[0]);

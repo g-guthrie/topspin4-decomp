@@ -65,7 +65,8 @@ typedef struct Ts4Match {
     struct Ts4MatchFlow *flow;                   /* +0x030 V 8865AD50~ 8865DB50~ 8865E490~ 8865E980~ 88662F60~ +16 also read as unsigned int (8865AD50) */
     char pad_0034[0x10];
     struct Ts4GameplayInterface *hud;            /* +0x044 V 8865F858~ 88660F70~ 8866DA58~ 886706C8~ +3 */
-    char pad_0048[0x8];
+    unsigned int *f_048;                         /* +0x048 V 88669A98 (*f_048 passed to the owner's vtable slot 9) */
+    char pad_004C[0x4];
     void *f_050;                                 /* +0x050 V 88682B58~ */
     char pad_0054[0x4];
     void *flags;                                 /* +0x058 V 886B80B8~ */
@@ -82,6 +83,7 @@ TS4_ASSERT_OFFSET(Ts4Match, f_024, 0x24);
 TS4_ASSERT_OFFSET(Ts4Match, debug, 0x28);
 TS4_ASSERT_OFFSET(Ts4Match, flow, 0x30);
 TS4_ASSERT_OFFSET(Ts4Match, hud, 0x44);
+TS4_ASSERT_OFFSET(Ts4Match, f_048, 0x48);
 TS4_ASSERT_OFFSET(Ts4Match, f_050, 0x50);
 TS4_ASSERT_OFFSET(Ts4Match, flags, 0x58);
 TS4_ASSERT_OFFSET(Ts4Match, balls, 0x5C);
@@ -194,13 +196,18 @@ typedef struct Ts4GameplayInterface {
     char pad_004C[0x8];
     int f_054;                                   /* +0x054 V 88660F70~ 8866DA58~ */
     unsigned int f_058;                          /* +0x058 V 8866DA58~ */
-    char pad_005C[0x3D];
+    char pad_005C[0x18];
+    unsigned char f_074;                         /* +0x074 V 88669A98 */
+    char pad_0075[0x24];
     unsigned char busy;                          /* +0x099 V 88682B58~ 886B80B8~ */
     char pad_009A[0x1A];
     int self_off;                                /* +0x0B4 V 886B80B8~ */
-    char pad_00B8[0x28];
+    char pad_00B8[0x1E];
+    unsigned char f_0d6;                         /* +0x0D6 V 88669A98 */
+    char pad_00D7[0x9];
     int point_target;                            /* +0x0E0 V 8865C578 (points to win the current game; 10 in a super tie-break) */
-    char pad_00E4[0x20];
+    unsigned char f_0e4;                         /* +0x0E4 V 88669A98 (selects the vtable check over f_0d6) */
+    char pad_00E5[0x1F];
     int players_rel;                             /* +0x104 V 8865F858~ 886714C0~ */
     char pad_0108[0x1F6];
     unsigned char f_2fe;                         /* +0x2FE V 88669B98 (win flag used when Ts4MatchFlow.f_328 is set) */
@@ -210,9 +217,12 @@ typedef struct Ts4GameplayInterface {
 TS4_ASSERT_OFFSET(Ts4GameplayInterface, f_048, 0x48);
 TS4_ASSERT_OFFSET(Ts4GameplayInterface, f_054, 0x54);
 TS4_ASSERT_OFFSET(Ts4GameplayInterface, f_058, 0x58);
+TS4_ASSERT_OFFSET(Ts4GameplayInterface, f_074, 0x74);
 TS4_ASSERT_OFFSET(Ts4GameplayInterface, busy, 0x99);
 TS4_ASSERT_OFFSET(Ts4GameplayInterface, self_off, 0xB4);
+TS4_ASSERT_OFFSET(Ts4GameplayInterface, f_0d6, 0xD6);
 TS4_ASSERT_OFFSET(Ts4GameplayInterface, point_target, 0xE0);
+TS4_ASSERT_OFFSET(Ts4GameplayInterface, f_0e4, 0xE4);
 TS4_ASSERT_OFFSET(Ts4GameplayInterface, f_2fe, 0x2FE);
 TS4_ASSERT_OFFSET(Ts4GameplayInterface, players_rel, 0x104);
 TS4_ASSERT_OFFSET(Ts4GameplayInterface, f_340, 0x340);

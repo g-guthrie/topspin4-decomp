@@ -133,7 +133,7 @@ extern void *ts4_memset(void *dst, int c, u32 n);
 extern void ts4_normalize_dir_path_88606978(char *out, const char *in);
 extern u32 ts4_crc32_cstr_seed_88608590(u32 seed, const char *s);
 extern u32 fn_8861A370(void *svc, u32 h);
-extern void fn_8861A278(void *svc, const char *s);
+extern void ts4_session_close_path_8861A278(void *svc, const char *s);
 extern void ts4_vec_erase_0c_88160DB0(Cx39CNV *v, Cx39CNm *it);
 u32 ts4_drop_known_paths_88965C80(Cx39CPk *o)
 {
@@ -146,7 +146,7 @@ u32 ts4_drop_known_paths_88965C80(Cx39CPk *o)
         ts4_memset(buf, 0, 0x200);
         ts4_normalize_dir_path_88606978(buf, s);
         if (fn_8861A370(svc, ts4_crc32_cstr_seed_88608590(0, buf)) != 0) {
-            fn_8861A278(svc, p->name);
+            ts4_session_close_path_8861A278(svc, p->name);
             ts4_vec_erase_0c_88160DB0(v, p);
         } else {
             p++;

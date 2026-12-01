@@ -129,7 +129,9 @@ typedef struct Ts4PlayerState {
     char pad_009C[0x260];
     unsigned int anim_upper;                     /* +0x2FC V 88669B98 (animation set hash: 0xB388F633 win / 0xD6FE8128 lose) */
     unsigned int anim_lower;                     /* +0x300 V 88669B98 */
-    char pad_0304[0x58];
+    char pad_0304[0x14];
+    unsigned int anim_body;                      /* +0x318 V 88669A98 (0x87B1920F lose / 0x4A4FA42E win; 886870C8) */
+    char pad_031C[0x40];
     unsigned int swing_class;                    /* +0x35C V 886B01A8 */
     unsigned int swing_category;                 /* +0x360 V 886AFDF8 */
     char pad_0364[0x4];
@@ -273,6 +275,7 @@ TS4_ASSERT_OFFSET(Ts4PlayerState, base_time, 0x38);
 TS4_ASSERT_OFFSET(Ts4PlayerState, frame, 0x98);
 TS4_ASSERT_OFFSET(Ts4PlayerState, anim_upper, 0x2FC);
 TS4_ASSERT_OFFSET(Ts4PlayerState, anim_lower, 0x300);
+TS4_ASSERT_OFFSET(Ts4PlayerState, anim_body, 0x318);
 TS4_ASSERT_OFFSET(Ts4PlayerState, swing_class, 0x35C);
 TS4_ASSERT_OFFSET(Ts4PlayerState, swing_category, 0x360);
 TS4_ASSERT_OFFSET(Ts4PlayerState, pro_style, 0x368);

@@ -349,6 +349,41 @@
    "address": "0x88178378",
    "kind": "cxx",
    "evidence": "Matched C++ destructor; C callers (d5g_vector_assign_8817AA88.c, me_ts4_vector_grow_append_881788A0.c, me_ts4_elem36_vec_reserve_881798E0.c) cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_trigger_edge_886095B8",
+   "canonical": "?edge@EngTrigs@@QAAXHE@Z",
+   "address": "0x886095B8",
+   "kind": "cxx",
+   "evidence": "0x886095B8 matches byte for byte only as the C++ member ?edge@EngTrigs@@QAAXHE@Z (LTCG /Oc, pool primer context); the free C function form is 1 instruction off (add r11 operand order)."
+  },
+  {
+   "alias": "ts4_fmap_count_8826C728",
+   "canonical": "?count@EngFMap@@QBAIABM@Z",
+   "address": "0x8826C728",
+   "kind": "cxx",
+   "evidence": "0x8826C728 matches byte for byte as the C++ const member ?count@EngFMap@@QBAIABM@Z (LTCG /Oc, pool primer context); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_bool_node_update_881B5820",
+   "canonical": "?update@EngBoolNode@@QAAXXZ",
+   "address": "0x881B5820",
+   "kind": "cxx",
+   "evidence": "0x881B5820 matches byte for byte as the C++ member ?update@EngBoolNode@@QAAXXZ (LTCG /Oc, pool primer context): virtual eval/send calls and the if/else send pair give the target's load order."
+  },
+  {
+   "alias": "ts4_int_cmp_node_update_881B5708",
+   "canonical": "?update@EngIntCmpNode@@QAAXXZ",
+   "address": "0x881B5708",
+   "kind": "cxx",
+   "evidence": "0x881B5708 matches byte for byte as the C++ member ?update@EngIntCmpNode@@QAAXXZ (LTCG /Oc, pool primer context): virtual eval/send calls and the if/else send pair give the target's load order."
+  },
+  {
+   "alias": "ts4_float_cmp_node_update_881B55F0",
+   "canonical": "?update@EngFloatCmpNode@@QAAXXZ",
+   "address": "0x881B55F0",
+   "kind": "cxx",
+   "evidence": "0x881B55F0 matches byte for byte as the C++ member ?update@EngFloatCmpNode@@QAAXXZ (LTCG /Oc, pool primer context): virtual eval/send calls and the if/else send pair give the target's load order."
   }
  ]
 }

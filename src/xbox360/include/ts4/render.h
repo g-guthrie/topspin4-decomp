@@ -92,8 +92,73 @@ typedef struct Ts4RendDevice {
  * g_Display, the Pam Display renderer singleton at lbl_88D45AD4 (renderer-map.md 1.1 [code]).
  * Only the fields proven by matched functions are named.
  */
+/* D3DVIEWPORT9 as the renderer keeps it (0x18 bytes). V 8874B668 (all six fields), 887534F0. */
+typedef struct Ts4RendViewport {
+    unsigned int x;         /* +0x00 */
+    unsigned int y;         /* +0x04 */
+    unsigned int width;     /* +0x08 */
+    unsigned int height;    /* +0x0C */
+    float min_z;            /* +0x10 */
+    float max_z;            /* +0x14 */
+} Ts4RendViewport;
+
+/* RGBA float colour (D3DCOLORVALUE layout). V 887533F8. */
+typedef struct Ts4RendColorF {
+    float r, g, b, a;
+} Ts4RendColorF;
+
+/* Render-texture table entry, 0x44 bytes (renderer-map.md "Render-texture table"). */
+typedef struct Ts4RendTextureEntry {
+    char pad_0000[8];
+    void *texture;          /* +0x08 V 887534F0: D3D texture (GetLevelDesc source) */
+    char pad_000C[0xC];
+    Ts4RendColorF clear;    /* +0x18 V 887533F8: clear colour */
+    char pad_0028[0x1C];
+} Ts4RendTextureEntry;
+
+/* Render-texture table at *(g_Display + 0x10). */
+typedef struct Ts4RendTextureTable {
+    char pad_0000[0x4];
+    Ts4RendNameMap names;           /* +0x04 V 8863AE08: name CRC -> render-texture index */
+    char pad_000C[0x24 - 0xC];
+    Ts4RendTextureEntry *entries;   /* +0x24 V 887533F8 887534F0 */
+} Ts4RendTextureTable;
+
+/* Render target object used by ClearTarget (0x887533F8) and the pass viewport setters. */
+typedef struct Ts4RendTarget {
+    char pad_0000[0x8C];
+    int texture_index;              /* +0x8C V 887533F8: index into Ts4RendTextureTable.entries */
+    char pad_0090[4];
+    Ts4RendViewport viewport;       /* +0x94 V 887533F8 8874B668: current viewport */
+    Ts4RendViewport full_viewport;  /* +0xAC V 8874B730: restored when the pass has no sub-rectangle */
+    unsigned char reversed_z;       /* +0xC4 V 887533F8: Z clears to 0.0 instead of 1.0 */
+} Ts4RendTarget;
+
+/* Render pass view: its target and its own viewport. */
+typedef struct Ts4RendPassView {
+    char pad_0000[0x10];
+    Ts4RendTarget *target;          /* +0x10 V 8874B668 8874B730: tested as a signed word (cmpwi) */
+    char pad_0014[4];
+    Ts4RendViewport viewport;       /* +0x18 V 8874B668 */
+    int viewport_set;               /* +0x30 V 8874B730: set to 1 */
+} Ts4RendPassView;
+
+TS4_ASSERT_SIZE(Ts4RendViewport, 0x18);
+TS4_ASSERT_SIZE(Ts4RendTextureEntry, 0x44);
+TS4_ASSERT_OFFSET(Ts4RendTextureEntry, clear, 0x18);
+TS4_ASSERT_OFFSET(Ts4RendTextureTable, entries, 0x24);
+TS4_ASSERT_OFFSET(Ts4RendTarget, texture_index, 0x8C);
+TS4_ASSERT_OFFSET(Ts4RendTarget, viewport, 0x94);
+TS4_ASSERT_OFFSET(Ts4RendTarget, full_viewport, 0xAC);
+TS4_ASSERT_OFFSET(Ts4RendTarget, reversed_z, 0xC4);
+TS4_ASSERT_OFFSET(Ts4RendPassView, target, 0x10);
+TS4_ASSERT_OFFSET(Ts4RendPassView, viewport, 0x18);
+TS4_ASSERT_OFFSET(Ts4RendPassView, viewport_set, 0x30);
+
 typedef struct Ts4RendDisplay {
-    char pad_0000[0x60];
+    char pad_0000[0x10];
+    Ts4RendTextureTable *textures;  /* +0x10 V 887533F8 887534F0: render-texture table */
+    char pad_0014[0x60 - 0x14];
     Ts4RendLayerTable *layer_table; /* +0x60 U near-miss 88701E80 */
     char pad_0064[0xA0 - 0x64];
     Ts4RendNameMap *name_map;       /* +0xA0 V 886FEB18: name CRC -> index */
@@ -111,8 +176,11 @@ typedef struct Ts4RendDisplay {
     int xdata_total_15630;          /* +0x15630 V 88700000: running sum of an xdata int child (0x9BD0BE71) */
     char pad_15634[0x15650 - 0x15634];
     Ts4RendConstBlock *const_blocks; /* +0x15650 V 887074E0: per-packet constant bank, 0x80 bytes per block */
-    char pad_15654[0x15720 - 0x15654];
+    char pad_15654[0x15680 - 0x15654];
+    int heap_flags;                 /* +0x15680 V 8874E3F8 8874E518: flags argument of main-heap allocations (0x88613268) made for the display */
+    char pad_15684[0x15720 - 0x15684];
     Ts4RendDevice *device;          /* +0x15720 V 887074E0: D3D device (renderer-map.md 1.1) */
 } Ts4RendDisplay;
+TS4_ASSERT_OFFSET(Ts4RendDisplay, heap_flags, 0x15680);
 
 #endif /* TS4_RENDER_H */

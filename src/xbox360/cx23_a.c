@@ -123,7 +123,7 @@ extern char lbl_880E1078[];
 extern char lbl_880E1084[];
 extern char *ts4_crt_strncat_88564EF0(char *front, const char *back, u32 count);
 extern void *ts4_find_service(u32 hash);
-extern void *fn_88611620(void *svc, int name);
+extern void *ts4_svc_name_get_88611620(void *svc, int name);
 typedef struct Cx23Name { int v; } Cx23Name;
 extern Cx23Name *ts4_build_name_from_two_literals_8883AD10(Cx23Name *out, const char *suffix);
 extern Cx23Name *ts4_build_name_from_two_literals_8883ADF8(Cx23Name *out, const char *suffix);
@@ -146,7 +146,7 @@ void NAME(const char *suffix) \
         ts4_crt_strncat_88564EF0(buf, suffix, 124 - strlen(buf)); \
     ts4_crt_strncat_88564EF0(buf, STR2, 124 - strlen(buf)); \
     svc = ts4_find_service(0xE2AE8939); \
-    fn_88611620(svc, BUILD(&tmp, suffix)->v); \
+    ts4_svc_name_get_88611620(svc, BUILD(&tmp, suffix)->v); \
 }
 /* 0x8883C318 */
 CX23_NAME_THEN_SEND(ts4_send_name_8883C318, lbl_880E1084, ts4_build_name_from_two_literals_8883AD10)

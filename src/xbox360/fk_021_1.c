@@ -112,7 +112,7 @@ ts4_word fn_8873B890();
 ts4_word fn_8873EFC0();
 ts4_word ts4_objvec_release_all_88748150();
 ts4_word ts4_ctor_render_state_887482D8();
-ts4_word fn_8874B668();
+ts4_word ts4_rend_pass_set_viewport_x_8874B668();
 ts4_word ts4_loop_get_u32_off1c_8875F488();
 ts4_word ts4_reset_device_887690A8();
 ts4_word fn_8876BCA8();

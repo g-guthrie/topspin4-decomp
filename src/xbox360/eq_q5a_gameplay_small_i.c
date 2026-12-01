@@ -160,14 +160,14 @@ extern char *strcat(char *, const char *);
 #pragma intrinsic(strcpy, strcat)
 #endif
 extern char lbl_880D2EFC[]; /* "\\" */
-extern void fn_88611F10(char *out);
+extern void ts4_locale_code_88611F10(char *out);
 
 /* Swing_DLL.xex 0x88885408: out = "Locale\\" + locale code (88611F10) + "\\" */
 /* byte-gap: 2 off (perm not run); the split has no relocation on the target's literal load (lis/ld 0x880DF1F0), so the candidate's relocated literal cannot byte-compare */
 void ts4_locale_dir_88885408(char *out)
 {
     char code[16];
-    fn_88611F10(code);
+    ts4_locale_code_88611F10(code);
     strcpy(out, "Locale\\");
     strcat(out, code);
     strcat(out, lbl_880D2EFC);
