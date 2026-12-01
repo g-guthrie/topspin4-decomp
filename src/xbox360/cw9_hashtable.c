@@ -12,7 +12,7 @@ extern u32 fn_881F0388(void *ht, u32 n);
 extern void ts4_hashtable_rehash_881EFE08(void *ht, u32 n);
 extern void fn_881C5AA8(void *ht, u32 n, u32 flag);
 struct Cw9HNode;
-extern struct Cw9HNode *fn_8818F1D8(void *ht);
+extern struct Cw9HNode *ts4_node_pool_alloc_8818F1D8(void *ht);
 
 struct Cw9Singleton;
 typedef struct Cw9SingletonVt { void *s[4]; char *(*get_block)(struct Cw9Singleton *); } Cw9SingletonVt;
@@ -34,7 +34,7 @@ Cw9HNode *ts4_hashtable_insert_881EEBB0(Cw9HT *ht, u32 key, u32 idx, u32 val)
     Cw9HNode *node;
     if (ht->buckets == 0)
         fn_881C5AA8(ht, ht->nbuckets, 1);
-    node = fn_8818F1D8(ht);
+    node = ts4_node_pool_alloc_8818F1D8(ht);
     if (node != 0) {
         Cw9Singleton *s;
         volatile Cw9HNode *vn = node;

@@ -240,7 +240,7 @@ void ts4_e270_fill_88217B08(Cx27E270 *first, Cx27E270 *last, Cx27E270 *val)
 }
 
 typedef struct Cx27E90 { u8 a; u8 pad[3]; u32 w4, w8, wc; u8 b0[0x20]; u8 b1[0x20]; u8 tail[0x40]; } Cx27E90;
-extern void *fn_8856AAF8(void *dst, const void *src, u32 n);
+extern void *_blkmov(void *dst, const void *src, u32 n);
 
 /* 0x88217C60: construct copies of *val over [first, last) */
 void ts4_e90_fill_88217C60(Cx27E90 *first, Cx27E90 *last, Cx27E90 *val)
@@ -258,7 +258,7 @@ void ts4_e90_fill_88217C60(Cx27E90 *first, Cx27E90 *last, Cx27E90 *val)
         first->wc = wc;
         for (i = 0; i < 0x20; i++) first->b0[i] = val->b0[i];
         for (i = 0; i < 0x20; i++) first->b1[i] = val->b1[i];
-        fn_8856AAF8(first->tail, val->tail, 0x40);
+        _blkmov(first->tail, val->tail, 0x40);
         first++;
     } while (first != last);
 }

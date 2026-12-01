@@ -5,7 +5,7 @@ typedef struct PoolStr { char *first; char *last; char *end; } PoolStr;
 typedef struct Record { unsigned int id; unsigned int kind; unsigned int w[2]; PoolStr b; PoolStr a; unsigned int pad; } Record;
 extern PoolNode *lbl_88D49310[16];
 extern volatile int lbl_88D49350;
-void fn_8815E358(void);
+void ts4_pool_spin_lock_8815E358(void);
 void ts4_tsu_cleanup_end(void *p);
 
 static __inline void pool_free(void *p, unsigned int n)
@@ -14,7 +14,7 @@ static __inline void pool_free(void *p, unsigned int n)
         ts4_tsu_cleanup_end(p);
     } else {
         PoolNode **list = &lbl_88D49310[(n - 1) >> 3];
-        fn_8815E358();
+        ts4_pool_spin_lock_8815E358();
         ((PoolNode *)p)->next = *list;
         *list = (PoolNode *)p;
         lbl_88D49350 = 0;

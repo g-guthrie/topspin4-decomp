@@ -44,7 +44,7 @@ ts4_word fn_88824CF8();
 ts4_word fn_8882E368();
 ts4_word ts4_world_timeline_insert();
 ts4_word fn_888CF650();
-ts4_word fn_888D8368();
+ts4_word ts4_world_pick_variant_888D8368();
 ts4_word fn_8892D5F8();
 ts4_word fn_88938F38();
 ts4_word ts4_assign_formatted_text();

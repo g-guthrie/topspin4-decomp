@@ -60,7 +60,7 @@ extern unsigned int strlen(const char *);
 #include <string.h>
 #endif
 extern void fn_88150600(void *, void *);
-extern void fn_8816C930(void *, const char *, const char *);
+extern void ts4_string_append_range_8816C930(void *, const char *, const char *);
 extern char lbl_880EA2AC[];
 
 /* 0x887CC320: append the stored path plus a string to dst when the object is open. */
@@ -70,10 +70,10 @@ int ts4_append_path_887CC320(char *self, char **p, void *dst)
         char *s;
         char *e;
         fn_88150600(dst, self + 0x364);
-        fn_8816C930(dst, lbl_880EA2AC, lbl_880EA2AC + 2);
+        ts4_string_append_range_8816C930(dst, lbl_880EA2AC, lbl_880EA2AC + 2);
         s = *p;
         e = s + strlen(s);
-        if (s != e) fn_8816C930(dst, s, e);
+        if (s != e) ts4_string_append_range_8816C930(dst, s, e);
         return 1;
     }
     return 0;

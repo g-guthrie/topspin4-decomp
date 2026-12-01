@@ -15,7 +15,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 char *fn_8819B5F8(char **self, u32 newlen);
 void *fn_88562DC0(void *, void *, u32);
 u32 fn_881992A8(u32, void *);
-u32 fn_88198CE0(u32);
+u32 ts4_thread_slot_word_exchange_88198CE0(u32);
 void ts4_string_unshare_8819B308(char **self);
 char *ts4_wide_to_narrow_copy_88199DC0(char *dst, int cap, const unsigned short *src);
 
@@ -155,9 +155,9 @@ u32 ts4_locked_call_8818E3F0(struct cw5_locked *self, u32 a, u32 b)
         RtlEnterCriticalSection((cw5_uptr)(sub + 8));
         locked = 1;
     }
-    saved = fn_88198CE0(self->f4);
+    saved = ts4_thread_slot_word_exchange_88198CE0(self->f4);
     r = fn_8818E480(self, fn_8818EA28(self, a), b);
-    fn_88198CE0(saved);
+    ts4_thread_slot_word_exchange_88198CE0(saved);
     if (locked != 0 && f14 == -1)
         RtlLeaveCriticalSection((cw5_uptr)(sub + 8));
     return r;
@@ -220,14 +220,14 @@ struct cw5_blk_vt { void *s0; struct cw5_blk *(*alloc)(void *self, u32 a, u32 co
 struct cw5_blk_owner { struct cw5_blk_vt *vt; u8 pad[0x18]; u32 f1c; };
 struct cw5_blk *ts4_block_clone_88199C08(struct cw5_blk_owner *self, struct cw5_blk *src, u32 a, u32 count)
 {
-    u32 saved = fn_88198CE0(self->f1c);
+    u32 saved = ts4_thread_slot_word_exchange_88198CE0(self->f1c);
     u32 total = src->elem_size * count + 0x10;
     struct cw5_blk *nb = self->vt->alloc(self, a, count);
     u32 keep = nb->f8;
     memcpy(nb, src, total);
     nb->f8 = keep;
     fn_881992A8(0, src);
-    fn_88198CE0(saved);
+    ts4_thread_slot_word_exchange_88198CE0(saved);
     return nb;
 }
 
@@ -238,12 +238,12 @@ u32 fn_8857BA40(u32, u32, u32, u32);
 int fn_8857BBB0(u32, u32, u32, u32 *, void *);
 u32 ts4_runner_exec_88196A60(struct cw5_runner *self, u32 a, u32 b, u32 c)
 {
-    u32 saved = fn_88198CE0(lbl_88D3E3A4);
+    u32 saved = ts4_thread_slot_word_exchange_88198CE0(lbl_88D3E3A4);
     u32 out;
     u32 res;
     struct { u32 w[5]; } args;
     if (b == 0) {
-        fn_88198CE0(saved);
+        ts4_thread_slot_word_exchange_88198CE0(saved);
         return 0;
     }
     if ((int)c == -1)
@@ -255,10 +255,10 @@ u32 ts4_runner_exec_88196A60(struct cw5_runner *self, u32 a, u32 b, u32 c)
     args.w[4] = 0;
     if (fn_8857BBB0(self->h, a, b, &out, &args) == 0) {
         self->err = 3;
-        fn_88198CE0(saved);
+        ts4_thread_slot_word_exchange_88198CE0(saved);
         return 0;
     }
     res = out;
-    fn_88198CE0(saved);
+    ts4_thread_slot_word_exchange_88198CE0(saved);
     return res;
 }

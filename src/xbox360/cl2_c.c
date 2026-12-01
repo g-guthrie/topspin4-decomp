@@ -114,8 +114,8 @@ void ts4_name_prefix_8884F588(void *self, const char *s)
 /* ---- 0x88164000: new string = a + C string ---- */
 struct Cl2BStr { char *first; char *last; char *cap; };
 void ts4_if_call_seq_lbl_880D19E0_88155A40(struct Cl2BStr *self, u32 n);
-void fn_8816C930(struct Cl2BStr *self, const char *from, const char *to);
-static __inline void cl2_app(struct Cl2BStr *self, const char *from, const char *to) { if (from != to) fn_8816C930(self, from, to); }
+void ts4_string_append_range_8816C930(struct Cl2BStr *self, const char *from, const char *to);
+static __inline void cl2_app(struct Cl2BStr *self, const char *from, const char *to) { if (from != to) ts4_string_append_range_8816C930(self, from, to); }
 struct Cl2BStr *ts4_bstr_concat_88164000(struct Cl2BStr *self, const struct Cl2BStr *a, const char *s)
 {
     int len = (int)strlen(s);
@@ -147,14 +147,14 @@ struct Cl2VT { void *s[6]; void (*fn)(void *self, struct Cl2Node *n); };
 struct Cl2Obj { struct Cl2VT *vt; };
 typedef void (*Cl2Cb)(int ev, struct Cl2Node *n, int z, struct Cl2Obj *o);
 extern Cl2Cb lbl_88D3E3AC;
-struct Cl2Obj *fn_88198E08(struct Cl2Node *n);
+struct Cl2Obj *ts4_handler_find_best_88198E08(struct Cl2Node *n);
 void ts4_node_list_run_8818A530(struct Cl2Node *n)
 {
     while (n) {
         struct Cl2Node *cur = n;
         struct Cl2Obj *o;
         n = n->next;
-        o = fn_88198E08(cur);
+        o = ts4_handler_find_best_88198E08(cur);
         if (o) {
             if (lbl_88D3E3AC) lbl_88D3E3AC(4, cur, 0, o);
             o->vt->fn(o, cur);

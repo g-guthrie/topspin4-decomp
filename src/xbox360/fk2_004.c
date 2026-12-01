@@ -88,7 +88,7 @@ ts4_word RtlEnterCriticalSection();
 ts4_word RtlLeaveCriticalSection();
 ts4_word fn_88150600();
 ts4_word fn_881519D0();
-ts4_word fn_881608E8();
+ts4_word ts4_text_construct_substr_881608E8();
 ts4_word ts4_if_call_seq_u32_off0_8816D140();
 ts4_word fn_8816D1A8();
 ts4_word ts4_find_by_key_or_default_8816D220();
@@ -2882,7 +2882,7 @@ ts4_word ts4_if_call_seq_u32_off0_8862FA88(ts4_word a0, ts4_word a1)
     if ((ts4_word)(t4 & 0xff) == 0) {
         t5 = fn_881AD708((ts4_word)a0, (ts4_word)(ts4_word)lbl_880D2F08);
         if ((int)t5 != -1) {
-            t6 = fn_881608E8((ts4_word)(ts4_word)&loc60[0], (ts4_word)a0, (ts4_word)0, (ts4_word)t5);
+            t6 = ts4_text_construct_substr_881608E8((ts4_word)(ts4_word)&loc60[0], (ts4_word)a0, (ts4_word)0, (ts4_word)t5);
             ts4_if_call_seq_u32_off0_8816D140((ts4_word)(ts4_word)&loc50[0], (ts4_word)t6);
             fn_88150600((ts4_word)a0, (ts4_word)(ts4_word)&loc50[0]);
             t9 = loc50[0];

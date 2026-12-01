@@ -110,7 +110,7 @@ ts4_word fn_88150600();
 ts4_word ts4_handle_forward_88150770();
 ts4_word ts4_rb_tree_increment_8815D480();
 ts4_word fn_88160848();
-ts4_word fn_881608E8();
+ts4_word ts4_text_construct_substr_881608E8();
 ts4_word ts4_gp0_xdata_get_bool_88163C60();
 ts4_word fn_881643D0();
 ts4_word ts4_transform_chars_88165E80();
@@ -220,7 +220,7 @@ ts4_word fn_8874FCD8();
 ts4_word fn_8874FF68();
 ts4_word fn_88755E58();
 ts4_word fn_887561A8();
-ts4_word fn_88756638();
+ts4_word ts4_rend_target_begin_88756638();
 ts4_word ts4_ctor_887568C0();
 ts4_word fn_887569C8();
 ts4_word fn_88758018();
@@ -561,7 +561,7 @@ ts4_word ts4_if_call_seq_fn_88629F58_8862FB38(ts4_word a0, ts4_word a1)
         t3 = fn_881AD708((ts4_word)a0, (ts4_word)(ts4_word)lbl_880D2EFC);
         t4 = fn_88160848((ts4_word)a0, (ts4_word)(ts4_word)lbl_880D2EFC);
         if (((ts4_word)t3 != (ts4_word)t4 && (int)t3 != -1) && (int)t4 != -1) {
-            t6 = fn_881608E8((ts4_word)(ts4_word)&loc60[0], (ts4_word)a0, (ts4_word)t4, (ts4_word)(t3 - t4));
+            t6 = ts4_text_construct_substr_881608E8((ts4_word)(ts4_word)&loc60[0], (ts4_word)a0, (ts4_word)t4, (ts4_word)(t3 - t4));
             ts4_if_call_seq_u32_off0_8816D140((ts4_word)(ts4_word)&loc50[0], (ts4_word)t6);
             fn_88150600((ts4_word)a0, (ts4_word)(ts4_word)&loc50[0]);
             t9 = loc50[0];
@@ -3267,7 +3267,7 @@ ts4_word ts4_if_tail_fn_8874E3F8_88752C60(ts4_word a0, ts4_word a1, ts4_word a2,
     return ts4_rend_owner_get_or_create_entry_8874E3F8((ts4_word)a0, (ts4_word)a1, (ts4_word)a2, (ts4_word)a3);
 }
 
-/* Swing_DLL.xex 0x887567D8: if_call_seq u32@0x10, fn_887561A8, u32@0x10, u32@0x80, fn_88756638 */
+/* Swing_DLL.xex 0x887567D8: if_call_seq u32@0x10, fn_887561A8, u32@0x10, u32@0x80, ts4_rend_target_begin_88756638 */
 ts4_word ts4_if_call_seq_u32_off10_887567D8(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4, ts4_word a5, ts4_word a6, ts4_word a7)
 {
     ts4_word p6;
@@ -3292,7 +3292,7 @@ ts4_word ts4_if_call_seq_u32_off10_887567D8(ts4_word a0, ts4_word a1, ts4_word a
         t4 = *(ts4_word *)((char *)(ts4_word)(t3) + 128);
         p6 = (ts4_word)t3;
         if ((ts4_word)t4 != 0) {
-            t5 = fn_88756638((ts4_word)t3, (ts4_word)7);
+            t5 = ts4_rend_target_begin_88756638((ts4_word)t3, (ts4_word)7);
             p6 = (ts4_word)t5;
         }
         p7 = (ts4_word)p6;

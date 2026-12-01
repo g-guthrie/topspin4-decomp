@@ -3,7 +3,7 @@
  * describe that behaviour and end in the function address. */
 
 extern void fn_881A7A20(void *);
-extern void fn_881A7FF8(void *);
+extern void ts4_item6vec_assign_881A7FF8(void *);
 extern void fn_881A84E8(void *);
 extern void fn_881A88D8(void *);
 extern void ts4_ball_update_8887B5A8(void *);

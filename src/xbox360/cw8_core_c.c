@@ -105,19 +105,19 @@ typedef struct Cw8TargetObj { const Cw8TargetVt *vt; } Cw8TargetObj;
 typedef struct Cw8Entry { u32 key; Cw8TargetObj *target; } Cw8Entry;
 typedef struct Cw8Reg { u32 pad0; u8 *base; } Cw8Reg;
 extern void *lbl_88D41FC0;
-extern void *fn_88198CE0(void *p);
+extern void *ts4_thread_slot_word_exchange_88198CE0(void *p);
 
 /* 0x881E90A0: look the key up in the table at base+0x13F0 and notify its target with arg, under the global guard */
 void *ts4_registry_notify_881E90A0(Cw8Reg *self, void *key, void *arg)
 {
-    void *guard = fn_88198CE0(lbl_88D41FC0);
+    void *guard = ts4_thread_slot_word_exchange_88198CE0(lbl_88D41FC0);
     u32 a, b, c;
     u8 *tbl = self->base + 0x13f0;
     Cw8Entry *e = (Cw8Entry *)ts4_string_table_find_881FBA58(tbl, key, &c, &b, &a);
     if (e != 0) {
         e->target->vt->notify(e->target, arg);
     }
-    return fn_88198CE0(guard);
+    return ts4_thread_slot_word_exchange_88198CE0(guard);
 }
 
 typedef struct Cw8GuardRec { u8 pad[1]; u8 flag; } Cw8GuardRec;
@@ -266,7 +266,7 @@ typedef struct Cw8AllocArgs { u32 size; u32 flags; } Cw8AllocArgs;
 extern Cw8Singleton *lbl_88D41F98;
 extern void *lbl_88D41FC0;
 extern char lbl_880C1320[];
-extern void *fn_88198CE0(void *p);
+extern void *ts4_thread_slot_word_exchange_88198CE0(void *p);
 extern void *ts4_dispatch2_88199068(u32 zero, u32 size, Cw8AllocArgs *args);
 extern void fn_881DAA70(void *obj, u32 n);
 extern void fn_881DAC88(void *obj);
@@ -284,7 +284,7 @@ typedef struct Cw8HTable {
     u32 f34;
 } Cw8HTable;
 extern void fn_881C5AA8(Cw8HTable *t, u32 n, u32 flag);
-extern Cw8HNode *fn_8818F1D8(Cw8HTable *t);
+extern Cw8HNode *ts4_node_pool_alloc_8818F1D8(Cw8HTable *t);
 extern void *fn_8818EB10(void *node, const void *key);
 extern u32 fn_881F0388(Cw8HTable *t);
 extern void ts4_hashtable_rehash_881EFE08(Cw8HTable *t, u32 n);
@@ -298,7 +298,7 @@ void *ts4_htable_find_or_add_881EE128(Cw8HTable *t, const void *key)
         u32 off;
         if (t->buckets == 0)
             fn_881C5AA8(t, t->pad1c, 1);
-        n = fn_8818F1D8(t);
+        n = ts4_node_pool_alloc_8818F1D8(t);
         if (n != 0) {
             fn_8818EB10(n, key);
             n->hash = o.hash;

@@ -189,7 +189,7 @@ void ts4_release_ptrs_887514B8(char *self)
 }
 
 extern char *lbl_88D45A4C;
-extern void fn_88756638(void *, u32);
+extern void ts4_rend_target_begin_88756638(void *, u32);
 typedef struct Cx47Obj { void **vt; } Cx47Obj;
 typedef void (*Cx47VFn)(void *);
 /* 0x88758DA8: under the renderer lock, call 0x88756638 and slot 2 of every flagged object of the vector */
@@ -199,7 +199,7 @@ void ts4_end_frame_objs_88758DA8(char *self)
     void **p;
     void **e;
     ((Cx47VFn)lk->vt[1])(lk);
-    fn_88756638(self + 0x30, 6);
+    ts4_rend_target_begin_88756638(self + 0x30, 6);
     p = *(void ***)self;
     e = *(void ***)(self + 4);
     if (e != p) {

@@ -29,10 +29,10 @@ static __inline char *cl2_copy_bounded(char *dst, const char *src, int n)
 }
 
 struct BStr { char *first; char *last; char *cap; };
-void fn_8816C930(struct BStr *self, const char *from, const char *to);
+void ts4_string_append_range_8816C930(struct BStr *self, const char *from, const char *to);
 void fn_8863B5F8(void *self, const char *s);
 extern char lbl_880E196C[], lbl_880D3BA8[];
-static __inline void cl2_app(struct BStr *self, const char *from, const char *to) { if (from != to) fn_8816C930(self, from, to); }
+static __inline void cl2_app(struct BStr *self, const char *from, const char *to) { if (from != to) ts4_string_append_range_8816C930(self, from, to); }
 struct L { char pad[0x464]; struct BStr str; char pad2[0x488 - 0x470]; int enabled; };
 void ts4_log_line_8863EF50(struct L *self, const char *s)
 {
@@ -146,7 +146,7 @@ struct Cl2HObj { struct Cl2HVT *vt; };
 typedef void (*Cl2HCb)(int ev, struct Cl2HNode *n, int z, struct Cl2HObj *o);
 extern Cl2HCb lbl_88D3E3AC;
 extern char lbl_880DD208[], lbl_880DD088[];
-struct Cl2HObj *fn_88198E08(struct Cl2HNode *n);
+struct Cl2HObj *ts4_handler_find_best_88198E08(struct Cl2HNode *n);
 struct Hold { void *vt; u8 pad[0x6c - 4]; struct Cl2HNode *slots[2]; u8 pad2[0x94 - 0x74]; u32 w94; u32 w98; };
 void ts4_if_call_seq_u32_off10_88191858(struct Hold *self);
 void ts4_hold_dtor_881909D0(struct Hold *self)
@@ -161,7 +161,7 @@ void ts4_hold_dtor_881909D0(struct Hold *self)
     for (i = 1; i >= 0; --i) {
         struct Cl2HNode *n = *--p;
         if (n) {
-            struct Cl2HObj *o = fn_88198E08(n);
+            struct Cl2HObj *o = ts4_handler_find_best_88198E08(n);
             if (o) {
                 if (lbl_88D3E3AC) lbl_88D3E3AC(4, n, 0, o);
                 o->vt->fn(o, n);

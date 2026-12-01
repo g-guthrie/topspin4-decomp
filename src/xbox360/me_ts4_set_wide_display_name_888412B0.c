@@ -25,7 +25,7 @@ typedef struct NameTarget {
 } NameTarget;
 
 extern char *ts4_crt_strncat_88564EF0(char *dst, const char *src, u32 n);
-extern void fn_88608150(const char *src, u16 *dst, int count);
+extern void ts4_utf8_to_wide_88608150(const char *src, u16 *dst, int count);
 extern void ts4_wstr_ctor_cstr_881AB4F0(WideStr *s, const u16 *text);
 extern void *ts4_memset(void *d, int c, u32 n);
 extern void ts4_destroy_owned_object(void *p);
@@ -46,7 +46,7 @@ void fn_888412B0(NameSource *src, NameTarget *dst)
     } while (d != name + 0x3F);
     *d = 0;
     ts4_crt_strncat_88564EF0(name, src->last, 0x3F - (int)strlen(name));
-    fn_88608150(name, wide, 0x40);
+    ts4_utf8_to_wide_88608150(name, wide, 0x40);
     ts4_wstr_ctor_cstr_881AB4F0(&str, wide);
     ts4_memset(dst->display, 0, 0x80);
     len = str.last - str.first;

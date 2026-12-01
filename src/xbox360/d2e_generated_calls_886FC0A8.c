@@ -147,7 +147,7 @@ ts4_word fn_8874FCD8();
 ts4_word fn_88754C40();
 ts4_word fn_88755E58();
 ts4_word fn_887561A8();
-ts4_word fn_88756638();
+ts4_word ts4_rend_target_begin_88756638();
 ts4_word ts4_ctor_887568C0();
 ts4_word fn_88758018();
 ts4_word fn_8875EB68();

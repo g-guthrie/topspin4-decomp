@@ -16,7 +16,7 @@ typedef struct NamedItem {
 
 void fn_8816D1A8(Text *t);                                       /* default ctor */
 void fn_8816CAA0(Text *t, const char *s);                        /* assign */
-void fn_8816C930(Text *t, const char *first, const char *last);  /* append */
+void ts4_string_append_range_8816C930(Text *t, const char *first, const char *last);  /* append */
 void ts4_charvec_upcase_8860BA68(Text *t);
 void ts4_assign_formatted_text(Text *dst, const char *src);
 Text *fn_88163300(Text *r, const Text *a, const Text *b);       /* operator+ */
@@ -37,7 +37,7 @@ static __inline void text_append_cstr(Text *t, const char *s)
 {
     const char *e = s + (int)strlen(s);
     if (s != e)
-        fn_8816C930(t, s, e);
+        ts4_string_append_range_8816C930(t, s, e);
 }
 
 Text *fn_8886A998(Text *out, NamedItem *item)
@@ -52,7 +52,7 @@ Text *fn_8886A998(Text *out, NamedItem *item)
         fn_8816CAA0(&name, lbl_880DFCC0);
     text_append_cstr(&name, rel_str(&item->name, lbl_880C1320));
     ts4_charvec_upcase_8860BA68(&name);
-    fn_8816C930(&name, lbl_880D3BA0, lbl_880D3BA0 + 4);
+    ts4_string_append_range_8816C930(&name, lbl_880D3BA0, lbl_880D3BA0 + 4);
     ts4_assign_formatted_text(&prefix, lbl_880D76D4);
     ts4_if_call_seq_u32_off0_8816D140(out, fn_88163300(&full, &prefix, &name));
     ts4_destroy_owned_object(full.p);

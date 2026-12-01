@@ -62,7 +62,7 @@ struct Cl2TNode { struct Cl2TNode *next; };
 struct Cl2TObj;
 struct Cl2TVT { void *s[6]; void (*fn)(struct Cl2TObj *self, struct Cl2TNode *n); };
 struct Cl2TObj { struct Cl2TVT *vt; };
-struct Cl2TObj *fn_88198E08(struct Cl2TNode *n);
+struct Cl2TObj *ts4_handler_find_best_88198E08(struct Cl2TNode *n);
 struct Cl2HT { u32 w0; struct Cl2TNode **tab; u32 w8, wc; int count; };
 void ts4_table_flush_881DA980(struct Cl2HT *self)
 {
@@ -72,7 +72,7 @@ void ts4_table_flush_881DA980(struct Cl2HT *self)
         struct Cl2TNode *n = self->tab[k];
         while (n) {
             struct Cl2TNode *next = n->next;
-            struct Cl2TObj *o = fn_88198E08(n);
+            struct Cl2TObj *o = ts4_handler_find_best_88198E08(n);
             if (o) {
                 if (lbl_88D3E3AC) ((void (*)(int, struct Cl2TNode *, int, struct Cl2TObj *))lbl_88D3E3AC)(4, n, 0, o);
                 o->vt->fn(o, n);

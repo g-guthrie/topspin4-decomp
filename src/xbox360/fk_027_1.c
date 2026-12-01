@@ -79,7 +79,7 @@ ts4_word fn_881599B8();
 ts4_word ts4_call_seq_u32_off0_88159AC0();
 ts4_word fn_8815B210();
 ts4_word fn_8815E628();
-ts4_word fn_881608E8();
+ts4_word ts4_text_construct_substr_881608E8();
 ts4_word ts4_if_call_seq_u32_off8_88160D30();
 ts4_word fn_88161620();
 ts4_word ts4_if_call_seq_u32_lbl_88D45B38_881629B0();

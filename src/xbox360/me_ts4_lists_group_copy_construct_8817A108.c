@@ -12,7 +12,7 @@ typedef struct ListsGroup { Elem12ListsVec lists; Rec36Vec recs; unsigned int w[
 Elem12Lists *ts4_if_call_seq_u32_lbl_88D45B38_88162AE0(Elem12Lists **owner, unsigned int n);
 Rec36 *ts4_if_call_seq_u32_lbl_88D45B38_88162A18(Rec36 **owner, unsigned int n);
 Elem12Lists *fn_88179D88(Elem12Lists *t, const Elem12Lists *src);
-Rec36 *fn_88179F80(Rec36 *t, const Rec36 *src);
+Rec36 *ts4_rec24_copy_construct_88179F80(Rec36 *t, const Rec36 *src);
 
 static __inline Elem12Lists *lists_ucopy(const Elem12Lists *first, const Elem12Lists *last, Elem12Lists *dest)
 {
@@ -39,7 +39,7 @@ static __inline void lists_vec_copy(Elem12ListsVec *v, const Elem12ListsVec *src
 static __inline Rec36 *rec36_ucopy(const Rec36 *first, const Rec36 *last, Rec36 *dest)
 {
     for (; first != last; ++first, ++dest)
-        if (dest) fn_88179F80(dest, first);
+        if (dest) ts4_rec24_copy_construct_88179F80(dest, first);
     return dest;
 }
 

@@ -12,7 +12,7 @@ cx_uptr RtlEnterCriticalSection(cx_uptr);
 cx_uptr RtlLeaveCriticalSection(cx_uptr);
 cx_uptr RtlInitializeCriticalSection(cx_uptr);
 void *ts4_dispatch2_88199068(void *a, u32 size, void *req);
-u32 fn_88198CE0(void *);
+u32 ts4_thread_slot_word_exchange_88198CE0(void *);
 void fn_881992A8(void *, void *);
 struct cx_holder { void *vt; u32 f4; u8 cs[0x1c]; };
 extern char lbl_880DCF30[];
@@ -119,7 +119,7 @@ u32 ts4_pool_apply_88198978(struct cx_res *self, void *name)
 /* 0x881964A0: run the request through the runner (or the pending-request path when none is set), under the saved state */
 extern void *lbl_88D3E3A4;
 extern int lbl_88D45978;
-u32 fn_88198CE0(void *);
+u32 ts4_thread_slot_word_exchange_88198CE0(void *);
 void ts4_if_get_u32_lbl_88D3E3A4_88195DF0(void *out, void *self, u32 a, u32 b, u32 c, void *p, u32 z);
 void fn_88194028(void *);
 void ts4_if_atomic_interlocked_dec_881876D0(void *);
@@ -127,7 +127,7 @@ u32 ts4_runner_exec_88196A60(void *, u32, u32, u32);
 struct cx_req { u8 pad[0x1c]; u32 f1c; };
 u32 ts4_run_request_881964A0(void **self, u32 a, u32 b, u32 c)
 {
-    u32 saved = fn_88198CE0(lbl_88D3E3A4);
+    u32 saved = ts4_thread_slot_word_exchange_88198CE0(lbl_88D3E3A4);
     int t = lbl_88D45978;
     u32 r;
     if (t == 0) {
@@ -137,11 +137,11 @@ u32 ts4_run_request_881964A0(void **self, u32 a, u32 b, u32 c)
         fn_88194028(&out);
         r = out->f1c;
         ts4_if_atomic_interlocked_dec_881876D0(out);
-        fn_88198CE0((void *)(cx_uptr)saved);
+        ts4_thread_slot_word_exchange_88198CE0((void *)(cx_uptr)saved);
         return r;
     }
     r = ts4_runner_exec_88196A60(*self, a, b, c);
-    fn_88198CE0((void *)(cx_uptr)saved);
+    ts4_thread_slot_word_exchange_88198CE0((void *)(cx_uptr)saved);
     return r;
 }
 
@@ -155,14 +155,14 @@ void ts4_if_call_seq_u32_off0_8819B0C8(char **dst, char **src);
 void ts4_call_seq_u32_off0_8819AD80(char **s);
 void ts4_string_split_bar_8818FDF8(void *unused, char **src, char **head, char **tail)
 {
-    u32 saved = fn_88198CE0(lbl_88D3E378);
+    u32 saved = ts4_thread_slot_word_exchange_88198CE0(lbl_88D3E378);
     int n = ts4_if_call_seq_u32_off0_8819B8D0(src, 0x7c, 0);
     char *tmp;
     (void)unused;
     if (n == -1) {
         ts4_string_unshare_8819B308(head);
         ts4_string_unshare_8819B308(tail);
-        fn_88198CE0((void *)(cx_uptr)saved);
+        ts4_thread_slot_word_exchange_88198CE0((void *)(cx_uptr)saved);
         return;
     }
     ts4_if_call_seq_u32_off0_8819B0C8(head, ts4_string_left_8819BE88(&tmp, src, n));
@@ -173,7 +173,7 @@ void ts4_string_split_bar_8818FDF8(void *unused, char **src, char **head, char *
     }
     ts4_if_call_seq_u32_off0_8819B0C8(tail, &tmp);
     ts4_call_seq_u32_off0_8819AD80(&tmp);
-    fn_88198CE0((void *)(cx_uptr)saved);
+    ts4_thread_slot_word_exchange_88198CE0((void *)(cx_uptr)saved);
 }
 
 /* 0x88193EE0: scalar-deleting destructor: two sub-object cleanups, one container, four handle holders, base dtor */
@@ -246,7 +246,7 @@ u32 ts4_container_teardown_8818D840(struct cx_td *self)
         RtlEnterCriticalSection((cx_uptr)(sub + 8));
         locked = 1;
     }
-    saved = fn_88198CE0((void *)(cx_uptr)self->f4);
+    saved = ts4_thread_slot_word_exchange_88198CE0((void *)(cx_uptr)self->f4);
     fn_8818D920(self);
     ts4_loop_get_u32_off14_8818E928(self);
     ts4_if_call_seq_u32_off4_8818EAB8(self->base + 4);
@@ -263,7 +263,7 @@ u32 ts4_container_teardown_8818D840(struct cx_td *self)
         ts4_if_atomic_interlocked_dec_881876D0((void *)(cx_uptr)self->f3c);
         self->f3c = 0;
     }
-    fn_88198CE0((void *)(cx_uptr)saved);
+    ts4_thread_slot_word_exchange_88198CE0((void *)(cx_uptr)saved);
     if (locked != 0 && f14 == -1)
         RtlLeaveCriticalSection((cx_uptr)(sub + 8));
     return 1;
@@ -283,7 +283,7 @@ void *fn_8818A3E0(void *);
         struct cx_blk2 *b; \
         u32 zero = 0; \
         lock->vt->lock(lock); \
-        saved = fn_88198CE0((void *)(cx_uptr)*(u32 *)(self + 0x1c)); \
+        saved = ts4_thread_slot_word_exchange_88198CE0((void *)(cx_uptr)*(u32 *)(self + 0x1c)); \
         idx = (u32)(size / 16); \
         if (idx < (NCLASS)) { \
             b = (struct cx_blk2 *)fn_8818A3E0(self + idx * 0x38 + 0x20); \
@@ -294,7 +294,7 @@ void *fn_8818A3E0(void *);
             req[1] = zero; \
             b = (struct cx_blk2 *)ts4_dispatch2_88199068(0, (size + 1) * count + 0x10, req); \
             if (b == 0) { \
-                fn_88198CE0((void *)(cx_uptr)saved); \
+                ts4_thread_slot_word_exchange_88198CE0((void *)(cx_uptr)saved); \
                 lock->vt->unlock(lock); \
                 return 0; \
             } \
@@ -303,7 +303,7 @@ void *fn_8818A3E0(void *);
         b->owner = self; \
         b->f4 = zero; \
         b->fc = 1; \
-        fn_88198CE0((void *)(cx_uptr)saved); \
+        ts4_thread_slot_word_exchange_88198CE0((void *)(cx_uptr)saved); \
         lock->vt->unlock(lock); \
         return b; \
     }

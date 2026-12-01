@@ -22,7 +22,7 @@ extern char lbl_88D3E374[];
 extern char lbl_88D3E398[];
 extern char lbl_88D3E39C[];
 ts4_word fn_8818F298();
-ts4_word fn_88198CE0();
+ts4_word ts4_thread_slot_word_exchange_88198CE0();
 ts4_word ts4_dispatch2_88199068();
 ts4_word fn_881992A8();
 ts4_word fn_88199370();
@@ -31,7 +31,7 @@ ts4_word fn_881F5E78();
 ts4_word ts4_pool_free_885B72F0();
 ts4_word ts4_lua_getmetatable_88823768();
 
-/* Swing_DLL.xex 0x881918C8: if_set u32@0x48, u32@0x5c, u32@lbl_88D3E374, fn_88198CE0, fn_8818F298, ts4_dispatch2_88199068 */
+/* Swing_DLL.xex 0x881918C8: if_set u32@0x48, u32@0x5c, u32@lbl_88D3E374, ts4_thread_slot_word_exchange_88198CE0, fn_8818F298, ts4_dispatch2_88199068 */
 ts4_word ts4_if_set_u32_off48_881918C8(ts4_word a0)
 {
     ts4_word loc60[4];
@@ -49,7 +49,7 @@ ts4_word ts4_if_set_u32_off48_881918C8(ts4_word a0)
 
     *(volatile ts4_word *)((char *)(ts4_word)(a0) + 72) = (ts4_word)0;
     *(volatile ts4_word *)((char *)(ts4_word)(a0) + 92) = (ts4_word)0;
-    t2 = fn_88198CE0((ts4_word)(*(volatile ts4_word *)lbl_88D3E374));
+    t2 = ts4_thread_slot_word_exchange_88198CE0((ts4_word)(*(volatile ts4_word *)lbl_88D3E374));
     fn_8818F298((ts4_word)(ts4_word)&loc60[0]);
     loc50[1] = (ts4_word)0;
     loc50[0] = (ts4_word)1000;
@@ -77,7 +77,7 @@ ts4_word ts4_if_set_u32_off48_881918C8(ts4_word a0)
     t19 = loc60[1];
     t20 = loc60[0];
     fn_88199370((ts4_word)t20, (ts4_word)t19);
-    t22 = fn_88198CE0((ts4_word)t2);
+    t22 = ts4_thread_slot_word_exchange_88198CE0((ts4_word)t2);
     return t22;
 }
 

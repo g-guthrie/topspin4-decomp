@@ -76,10 +76,10 @@ extern char ts4_forward_88618388[];
 extern char ts4_if_get_u8_off8_886171D8[];
 extern char ts4_noop_88605E88[];
 ts4_word fn_88150600();
-ts4_word fn_881608E8();
+ts4_word ts4_text_construct_substr_881608E8();
 ts4_word fn_88162BB8();
 ts4_word ts4_xdata_get_u32_88169350();
-ts4_word fn_8816C930();
+ts4_word ts4_string_append_range_8816C930();
 void ts4_loop_call_seq_u32_offc_8817F860();
 ts4_word ts4_u32_vec_push_back_881898E8();
 float ts4_range_lookup_881899D8(ts4_word, ts4_word, float);
@@ -2091,7 +2091,7 @@ void ts4_if_call_seq_fn_8862AAC0_8862D1A8(ts4_word a0, ts4_args3 sp1)
     return;
 }
 
-/* Swing_DLL.xex 0x8862E7D0: loop_get u32@0x14b8, u32@0x14b4, lbl_880C13B8, u32@0x0, ts4_assign_formatted_text, fn_8816C930 */
+/* Swing_DLL.xex 0x8862E7D0: loop_get u32@0x14b8, u32@0x14b4, lbl_880C13B8, u32@0x0, ts4_assign_formatted_text, ts4_string_append_range_8816C930 */
 void ts4_loop_get_u32_off14b8_8862E7D0(ts4_word a0, ts4_word a1)
 {
     ts4_word lv3;
@@ -2107,7 +2107,7 @@ void ts4_loop_get_u32_off14b8_8862E7D0(ts4_word a0, ts4_word a1)
     lv3 = (ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 5300));
     while ((ts4_word)lv3 != (ts4_word)t1) {
         ts4_assign_formatted_text((ts4_word)(ts4_word)&loc50[0], (ts4_word)((*(ts4_word *)((char *)(ts4_word)(lv3) + 0)) + 28));
-        fn_8816C930((ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880C13B8, (ts4_word)((ts4_word)lbl_880C13B8 + 1));
+        ts4_string_append_range_8816C930((ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880C13B8, (ts4_word)((ts4_word)lbl_880C13B8 + 1));
         t7 = *(ts4_word *)((char *)(ts4_word)(a1) + 0);
         t8 = loc50[0];
         t9 = loc50[1];
@@ -2161,7 +2161,7 @@ void ts4_call_seq_fn_88627EC0_88639678(ts4_word a0, ts4_args3 sp1)
     return;
 }
 
-/* Swing_DLL.xex 0x8863EFF0: if_call_seq fn_88162BB8, fn_881608E8, ts4_if_call_seq_u32_off0_8816D140, fn_88150600, ts4_destroy_owned_object, ts4_destroy_owned_object */
+/* Swing_DLL.xex 0x8863EFF0: if_call_seq fn_88162BB8, ts4_text_construct_substr_881608E8, ts4_if_call_seq_u32_off0_8816D140, fn_88150600, ts4_destroy_owned_object, ts4_destroy_owned_object */
 void ts4_if_call_seq_fn_88162BB8_8863EFF0(ts4_word a0)
 {
     ts4_word loc60[4];
@@ -2173,7 +2173,7 @@ void ts4_if_call_seq_fn_88162BB8_8863EFF0(ts4_word a0)
 
     t1 = fn_88162BB8((ts4_word)(a0 + 1124), (ts4_word)91);
     if ((int)t1 != -1) {
-        t2 = fn_881608E8((ts4_word)(ts4_word)&loc60[0], (ts4_word)(a0 + 1124), (ts4_word)0, (ts4_word)t1);
+        t2 = ts4_text_construct_substr_881608E8((ts4_word)(ts4_word)&loc60[0], (ts4_word)(a0 + 1124), (ts4_word)0, (ts4_word)t1);
         ts4_if_call_seq_u32_off0_8816D140((ts4_word)(ts4_word)&loc50[0], (ts4_word)t2);
         fn_88150600((ts4_word)(a0 + 1124), (ts4_word)(ts4_word)&loc50[0]);
         t5 = loc50[0];

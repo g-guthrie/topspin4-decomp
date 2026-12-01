@@ -149,7 +149,7 @@ ts4_word fn_886E7EF0();
 ts4_word ts4_call_seq_fn_88617D88_886E9490();
 ts4_word fn_886E9BC8();
 ts4_word ts4_if_call_seq_u32_off0_886F9C80();
-ts4_word fn_88745F58();
+ts4_word ts4_rend_vec_pair_object_dtor_88745F58();
 ts4_word fn_888860A0();
 ts4_word ts4_obj44_dtor_8890F1E8();
 #ifndef _MSC_VER

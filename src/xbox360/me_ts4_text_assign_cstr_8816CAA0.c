@@ -4,7 +4,7 @@ typedef struct Text { char *p; char *last; char *end; } Text;
 unsigned int strlen(const char *s);
 void *memcpy(void *dst, const void *src, unsigned int n);
 void ts4_if_call_seq_u32_off4_881505A8(Text *t, char *first, char *last); /* erase */
-void fn_8816C930(Text *t, const char *first, const char *last); /* append */
+void ts4_string_append_range_8816C930(Text *t, const char *first, const char *last); /* append */
 
 void fn_8816CAA0(Text *t, const char *s)
 {
@@ -21,6 +21,6 @@ void fn_8816CAA0(Text *t, const char *s)
             memcpy(t->p, s, size);
         rest = s + (t->last - t->p);
         if (rest != e)
-            fn_8816C930(t, rest, e);
+            ts4_string_append_range_8816C930(t, rest, e);
     }
 }

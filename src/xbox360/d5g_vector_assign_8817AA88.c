@@ -14,7 +14,7 @@ typedef long long ts4_s64;
 typedef unsigned long ts4_word;
 
 ts4_word ts4_two_vec_owner_dtor_88178378();
-ts4_word fn_88179F80();
+ts4_word ts4_rec24_copy_construct_88179F80();
 ts4_word fn_8817B380();
 ts4_word ts4_destroy_owned_object();
 ts4_word ts4_if_call_seq_u32_lbl_88D45B38_88162A18();
@@ -73,7 +73,7 @@ ts4_word ts4_vector_assign_8817AA88(ts4_word a0, ts4_word a1, ts4_word a2, ts4_w
             lv39 = (ts4_word)t5;
             while ((ts4_word)lv39 != (ts4_word)t7) {
                 if ((int)((p37 - t5) + lv39) != 0) {
-                    fn_88179F80((ts4_word)((p37 - t5) + lv39), (ts4_word)lv39);
+                    ts4_rec24_copy_construct_88179F80((ts4_word)((p37 - t5) + lv39), (ts4_word)lv39);
                 }
                 p42 = (ts4_word)(lv39 + 36);
                 lv39 = p42;
@@ -110,7 +110,7 @@ ts4_word ts4_vector_assign_8817AA88(ts4_word a0, ts4_word a1, ts4_word a2, ts4_w
                 lv17 = (ts4_word)(((((int)(t12 - t13) / (int)36) + (((int)(t12 - t13) / (int)36) << 3)) << 2) + t14);
                 while ((ts4_word)lv17 != (ts4_word)t15) {
                     if ((ts4_word)lv16 != 0) {
-                        fn_88179F80((ts4_word)lv16, (ts4_word)lv17);
+                        ts4_rec24_copy_construct_88179F80((ts4_word)lv16, (ts4_word)lv17);
                     }
                     p20 = (ts4_word)(lv16 + 36);
                     p21 = (ts4_word)(lv17 + 36);

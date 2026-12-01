@@ -61,7 +61,7 @@ struct cx_sa *fn_881519D0(void);
 void ts4_assign_text_from_c_string(char **dst, const char *src);
 void ts4_call_seq_u32_off0_8819AD80(char **s);
 struct cx_ent *fn_8818F948(void *reg, char **a, u32 z);
-u32 fn_88198CE0(void *);
+u32 ts4_thread_slot_word_exchange_88198CE0(void *);
 u8 ts4_locked_try_8818DDB8(void *e, char **b, void *self);
 u8 ts4_locked_call_8818E3F0(void *e, char **b, void *self);
 u32 ts4_registry_run_88190B90(struct cx_flagobj *self, const char *name, u32 flags)
@@ -91,12 +91,12 @@ u32 ts4_registry_run_88190B90(struct cx_flagobj *self, const char *name, u32 fla
         ts4_call_seq_u32_off0_8819AD80(&a);
         return 0;
     }
-    saved = fn_88198CE0(e->f4);
+    saved = ts4_thread_slot_word_exchange_88198CE0(e->f4);
     if ((flags & 0x1000) != 0)
         r = ts4_locked_try_8818DDB8(e, &b, self);
     else
         r = ts4_locked_call_8818E3F0(e, &b, self);
-    fn_88198CE0((void *)(cx_uptr)saved);
+    ts4_thread_slot_word_exchange_88198CE0((void *)(cx_uptr)saved);
     ts4_call_seq_u32_off0_8819AD80(&b);
     ts4_call_seq_u32_off0_8819AD80(&a);
     return r;

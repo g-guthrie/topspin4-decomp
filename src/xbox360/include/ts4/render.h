@@ -60,6 +60,32 @@ typedef struct Ts4RendNameMap {
     Ts4RendNameEntry *end;          /* +0x04 V 886FEB18 */
 } Ts4RendNameMap;
 
+/* Record of the name table's array (0xB0 bytes). Evidence: V 886F8F18. */
+typedef struct Ts4RendNamedRecord {
+    char pad_0000[0x98];
+    int value_98;                   /* +0x98 V 886F8F18: copied into a resolved-id triple */
+    char pad_009C[0xB0 - 0x9C];
+} Ts4RendNamedRecord;
+
+/* The object g_Display+0xA0 points at: the name map followed by the records its values index.
+ * (Ts4RendDisplay.name_map keeps its Ts4RendNameMap * type; cast to this view for `records`.) */
+typedef struct Ts4RendNameRecordTable {
+    Ts4RendNameMap map;             /* +0x00 V 886FEB18 886F8F18 */
+    char pad_0008[0x18];
+    Ts4RendNamedRecord *records;    /* +0x20 V 886F8F18 */
+} Ts4RendNameRecordTable;
+
+/* Key -> index tables reached from g_Display+0x1C and +0x2C (same 8-byte entries as the name map).
+ * Evidence: V 886F8F18. */
+typedef struct Ts4RendKeyTable1C {
+    char pad_0000[0xC];
+    Ts4RendNameMap map;             /* +0x0C V 886F8F18 (begin/end only) */
+} Ts4RendKeyTable1C;
+typedef struct Ts4RendKeyTable2C {
+    char pad_0000[4];
+    Ts4RendNameMap map;             /* +0x04 V 886F8F18 (begin/end only) */
+} Ts4RendKeyTable2C;
+
 /* Four floats (one shader constant register). */
 typedef struct Ts4RendVec4f {
     float x, y, z, w;
@@ -158,7 +184,11 @@ TS4_ASSERT_OFFSET(Ts4RendPassView, viewport_set, 0x30);
 typedef struct Ts4RendDisplay {
     char pad_0000[0x10];
     Ts4RendTextureTable *textures;  /* +0x10 V 887533F8 887534F0: render-texture table */
-    char pad_0014[0x60 - 0x14];
+    char pad_0014[0x1C - 0x14];
+    Ts4RendKeyTable1C *keys_1c;     /* +0x1C V 886F8F18 */
+    char pad_0020[0x2C - 0x20];
+    Ts4RendKeyTable2C *keys_2c;     /* +0x2C V 886F8F18 */
+    char pad_0030[0x60 - 0x30];
     Ts4RendLayerTable *layer_table; /* +0x60 U near-miss 88701E80 */
     char pad_0064[0xA0 - 0x64];
     Ts4RendNameMap *name_map;       /* +0xA0 V 886FEB18: name CRC -> index */

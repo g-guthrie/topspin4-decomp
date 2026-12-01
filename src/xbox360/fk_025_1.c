@@ -90,7 +90,7 @@ ts4_word ts4_node_dispatch_with_target_88613268();
 ts4_word ts4_pad_record_find_88614938();
 ts4_word fn_88617D28();
 ts4_word fn_88617D88();
-ts4_word fn_886220F8();
+ts4_word ts4_id_list_remove_886220F8();
 ts4_word ts4_if_set_u32_off0_8862BE08();
 ts4_word ts4_if_set_u32_off0_8862C0E8();
 ts4_word ts4_reset_entries_886E0E60();

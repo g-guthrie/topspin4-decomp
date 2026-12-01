@@ -1,4 +1,8 @@
-/* nearmiss: 2 off (LTCG /Oc, --context src/xbox360/pp1_pool_primer.c): the derived vtable's lis r4 is scheduled one slot later (after the type-hash stw) than in the target. Volatile ctor emulation of the refcount header; real C++ virtual classes drop the base vtable store. Blocker: no source form found for the scheduler tie; try real vtables once two ICF vtable symbols can share one address. */
+/* nearmiss: 2 off (LTCG /Oc, --context src/xbox360/pp1_pool_primer.c; nm1 2026-12-01): the derived vtable's `lis r4` is
+ * scheduled one slot later (after the type-hash stw at +0x8) than in the target. Now written with real C++ classes
+ * (no volatile): non-polymorphic base {weak, hash} + polymorphic refcount header keeps the base vtable store and the
+ * 4,8,vt,c,10 order; the middle class's vtable store is eliminated. Not moved by: init-list vs body, hash as ctor
+ * argument, allocator as default argument (4 off), novtable middle class, extra polymorphic level. */
 /*
  * Top Spin 4 (Xbox 360, Swing_DLL.xex): make_shared-style factory with a 0x13C-byte control block
  * (eng subsystem; sibling of q5s_eng_make_shared_big.cpp, same refcount header and ICF-folded vtable).
@@ -19,28 +23,22 @@ typedef unsigned long long u64;
 #endif
 
 extern "C" void *ts4_node_dispatch_8860DCF8(void *heap, u32 size, u32 align, u32 kind);
-extern "C" char lbl_880D1F18[];          /* refcount base vtable */
-extern "C" char lbl_880D1F18_icf_b[];    /* derived control-block vtable, folded onto 0x880D1F18 */
+/* vtables: ??_7Ts4MswCtlHdr@@6B@ = lbl_880D1F18; ??_7Ts4MswCtl@@6B@ is folded onto the same address (ICF). */
 
 inline void *operator new(TS4_SIZE_T, void *p) { return p; }
 
 struct Ts4MswHeapOwner { char pad_000[0x2c]; void *heap; };
 
-/* refcount header (base part), written with volatile stores in source order */
-struct Ts4MswCtlHdr {
-    void *vtbl;
-    volatile u32 weak;
-    volatile u32 type_hash;
-    volatile u32 refs;
-    volatile u32 f10;
-    __forceinline Ts4MswCtlHdr()
-    {
-        weak = 0;
-        type_hash = 0xA0BDE62E;
-        *(void *volatile *)&vtbl = lbl_880D1F18;
-        refs = 1;
-        f10 = 0;
-    }
+struct Ts4MswTagged {
+    u32 weak;
+    u32 type_hash;
+    __forceinline Ts4MswTagged() : weak(0), type_hash(0xA0BDE62E) {}
+};
+struct Ts4MswCtlHdr : Ts4MswTagged {
+    u32 refs;
+    u32 f10;
+    __forceinline Ts4MswCtlHdr() : refs(1), f10(0) {}
+    virtual ~Ts4MswCtlHdr();
 };
 
 extern "C" char *lbl_88D45B1C;            /* engine globals; +0x27C is the default heap */
@@ -59,16 +57,19 @@ struct Ts4MswList {
 };
 
 struct Ts4MswPair {
-    volatile u32 a, b;
-    __forceinline Ts4MswPair() { a = 0; b = 0; }
+    u32 a, b;
+    __forceinline Ts4MswPair() : a(0), b(0) {}
 };
-
-struct Ts4MswCtl : Ts4MswCtlHdr {
+struct Ts4MswStore : Ts4MswCtlHdr {
     Ts4MswList list;                     /* +0x014 */
     u8 body[0x100];                      /* +0x020 */
     Ts4MswPair tail;                     /* +0x120 */
     u8 pad128[0x14];
-    __forceinline Ts4MswCtl() { *(void *volatile *)&vtbl = lbl_880D1F18_icf_b; }
+    __forceinline Ts4MswStore() {}
+};
+struct Ts4MswCtl : Ts4MswStore {
+    __forceinline Ts4MswCtl() {}
+    virtual ~Ts4MswCtl();
 };
 
 #pragma pack(push, 4)

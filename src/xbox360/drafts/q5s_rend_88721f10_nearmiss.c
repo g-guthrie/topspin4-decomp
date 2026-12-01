@@ -8,6 +8,9 @@
  * What it does: constructor of the base with vtable lbl_880F3388 (its destructor is inlined in
  * q5s_rend_dtor_heapbuf.c): zeroes four {start, elapsed} timers at +4, builds the engine vector at +0x24,
  * clears +0x34 and then restarts each timer from the clock word lbl_88D45B1C->+0x27C. */
+#ifndef _MSC_VER
+#define __forceinline inline
+#endif
 typedef unsigned int u32; typedef unsigned char u8;
 #define FI static __forceinline
 extern void ts4_if_call_seq_u32_lbl_88D45B38_88255AA0(u32 *p);

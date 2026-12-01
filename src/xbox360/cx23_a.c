@@ -222,8 +222,8 @@ void ts4_slot_claim_8883EC78(Cx23SlotOwner *o, u32 id, u8 flag, int level, u32 e
 }
 
 /* ---- wide label built from two names ---- */
-extern void fn_88608150(const char *src, unsigned short *dst, u32 n);
-extern void fn_881AC518(void *self, unsigned short *begin, unsigned short *end);
+extern void ts4_utf8_to_wide_88608150(const char *src, unsigned short *dst, u32 n);
+extern void ts4_wstring_append_range_881AC518(void *self, unsigned short *begin, unsigned short *end);
 typedef struct Cx23Label { u8 pad0[4]; char first[0x40]; char second[0x40]; } Cx23Label;
 
 /* 0x888417F8: join rec->first, the optional suffix and rec->second into a 63-char name, widen it and hand the nonempty result on */
@@ -243,13 +243,13 @@ void ts4_label_forward_888417F8(void *self, Cx23Label *rec, const char *suffix)
     if (suffix)
         ts4_crt_strncat_88564EF0(buf, suffix, 63 - strlen(buf));
     ts4_crt_strncat_88564EF0(buf, rec->second, 63 - strlen(buf));
-    fn_88608150(buf, wide, 0x40);
+    ts4_utf8_to_wide_88608150(buf, wide, 0x40);
     n = 0;
     if (wide[0] != 0) {
         const unsigned short *q = wide;
         do { ++q; ++n; } while (*q != 0);
     }
-    if (wide != wide + n) fn_881AC518(self, wide, wide + n);
+    if (wide != wide + n) ts4_wstring_append_range_881AC518(self, wide, wide + n);
 }
 
 /* ---- record description built from a key ---- */

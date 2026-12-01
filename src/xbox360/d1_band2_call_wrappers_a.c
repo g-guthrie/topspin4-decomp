@@ -21,7 +21,7 @@ ts4_uptr __savegprlr_29(void);
 ts4_uptr fn_88152DF8(ts4_uptr);
 ts4_uptr fn_881705B0(ts4_uptr, ts4_uptr);
 ts4_uptr ts4_if_atomic_interlocked_dec_881876D0(ts4_uptr);
-ts4_uptr fn_88198CE0(ts4_uptr);
+ts4_uptr ts4_thread_slot_word_exchange_88198CE0(ts4_uptr);
 ts4_uptr ts4_small_string512_ctor_881A50F0(ts4_uptr);
 ts4_uptr fn_881B9148(ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr);
 ts4_uptr ts4_handle_vec_release_clear_8826B328(ts4_uptr);

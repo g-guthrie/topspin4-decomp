@@ -28,11 +28,11 @@ INL double arg_number(Ts4ScriptVal *v)
 
 typedef struct Ts4ScriptSetHost { u8 r[0x2c0]; u32 *first; u32 *last; } Ts4ScriptSetHost;
 extern Ts4ScriptSetHost *lbl_88D45B1C;
-extern u32 *fn_88165170(u32 *a, u32 *b, u32 *v);
+extern u32 *ts4_find_u32_88165170(u32 *a, u32 *b, u32 *v);
 u8 ts4_script_set_contains_8877C3E8(Ts4ScriptCtx *c)
 {
     u32 v = (u32)arg_number(arg_at(c->args, 0));
     Ts4ScriptSetHost *g = lbl_88D45B1C;
     u32 *e = g->last;
-    return e != fn_88165170(g->first, e, &v);
+    return e != ts4_find_u32_88165170(g->first, e, &v);
 }

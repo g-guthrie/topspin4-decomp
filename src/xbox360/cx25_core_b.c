@@ -128,7 +128,7 @@ void ts4_slots_init_8820B310(Cx25bSlot *slots, u32 n)
 typedef struct Cx25bDNode Cx25bDNode;
 struct Cx25bDNode { Cx25bDNode *next; Cx25bDNode *prev; u32 data[3]; };
 typedef struct Cx25bDList { u8 pad[0x14]; Cx25bDNode *head; Cx25bDNode *tail; u32 count; } Cx25bDList;
-extern Cx25bDNode *fn_8818F1D8(Cx25bDList *l);
+extern Cx25bDNode *ts4_node_pool_alloc_8818F1D8(Cx25bDList *l);
 extern void fn_88201580(void *dst, void *src);
 extern void ts4_if_get_u32_lbl_88D3E418_882016F8(void *dst, void *src);
 
@@ -139,7 +139,7 @@ Cx25bDNode *ts4_dlist_insert_before_88204538(Cx25bDList *l, Cx25bDNode *pos, voi
     Cx25bDNode *n;
     if (pos == 0) {
         Cx25bDNode *first = l->head;
-        n = fn_8818F1D8(l);
+        n = ts4_node_pool_alloc_8818F1D8(l);
         if (n != 0) fn_88201580(n->data, src);
         n->next = first;
         n->prev = 0;
@@ -149,7 +149,7 @@ Cx25bDNode *ts4_dlist_insert_before_88204538(Cx25bDList *l, Cx25bDNode *pos, voi
         l->head = n;
     } else {
         Cx25bDNode *prev = pos->prev;
-        n = fn_8818F1D8(l);
+        n = ts4_node_pool_alloc_8818F1D8(l);
         if (n != 0) fn_88201580(n->data, src);
         n->prev = prev;
         n->next = pos;
@@ -167,7 +167,7 @@ Cx25bDNode *ts4_dlist_insert_after_88204728(Cx25bDList *l, Cx25bDNode *pos, void
     Cx25bDNode *n;
     if (pos == 0) {
         Cx25bDNode *last = l->tail;
-        n = fn_8818F1D8(l);
+        n = ts4_node_pool_alloc_8818F1D8(l);
         if (n != 0) ts4_if_get_u32_lbl_88D3E418_882016F8(n->data, src);
         n->prev = last;
         n->next = 0;
@@ -177,7 +177,7 @@ Cx25bDNode *ts4_dlist_insert_after_88204728(Cx25bDList *l, Cx25bDNode *pos, void
         l->tail = n;
     } else {
         Cx25bDNode *next = pos->next;
-        n = fn_8818F1D8(l);
+        n = ts4_node_pool_alloc_8818F1D8(l);
         if (n != 0) ts4_if_get_u32_lbl_88D3E418_882016F8(n->data, src);
         n->prev = pos;
         n->next = next;

@@ -52387,6 +52387,30 @@ MATCHING_UNITS = (
         "object": "q5s_move_r7_side.obj",
         "symbols": {"ts4_move_side_hash_allowed_88660D10": 260},
     },
+    {
+        "source": "src/xbox360/q5s_rend_anim_advance.c",
+        "object": "q5s_rend_anim_advance.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_rend_anim_advance_886EEC48": 172},
+    },
+    {
+        "source": "src/xbox360/q5s_nm_find_keyword.c",
+        "object": "q5s_nm_find_keyword.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_find_u32_88165170": 172},
+    },
+    {
+        "source": "src/xbox360/q5s_nm_vec_reserve3.c",
+        "object": "q5s_nm_vec_reserve3.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_vector_reserve3_88152ED8": 236},
+    },
+    {
+        "source": "src/xbox360/q5s_nm_ctl_set_level.c",
+        "object": "q5s_nm_ctl_set_level.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_ctl_set_level_887C7BD0": 132},
+    },
 )
 
 

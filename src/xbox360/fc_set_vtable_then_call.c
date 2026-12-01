@@ -106,10 +106,10 @@ void ts4_loop_call_seq_u32_off4_886178A0(void *);
 void fn_88617D28(void *);
 void fn_8861B4D8(void *);
 void fn_88638FC8(void *);
-void fn_88720108(void *);
+void ts4_rend_single_vec_object_dtor_88720108(void *);
 void fn_88720180(void *);
 void fn_887201F0(void *);
-void fn_887239C0(void *);
+void ts4_rend_item_owner_dtor_887239C0(void *);
 void fn_88723A60(void *);
 void ts4_glue_svc_dtor_887EB6F0(void *);
 void fn_887F4698(void *);
@@ -275,7 +275,7 @@ SET_VTABLE_THEN_CALL(ts4_set_vtable_then_call_886F8CD0, lbl_880F3144, fn_88617D2
 SET_VTABLE_THEN_CALL(ts4_set_vtable_then_call_886FDCA8, lbl_880F33E0, fn_88617D28)
 
 /* Swing_DLL.xex 0x88723040 */
-SET_VTABLE_THEN_CALL(ts4_set_vtable_then_call_88723040, lbl_880F2E18, fn_88720108)
+SET_VTABLE_THEN_CALL(ts4_set_vtable_then_call_88723040, lbl_880F2E18, ts4_rend_single_vec_object_dtor_88720108)
 
 /* Swing_DLL.xex 0x88723050 */
 SET_VTABLE_THEN_CALL(ts4_set_vtable_then_call_88723050, lbl_880F2DA8, fn_88720180)
@@ -284,7 +284,7 @@ SET_VTABLE_THEN_CALL(ts4_set_vtable_then_call_88723050, lbl_880F2DA8, fn_8872018
 SET_VTABLE_THEN_CALL(ts4_set_vtable_then_call_88723060, lbl_880F2D38, fn_887201F0)
 
 /* Swing_DLL.xex 0x8872B998 */
-SET_VTABLE_THEN_CALL(ts4_set_vtable_then_call_8872B998, lbl_880F3018, fn_887239C0)
+SET_VTABLE_THEN_CALL(ts4_set_vtable_then_call_8872B998, lbl_880F3018, ts4_rend_item_owner_dtor_887239C0)
 
 /* Swing_DLL.xex 0x8872CD40 */
 SET_VTABLE_THEN_CALL(ts4_set_vtable_then_call_8872CD40, lbl_880F2C98, fn_88723A60)

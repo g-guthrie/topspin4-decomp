@@ -8,7 +8,7 @@ typedef unsigned int u32;
 struct fvec { float *first; float *last; };
 extern float g_ts4_event_value;
 extern void *fn_88562DC0(void *dst, void *src, u32 n);
-extern void fn_88159D08(struct fvec *v, float *where, u32 n, float *value);
+extern void ts4_f32vec_fill_insert_88159D08(struct fvec *v, float *where, u32 n, float *value);
 INL float *cpf(float *first, float *last, float *dest)
 {
     if (first != last) {
@@ -26,6 +26,6 @@ void ts4_fvec_resize_88158B28(struct fvec *v, u32 n)
         float *p = v->first + n;
         v->last = cpf(v->last, v->last, p);
     } else {
-        fn_88159D08(v, v->last, n - size, &zero);
+        ts4_f32vec_fill_insert_88159D08(v, v->last, n - size, &zero);
     }
 }

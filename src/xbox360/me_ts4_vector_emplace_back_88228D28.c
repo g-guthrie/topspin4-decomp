@@ -33,13 +33,13 @@ static __inline void grow(Vec *v, Item *where)
     v->end = d;
     v->cap = nb + newcap;
 }
-void fn_887606D8(Item *p);
+void ts4_rend_340c_object_ctor_887606D8(Item *p);
 Item *ts4_vector_emplace_back_88228D28(Vec *v)
 {
     if (v->end == v->cap)
         grow(v, v->end);
     if (v->end)
-        fn_887606D8(v->end);
+        ts4_rend_340c_object_ctor_887606D8(v->end);
     ++v->end;
     return v->end - 1;
 }
