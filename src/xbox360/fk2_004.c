@@ -183,7 +183,7 @@ ts4_word ts4_if_call_seq_u8_off68_886195A0();
 ts4_word fn_88619628();
 ts4_word fn_8861A370();
 ts4_word fn_8861B8E0();
-ts4_word fn_8861BAA0();
+ts4_word ts4_path_handle_parent_ref_8861BAA0();
 ts4_word fn_8861BB18();
 ts4_word fn_8861BFD8();
 ts4_word fn_8861C4F0();
@@ -203,7 +203,7 @@ ts4_word fn_8863A238();
 ts4_word fn_88640A30();
 ts4_word fn_886443A0();
 ts4_word ts4_keyed_entry_dispatch_88657C70();
-ts4_word fn_8865D7D8();
+ts4_word ts4_move_range_find_hash_8865D7D8();
 ts4_word fn_887EBC98();
 ts4_word ts4_input_thread_slot_data_88883CD0();
 ts4_word ts4_if_call_seq_ts4_tailcall_MmFreePhysicalMemory_8857B158_88884200();
@@ -2575,7 +2575,7 @@ ts4_word ts4_if_call_seq_u32_off88_88624048(ts4_word a0, ts4_word a1, ts4_word a
     return p9;
 }
 
-/* Swing_DLL.xex 0x88624D70: if_call_seq fn_8861BB18, fn_8861BAA0, fn_8861B8E0, fn_88624B58, u8@0x824, u32@0x81c */
+/* Swing_DLL.xex 0x88624D70: if_call_seq fn_8861BB18, ts4_path_handle_parent_ref_8861BAA0, fn_8861B8E0, fn_88624B58, u8@0x824, u32@0x81c */
 ts4_word ts4_if_call_seq_fn_8861BB18_88624D70(ts4_word a0, ts4_word a1)
 {
     ts4_word p3;
@@ -2589,7 +2589,7 @@ ts4_word ts4_if_call_seq_fn_8861BB18_88624D70(ts4_word a0, ts4_word a1)
     t1 = fn_8861BB18((ts4_word)a0, (ts4_word)a1);
     p3 = (ts4_word)t1;
     if ((ts4_word)(t1 & 0xff) == 0) {
-        t2 = fn_8861BAA0((ts4_word)a0, (ts4_word)a1);
+        t2 = ts4_path_handle_parent_ref_8861BAA0((ts4_word)a0, (ts4_word)a1);
         p3 = (ts4_word)t2;
     }
     p5 = (ts4_word)p3;
@@ -3540,7 +3540,7 @@ void ts4_get_u32_off20_8865BF60(ts4_word a0)
     return;
 }
 
-/* Swing_DLL.xex 0x8865D880: if_call_seq u32@0x118, u32@0x2c, fn_8865D7D8, fn_8865D7D8 */
+/* Swing_DLL.xex 0x8865D880: if_call_seq u32@0x118, u32@0x2c, ts4_move_range_find_hash_8865D7D8, ts4_move_range_find_hash_8865D7D8 */
 ts4_word ts4_if_call_seq_u32_off118_8865D880(ts4_word a0)
 {
     ts4_word p5;
@@ -3552,8 +3552,8 @@ ts4_word ts4_if_call_seq_u32_off118_8865D880(ts4_word a0)
 
     t1 = *(ts4_word *)((char *)(ts4_word)(a0) + 280);
     t2 = *(ts4_word *)((char *)(ts4_word)(a0) + 44);
-    t3 = fn_8865D7D8((ts4_word)(t2 + 96), (ts4_word)(t1 + 52));
-    t4 = fn_8865D7D8((ts4_word)t2, (ts4_word)t1);
+    t3 = ts4_move_range_find_hash_8865D7D8((ts4_word)(t2 + 96), (ts4_word)(t1 + 52));
+    t4 = ts4_move_range_find_hash_8865D7D8((ts4_word)t2, (ts4_word)t1);
     p6 = (ts4_word)t4;
     if ((int)t3 != -1) {
         p5 = (ts4_word)t4;

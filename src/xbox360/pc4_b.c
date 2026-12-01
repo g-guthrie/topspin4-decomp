@@ -73,7 +73,7 @@ void ts4_classify_range_hash_888C4708(float x, u8 flag, int *kind, u32 *hash)
 extern void fn_88939288(void *self, u32 *out, int n);
 
 extern void ts4_emit_set_lohi_888ADBA8(float a, float b);
-extern void fn_888C1910(void *self);
+extern void ts4_set_scaled_offset_888C1910(void *self);
 
 /* 0x8893C808: read a counter via fn_88939288(self,&v,10) and store it scaled by pool double 0x768 as float. */
 void *ts4_read_scaled_counter_8893C808(void *self, float *out)
@@ -89,7 +89,7 @@ void ts4_store_scaled_ratio_and_update_888C1990(char *self)
 {
     char *obj = *(char **)(*(char **)(self + 4) + 0x4C);
     *(int *)(self + 0x58) = (int)((float)*(int *)(obj + 0x34) * g_ts4_script_constants[15] / (float)*(int *)(obj + 0x30));
-    fn_888C1910(self);
+    ts4_set_scaled_offset_888C1910(self);
 }
 
 extern void ts4_bits_write_bits_889393C0(void *self, u32 value, int n);

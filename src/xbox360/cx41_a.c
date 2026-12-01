@@ -137,7 +137,7 @@ extern void ts4_loop_get_fn_888D7920_888DAF90(void *self, void *a, u32 b);
 extern void ts4_vec_resize_88176CD0(void *v, u32 n);
 extern void ts4_vec16_resize_881593F8(void *v, u32 n);
 extern char lbl_880DBEB8[];
-extern u8 fn_888D4EF8(void *e);
+extern u8 ts4_pendsets_any_pending_888D4EF8(void *e);
 extern void fn_888DC5E8(void *o, void *e, u32 f, u32 x);
 
 /* 0x888DF4E0 */

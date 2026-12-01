@@ -19,7 +19,7 @@ void *ts4_pad_record_find_88614938(int, int);
 void ts4_tailcall_XamShowAchievementsUI_8857A6A8(int);
 int fn_8899CA48(void *, unsigned *);
 char *fn_8899F970(char *, int);
-int fn_888CDF68(int);
+int ts4_pad_is_guest_888CDF68(int);
 char *ts4_find_service(unsigned);
 int ts4_profile_internal_is_available(char *, int, int);
 void ts4_if_addr_fn_8883F238_888F3338(char *, int);
@@ -111,7 +111,7 @@ int ts4_script_session_record_flag_88783A18(struct TS4ScriptContext *context)
         if (record != 0) return *(unsigned char *)(record + 0x78);
         return 0;
     }
-    return fn_888CDF68(id);
+    return ts4_pad_is_guest_888CDF68(id);
 }
 
 /* 0x8879C0C0: dispatch on whether the profile is available to one of two service calls. */

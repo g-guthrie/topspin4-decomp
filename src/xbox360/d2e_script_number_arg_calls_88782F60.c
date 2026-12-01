@@ -13,7 +13,7 @@ ts4_script_u32 fn_888C84E8(void *object, int);
 ts4_script_u32 fn_888C8660(void *object, int);
 ts4_script_u32 fn_888C8878(void *object, ts4_script_u32);
 ts4_script_u32 fn_888CA778(void *object, ts4_script_u32);
-ts4_script_u32 fn_888CDF68(int);
+ts4_script_u32 ts4_pad_is_guest_888CDF68(int);
 ts4_script_u32 fn_888DBFC0(ts4_script_u32);
 ts4_script_u32 fn_888E01E0(void *object, int);
 ts4_script_u32 fn_888E04C8(void *object, int);
@@ -147,7 +147,7 @@ ts4_script_u32 ts4_script_number_arg_call_88783FD8(struct TS4ScriptContext *cont
     } else {
         number = g_ts4_script_constants[11];
     }
-    return fn_888CDF68((int)number);
+    return ts4_pad_is_guest_888CDF68((int)number);
 }
 
 /* Swing_DLL.xex 0x8878AAC0 */

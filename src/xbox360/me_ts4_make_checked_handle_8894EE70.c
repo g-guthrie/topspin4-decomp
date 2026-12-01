@@ -9,7 +9,7 @@ typedef struct Ts4Obj { void **vt; } Ts4Obj;
 typedef void *(*Ts4Slot10)(Ts4Obj *self, Out *arg, u32 a, u32 b);
 extern void ts4_handle_forward_88610778(Out *out, Out *in, u32 *key);
 typedef struct Ts4Hash { u32 v; } Ts4Hash;
-void *fn_8861CE00(Out *out, Out *in, Ts4Hash hash, u32 value);
+void *ts4_handle_set_str_field_8861CE00(Out *out, Out *in, Ts4Hash hash, u32 value);
 extern void *ts4_init_range_and_run_service_opt_88164450(Out *out, In *in, u32 *key, u32 count);
 extern char lbl_880D371C[];
 extern const u8 lbl_880D0529;
@@ -31,9 +31,9 @@ Out *ts4_make_checked_handle_8894EE70(Out *out, u32 a, u32 b)
     key = lbl_88C6B410;
     ts4_handle_forward_88610778(out, &key, &k1);
     if (!ts4_handle_is_null(out)) {
-        { Ts4Hash h; h.v = 0xAB2046F8u; fn_8861CE00(&tmp, out, h, a); }
-        { Ts4Hash h; h.v = 0x32291742u; fn_8861CE00(&tmp, out, h, b); }
-        { Ts4Hash h; h.v = 0x35991C25u; fn_8861CE00(&tmp, out, h, (u32)lbl_880D371C); }
+        { Ts4Hash h; h.v = 0xAB2046F8u; ts4_handle_set_str_field_8861CE00(&tmp, out, h, a); }
+        { Ts4Hash h; h.v = 0x32291742u; ts4_handle_set_str_field_8861CE00(&tmp, out, h, b); }
+        { Ts4Hash h; h.v = 0x35991C25u; ts4_handle_set_str_field_8861CE00(&tmp, out, h, (u32)lbl_880D371C); }
         k3 = 0xB01F4F95u;
         p = (Out *)ts4_init_range_and_run_service_opt_88164450(&tmp, (In *)out, &k3, 0);
         ts4_clone_byte_with_object_context(p, &lbl_880D0529);

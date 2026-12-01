@@ -9,7 +9,7 @@ typedef struct Ts4Obj { void **vt; } Ts4Obj;
 typedef void *(*Ts4Slot10)(Ts4Obj *self, Out *arg, u32 a, u32 b);
 extern void ts4_handle_forward_88610778(Out *out, Out *in, u32 *key);
 typedef struct Ts4Hash { u32 v; } Ts4Hash;
-void *fn_8861CE00(Out *out, Out *in, Ts4Hash hash, u32 value);
+void *ts4_handle_set_str_field_8861CE00(Out *out, Out *in, Ts4Hash hash, u32 value);
 extern void *ts4_init_range_and_run_service_opt_88164450(Out *out, In *in, u32 *key, u32 count);
 extern void *ts4_init_range_and_run_service_88164ED0(Out *out, In *in, u32 *key);
 #define TS4_SLOT10(q, n) ((Ts4Slot10)((Ts4Obj *)(unsigned long)(q)->f0)->vt[10])((Ts4Obj *)(unsigned long)(q)->f0, (q), (q)->f4, (n))
@@ -24,12 +24,12 @@ Out *ts4_make_linked_handle_88950508(Out *out, u32 a, u32 b, float f)
     ts4_handle_forward_88610778(out, &key, &k1);
     k2 = 0x6CEA49D1u;
     ts4_handle_forward_88610778(&sub, out, &k2);
-    { Out tmp; Ts4Hash h; h.v = 0xFE11D138u; fn_8861CE00(&tmp, out, h, a); }
+    { Out tmp; Ts4Hash h; h.v = 0xFE11D138u; ts4_handle_set_str_field_8861CE00(&tmp, out, h, a); }
     { Out tmp;
     k3 = 0x56EE2F37u;
     p = (Out *)ts4_init_range_and_run_service_opt_88164450(&tmp, (In *)out, &k3, 0);
     *(u8 *)TS4_SLOT10(p, 1) = 0; }
-    { Out tmp; Ts4Hash h; h.v = 0xFE11D138u; fn_8861CE00(&tmp, &sub, h, b); }
+    { Out tmp; Ts4Hash h; h.v = 0xFE11D138u; ts4_handle_set_str_field_8861CE00(&tmp, &sub, h, b); }
     { Out tmp;
     k4 = 0x00615077u;
     p = (Out *)ts4_init_range_and_run_service_88164ED0(&tmp, (In *)&sub, &k4);

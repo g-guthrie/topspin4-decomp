@@ -137,7 +137,7 @@ void ts4_init_records_88644AE0(W6fRoot *self)
     }
 }
 
-void fn_8864E310(__vector4 *out, const __vector4 *q);
+void ts4_anim_mat_from_quat_8864E310(__vector4 *out, const __vector4 *q);
 
 static __inline void w6f_mul(__vector4 *out, const __vector4 *a, const __vector4 *b)
 {
@@ -168,7 +168,7 @@ static __inline void w6f_mul(__vector4 *out, const __vector4 *a, const __vector4
 void ts4_matrix_mul_quat_in_place_8864E4B0(__vector4 *m, const __vector4 *q)
 {
     __vector4 t[4];
-    fn_8864E310(t, q);
+    ts4_anim_mat_from_quat_8864E310(t, q);
     w6f_mul(m, m, t);
 }
 

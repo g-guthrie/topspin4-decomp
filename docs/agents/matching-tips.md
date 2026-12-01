@@ -3226,5 +3226,24 @@ Rules reported by the subsystem solvers; each names the function that proved it.
 - **memcmp**: `#ifdef _MSC_VER extern int memcmp(...); #pragma intrinsic(memcmp) #else #include <string.h> #endif`; basic_string compare = memcmp intrinsic + `std::min` returning a reference.
 - **Functions returning a class from C++** must be `extern "C"` or the checker picks a wrong body.
 - **Checks**: functions with a twllei divide trap check without /Oc. An LTCG callee whose saved registers the caller relies on must be in context; an ordinary callee must not be.
+- **Self-relative array find loops (plain route)**: found pointer returned via `mr r3,rX` = separate iterator `for (it = cur; it != end; it++) if (...) return it;`; `mr r11,r3; li r3,0` after the call = `result = 0;` after the call and `result = it; break;` in the loop; a not-found 0 kept in a saved register across a nested loop = `result = cur; break;` plus `if (result) break;` (an early `return cur` folds the 0 away) (888686B8, 888688C8).
+- **Strength-reduced base off a struct start** (r7 = elem+0xC, later count read through a new `addi` base): the trailing fields are a sub-struct reset by an inline helper taking `&cur->sub` (888693C8: 28 off to MATCH).
+- **Service destructors**: declare the instance pointer `static` as fam3_service_dtor.cpp does; `extern` keeps its store ahead of the first member load (88868220, 5 off).
+- **memcpy argument order**: r4/r5 set up before r3 needs `#pragma function(memcpy)` (the intrinsic sets r3, r4, r5).
+- **Loop end loaded before begin**: cache `end` in a local before the loop.
+- **lwzx index-first order in indexed vector loops**: write `operator[](i)` as `*(begin() + i)` with an iterator whose `operator+(int off) const` returns `Iter(p + off)`; the Dinkumware `Iter t=*this; return t+=off;` form shifts other registers, and plain/byte/unsigned indexing does not flip it.
+- **Two hoisted 12-byte null handles `{0,0xFFFFF,0}`**: two separate locals give the target's two stack slots and two `ld`; one reused local does not.
+- **Intrinsics in C++**: `__fself`/`fabs` must be declared `extern "C"` with `#pragma intrinsic`, else MSVC emits `bl ?__fself@@...` plus saves. Keep the declaration outside `#ifdef _MSC_VER` for host syntax.
+- **Member destructor order**: destroy owned-pointer members with a `static __inline` helper (`if (o->p) destroy(o->p);`) called on `&m->f10`, `&m->f04` after the body; their loads then stay below the body's stores (886ACB08, 7 off to MATCH).
+- **Leaf index search**: `r = -1; ... { r = i; break; } if (r != -1) break; return r;` keeps r in r3 with __savegprlr_29; read `int hi = g->hi;` before `for (i = g->lo; ...)` for the hi-first load.
+- **Random segment pickers** (88682290, 8867EA10) need `/fp:strict` (recomputes a+b at each use). A one-word C++ class returned by value from an extern "C" function goes through sret.
+- **Hidden-pointer return under an RAII guard**: `if (r.e) return Out(r.e->payload); return Out(0);` schedules the guard destructor's vtable load before the result store; a ternary or named result local keeps the store first (887ECC58, 10 off to MATCH).
+- **Self-relative read through `struct Rel {int rel;}`**: `Rel *hr = o->rec; (char*)hr + hr->rel` gives `add val,ptr`; `int *p` with `(char*)p + *p` gives `add ptr,val` (887F8E00, 887F8F80). A local holding a computed value across an unrelated store reproduces load/store interleave (887FF268).
+- **Tail merge for flag-selected field fills**: `if (flag) { loop = 0 } else { loop = 1 }` with two full loops; MSVC merges the tails and reuses the flag register. A precomputed value, ternary or `!` does not match (888C5EB8).
+- **Key store kept in source position**: a one-word key class with a user-declared inline `operator=` (or a `{ T *q; q = p; p = q; }` round-trip after the store) stops the scheduler sinking it behind later constant stores (888D1B90).
+- **Field read as `cmpwi`** means the pointer-like field was declared `int`. Assignment-statement pointer copies (`a = self; b = a;`) defeat store-to-load forwarding of self fields.
+- **Host syntax for `__forceinline` in .cpp**: add `#ifndef _MSC_VER #define __forceinline inline #endif`.
 
 Checker limits fixed on 2026-11-23 (docs/ltcg-route.md sections 7, 12, 13): ICF-folded functions and vtables match through a reviewed alias in config/54540859/icf_aliases.json (881A2508, 886D0EB0); a function that matches only as a C++ member is integrated under its decorated name with a `cxx` alias for C callers (8819C360, 881509F8); 0x8814B440 is `g_ts4_event_value` on both routes (write that name; `lbl_8814B440` is still accepted by the checkers with a STALE line); `--auto-context` prefers a callee source whose return kind fits the caller (8816CBB0) and tries ranked smaller links on FAIL.
+
+Float operand order (fadds/fmuls/fmadds): see docs/agents/fp-operand-order.md (rules A-D; 8865FFF8, 886C5770).

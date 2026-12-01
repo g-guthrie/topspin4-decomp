@@ -214,7 +214,7 @@ ts4_word fn_888AA328();
 ts4_word ts4_if_get_u32_lbl_88D45B1C_888C0198();
 ts4_word fn_888C3768();
 ts4_word ts4_loop_call_seq_u8_off51_888C7718();
-ts4_word fn_888C93E8();
+ts4_word ts4_state_reset_888C93E8();
 ts4_word fn_888C9A68();
 ts4_word fn_888CCFF0();
 ts4_word fn_888CD190();
@@ -3301,7 +3301,7 @@ ts4_word ts4_call_seq_fn_88617D88_888E1EE0(ts4_word a0)
     *(volatile ts4_word *)((char *)(ts4_word)(a0) + 116) = (ts4_word)((983040) | 65535);
     *(volatile ts4_word *)((char *)(ts4_word)(a0) + 184) = (ts4_word)0;
     *(volatile ts4_word *)lbl_88D45954 = (ts4_word)a0;
-    fn_888C93E8((ts4_word)a0);
+    ts4_state_reset_888C93E8((ts4_word)a0);
     t3 = ts4_if_set_u32_off0_8862C0E8((ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880DA718);
     t4 = *(ts4_word *)((char *)(ts4_word)(t3) + 0);
     t5 = *(ts4_word *)((char *)(ts4_word)(t3) + 4);

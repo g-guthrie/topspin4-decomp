@@ -1,6 +1,6 @@
 /* W9A: clear of a three-vector buffer holder; the zero-distance copies stay as dead inline loops. Plain route, /Oc. */
 #include "vx1_vector.h"
-extern void fn_886C5370(void *p);
+extern void ts4_swan_buffers_clear_886C5370(void *p);
 extern void fn_886DAFA0(void *p);
 extern void fn_88263300(void *p, unsigned a, unsigned b);
 
@@ -40,7 +40,7 @@ typedef struct W9O886DB398 {
 
 void ts4_clear_buffers_886DB398(W9O886DB398 *o)
 {
-    fn_886C5370(o);
+    ts4_swan_buffers_clear_886C5370(o);
     fn_886DAFA0(o);
     o->w10 = 0;
     { W9VB *v = &o->vb; v->last = w9_copy_b(v->last, v->last, v->first); }

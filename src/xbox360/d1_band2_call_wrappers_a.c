@@ -243,7 +243,7 @@ ts4_uptr fn_8862E858(ts4_uptr, ts4_uptr);
 ts4_uptr fn_88637F10(ts4_uptr);
 ts4_uptr fn_8863F068(ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr);
 ts4_uptr fn_8863F858(ts4_uptr);
-ts4_uptr fn_88645A68(ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr);
+ts4_uptr ts4_anim_find_entry_by_name_hash_88645A68(ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr);
 ts4_uptr ts4_if_call_seq_u32_off2c_88646210(ts4_uptr);
 ts4_uptr ts4_if_get_u32_off0_88647668(ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr);
 ts4_uptr ts4_call_seq_u32_lbl_88D45B20_886496F0(ts4_uptr);

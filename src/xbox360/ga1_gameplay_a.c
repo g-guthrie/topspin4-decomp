@@ -781,7 +781,7 @@ struct Ga1TimedState {
 };
 extern ts4_u32 ts4_get_u32__imp_KeTimeStampBundle_8857B830(void);
 extern ts4_u8 ts4_if_call_seq_u32_off28_8864D3B8(struct Ga1TimedState *self);
-extern ts4_u8 fn_8864D828(struct Ga1TimedState *self);
+extern ts4_u8 ts4_net_send_encrypted_8864D828(struct Ga1TimedState *self);
 
 /* For states 2 and 3 runs the matching handler; returns -1 when it fails, otherwise stores
    the KeTimeStampBundle value at +0x130 and returns 0 (also 0 for every other state).
@@ -794,7 +794,7 @@ int ts4_timed_state_step_8864DB28(struct Ga1TimedState *self)
         ts4_u8 ok = 0;
         switch (st) {
         case 2:
-            ok = fn_8864D828(self);
+            ok = ts4_net_send_encrypted_8864D828(self);
             break;
         case 3:
             ok = ts4_if_call_seq_u32_off28_8864D3B8(self);

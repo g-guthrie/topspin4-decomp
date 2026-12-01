@@ -37,7 +37,7 @@ u32 ts4_markers_absent_886370B8(void *text)
 
 typedef struct S311B0 S311B0;
 typedef struct Slot311B0 { S311B0 *self; } Slot311B0;
-extern void *fn_88630E78(void *ctx, u32 a, Slot311B0 self_ref, u32 b, u32 flag);
+extern void *ts4_io_run_async_request_88630E78(void *ctx, u32 a, Slot311B0 self_ref, u32 b, u32 flag);
 struct S311B0 {
     const void *const *vt; u8 pad4[0x11]; u8 f15; u8 pad16[2]; VObj *f18; u8 pad1c[0x200];
     u32 f21c, f220, f224; u8 f228; u8 pad229[3]; u32 f22c, f230, f234, f238, f23c, f240; u8 f244;

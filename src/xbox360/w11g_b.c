@@ -3,13 +3,13 @@ typedef struct Ent { char p[0x14]; unsigned a; unsigned b; char q[0x28 - 0x1c]; 
 typedef struct Q { char p[0x70]; } Q;
 typedef struct P { char p[0x18]; Q *q; } P;
 typedef struct M { char p[0x34]; P *m; } M;
-extern Hdr *fn_88265938(void *);
+extern Hdr *ts4_selfrel_find_rec24_88265938(void *);
 int ts4_has_pair_886C7F10(M *self, int unused, unsigned *k1, unsigned *k2)
 {
     Ent *begin, *end, *e;
     Hdr *h;
     int r = 0;
-    h = fn_88265938((char *)self->m->q + 0x70);
+    h = ts4_selfrel_find_rec24_88265938((char *)self->m->q + 0x70);
     (void)unused;
     if (h != 0) {
         end = 0;

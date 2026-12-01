@@ -272,6 +272,27 @@
    "address": "0x880D6B70",
    "kind": "cxx",
    "evidence": "0x88266740 matches byte for byte only with the +0x08 member typed Ts4TrackerShell (include/ts4/classes.h), whose compiler-named vtable ??_7Ts4TrackerShell@@6B@ is at 0x880D6B70; C units reference the vtable and cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_anim_worker_reset_8864A5E8",
+   "canonical": "?Reset@Q5sAnimWorker@@QAAXXZ",
+   "address": "0x8864A5E8",
+   "kind": "cxx",
+   "evidence": "0x8864A5E8 matches byte for byte as the C++ member ?Reset@Q5sAnimWorker@@QAAXXZ (plain /Oc); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_selfrel_find_rec24_88265938",
+   "canonical": "?find@?$Ts4SelfRelArray@UTs4Rec24@@@@QAAPAUTs4Rec24@@PBI@Z",
+   "address": "0x88265938",
+   "kind": "cxx",
+   "evidence": "0x88265938 matches byte for byte as the C++ template member ?find@?$Ts4SelfRelArray@UTs4Rec24@@@@QAAPAUTs4Rec24@@PBI@Z (/Oc, src/xbox360/q5s_eng_selfrel_find.cpp); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_selfrel_find_rec12_88265E30",
+   "canonical": "?find@?$Ts4SelfRelArray@UTs4Rec12@@@@QAAPAUTs4Rec12@@PBI@Z",
+   "address": "0x88265E30",
+   "kind": "cxx",
+   "evidence": "0x88265E30 matches byte for byte as the C++ template member ?find@?$Ts4SelfRelArray@UTs4Rec12@@@@QAAPAUTs4Rec12@@PBI@Z (/Oc, src/xbox360/q5s_eng_selfrel_find.cpp); C callers cannot spell the decorated name."
   }
  ]
 }

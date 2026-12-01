@@ -63,7 +63,7 @@ struct W8dRel_886491E8 { int off; int count; };
 struct W8dC1c_886491E8 { int x; };
 struct W8dO_886491E8 { char pad[0x1c]; struct W8dC1c_886491E8 *p1c; };
 struct W8dS_886491E8 { char pad[0x28]; __vector4 *tab28; char pad2c[0xa0 - 0x2c]; struct W8dO_886491E8 *o; };
-extern int fn_88645A68(struct W8dC1c_886491E8 *c, void *key);
+extern int ts4_anim_find_entry_by_name_hash_88645A68(struct W8dC1c_886491E8 *c, void *key);
 static __inline struct W8dRec_886491E8 *w8d_begin_886491E8(struct W8dRel_886491E8 *a)
 {
     struct W8dRec_886491E8 *b = 0;
@@ -82,7 +82,7 @@ void ts4_multiply_by_keys_886491E8(struct W8dS_886491E8 *s, struct W8dRel_886491
     struct W8dRec_886491E8 *e = w8d_end_886491E8(a);
     struct W8dRec_886491E8 *p;
     for (p = w8d_begin_886491E8(a); p != e; p++) {
-        int idx = fn_88645A68(c, p->key);
+        int idx = ts4_anim_find_entry_by_name_hash_88645A68(c, p->key);
         if (idx >= 0) {
             __vector4 *d = &s->tab28[idx];
             __vector4 r = __vmulfp(*d, p->v);

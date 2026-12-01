@@ -197,7 +197,7 @@ ts4_word fn_888ACDA8();
 ts4_word ts4_find_child_by_id_888AD568();
 ts4_word ts4_if_call_seq_u8_off1c_888C0970();
 ts4_word fn_888C3768();
-ts4_word fn_888C93E8();
+ts4_word ts4_state_reset_888C93E8();
 ts4_word fn_888C9A68();
 ts4_word ts4_tag_node_c0ba51f5_26296dd2_888C9DD8();
 ts4_word fn_888CA3E0();

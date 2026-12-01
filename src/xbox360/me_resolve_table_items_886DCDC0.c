@@ -7,7 +7,7 @@ typedef struct Registry { void *impl; } Registry;
 typedef struct Mid { char p[0x94]; Registry *registry; } Mid;
 typedef struct Obj { char p[0x2c]; Mid *mid; } Obj;
 void fn_8892EE88(void *ref, Tag tag, int flag);
-void *fn_88645A68(void *impl, void *key);
+void *ts4_anim_find_entry_by_name_hash_88645A68(void *impl, void *key);
 static __forceinline Item *ibegin(Rel *t) { Item *r = 0; if (t->offset != -1) r = (Item *)((char *)t + t->offset); return r; }
 static __forceinline Item *iend(Rel *t) { Item *r = 0; if (t->offset != -1) r = (Item *)((char *)t + (t->count * 0x30 + t->offset)); return r; }
 void ts4_resolve_table_items_886DCDC0(Obj *o, Tag tag, Rel *t)
@@ -17,6 +17,6 @@ void ts4_resolve_table_items_886DCDC0(Obj *o, Tag tag, Rel *t)
     for (it = ibegin(t); it != end; it++) {
         fn_8892EE88(it->ref_a, tag, 0);
         fn_8892EE88(it->ref_b, tag, 0);
-        it->record = fn_88645A68(o->mid->registry->impl, it->key);
+        it->record = ts4_anim_find_entry_by_name_hash_88645A68(o->mid->registry->impl, it->key);
     }
 }

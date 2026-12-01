@@ -33,7 +33,7 @@ HS3_CLEAR_PROP(ts4_clear_script_prop_DB0366CE_888C8230, 0x888C8230, 0xdb0366ce)
 HS3_CLEAR_PROP(ts4_clear_script_prop_052C33A9_888C82D0, 0x888C82D0, 0x052c33a9)
 HS3_CLEAR_PROP(ts4_clear_script_prop_3D814F55_888C87D8, 0x888C87D8, 0x3d814f55)
 
-void *fn_8861CE00(void *out, void *in, unsigned hash, unsigned value);
+void *ts4_handle_set_str_field_8861CE00(void *out, void *in, unsigned hash, unsigned value);
 typedef struct HS3Handle { unsigned w[3]; } HS3Handle;
 extern HS3Handle lbl_88C6B428;
 extern HS3Handle lbl_88C6B41C;
@@ -52,7 +52,7 @@ extern HS3Handle lbl_88C6B410;
         loc50[0] = (HA);                                                                       \
         loc58 = (H);                                                                           \
         ts4_handle_forward_88610778(self, &loc58, loc50);                                      \
-        fn_8861CE00(loc68, self, (HB), *value);                                                \
+        ts4_handle_set_str_field_8861CE00(loc68, self, (HB), *value);                                                \
         loc54[0] = 0xb01f4f95;                                                                 \
         t = ts4_init_range_and_run_service_opt_88164450(loc68, self, loc54, 0);                \
         p = ((HS3Svc *)(hs3_word)t->w[0])->vt->slot28((void *)(hs3_word)t->w[0], t, t->w[1], 1); \
