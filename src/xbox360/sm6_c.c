@@ -51,10 +51,10 @@ extern char lbl_880DC930[];
 void *fn_8819B5F8(void *, int);
 u8 ts4_if_fn_88567730(int);
 
-void fn_88218FE0(void *, void *);
+void ts4_vector_word3_assign_88218FE0(void *, void *);
 typedef struct { u8 a; char x[0xc]; char y[0xc]; char z[0xc]; } e28_fill_t;
 /* Swing_DLL.xex 0x8815CCB8: assign a value into every 0x28-byte element of a range */
-void ts4_fill_range_8815CCB8(char *first, char *last, char *val) { for (; first != last; first += 0x28) { *first = *val; ts4_byte_string_assign_88158908(first + 4, val + 4); ts4_byte_string_assign_88158908(first + 0x10, val + 0x10); fn_88218FE0(first + 0x1c, val + 0x1c); } }
+void ts4_fill_range_8815CCB8(char *first, char *last, char *val) { for (; first != last; first += 0x28) { *first = *val; ts4_byte_string_assign_88158908(first + 4, val + 4); ts4_byte_string_assign_88158908(first + 0x10, val + 0x10); ts4_vector_word3_assign_88218FE0(first + 0x1c, val + 0x1c); } }
 void fn_88150600(void *, void *);
 typedef struct { int pad; char *end; } v0c_b_t;
 /* Swing_DLL.xex 0x88160DB0: erase one 0xC-byte element, moving the tail down and destroying the last */

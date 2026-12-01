@@ -84,7 +84,7 @@ typedef struct Cx27V40 { Cx27E40 *begin; Cx27E40 *end; } Cx27V40;
 extern void ts4_vec56_assign_88218E08(void *dst, void *src);
 extern void fn_88150600(void *dst, void *src);
 extern void ts4_counted_ptr_assign_881C38D0(void *dst, void *src);
-extern void fn_88218FE0(void *dst, void *src);
+extern void ts4_vector_word3_assign_88218FE0(void *dst, void *src);
 extern void fn_887BA228(void *p);
 
 /* 0x88213C08 */
@@ -103,7 +103,7 @@ void ts4_vec40_clear_88213C08(Cx27V40 *v)
         fn_88150600(p->body + 0xc, s->body + 0xc);
         fn_88150600(p->body + 0x18, s->body + 0x18);
         ts4_counted_ptr_assign_881C38D0(p->body + 0x24, s->body + 0x24);
-        fn_88218FE0(p->body + 0x28, s->body + 0x28);
+        ts4_vector_word3_assign_88218FE0(p->body + 0x28, s->body + 0x28);
         p->f3c = s->f3c;
         n--;
         p++;

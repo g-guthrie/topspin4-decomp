@@ -80,7 +80,7 @@ Dc20 *ts4_dc20_copy_881660A0(Dc20 *first, Dc20 *last, Dc20 *dst)
 }
 
 typedef struct Dc28 { u8 s0[0xc]; u8 s1[0xc]; u8 s2[0xc]; u32 w24; } Dc28;
-extern void fn_88218FE0(void *dst, void *src);
+extern void ts4_vector_word3_assign_88218FE0(void *dst, void *src);
 extern void fn_8817AC40(void *dst, void *src);
 DC_INL void dc_call_8817AC40(void *d, void *s) { fn_8817AC40(d, s); }
 
@@ -91,7 +91,7 @@ Dc28 *ts4_dc28_copy_8817B310(Dc28 *first, Dc28 *last, Dc28 *dst)
     Dc28 *s = first;
     Dc28 *p = dst;
     while (n > 0) {
-        fn_88218FE0(p, s);
+        ts4_vector_word3_assign_88218FE0(p, s);
         fn_8817AC40(p->s1, s->s1);
         dc_call_8817AC40(p->s2, s->s2);
         p->w24 = s->w24;

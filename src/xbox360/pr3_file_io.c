@@ -170,7 +170,7 @@ typedef struct Pr3IoRequest {
 } Pr3IoRequest;
 Pr3IoRequest *ts4_io_take_free_request_8860EC68(void *q, u8 async);
 void fn_8862E858(void *q, Pr3IoRequest *r);
-void fn_8862E638(void *q, Pr3IoRequest *r);
+void ts4_io_execute_request_8862E638(void *q, Pr3IoRequest *r);
 void ts4_get_u32_off144c_88614298(void *q);
 void ts4_tailcall_fn_88582F30_8857A128(void *h, int ms);
 
@@ -197,7 +197,7 @@ PR3_NOINLINE void ts4_io_run_request_88630C90(void *q, Pr3IoRequest *req)
         if (r->op == 1) return;
     }
     ts4_tailcall_fn_88582F30_8857A128(r->event, -1);
-    fn_8862E638(q, r);
+    ts4_io_execute_request_8862E638(q, r);
     req->result = r->result;
     req->bresult = r->bresult;
     req->f238 = r->f238;
