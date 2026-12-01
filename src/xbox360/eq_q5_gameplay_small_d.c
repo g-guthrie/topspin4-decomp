@@ -79,7 +79,7 @@ typedef struct Q5Blk { char pad[0x20]; char table[1]; } Q5Blk;
 typedef struct Q5Holder6c { char pad[0x6c]; char *base; } Q5Holder6c;
 typedef struct Q5Ctx { char pad[0x44]; Q5Holder6c *holder; char pad48[0x2c]; char *sub; } Q5Ctx;
 typedef struct Q5Binder { void *vtbl; Q5Ctx *ctx; void *found; Q5Blk *blk; char *sub; } Q5Binder;
-extern void *fn_8826D010(void *table, u32 *key);
+extern void *ts4_relarr14_find_key_8826D010(void *table, u32 *key);
 
 /* Swing_DLL.xex 0x8865E638 */
 /* byte-gap: 22 off; the stores are scheduled differently */
@@ -91,7 +91,7 @@ void ts4_bind_ctx_8865E638(Q5Binder *b, Q5Ctx *c)
     blk = (Q5Blk *)(c->holder->base + 0xab0);
     b->blk = blk;
     b->sub = c->sub + 0x9d0;
-    b->found = fn_8826D010(blk->table, &key);
+    b->found = ts4_relarr14_find_key_8826D010(blk->table, &key);
 }
 
 /* ---- Constructors on the 0x88617D88 base (0x1c bytes). Not byte-matched: zero-store

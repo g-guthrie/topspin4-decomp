@@ -18,8 +18,8 @@ struct W3Self {
     struct W3Dst *dst;
     struct W3Tbl *tbl;
 };
-extern struct W3Ent *fn_8826C400(void *tbl, w3_u32 *key);
-extern struct W3Ent *fn_8826C478(void *tbl, w3_u32 *key);
+extern struct W3Ent *ts4_relarr8_find_key_8826C400(void *tbl, w3_u32 *key);
+extern struct W3Ent *ts4_relarr54_find_key_8826C478(void *tbl, w3_u32 *key);
 
 /* Swing_DLL.xex 0x88671350: three dead locals only advance the symbol numbering (OP1 padding form). */
 void ts4_pick_entry_88671350(struct W3Self *self)
@@ -30,7 +30,7 @@ void ts4_pick_entry_88671350(struct W3Self *self)
     struct W3Rec *h;
     struct W3Ent *e;
     if (mode == 2) {
-        e = fn_8826C400(&self->tbl->a18, &key);
+        e = ts4_relarr8_find_key_8826C400(&self->tbl->a18, &key);
         if (e) {
             key = e->v4;
             if (key == 0x1796e383u)
@@ -40,7 +40,7 @@ void ts4_pick_entry_88671350(struct W3Self *self)
         }
     }
     h = &self->tbl->h70;
-    e = fn_8826C478(h, &key);
+    e = ts4_relarr54_find_key_8826C478(h, &key);
     if (e)
         self->cur = e;
     else

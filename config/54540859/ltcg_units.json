@@ -5642,5 +5642,187 @@
   "symbols": {
    "ts4_slot_refresh_active_888C5E10": 168
   }
+ },
+ {
+  "source": "src/xbox360/q5s_ctrl_slot_reset.c",
+  "object": "q5s_ctrl_slot_reset.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_ctrl_reset_slot_table_886643F8": 132
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_ctrl_analyser_bind.c",
+  "object": "q5s_ctrl_analyser_bind.obj",
+  "context": [
+   "src/xbox360/d1g_analyser.c",
+   "src/xbox360/me_ts4_binding_rebind_88911668.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_ctrl_analysers3_init_886B7048": 300
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_eng_relarr_key_find.c",
+  "object": "q5s_eng_relarr_key_find.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_relarr8_find_key_8826C400": 116,
+   "ts4_relarr54_find_key_8826C478": 116,
+   "ts4_relarr30_find_key_8826C4F0": 116,
+   "ts4_relarrA0_find_key_8826CC60": 116,
+   "ts4_relarr3C_find_key_8826CCD8": 116,
+   "ts4_relarr14_find_key_8826D010": 116,
+   "ts4_relarr40_find_key_8826D7F0": 116,
+   "ts4_relarr20_find_key_8826D868": 116,
+   "ts4_relarr8C_find_key_8826D8E0": 116,
+   "ts4_relarr18_find_key_8826D958": 116
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_eng_element_dtor.cpp",
+  "object": "q5s_eng_element_dtor.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/cx26_core_b.c",
+   "flags(/Ob1):src/xbox360/tw2_88886100.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_destroy_owned_object",
+   "ts4_tsu_cleanup_end"
+  ],
+  "symbols": {
+   "ts4_element880F4850_deleting_dtor_8826A020": 120
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_eng_poly16_erase.cpp",
+  "object": "q5s_eng_poly16_erase.obj",
+  "context": [
+   "src/xbox360/fk2_001.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_loop_get_u32_off0_88266680"
+  ],
+  "symbols": {
+   "ts4_poly16_vec_erase_88263300": 124
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_eng_flag_sections.cpp",
+  "object": "q5s_eng_flag_sections.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_flagsec_payload_881F5D60": 128,
+   "ts4_flagsec_tail_881F5DE0": 148
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_eng_tracker_array_free.c",
+  "object": "q5s_eng_tracker_array_free.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/d2e_registry_dispatch_888860A0.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_registry_dispatch_888860A0"
+  ],
+  "symbols": {
+   "ts4_tracker_owner_free_88262730": 128
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_eng_poly20_erase.cpp",
+  "object": "q5s_eng_poly20_erase.obj",
+  "context": [
+   "src/xbox360/fk2_002.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_loop_get_u32_off0_8826DFB8"
+  ],
+  "symbols": {
+   "ts4_poly20_vec_erase_8826B898": 128
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_eng_rec5c_clear.c",
+  "object": "q5s_eng_rec5c_clear.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_rec5c_vec_clear_881AB108": 148
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_eng_msgbuf_put.c",
+  "object": "q5s_eng_msgbuf_put.obj",
+  "context": [
+   "src/xbox360/fam3_msg_dtor.cpp",
+   "flags(/Ob1):src/xbox360/d2e_registry_dispatch_888860A0.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_msg_buffer_alloc_88278620",
+   "ts4_msg_pool_service_get_8864DFF0",
+   "ts4_registry_dispatch_888860A0"
+  ],
+  "symbols": {
+   "ts4_msgbuf_put_u32_885F89D8": 128
+  }
  }
 ]

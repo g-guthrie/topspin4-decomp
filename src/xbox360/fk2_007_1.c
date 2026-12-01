@@ -138,7 +138,7 @@ ts4_word ts4_if_call_seq_u32_off0_8819C190();
 ts4_word ts4_owned_ptr_free_881A6A00();
 ts4_word fn_881A7A20();
 ts4_word fn_881A9BE8();
-ts4_word fn_881AB108();
+ts4_word ts4_rec5c_vec_clear_881AB108();
 ts4_word fn_881B19A0();
 ts4_word fn_881B9148();
 ts4_word ts4_if_atomic_interlocked_dec_88288530();

@@ -65,7 +65,7 @@ typedef struct Q5TLeaf { char pad[4]; u32 index; } Q5TLeaf;
 typedef struct Q5TRecord { char pad[0x8c]; } Q5TRecord;
 typedef struct Q5TTable { char pad[8]; int off; } Q5TTable;
 typedef struct Q5TWalker { char pad[0x18]; Q5TTable *table; } Q5TWalker;
-extern Q5TRecord *fn_8826D8E0(int *records, Q5TLeaf *leaf);
+extern Q5TRecord *ts4_relarr8C_find_key_8826D8E0(int *records, Q5TLeaf *leaf);
 static Q5TRecord *q5_records(int *rel) { return (Q5TRecord *)((char *)rel + *rel); }
 /* Swing_DLL.xex 0x8865A9C8: number a self-relative tree: every branch node (kind 0x48BFC8B8) gets the next counter value at
  * +0x14 and its first child list is walked recursively; the leaf gets its record index in the walker's 0x8c-byte table */
@@ -84,6 +84,6 @@ void ts4_tree_number_8865A9C8(Q5TWalker *self, Q5TRef *node, u32 *counter)
         node = &kids[1];
     }
     leaf = (Q5TLeaf *)((char *)node + node->off);
-    rec = fn_8826D8E0(&self->table->off, leaf);
+    rec = ts4_relarr8C_find_key_8826D8E0(&self->table->off, leaf);
     leaf->index = (u32)(rec - q5_records(&self->table->off));
 }

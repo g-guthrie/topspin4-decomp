@@ -111,7 +111,7 @@ ts4_word fn_881F08F0();
 ts4_word fn_881F2498();
 ts4_word ts4_addr_fn_881F7958_881F4108();
 ts4_word ts4_call_seq_lbl_880E9660_881F41E8();
-ts4_word fn_881F5DE0();
+ts4_word ts4_flagsec_tail_881F5DE0();
 ts4_word fn_881F7958();
 ts4_word fn_881FC068();
 ts4_word fn_881FD7D8();
@@ -259,37 +259,37 @@ ts4_word ts4_get_u32_offc_881F27E0(ts4_word a0, ts4_word a1)
     return (*(ts4_word *)((char *)(ts4_word)(a1) + 12));
 }
 
-/* Swing_DLL.xex 0x881F33B8: call_seq fn_881F5DE0, u8@0x23, u8@0x23 */
+/* Swing_DLL.xex 0x881F33B8: call_seq ts4_flagsec_tail_881F5DE0, u8@0x23, u8@0x23 */
 ts4_word ts4_call_seq_fn_881F5DE0_881F33B8(ts4_word a0, ts4_word a1, ts4_word a2)
 {
     ts4_word t1;
 
     (void)a0;
-    t1 = fn_881F5DE0((ts4_word)a1);
+    t1 = ts4_flagsec_tail_881F5DE0((ts4_word)a1);
     *(float *)((char *)(ts4_word)(t1) + 0) = (*(float *)((char *)(ts4_word)(a2) + 0));
     *(unsigned char *)((char *)(ts4_word)(a1) + 35) = (unsigned char)((*(unsigned char *)((char *)(ts4_word)(a1) + 35)) | 128);
     return t1;
 }
 
-/* Swing_DLL.xex 0x881F3430: call_seq fn_881F5DE0, u8@0x23, u8@0x23 */
+/* Swing_DLL.xex 0x881F3430: call_seq ts4_flagsec_tail_881F5DE0, u8@0x23, u8@0x23 */
 ts4_word ts4_call_seq_fn_881F5DE0_881F3430(ts4_word a0, ts4_word a1, ts4_word a2)
 {
     ts4_word t1;
 
     (void)a0;
-    t1 = fn_881F5DE0((ts4_word)a1);
+    t1 = ts4_flagsec_tail_881F5DE0((ts4_word)a1);
     *(float *)((char *)(ts4_word)(t1) + 4) = (*(float *)((char *)(ts4_word)(a2) + 0));
     *(unsigned char *)((char *)(ts4_word)(a1) + 35) = (unsigned char)((*(unsigned char *)((char *)(ts4_word)(a1) + 35)) | 128);
     return t1;
 }
 
-/* Swing_DLL.xex 0x881F34A8: call_seq fn_881F5DE0, u8@0x23, u8@0x23 */
+/* Swing_DLL.xex 0x881F34A8: call_seq ts4_flagsec_tail_881F5DE0, u8@0x23, u8@0x23 */
 ts4_word ts4_call_seq_fn_881F5DE0_881F34A8(ts4_word a0, ts4_word a1, ts4_word a2)
 {
     ts4_word t1;
 
     (void)a0;
-    t1 = fn_881F5DE0((ts4_word)a1);
+    t1 = ts4_flagsec_tail_881F5DE0((ts4_word)a1);
     *(float *)((char *)(ts4_word)(t1) + 8) = (*(float *)((char *)(ts4_word)(a2) + 0));
     *(unsigned char *)((char *)(ts4_word)(a1) + 35) = (unsigned char)((*(unsigned char *)((char *)(ts4_word)(a1) + 35)) | 128);
     return t1;

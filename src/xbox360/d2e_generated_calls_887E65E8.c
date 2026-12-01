@@ -84,7 +84,7 @@ ts4_word ts4_owned_ptr_free_881A6A00();
 ts4_word ts4_loop_call_seq_u32_off4_881A7108();
 ts4_word fn_881A7A20();
 ts4_word fn_881A9BE8();
-ts4_word fn_881AB108();
+ts4_word ts4_rec5c_vec_clear_881AB108();
 ts4_word ts4_find_record_by_key_881AD020();
 ts4_word fn_881AD8E0();
 ts4_word fn_881B18E0();

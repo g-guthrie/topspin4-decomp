@@ -56351,3 +56351,61 @@ src/xbox360/q5s_world_r4_slot_release.cpp:
 
 src/xbox360/q5s_world_r4_slots.c:
 	.text       start:0x888C5E10 end:0x888C5EB8
+
+src/xbox360/q5s_ctrl_slot_reset.c:
+	.text       start:0x886643F8 end:0x8866447C
+
+src/xbox360/q5s_ctrl_analyser_bind.c:
+	.pdata      start:0x88124800 end:0x88124808
+	.text       start:0x886B7048 end:0x886B7174
+
+src/xbox360/q5s_eng_relarr_key_find.c:
+	.pdata      start:0x8810EDF0 end:0x8810EDF8
+	.pdata      start:0x8810EDF8 end:0x8810EE00
+	.pdata      start:0x8810EE00 end:0x8810EE08
+	.pdata      start:0x8810EE40 end:0x8810EE48
+	.pdata      start:0x8810EE48 end:0x8810EE50
+	.pdata      start:0x8810EE68 end:0x8810EE70
+	.pdata      start:0x8810EE80 end:0x8810EE88
+	.pdata      start:0x8810EE88 end:0x8810EE90
+	.pdata      start:0x8810EE90 end:0x8810EE98
+	.pdata      start:0x8810EE98 end:0x8810EEA0
+	.text       start:0x8826C400 end:0x8826C474
+	.text       start:0x8826C478 end:0x8826C4EC
+	.text       start:0x8826C4F0 end:0x8826C564
+	.text       start:0x8826CC60 end:0x8826CCD4
+	.text       start:0x8826CCD8 end:0x8826CD4C
+	.text       start:0x8826D010 end:0x8826D084
+	.text       start:0x8826D7F0 end:0x8826D864
+	.text       start:0x8826D868 end:0x8826D8DC
+	.text       start:0x8826D8E0 end:0x8826D954
+	.text       start:0x8826D958 end:0x8826D9CC
+
+src/xbox360/q5s_eng_element_dtor.cpp:
+	.pdata      start:0x8810EC38 end:0x8810EC40
+	.text       start:0x8826A020 end:0x8826A098
+
+src/xbox360/q5s_eng_poly16_erase.cpp:
+	.pdata      start:0x8810E9F0 end:0x8810E9F8
+	.text       start:0x88263300 end:0x8826337C
+
+src/xbox360/q5s_eng_flag_sections.cpp:
+	.pdata      start:0x8810C3D0 end:0x8810C3D8
+	.pdata      start:0x8810C3D8 end:0x8810C3E0
+	.text       start:0x881F5D60 end:0x881F5E74
+
+src/xbox360/q5s_eng_tracker_array_free.c:
+	.pdata      start:0x8810E940 end:0x8810E948
+	.text       start:0x88262730 end:0x882627B0
+
+src/xbox360/q5s_eng_poly20_erase.cpp:
+	.pdata      start:0x8810EDA8 end:0x8810EDB0
+	.text       start:0x8826B898 end:0x8826B918
+
+src/xbox360/q5s_eng_rec5c_clear.c:
+	.pdata      start:0x8810A400 end:0x8810A408
+	.text       start:0x881AB108 end:0x881AB19C
+
+src/xbox360/q5s_eng_msgbuf_put.c:
+	.pdata      start:0x88120370 end:0x88120378
+	.text       start:0x885F89D8 end:0x885F8A58

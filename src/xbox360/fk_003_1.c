@@ -111,7 +111,7 @@ ts4_word fn_881F08F0();
 ts4_word fn_881F2498();
 ts4_word ts4_addr_fn_881F7958_881F4108();
 ts4_word ts4_call_seq_lbl_880E9660_881F41E8();
-ts4_word fn_881F5DE0();
+ts4_word ts4_flagsec_tail_881F5DE0();
 ts4_word fn_881F7958();
 ts4_word fn_881FC068();
 ts4_word fn_881FD7D8();

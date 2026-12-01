@@ -13,7 +13,7 @@ extern char lbl_880F58D8[];
 extern void *lbl_88D45AF0;
 extern void ts4_destroy_owned_object(void *p);
 extern void ts4_object_finalize(void *p);
-extern void fn_88262730(void *p);
+extern void ts4_tracker_owner_free_88262730(void *p);
 extern void ts4_vec12_move_tail_88161620(void *p);
 extern unsigned *fn_88268500(unsigned *a, unsigned *b, unsigned *c);
 extern void ts4_loop_get_u32_off0_882666E0(unsigned *p, unsigned *e);

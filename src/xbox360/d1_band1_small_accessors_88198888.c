@@ -8,7 +8,7 @@ typedef struct Ts4VObject {
 
 extern float g_ts4_script_constants[];
 extern float g_ts4_event_value;
-extern float *fn_881F5DE0(void *key);
+extern float *ts4_flagsec_tail_881F5DE0(void *key);
 extern void fn_8820F390(void *key, float *out);
 extern u8 fn_881CCEE0(void);
 extern void fn_881E19C0(void);
@@ -52,19 +52,19 @@ u8 ts4_float_differs_881CCA08(Ts4FloatHolder *self)
 float ts4_lookup_x_881F3390(void *unused, void *key)
 {
     (void)unused;
-    return fn_881F5DE0(key)[0];
+    return ts4_flagsec_tail_881F5DE0(key)[0];
 }
 
 float ts4_lookup_y_881F3408(void *unused, void *key)
 {
     (void)unused;
-    return fn_881F5DE0(key)[1];
+    return ts4_flagsec_tail_881F5DE0(key)[1];
 }
 
 float ts4_lookup_z_881F3480(void *unused, void *key)
 {
     (void)unused;
-    return fn_881F5DE0(key)[2];
+    return ts4_flagsec_tail_881F5DE0(key)[2];
 }
 
 float ts4_query_x_8820C6B8(void *unused, void *key)

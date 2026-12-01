@@ -135,7 +135,7 @@ ts4_word ts4_if_call_seq_u32_off0_8819C190();
 ts4_word ts4_owned_ptr_free_881A6A00();
 ts4_word fn_881A7A20();
 ts4_word fn_881A9BE8();
-ts4_word fn_881AB108();
+ts4_word ts4_rec5c_vec_clear_881AB108();
 ts4_word fn_881B19A0();
 ts4_word fn_881B9148();
 ts4_word ts4_if_atomic_interlocked_dec_88288530();
@@ -570,7 +570,7 @@ ts4_word ts4_loop_call_seq_u32_off5c_8886B788(ts4_word a0, ts4_word a1, ts4_word
             lv11 = p14;
         } while ((ts4_word)p14 != (ts4_word)t13);
     }
-    fn_881AB108((ts4_word)(a0 + 92));
+    ts4_rec5c_vec_clear_881AB108((ts4_word)(a0 + 92));
     fn_887EB4A0((ts4_word)(*(ts4_word *)lbl_88D45A04), (ts4_word)(a0 + 68));
     ts4_object_finalize((ts4_word)(a0 + 68));
     fn_887EB4A0((ts4_word)(*(ts4_word *)lbl_88D45A04), (ts4_word)(a0 + 80));

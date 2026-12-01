@@ -288,7 +288,7 @@ typedef struct Q5Rally {
     char pad50[0x28]; u32 phase; char pad7c[4]; unsigned char pending;
 } Q5Rally;
 extern void ts4_if_call_seq_u32_off34_88696340(Q5Rally *self);
-extern void fn_886643F8(Q5Rally *self);
+extern void ts4_ctrl_reset_slot_table_886643F8(Q5Rally *self);
 extern void ts4_clear_entries_8865AF70(Q5Rally *self);
 extern void fn_88271ED8(void *anim_state);
 /* Swing_DLL.xex 0x886A1628: restart the rally state: reset the sub-objects, the 0x78 interval, the 0x7fffffff limit and phase
@@ -301,7 +301,7 @@ void ts4_rally_restart_886A1628(Q5Rally *self)
     self->b->active = 0;
     self->c->flags->dirty = 1;
     self->started = 1;
-    fn_886643F8(self);
+    ts4_ctrl_reset_slot_table_886643F8(self);
     self->elapsed = 0;
     self->interval = 0x78;
     self->limit = 0x7fffffff;

@@ -2,7 +2,7 @@
 #include "vx1_vector.h"
 extern void ts4_swan_buffers_clear_886C5370(void *p);
 extern void fn_886DAFA0(void *p);
-extern void fn_88263300(void *p, unsigned a, unsigned b);
+extern void ts4_poly16_vec_erase_88263300(void *p, unsigned a, unsigned b);
 
 typedef struct W9E32 { __vector4 a, b; } W9E32;
 typedef unsigned long long W9E8;
@@ -46,7 +46,7 @@ void ts4_clear_buffers_886DB398(W9O886DB398 *o)
     { W9VB *v = &o->vb; v->last = w9_copy_b(v->last, v->last, v->first); }
     { W9V32 *v = &o->v32; v->last = w9_copy_32(v->last, v->last, v->first); }
     { W9V8 *v = &o->v8; v->last = w9_copy_8(v->last, v->last, v->first); }
-    fn_88263300(o, o->w00, o->w04);
+    ts4_poly16_vec_erase_88263300(o, o->w00, o->w04);
     o->w14 = 0;
     o->w0c = 0;
 }
