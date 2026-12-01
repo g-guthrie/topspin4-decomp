@@ -345,7 +345,7 @@ typedef struct Q5Handle { void *tree; u32 node_id; u32 extra; } Q5Handle;
 extern void *fn_88627EC0(void *object, Q5Handle h);
 extern Q5Handle *ts4_handle_forward_88150770(Q5Handle *out, Q5Handle *handle, u32 *type_hash);
 extern void fn_881895D0(u32 *out, Q5Handle h);
-extern void *fn_88923530(u32 pool, Q5Handle h, u32 type_hash); /* pool: 32-bit target address */
+extern void *ts4_glue_handle_resolve_88923530(u32 pool, Q5Handle h, u32 type_hash); /* pool: 32-bit target address */
 extern void fn_888E6A28(void *self, void *arg);
 
 /* ---- 0x888B8F58: bind the handle, then read its 0xFE11D138 child into +0x34.
@@ -383,7 +383,7 @@ void ts4_bind_services_888E6C78(Q5SvcUser *self, Q5Handle h)
     Q5SvcRec *rec;
     void *a;
     fn_88627EC0(self, h);
-    rec = (Q5SvcRec *)fn_88923530(h.extra, h, 0xf64ceff6);
+    rec = (Q5SvcRec *)ts4_glue_handle_resolve_88923530(h.extra, h, 0xf64ceff6);
     a = ts4_find_service(rec->svc_a);
     self->svc_b = ts4_find_service(rec->svc_b);
     self->svc_a = a;

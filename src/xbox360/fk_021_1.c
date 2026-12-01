@@ -125,7 +125,7 @@ ts4_word fn_8877DC48();
 ts4_word fn_8877DF00();
 ts4_word fn_88784DC8();
 ts4_word fn_887EB080();
-ts4_word fn_887EB4A0();
+ts4_word ts4_glue_release_handles_887EB4A0();
 ts4_word ts4_set_u8_off42_887F9318();
 ts4_word fn_88803198();
 ts4_word ts4_loop_get_u32_lbl_88D45B1C_88865818();

@@ -102,7 +102,7 @@ ts4_word fn_88619E50();
 ts4_word fn_8862A1F0();
 ts4_word fn_887D9C90();
 ts4_word ts4_if_call_seq_u32_offc_887E6550();
-ts4_word fn_887EB4A0();
+ts4_word ts4_glue_release_handles_887EB4A0();
 ts4_word ts4_if_call_seq_lbl_880E3E3C_887FC130();
 ts4_word fn_88804058();
 ts4_word ts4_call_seq_u32_off3c_88805AF0();

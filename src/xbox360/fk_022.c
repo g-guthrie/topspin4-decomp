@@ -152,7 +152,7 @@ ts4_word ts4_find_name_887C76D8();
 ts4_word fn_887C83B8();
 ts4_word fn_887C9618();
 ts4_word fn_887CF290();
-ts4_word fn_887D02A8();
+ts4_word ts4_glue_assign_side_values_887D02A8();
 ts4_word fn_887D2960();
 ts4_word fn_887D38F0();
 ts4_word ts4_loop_get_ts4_object_finalize_887D3BB0();
@@ -180,7 +180,7 @@ ts4_word fn_887E72E0();
 ts4_word ts4_if_call_seq_u32_offa8_887E7EF0();
 ts4_word fn_887E8F28();
 ts4_word fn_887E9580();
-ts4_word fn_887EB4A0();
+ts4_word ts4_glue_release_handles_887EB4A0();
 ts4_word fn_887F20D0();
 ts4_word fn_887F72B8();
 ts4_word fn_887F9168();
@@ -276,15 +276,15 @@ ts4_word ts4_call_seq_ts4_find_service_887897F8(void)
     return 0;
 }
 
-/* Swing_DLL.xex 0x88789BF8: call_seq u32@lbl_88D459DC, u32@lbl_88D45A04, fn_887EB4A0, ts4_object_finalize, u32@lbl_88D45A04, fn_887EB4A0 */
+/* Swing_DLL.xex 0x88789BF8: call_seq u32@lbl_88D459DC, u32@lbl_88D45A04, ts4_glue_release_handles_887EB4A0, ts4_object_finalize, u32@lbl_88D45A04, ts4_glue_release_handles_887EB4A0 */
 ts4_word ts4_call_seq_u32_lbl_88D459DC_88789BF8(void)
 {
     ts4_word t1;
 
     t1 = *(ts4_word *)lbl_88D459DC;
-    fn_887EB4A0((ts4_word)(*(ts4_word *)lbl_88D45A04), (ts4_word)(t1 + 68));
+    ts4_glue_release_handles_887EB4A0((ts4_word)(*(ts4_word *)lbl_88D45A04), (ts4_word)(t1 + 68));
     ts4_object_finalize((ts4_word)(t1 + 68));
-    fn_887EB4A0((ts4_word)(*(ts4_word *)lbl_88D45A04), (ts4_word)(t1 + 80));
+    ts4_glue_release_handles_887EB4A0((ts4_word)(*(ts4_word *)lbl_88D45A04), (ts4_word)(t1 + 80));
     ts4_object_finalize((ts4_word)(t1 + 80));
     return 0;
 }
@@ -1776,7 +1776,7 @@ ts4_word ts4_if_call_seq_u32_off0_887DED78(ts4_word a0, ts4_word a1)
     return 1;
 }
 
-/* Swing_DLL.xex 0x887E04B0: call_seq fn_887DE6C0, fn_887D3C88, fn_887D02A8 */
+/* Swing_DLL.xex 0x887E04B0: call_seq fn_887DE6C0, fn_887D3C88, ts4_glue_assign_side_values_887D02A8 */
 ts4_word ts4_call_seq_fn_887DE6C0_887E04B0(ts4_word a0)
 {
     ts4_word loc50[1];
@@ -1795,7 +1795,7 @@ ts4_word ts4_call_seq_fn_887DE6C0_887E04B0(ts4_word a0)
     t3 = loc50[0];
     t4 = loc54[0];
     t5 = loc58[0];
-    t6 = fn_887D02A8((ts4_word)a0, (ts4_word)t5, (ts4_word)t4, (ts4_word)t3, (ts4_word)t4, (ts4_word)t3);
+    t6 = ts4_glue_assign_side_values_887D02A8((ts4_word)a0, (ts4_word)t5, (ts4_word)t4, (ts4_word)t3, (ts4_word)t4, (ts4_word)t3);
     return t6;
 }
 

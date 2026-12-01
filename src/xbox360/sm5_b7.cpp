@@ -21,7 +21,7 @@ extern void ts4_call_seq_lbl_880F2148_88736F30(void *);
 extern void fn_88222D28(void *);
 extern void fn_88744C70(void *);
 extern void ts4_if_set_u32_off0_8862C0E8(void *, void *);
-extern int fn_88923530(u64, u64, u32);
+extern int ts4_glue_handle_resolve_88923530(u64, u64, u32);
 extern int fn_88923530b(u64, u64, u32);
 /* Swing_DLL.xex 0x887146C0 */
 void ts4_select_slot_or_forward_887146C0(char *s, int a, int i) { char *o = *(char**)(lbl_88D45AD4 + 0x28); if (*(int*)(o+0x110) != a) { fn_88707360(o, s, a, i); return; } fn_88290568(*(void**)(lbl_88D45AD4 + 0x15720), 0xb5, o + i*64 + 0x50, 4, 0x60000); }

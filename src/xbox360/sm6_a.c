@@ -104,12 +104,12 @@ void *ts4_release_ref_8816EAF8(ts4_refobj **t)
 }
 
 /* 0x8816D2D0: copy constructor: base copy, then 0x4B0 raw bytes */
-void *fn_88936D50(void *, void *);
+void *ts4_glue_bitbuf_assign_88936D50(void *, void *);
 typedef struct { char pad[0x10]; u8 d[0x4b0]; } ts4_blob4b0;
 ts4_blob4b0 *ts4_copy_with_base_8816D2D0(ts4_blob4b0 *a, ts4_blob4b0 *b)
 {
     int i;
-    fn_88936D50(a, b);
+    ts4_glue_bitbuf_assign_88936D50(a, b);
     for (i = 0; i < 0x4b0; i++) a->d[i] = b->d[i];
     return a;
 }

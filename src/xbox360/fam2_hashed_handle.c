@@ -1,5 +1,5 @@
 /* Family FAM2: users of the 12-byte hashed handle (Swing_DLL.xex). The handle arrives by value (r4/r5, the
-   second register spilled to the stack) and is resolved with fn_88923530(handle.c, handle, type_hash), which
+   second register spilled to the stack) and is resolved with ts4_glue_handle_resolve_88923530(handle.c, handle, type_hash), which
    returns the referenced object. Signature as in d3c_hashed_node_factories_886F9CF8.c. */
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -14,7 +14,7 @@ typedef struct Ts4ObjVt {
 struct Ts4Obj { Ts4ObjVt *vt; };
 typedef struct Ts4Res { char pad[0x1c]; void *service_key; } Ts4Res;
 typedef struct Ts4ServiceRef { char pad[0x1c]; void *service; } Ts4ServiceRef;
-extern void *fn_88923530(u32 pool, Ts4Handle12 h, u32 hash);
+extern void *ts4_glue_handle_resolve_88923530(u32 pool, Ts4Handle12 h, u32 hash);
 extern void fn_88627EC0(void *object, Ts4Handle12 h);
 extern void ts4_if_call_seq_fn_88627EC0_88628D48(void *object, Ts4Handle12 h);
 extern void *ts4_find_service(void *key);
@@ -25,7 +25,7 @@ extern void fn_88888F90(void *self, void *target);
 void ts4_handle_set_target_##A(Ts4Obj *self, Ts4Handle12 h); \
 void ts4_handle_set_target_##A(Ts4Obj *self, Ts4Handle12 h) \
 { \
-    void *r = fn_88923530(h.c, h, HASH); \
+    void *r = ts4_glue_handle_resolve_88923530(h.c, h, HASH); \
     (*(void (**)(Ts4Obj *, void *))((char *)self->vt + (SLOT)))(self, r); \
 }
 
@@ -34,7 +34,7 @@ void ts4_handle_set_target_##A(Ts4Obj *self, Ts4Handle12 h) \
 void ts4_handle_set_target2_##A(Ts4Obj *self, Ts4Handle12 h); \
 void ts4_handle_set_target2_##A(Ts4Obj *self, Ts4Handle12 h) \
 { \
-    void *r = fn_88923530(h.c, h, HASH); \
+    void *r = ts4_glue_handle_resolve_88923530(h.c, h, HASH); \
     self->vt->set_target2(self, r, 0); \
 }
 
@@ -45,7 +45,7 @@ void ts4_handle_read_service_##A(Ts4ServiceRef *self, Ts4Handle12 h) \
 { \
     Ts4Res *r; \
     BASE(self, h); \
-    r = (Ts4Res *)fn_88923530(h.c, h, HASH); \
+    r = (Ts4Res *)ts4_glue_handle_resolve_88923530(h.c, h, HASH); \
     self->service = ts4_find_service(r->service_key); \
 }
 
@@ -56,7 +56,7 @@ void ts4_handle_read_call_##A(void *self, Ts4Handle12 h) \
 { \
     void *r; \
     BASE(self, h); \
-    r = fn_88923530(h.c, h, HASH); \
+    r = ts4_glue_handle_resolve_88923530(h.c, h, HASH); \
     CALLEE(self, r); \
 }
 
@@ -65,7 +65,7 @@ void ts4_handle_read_call_##A(void *self, Ts4Handle12 h) \
 void ts4_handle_store_relative_##A(char *self, Ts4Handle12 h); \
 void ts4_handle_store_relative_##A(char *self, Ts4Handle12 h) \
 { \
-    int *r = (int *)fn_88923530(h.c, h, HASH); \
+    int *r = (int *)ts4_glue_handle_resolve_88923530(h.c, h, HASH); \
     *(char **)(self + 8) = (char *)r + *r; \
 }
 

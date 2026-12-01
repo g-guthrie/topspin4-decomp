@@ -248,7 +248,7 @@ typedef struct Q5NamedNode { char pad[0x24]; Q5NameRef ref; } Q5NamedNode;
 extern const char lbl_880C1320[];
 extern void *fn_88627EC0(void *object, Q5Handle h);
 extern void fn_8816D1A8(Q5Str *s);
-extern void *fn_88923530(u32 pool, Q5Handle h, u32 type_hash); /* pool: 32-bit target address */
+extern void *ts4_glue_handle_resolve_88923530(u32 pool, Q5Handle h, u32 type_hash); /* pool: 32-bit target address */
 extern void ts4_assign_formatted_text(Q5Str *dst, const char *text);
 extern void ts4_if_set_u32_off0_8862C0E8(Q5NameRef *out, const char *name);
 static const char *q5_rel_str(Q5RelStr *r) { return r->off != -1 ? (const char *)r + r->off : lbl_880C1320; }
@@ -264,7 +264,7 @@ void ts4_named_node_ctor_888E4CA0(Q5NamedNode *self, Q5Handle h)
     char *text;
     fn_88627EC0(self, h);
     fn_8816D1A8(&unused);
-    rec = (Q5NameRec *)fn_88923530(h.pool, h, 0xEFCA9B4A);
+    rec = (Q5NameRec *)ts4_glue_handle_resolve_88923530(h.pool, h, 0xEFCA9B4A);
     ts4_assign_formatted_text(&name, q5_rel_str(&rec->name));
     text = name.first;
     ts4_if_set_u32_off0_8862C0E8(&ref, text);

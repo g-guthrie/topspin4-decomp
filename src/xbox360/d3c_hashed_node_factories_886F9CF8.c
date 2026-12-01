@@ -24,7 +24,7 @@ typedef struct Ts4HashedNodeBase {
 extern void *lbl_88D45B38;
 extern void *lbl_88D45AD4;
 extern void *ts4_node_dispatch_with_target_88613268(void *heap, u32 size, u32 align, u32 tag, u32 pool);
-extern u32 fn_88923530(u32 pool, Ts4Handle12 h, u32 hash);
+extern u32 ts4_glue_handle_resolve_88923530(u32 pool, Ts4Handle12 h, u32 hash);
 extern void *lbl_880F2C8C[];
 extern void *lbl_880F2BF0[];
 extern void *lbl_880F2958[];
@@ -68,7 +68,7 @@ TS4_FORCEINLINE Ts4HashedNodeBase *ts4_hashed_node_base_init(Ts4HashedNodeBase *
         } else { \
             r = 0; \
         } \
-        r->c = fn_88923530(h.c, h, HASH); \
+        r->c = ts4_glue_handle_resolve_88923530(h.c, h, HASH); \
         return r; \
     }
 

@@ -59,7 +59,9 @@ typedef struct Ts4PlayerTuning {
     unsigned char category_lists[0xD8];          /* +0x4D8 U d1g_types.h: 3 modes x 6 x {rel,count,capacity} */
     int ids;                                     /* +0x5B0 V 886AC7E0 886AC928 */
     unsigned int f_5b4;                          /* +0x5B4 V 886AC7E0 886AC928 */
-    char pad_05B8[0x1C];
+    char pad_05B8[0x8];
+    float f_5c0;                                 /* +0x5C0 V 8866B5B8 (compared against ShotLimits +0x2C8) */
+    char pad_05C4[0x10];
     unsigned char timing_baseline[0x1C];         /* +0x5D4 U rt1_types.h Rt1TimingCurves */
     unsigned char timing_volley[0x1C];           /* +0x5F0 U rt1_types.h Rt1TimingCurves */
     char pad_060C[0xC4];
@@ -94,6 +96,7 @@ typedef struct Ts4PlayerTuning {
 } Ts4PlayerTuning;
 TS4_ASSERT_OFFSET(Ts4PlayerTuning, f_0a0, 0xA0);
 TS4_ASSERT_OFFSET(Ts4PlayerTuning, lead_frames, 0x25C);
+TS4_ASSERT_OFFSET(Ts4PlayerTuning, f_5c0, 0x5C0);
 TS4_ASSERT_OFFSET(Ts4PlayerTuning, category_lists, 0x4D8);
 TS4_ASSERT_OFFSET(Ts4PlayerTuning, ids, 0x5B0);
 TS4_ASSERT_OFFSET(Ts4PlayerTuning, f_5b4, 0x5B4);
@@ -181,7 +184,11 @@ typedef struct Ts4PlayerState {
     unsigned char is_volley;                     /* +0x5D9 V 886783B0~ 8867DEF0~ 886B0380 */
     unsigned char is_smash;                      /* +0x5DA V 886783B0~ 8868F178 */
     unsigned char is_inside_out;                 /* +0x5DB V 886AFDF8 */
-    char pad_05DC[0x138];
+    char pad_05DC[0x1];
+    unsigned char f_5dd;                         /* +0x5DD V 8866B5B8 */
+    unsigned char f_5de;                         /* +0x5DE V 8866B5B8 */
+    unsigned char f_5df;                         /* +0x5DF V 8866B5B8 */
+    char pad_05E0[0x134];
     unsigned int chosen_outcome;                 /* +0x714 U rt1_types.h */
     float fault_probability;                     /* +0x718 U rt1_types.h */
     float let_probability;                       /* +0x71C U rt1_types.h */
@@ -300,6 +307,8 @@ TS4_ASSERT_OFFSET(Ts4PlayerState, f_5c0, 0x5C0);
 TS4_ASSERT_OFFSET(Ts4PlayerState, is_serving, 0x5D8);
 TS4_ASSERT_OFFSET(Ts4PlayerState, is_volley, 0x5D9);
 TS4_ASSERT_OFFSET(Ts4PlayerState, is_smash, 0x5DA);
+TS4_ASSERT_OFFSET(Ts4PlayerState, f_5dd, 0x5DD);
+TS4_ASSERT_OFFSET(Ts4PlayerState, f_5df, 0x5DF);
 TS4_ASSERT_OFFSET(Ts4PlayerState, is_inside_out, 0x5DB);
 TS4_ASSERT_OFFSET(Ts4PlayerState, chosen_outcome, 0x714);
 TS4_ASSERT_OFFSET(Ts4PlayerState, fault_probability, 0x718);

@@ -174,7 +174,7 @@ ts4_word ts4_dtor_body_88631048();
 ts4_word fn_88636CF0();
 ts4_word fn_887D9C90();
 ts4_word ts4_if_call_seq_u32_offc_887E6550();
-ts4_word fn_887EB4A0();
+ts4_word ts4_glue_release_handles_887EB4A0();
 ts4_word ts4_if_call_seq_lbl_880E3E3C_887FC130();
 ts4_word ts4_call_seq_fn_88832F70_88806570();
 ts4_word lua2_next_88814BB8();
@@ -571,9 +571,9 @@ ts4_word ts4_loop_call_seq_u32_off5c_8886B788(ts4_word a0, ts4_word a1, ts4_word
         } while ((ts4_word)p14 != (ts4_word)t13);
     }
     ts4_rec5c_vec_clear_881AB108((ts4_word)(a0 + 92));
-    fn_887EB4A0((ts4_word)(*(ts4_word *)lbl_88D45A04), (ts4_word)(a0 + 68));
+    ts4_glue_release_handles_887EB4A0((ts4_word)(*(ts4_word *)lbl_88D45A04), (ts4_word)(a0 + 68));
     ts4_object_finalize((ts4_word)(a0 + 68));
-    fn_887EB4A0((ts4_word)(*(ts4_word *)lbl_88D45A04), (ts4_word)(a0 + 80));
+    ts4_glue_release_handles_887EB4A0((ts4_word)(*(ts4_word *)lbl_88D45A04), (ts4_word)(a0 + 80));
     t24 = ts4_object_finalize((ts4_word)(a0 + 80));
     return t24;
 }

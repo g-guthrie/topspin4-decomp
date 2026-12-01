@@ -59,7 +59,7 @@ ts4_word fn_88722870();
 ts4_word fn_88722970();
 ts4_word fn_888BD828();
 ts4_word fn_888CF650();
-ts4_word fn_88923530();
+ts4_word ts4_glue_handle_resolve_88923530();
 ts4_word fn_88947E40();
 #ifndef _MSC_VER
 #define sprintf ts4_host_sprintf
@@ -466,7 +466,7 @@ ts4_word ts4_loop_call_seq_u8_off751_885E3A10(int a0, int a1, ts4_word a2, ts4_w
     return 0;
 }
 
-/* Swing_DLL.xex 0x88632A18: if_call_seq fn_88923530, u32@0x0, fn_886328B0 */
+/* Swing_DLL.xex 0x88632A18: if_call_seq ts4_glue_handle_resolve_88923530, u32@0x0, fn_886328B0 */
 ts4_word ts4_if_call_seq_fn_88923530_88632A18(ts4_args3 sp0)
 {
     ts4_word p5;
@@ -476,7 +476,7 @@ ts4_word ts4_if_call_seq_fn_88923530_88632A18(ts4_args3 sp0)
     ts4_word t4;
 
     t1 = sp0.w[2];
-    t2 = fn_88923530((ts4_word)t1, sp0, (ts4_word)((2707619840) | 49510));
+    t2 = ts4_glue_handle_resolve_88923530((ts4_word)t1, sp0, (ts4_word)((2707619840) | 49510));
     t3 = *(ts4_word *)((char *)(ts4_word)(t2) + 0);
     p5 = (ts4_word)1;
     if ((int)t3 != -1) {

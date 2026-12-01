@@ -23,7 +23,7 @@ void ts4_node_bind_handle_publish_8863C218(void *object, int arg, struct TS4Trip
 extern void *lbl_88D45914;
 void ts4_loop_call_seq_u32_off20_888C3220(void *object);
 void ts4_if_call_seq_u32_off0_886F7B38(void *object, struct TS4TripleArg value);
-void *fn_88923458(void *owner, struct TS4TripleArg value, unsigned int size);
+void *ts4_glue_handle_resolve_alt_88923458(void *owner, struct TS4TripleArg value, unsigned int size);
 void fn_88633BD8(void *object, void *child);
 void ts4_call_seq_lbl_880F5230_88652A90(void);
 void ts4_type_register_886529C8(void);
@@ -90,7 +90,7 @@ void ts4_triple_vcall_offset_88613B28(struct TS4VirtualObject *self, struct TS4T
 /* Allocate a 0x44-byte child through the owner and attach it to self. */
 void ts4_triple_attach_child_88636210(void *self, struct TS4TripleArg value)
 {
-    fn_88633BD8(self, fn_88923458((void *)(unsigned long)value.third, value, 0x44));
+    fn_88633BD8(self, ts4_glue_handle_resolve_alt_88923458((void *)(unsigned long)value.third, value, 0x44));
 }
 
 /* Base-construct, clear the byte flag at +8 and run two module initialisers. */

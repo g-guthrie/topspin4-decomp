@@ -14,7 +14,7 @@ typedef struct Ts4Id12 {
 
 extern void fn_88627EC0(void *self, Ts4Id12 id);
 extern void fn_88628D48(void *self, Ts4Id12 id);
-extern char *fn_88923530(u32 c, Ts4Id12 id, u32 key);
+extern char *ts4_glue_handle_resolve_88923530(u32 c, Ts4Id12 id, u32 key);
 extern void fn_88801428(u32 flag);
 extern void ts4_arr8_init_888866E8(char *dst, u32 value);
 extern void fn_88888F90(void *self, char *record);
@@ -25,7 +25,7 @@ void ts4_init_from_record_88888538(char *self, Ts4Id12 id)
 {
     char *record;
     fn_88628D48(self, id);
-    record = fn_88923530(id.c, id, 0xB40632A8);
+    record = ts4_glue_handle_resolve_88923530(id.c, id, 0xB40632A8);
     *(u32 *)(self + 0x34) = *(u32 *)(record + 0x20);
     *(u8 *)(self + 0x1d) = *(u8 *)(record + 0x1d);
     *(u8 *)(self + 0x1c) = *(u8 *)(record + 0x1e);
@@ -36,7 +36,7 @@ static void ts4_call_seq_fn_88627EC0_88888598(char *self, Ts4Id12 id)
 {
     char *record;
     fn_88627EC0(self, id);
-    record = fn_88923530(id.c, id, 0xA262959B);
+    record = ts4_glue_handle_resolve_88923530(id.c, id, 0xA262959B);
     ts4_arr8_init_888866E8(self + 0x1c, *(u32 *)(record + 0x1c));
     *(u8 *)(self + 0x30) = 0;
 }

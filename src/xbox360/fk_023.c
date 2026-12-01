@@ -157,7 +157,7 @@ ts4_word ts4_member_field_addr_8883B388();
 ts4_word ts4_member_field_addr_8883B578();
 ts4_word fn_8883B5E8();
 ts4_word fn_8883B748();
-ts4_word fn_8883CC80();
+ts4_word ts4_glue_find_entry_by_id_8883CC80();
 ts4_word fn_8883EF20();
 ts4_word fn_8883F0C0();
 ts4_word fn_8883F508();
@@ -2002,12 +2002,12 @@ ts4_word ts4_get_u32_lbl_88D459E8_8883E598(void)
     return 0;
 }
 
-/* Swing_DLL.xex 0x8883EDC0: call_seq fn_8883CC80, u32@0xa8 */
+/* Swing_DLL.xex 0x8883EDC0: call_seq ts4_glue_find_entry_by_id_8883CC80, u32@0xa8 */
 ts4_word ts4_call_seq_fn_8883CC80_8883EDC0(void)
 {
     ts4_word t1;
 
-    t1 = fn_8883CC80();
+    t1 = ts4_glue_find_entry_by_id_8883CC80();
     return (*(ts4_word *)((char *)(ts4_word)(t1) + 168));
 }
 

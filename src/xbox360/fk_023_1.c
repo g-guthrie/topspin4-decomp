@@ -157,7 +157,7 @@ ts4_word ts4_member_field_addr_8883B388();
 ts4_word ts4_member_field_addr_8883B578();
 ts4_word fn_8883B5E8();
 ts4_word fn_8883B748();
-ts4_word fn_8883CC80();
+ts4_word ts4_glue_find_entry_by_id_8883CC80();
 ts4_word fn_8883EF20();
 ts4_word fn_8883F0C0();
 ts4_word ts4_if_call_seq_u32_lbl_88D459E4_8883F238();

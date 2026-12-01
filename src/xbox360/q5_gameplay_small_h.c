@@ -17,7 +17,7 @@ typedef struct Q5SlotRec { char pad[0x1c]; int owner; } Q5SlotRec;
 typedef struct Q5RelArr { int off; int count; } Q5RelArr;
 typedef struct Q5SlotPool { char pad[0x214]; Q5RelArr slots; } Q5SlotPool;
 extern Q5Hdl12 *ts4_if_set_u32_off0_8862C0E8(Q5Hdl12 *out, void *src);
-extern Q5SlotPool *fn_88923530(u32 pool, Q5Hdl12 h, u32 hash);
+extern Q5SlotPool *ts4_glue_handle_resolve_88923530(u32 pool, Q5Hdl12 h, u32 hash);
 extern char lbl_880D85CC[];
 
 /* Swing_DLL.xex 0x888DFA40 */
@@ -29,7 +29,7 @@ int ts4_count_owned_slots_888DFA40(void)
     int i;
     ts4_if_set_u32_off0_8862C0E8(&h, lbl_880D85CC);
     n = 0;
-    a = &fn_88923530(h.c, h, 0xF895ECB1u)->slots;
+    a = &ts4_glue_handle_resolve_88923530(h.c, h, 0xF895ECB1u)->slots;
     for (i = 0; i < a->count; i++) {
         if (((Q5SlotRec *)((char *)a + a->off))[i].owner >= 0)
             n++;

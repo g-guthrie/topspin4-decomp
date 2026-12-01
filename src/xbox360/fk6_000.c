@@ -68,7 +68,7 @@ ts4_word fn_887F0CA0();
 ts4_word ts4_glue_parse_hex_id_88864D78();
 ts4_word ts4_format_save_path_entry_88867E68();
 ts4_word ts4_pad_entry_find_88886548();
-ts4_word fn_88923530();
+ts4_word ts4_glue_handle_resolve_88923530();
 ts4_word fn_8892EE88();
 ts4_word fn_88933EF8();
 ts4_word fn_8899BE28();
@@ -1038,7 +1038,7 @@ void ts4_if_call_seq_fn_88608590_88948018(ts4_args3 sp0, ts4_word a2, float f1)
     return;
 }
 
-/* Swing_DLL.xex 0x889B8460: call_seq fn_8899BE28, fn_88923530, fn_8892EE88, ts4_if_call_seq_fn_8892EE88_8817F5E0, u32@0x68, ts4_if_call_seq_fn_8892EE88_8822CB68 */
+/* Swing_DLL.xex 0x889B8460: call_seq fn_8899BE28, ts4_glue_handle_resolve_88923530, fn_8892EE88, ts4_if_call_seq_fn_8892EE88_8817F5E0, u32@0x68, ts4_if_call_seq_fn_8892EE88_8822CB68 */
 ts4_word ts4_call_seq_fn_8899BE28_889B8460(ts4_word a0, ts4_args3 sp1)
 {
     ts4_word loc50[5];
@@ -1046,7 +1046,7 @@ ts4_word ts4_call_seq_fn_8899BE28_889B8460(ts4_word a0, ts4_args3 sp1)
     ts4_word t6;
 
     fn_8899BE28((ts4_word)a0, sp1);
-    t3 = fn_88923530((ts4_word)(sp1.w[2]), sp1, (ts4_word)((3550412800) | 28037));
+    t3 = ts4_glue_handle_resolve_88923530((ts4_word)(sp1.w[2]), sp1, (ts4_word)((3550412800) | 28037));
     loc50[0] = (ts4_word)0;
     loc50[1] = (ts4_word)((983040) | 65535);
     loc50[2] = (ts4_word)0;

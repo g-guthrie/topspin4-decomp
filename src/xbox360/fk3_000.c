@@ -240,7 +240,7 @@ ts4_word fn_88939288();
 ts4_word ts4_bits_write_bits_889393C0();
 ts4_word fn_88995AB8();
 ts4_word ts4_make_by_key_889BD910();
-ts4_word fn_889C14F8();
+ts4_word ts4_glue_add_id_pair_889C14F8();
 #ifndef _MSC_VER
 #define memcpy ts4_host_memcpy
 #endif
@@ -4029,7 +4029,7 @@ ts4_word ts4_loop_set_ts4_find_service_886BC568(ts4_word a0, ts4_word a1, ts4_wo
     t4 = ((ts4_word (*)(ts4_word, ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(t1) + 0))) + 76))))((ts4_word)t1, (ts4_word)0);
     *(ts4_word *)((char *)(ts4_word)(a0) + 112) = (ts4_word)((*(ts4_word *)((char *)(ts4_word)(t4) + 0)) + t4);
     fn_88690920((ts4_word)a0);
-    fn_889C14F8((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 132)), (ts4_word)a3);
+    ts4_glue_add_id_pair_889C14F8((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 132)), (ts4_word)a3);
     t9 = *(ts4_word *)((char *)(ts4_word)(a0) + 132);
     t10 = *(ts4_word *)((char *)(ts4_word)(t9) + 44);
     lv12 = (ts4_word)(*(ts4_word *)((char *)(ts4_word)(t9) + 40));

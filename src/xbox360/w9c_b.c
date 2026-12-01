@@ -44,12 +44,12 @@ typedef struct W9cB2Arg { char p[0x4c]; float f4c; char p2[0x78 - 0x50]; unsigne
 typedef struct W9cB2P14 { char p[0x49c]; W9cB2Hdr h; } W9cB2P14;
 typedef struct W9cB2P1c { char p[0x14]; W9cB2P14 *p14; char p2[0x548 - 0x18]; W9cB2Id id; } W9cB2P1c;
 typedef struct W9cB2S { char p[0x1c]; W9cB2P1c *p1c; } W9cB2S;
-extern unsigned char *fn_88923530(unsigned c, W9cB2Id id, unsigned key);
+extern unsigned char *ts4_glue_handle_resolve_88923530(unsigned c, W9cB2Id id, unsigned key);
 /* 0x886CC318: claim the first free slot of the record table and fill it from the argument. */
 void ts4_apply_886CC318(W9cB2S *s, W9cB2Arg *a)
 {
     W9cB2Id id = s->p1c->id;
-    unsigned char *r = fn_88923530(id.c, id, 0x25FCD125u);
+    unsigned char *r = ts4_glue_handle_resolve_88923530(id.c, id, 0x25FCD125u);
     if (r[0x1030] == 0) {
         W9cB2P14 *x = s->p1c->p14;
         W9cB2Hdr *h = &x->h;

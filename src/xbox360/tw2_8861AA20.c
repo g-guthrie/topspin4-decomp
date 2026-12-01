@@ -9,7 +9,7 @@ extern char lbl_88C6C014[];
 typedef struct Cx40Vt28 { void *s[10]; u8 (*s28)(void *, void *, void *, void *); } Cx40Vt28;
 extern void fn_887EA898(void *, void *);
 extern void ts4_if_call_seq_u32_off0_887D3C88(void *, void *);
-extern void *fn_887D02A8(void *, int, int, int, int, int);
+extern void *ts4_glue_assign_side_values_887D02A8(void *, int, int, int, int, int);
 extern u32 fn_8857B6D8(u32, u32, u32, u32);
 typedef struct Cx40B { u8 a, b; u8 pad[2]; u32 c, d; } Cx40B;
 typedef struct Cx40PVv { u32 *first, *last, *cap; } Cx40PVv;

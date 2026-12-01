@@ -178,7 +178,7 @@ typedef struct Cx23Slot { u32 id; u32 stamp; int level; u32 extra; u32 handle; u
 typedef struct Cx23SlotHost { u8 pad0[0xa4]; Cx23Tbl slots; u8 pad_ac[0xd20 - 0xac]; u32 stamp; } Cx23SlotHost;
 typedef struct Cx23SlotOwner { u8 pad0[0x24]; Cx23SlotHost *host; } Cx23SlotOwner;
 typedef struct Cx23Stats { u8 pad0[0xec]; u32 handle; } Cx23Stats;
-extern Cx23Stats *fn_8883CC80(Cx23SlotOwner *o, u32 arg);
+extern Cx23Stats *ts4_glue_find_entry_by_id_8883CC80(Cx23SlotOwner *o, u32 arg);
 
 CX23_INL Cx23Slot *find_slot(Cx23Tbl *t, u32 id)
 {
@@ -211,7 +211,7 @@ void ts4_slot_claim_8883EC78(Cx23SlotOwner *o, u32 id, u8 flag, int level, u32 e
         ok = 1;
     }
     if (ok == 1) {
-        Cx23Stats *r = fn_8883CC80(o, arg);
+        Cx23Stats *r = ts4_glue_find_entry_by_id_8883CC80(o, arg);
         found->id = id;
         found->stamp = o->host->stamp;
         found->flag = flag;

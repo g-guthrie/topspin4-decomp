@@ -97,9 +97,9 @@ typedef struct Ts4Ball {
     char pad_0028[0x4];
     unsigned int mode;                           /* +0x02C U gp3_types.h (ball mode hash) */
     char pad_0030[0x1];
-    unsigned char net_flag31;                    /* +0x031 V 889C0C70 (set from the shot/mode hash) */
-    unsigned char net_flag32;                    /* +0x032 V 889C0C70 */
-    unsigned char net_flag33;                    /* +0x033 V 889C0C70 */
+    unsigned char net_flag31;                    /* +0x031 U 889C0C70 asm (set from the shot/mode hash) */
+    unsigned char net_flag32;                    /* +0x032 U 889C0C70 asm */
+    unsigned char net_flag33;                    /* +0x033 U 889C0C70 asm */
     char pad_0034[0xC];
     Ts4Vec4 pos;                                 /* +0x040 V 888AB558 888AD1C8 886986C8 */
     char pad_0050[0x10];

@@ -49,7 +49,7 @@ int ts4_guarded_apply_887EB598(char *self, char *a)
 }
 
 extern void ts4_if_call_seq_u32_off0_887D3C88(void *, void *);
-extern void *fn_887D02A8(void *, int, int, int, int, int);
+extern void *ts4_glue_assign_side_values_887D02A8(void *, int, int, int, int, int);
 /* 0x887D75A0: stamp the notify hash at +0x100, set both flags, run the base init. */
 void *ts4_tsu_notify_object(char *self)
 {
@@ -57,7 +57,7 @@ void *ts4_tsu_notify_object(char *self)
     ts4_if_call_seq_u32_off0_887D3C88(self, self + 0x100);
     self[0x60] = 1;
     self[0x2cc] = 1;
-    return fn_887D02A8(self, 0, 0, 0, 0, 0);
+    return ts4_glue_assign_side_values_887D02A8(self, 0, 0, 0, 0, 0);
 }
 
 extern u32 fn_8857B6D8(u32, u32, u32, u32);

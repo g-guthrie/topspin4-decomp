@@ -177,7 +177,7 @@ void ga4_update_members_8869F068(struct Ga4MemberSet *set)
 /* ------------------------------------------------------------------ */
 /* 12-byte handle passed by value (docs/agents/codegen-idioms.md, triple-arg idiom). */
 struct Ga4Triple { ts4_u32 first, second, third; };
-extern int *fn_88923530(ts4_u32 owner, struct Ga4Triple handle, ts4_u32 type_id);
+extern int *ts4_glue_handle_resolve_88923530(ts4_u32 owner, struct Ga4Triple handle, ts4_u32 type_id);
 extern void fn_8892EE88(void *record, struct Ga4Triple handle, int flag);
 extern void *ts4_if_call_seq_fn_8892EE88_8817F5E0(void *record, struct Ga4Triple handle);
 
@@ -192,7 +192,7 @@ void ga4_bind_record_886B25B8(struct Ga4Binder *self, struct Ga4Triple handle, i
     char *base;
     struct Ga4Triple t;
     (void)unused_r6;
-    rec = fn_88923530(handle.third, handle, 0xA4FFC421u);
+    rec = ts4_glue_handle_resolve_88923530(handle.third, handle, 0xA4FFC421u);
     base = (char *)rec + *rec;
     t = *target;
     fn_8892EE88(base, t, 1);

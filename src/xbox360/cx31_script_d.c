@@ -65,7 +65,7 @@ typedef struct Hdl12 { u32 a, b, c; } Hdl12;
 typedef struct Obj33 { u8 pad[0x334]; void *f334, *f338, *f33c, *f340; u32 f344; } Obj33;
 extern void *ts4_find_typed_entry_88781930(u32 *key);
 extern Hdl12 *ts4_if_set_u32_off0_8862C0E8(Hdl12 *out, void *src);
-extern u32 fn_88923530(u32 pool, Hdl12 h, u32 hash);
+extern u32 ts4_glue_handle_resolve_88923530(u32 pool, Hdl12 h, u32 hash);
 extern char lbl_880D85CC[];
 
 /* 0x8878EB58 */
@@ -80,7 +80,7 @@ void ts4_cx31_init_entries_8878EB58(Obj33 *o)
     k = 0x65A66941u;
     o->f340 = ts4_find_typed_entry_88781930(&k);
     ts4_if_set_u32_off0_8862C0E8(&h, lbl_880D85CC);
-    o->f344 = fn_88923530(h.c, h, 0xF895ECB1u) + 0x785;
+    o->f344 = ts4_glue_handle_resolve_88923530(h.c, h, 0xF895ECB1u) + 0x785;
     k = 0xE6BEB2A1u;
     o->f334 = ts4_find_typed_entry_88781930(&k);
 }

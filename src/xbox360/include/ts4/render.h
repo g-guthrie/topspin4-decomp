@@ -18,7 +18,7 @@
 typedef struct Ts4RendHandle {
     int node;               /* +0x00 V 886EF330: 0 = no node */
     unsigned int offset;    /* +0x04 V 886EF330: 0xFFFFF = none */
-    unsigned int extra;     /* +0x08 U */
+    unsigned int extra;     /* +0x08 V 88708C00: pool the handle resolves in (first argument of 0x88923530) */
 } Ts4RendHandle;
 
 /*

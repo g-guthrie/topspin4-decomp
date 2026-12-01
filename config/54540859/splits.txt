@@ -56979,3 +56979,56 @@ src/xbox360/q5s_rend_mode_select.c:
 
 src/xbox360/q5s_rend_frustum.c:
 	.text       start:0x886F13A0 end:0x886F1488
+
+src/xbox360/q5s_glue3_bitbuf.cpp:
+	.pdata      start:0x88131198 end:0x881311A0
+	.text       start:0x88936D50 end:0x88936E34
+
+src/xbox360/q5s_glue3_blob_unpack.c:
+	.pdata      start:0x88130D10 end:0x88130D18
+	.text       start:0x8892DEC8 end:0x8892DFAC
+
+src/xbox360/q5s_glue3_cond_test.cpp:
+	.pdata      start:0x88129550 end:0x88129558
+	.text       start:0x887D0A30 end:0x887D0B48
+
+src/xbox360/q5s_glue3_entry_find.cpp:
+	.pdata      start:0x8812C1C0 end:0x8812C1C8
+	.text       start:0x8883CC80 end:0x8883CD50
+
+src/xbox360/q5s_glue3_grid.c:
+	.pdata      start:0x881294E8 end:0x881294F0
+	.text       start:0x887CEF00 end:0x887CEFD8
+
+src/xbox360/q5s_glue3_handle.cpp:
+	.pdata      start:0x881308A0 end:0x881308A8
+	.pdata      start:0x881308A8 end:0x881308B0
+	.text       start:0x88923458 end:0x8892352C
+	.text       start:0x88923530 end:0x889235F8
+
+src/xbox360/q5s_glue3_handle_release.cpp:
+	.pdata      start:0x88129E20 end:0x88129E28
+	.text       start:0x887EB4A0 end:0x887EB594
+
+src/xbox360/q5s_glue3_id_pair.cpp:
+	.pdata      start:0x88133D28 end:0x88133D30
+	.text       start:0x889C14F8 end:0x889C1600
+
+src/xbox360/q5s_glue3_node_clear.cpp:
+	.pdata      start:0x88130A78 end:0x88130A80
+	.text       start:0x889272B8 end:0x889273A4
+
+src/xbox360/q5s_glue3_registry_clear.cpp:
+	.pdata      start:0x88131A30 end:0x88131A38
+	.text       start:0x889461A8 end:0x889462AC
+
+src/xbox360/q5s_glue3_req_remove.cpp:
+	.pdata      start:0x881338E8 end:0x881338F0
+	.text       start:0x889B2A28 end:0x889B2B04
+
+src/xbox360/q5s_glue3_side_slots.c:
+	.pdata      start:0x88129528 end:0x88129530
+	.text       start:0x887D02A8 end:0x887D0374
+
+src/xbox360/q5s_glue3_group_view.c:
+	.text       start:0x8883D1B8 end:0x8883D298

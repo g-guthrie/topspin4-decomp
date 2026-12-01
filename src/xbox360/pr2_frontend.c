@@ -223,7 +223,7 @@ struct Node { NodeVt *vt; };
 typedef struct Slot { u8 pad[0xc]; Node *node; u8 pad10[0x30]; } Slot;
 typedef struct Owner5c { u8 pad[0x5c]; Loader *loader; } Owner5c;
 typedef struct VenuePlugin { u8 pad[8]; u8 *def; Owner5c *f0c; u8 pad10[0x58]; Slot *slot; } VenuePlugin;
-extern RelArr *fn_88923530(u32 pool, Tri h, u32 hash);
+extern RelArr *ts4_glue_handle_resolve_88923530(u32 pool, Tri h, u32 hash);
 extern void ts4_if_get_u32_offc_889271D8(Slot *slot, u32 a, Res *r);
 
 INL Slot *rel_end(RelArr *a)
@@ -256,7 +256,7 @@ void ts4_venue_plugin_claim_slot_888E67A8(VenuePlugin *self)
     Slot *end;
     Slot *p;
     ts4_if_set_u32_off0_8862C0E8(&h, lbl_880D8DE4);
-    list = fn_88923530(h.c, h, 0x03DF9421);
+    list = ts4_glue_handle_resolve_88923530(h.c, h, 0x03DF9421);
     found = 0;
     spare = 0;
     end = rel_end(list);
