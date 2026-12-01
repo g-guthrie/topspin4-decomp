@@ -96,7 +96,11 @@ typedef struct Ts4Ball {
     void *tpl;                                   /* +0x024 V 888AC688 888AD0E8 also read as unsigned int (888AC688) */
     char pad_0028[0x4];
     unsigned int mode;                           /* +0x02C U gp3_types.h (ball mode hash) */
-    char pad_0030[0x10];
+    char pad_0030[0x1];
+    unsigned char net_flag31;                    /* +0x031 V 889C0C70 (set from the shot/mode hash) */
+    unsigned char net_flag32;                    /* +0x032 V 889C0C70 */
+    unsigned char net_flag33;                    /* +0x033 V 889C0C70 */
+    char pad_0034[0xC];
     Ts4Vec4 pos;                                 /* +0x040 V 888AB558 888AD1C8 886986C8 */
     char pad_0050[0x10];
     Ts4Vec4 prev;                                /* +0x060 U bm_ball.h */
@@ -135,6 +139,8 @@ TS4_ASSERT_OFFSET(Ts4Ball, tick, 0x18);
 TS4_ASSERT_OFFSET(Ts4Ball, tick_prev, 0x1C);
 TS4_ASSERT_OFFSET(Ts4Ball, tpl, 0x24);
 TS4_ASSERT_OFFSET(Ts4Ball, mode, 0x2C);
+TS4_ASSERT_OFFSET(Ts4Ball, net_flag31, 0x31);
+TS4_ASSERT_OFFSET(Ts4Ball, net_flag33, 0x33);
 TS4_ASSERT_OFFSET(Ts4Ball, pos, 0x40);
 TS4_ASSERT_OFFSET(Ts4Ball, prev, 0x60);
 TS4_ASSERT_OFFSET(Ts4Ball, origin, 0x70);

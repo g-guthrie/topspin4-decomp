@@ -71,7 +71,7 @@ extern void *ts4_find_record_by_key_881AD100(void *, u32 *);
 extern void *ts4_find_record_by_key_881AD0A8(void *, u32 *);
 extern void fn_88865388(void *, int, int, u8 *);
 extern char *lbl_88D459DC;
-extern void *fn_888B1AE0(void *);
+extern void *ts4_cam_tracker_set_points_scalar_888B1AE0(void *);
 extern void *ts4_loop_call_seq_fn_88563230_88884B20(void *, int, void *, int);
 extern void ts4_resume_thread(void *);
 extern char lbl_880D9334[], lbl_880D9354[];

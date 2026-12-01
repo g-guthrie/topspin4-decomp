@@ -41006,15 +41006,23 @@
     {"source":"src/xbox360/q5s_eng_id_registry_find.c","symbol":"ts4_id_registry_find_88618998","text_range":"0x88618998-0x88618A74","pdata_range":"0x88121740-0x88121748","matched_code_bytes":220,"function_match_percent":100.0},
     {"source":"src/xbox360/q5s_eng_pend_purge.cpp","symbol":"ts4_pend_purge_8863CE58","text_range":"0x8863CE58-0x8863CF34","pdata_range":"0x88122758-0x88122760","matched_code_bytes":220,"function_match_percent":100.0},
     {"source":"src/xbox360/q5s_eng_rec80_assign.c","symbol":"ts4_rec80_assign_881AA658","text_range":"0x881AA658-0x881AA73C","pdata_range":"0x8810A380-0x8810A388","matched_code_bytes":228,"function_match_percent":100.0},
-    {"source":"src/xbox360/q5s_eng_wait_host_poll.c","symbol":"ts4_wait_host_poll_88210318","text_range":"0x88210318-0x882103FC","pdata_range":"0x8810CC90-0x8810CC98","matched_code_bytes":228,"function_match_percent":100.0}
+    {"source":"src/xbox360/q5s_eng_wait_host_poll.c","symbol":"ts4_wait_host_poll_88210318","text_range":"0x88210318-0x882103FC","pdata_range":"0x8810CC90-0x8810CC98","matched_code_bytes":228,"function_match_percent":100.0},
+    {"source":"src/xbox360/q5s_cam_r6_publish.c","symbol":"ts4_cam_publish_state_888B1860","text_range":"0x888B1860-0x888B1960","pdata_range":"0x8812E6A8-0x8812E6B0","matched_code_bytes":256,"function_match_percent":100.0},
+    {"source":"src/xbox360/q5s_cam_r6_tracker.c","symbol":"ts4_cam_tracker_update_distance_888B14F0","text_range":"0x888B14F0-0x888B1624","pdata_range":"0x8812E640-0x8812E648","matched_code_bytes":308,"function_match_percent":100.0},
+    {"source":"src/xbox360/q5s_cam_r6_tracker.c","symbol":"ts4_cam_tracker_commit_888B1960","text_range":"0x888B1960-0x888B19F4","pdata_range":null,"matched_code_bytes":148,"function_match_percent":100.0},
+    {"source":"src/xbox360/q5s_cam_r6_tracker.c","symbol":"ts4_cam_tracker_set_points_888B19F8","text_range":"0x888B19F8-0x888B1ADC","pdata_range":"0x8812E640-0x8812E648","matched_code_bytes":228,"function_match_percent":100.0},
+    {"source":"src/xbox360/q5s_cam_r6_tracker.c","symbol":"ts4_cam_tracker_set_points_scalar_888B1AE0","text_range":"0x888B1AE0-0x888B1BF4","pdata_range":"0x8812E640-0x8812E648","matched_code_bytes":276,"function_match_percent":100.0},
+    {"source":"src/xbox360/q5s_cam_r6_tracker.c","symbol":"ts4_cam_tracker_set_params_888B0AF8","text_range":"0x888B0AF8-0x888B0C48","pdata_range":"0x8812E640-0x8812E648","matched_code_bytes":336,"function_match_percent":100.0},
+    {"source":"src/xbox360/q5s_cam_r6_tracker.c","symbol":"ts4_cam_tracker_update_gap_888B1628","text_range":"0x888B1628-0x888B177C","pdata_range":"0x8812E640-0x8812E648","matched_code_bytes":340,"function_match_percent":100.0},
+    {"source":"src/xbox360/q5s_cam_r6_xdata.c","symbol":"ts4_cam_xdata_new_f3_888B0148","text_range":"0x888B0148-0x888B029C","pdata_range":"0x8812E600-0x8812E608","matched_code_bytes":340,"function_match_percent":100.0}
   ],
-  "matched_code_bytes": 3596160,
+  "matched_code_bytes": 3598392,
   "module_total_code_bytes": 10154020,
-  "module_matched_code_percent": 35.41612,
+  "module_matched_code_percent": 35.438103,
   "module_total_functions": 46733,
-  "module_matched_functions": 34320,
-  "module_matched_functions_percent": 73.43847,
-  "module_total_units": 26778,
-  "module_complete_units": 4091,
-  "note": "The canonical whole-module report verifies all thirty-four thousand three hundred twenty functions at 100%; functions with .pdata also have relocation-aware matching sections. Progress reports code bytes only; source units are provisional measurement units until original object boundaries are independently proven."
+  "module_matched_functions": 34328,
+  "module_matched_functions_percent": 73.45559,
+  "module_total_units": 26782,
+  "module_complete_units": 4094,
+  "note": "The canonical whole-module report verifies all thirty-four thousand three hundred twenty-eight functions at 100%; functions with .pdata also have relocation-aware matching sections. Progress reports code bytes only; source units are provisional measurement units until original object boundaries are independently proven."
 }

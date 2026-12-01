@@ -83,7 +83,7 @@ ts4_word ts4_loop_call_seq_u32_off30_8886B150(ts4_word, ts4_word, ts4_word);
 ts4_word fn_8886CC78(ts4_word, ts4_word, ts4_word, ts4_word);
 ts4_word ex3_inflateInit2__88875B18(ts4_word, ts4_word, ts4_word, ts4_word);
 ts4_word fn_8887C748(ts4_word);
-ts4_word fn_888B1960(ts4_word);
+ts4_word ts4_cam_tracker_commit_888B1960(ts4_word);
 ts4_word ts4_state_reset_888C93E8(ts4_word);
 ts4_word fn_888D5340(ts4_word, ts4_word, ts4_word);
 ts4_word fn_88916750(ts4_word, ts4_word);
@@ -1192,23 +1192,23 @@ ts4_word ts4_get_u32_off0_888AD408(ts4_word a0, ts4_word a1, ts4_word a2)
     return ((ts4_word (*)(ts4_word, ts4_word, ts4_word))((*(ts4_word *)((char *)((*(ts4_word *)((char *)(a0) + 0))) + 40))))((ts4_word)a0, (ts4_word)1, (ts4_word)a2);
 }
 
-/* Swing_DLL.xex 0x888B4F88: get u32@0x0, u32@0x8, vcall, fn_888B1960 */
+/* Swing_DLL.xex 0x888B4F88: get u32@0x0, u32@0x8, vcall, ts4_cam_tracker_commit_888B1960 */
 ts4_word ts4_get_u32_off0_888B4F88(ts4_word a0)
 {
     ts4_word t4;
 
     ((ts4_word (*)(ts4_word))((*(ts4_word *)((char *)((*(ts4_word *)((char *)(a0) + 0))) + 8))))((ts4_word)a0);
-    t4 = fn_888B1960((ts4_word)a0);
+    t4 = ts4_cam_tracker_commit_888B1960((ts4_word)a0);
     return t4;
 }
 
-/* Swing_DLL.xex 0x888B5130: get u32@0x0, u32@0x8, vcall, fn_888B1960 */
+/* Swing_DLL.xex 0x888B5130: get u32@0x0, u32@0x8, vcall, ts4_cam_tracker_commit_888B1960 */
 ts4_word ts4_get_u32_off0_888B5130(ts4_word a0)
 {
     ts4_word t4;
 
     ((ts4_word (*)(ts4_word))((*(ts4_word *)((char *)((*(ts4_word *)((char *)(a0) + 0))) + 8))))((ts4_word)a0);
-    t4 = fn_888B1960((ts4_word)a0);
+    t4 = ts4_cam_tracker_commit_888B1960((ts4_word)a0);
     return t4;
 }
 

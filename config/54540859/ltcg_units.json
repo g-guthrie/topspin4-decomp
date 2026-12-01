@@ -7605,5 +7605,74 @@
   "symbols": {
    "ts4_wait_host_poll_88210318": 228
   }
+ },
+ {
+  "source": "src/xbox360/q5s_cam_r6_publish.c",
+  "object": "q5s_cam_r6_publish.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/fam2_handle_forward.c",
+   "flags(/Ob1):src/xbox360/d2a_init_range_and_run_service_opt_88164450.c",
+   "flags(/Ob1):src/xbox360/clone_byte_with_object_context.c",
+   "src/xbox360/d2a_init_range_and_run_service_88164ED0.c",
+   "flags(/Ob1):src/xbox360/fk_000.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_handle_forward_88610778",
+   "ts4_init_range_and_run_service_opt_88164450",
+   "ts4_clone_byte_with_object_context",
+   "ts4_init_range_and_run_service_88188950",
+   "ts4_get_u32_off0_88177A68"
+  ],
+  "symbols": {
+   "ts4_cam_publish_state_888B1860": 256
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_cam_r6_tracker.c",
+  "object": "q5s_cam_r6_tracker.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/cx34_a.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_ptr_vec_add_unique_888AE990"
+  ],
+  "symbols": {
+   "ts4_cam_tracker_update_distance_888B14F0": 308,
+   "ts4_cam_tracker_commit_888B1960": 148,
+   "ts4_cam_tracker_set_points_888B19F8": 228,
+   "ts4_cam_tracker_set_points_scalar_888B1AE0": 276,
+   "ts4_cam_tracker_set_params_888B0AF8": 336,
+   "ts4_cam_tracker_update_gap_888B1628": 340
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_cam_r6_xdata.c",
+  "object": "q5s_cam_r6_xdata.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/fam2_handle_forward.c",
+   "src/xbox360/t1_000.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_handle_forward_88150770",
+   "ts4_if_get_u32_off0_8816CCE0"
+  ],
+  "symbols": {
+   "ts4_cam_xdata_new_f3_888B0148": 340
+  }
  }
 ]

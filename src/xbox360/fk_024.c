@@ -142,8 +142,8 @@ ts4_word fn_888A81F8();
 ts4_word fn_888A8778();
 ts4_word fn_888AA1C8();
 ts4_word ts4_if_get_u32_off0_888B1488();
-ts4_word fn_888B14F0();
-ts4_word fn_888B1628();
+ts4_word ts4_cam_tracker_update_distance_888B14F0();
+ts4_word ts4_cam_tracker_update_gap_888B1628();
 ts4_word ts4_store_scaled_ratio_and_update_888C1990();
 ts4_word fn_888F67B8();
 #ifndef _MSC_VER
@@ -1736,7 +1736,7 @@ ts4_word ts4_if_get_u32_off8_888B7300(ts4_word a0, ts4_word a1, ts4_word a2, ts4
     return ts4_if_get_u32_off0_888B1488((ts4_word)a0, (ts4_word)a1, (ts4_word)a2, (ts4_word)a3, (ts4_word)a4, (ts4_word)a5, (ts4_word)a6, (ts4_word)p3);
 }
 
-/* Swing_DLL.xex 0x888B7320: if_get u32@0x8, u32@0x0, fn_888B14F0 */
+/* Swing_DLL.xex 0x888B7320: if_get u32@0x8, u32@0x0, ts4_cam_tracker_update_distance_888B14F0 */
 ts4_word ts4_if_get_u32_off8_888B7320(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4, ts4_word a5, ts4_word a6, ts4_word a7, float f1)
 {
     ts4_word p3;
@@ -1750,10 +1750,10 @@ ts4_word ts4_if_get_u32_off8_888B7320(ts4_word a0, ts4_word a1, ts4_word a2, ts4
         *(float *)((char *)(ts4_word)((t2 + t1)) + 244) = f1;
         p3 = (ts4_word)t2;
     }
-    return fn_888B14F0((ts4_word)a0, (ts4_word)a1, (ts4_word)a2, (ts4_word)a3, (ts4_word)a4, (ts4_word)a5, (ts4_word)a6, (ts4_word)p3);
+    return ts4_cam_tracker_update_distance_888B14F0((ts4_word)a0, (ts4_word)a1, (ts4_word)a2, (ts4_word)a3, (ts4_word)a4, (ts4_word)a5, (ts4_word)a6, (ts4_word)p3);
 }
 
-/* Swing_DLL.xex 0x888B7340: if_get u32@0x8, u32@0x0, fn_888B1628 */
+/* Swing_DLL.xex 0x888B7340: if_get u32@0x8, u32@0x0, ts4_cam_tracker_update_gap_888B1628 */
 ts4_word ts4_if_get_u32_off8_888B7340(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4, ts4_word a5, ts4_word a6, ts4_word a7, float f1)
 {
     ts4_word p3;
@@ -1767,7 +1767,7 @@ ts4_word ts4_if_get_u32_off8_888B7340(ts4_word a0, ts4_word a1, ts4_word a2, ts4
         *(float *)((char *)(ts4_word)((t2 + t1)) + 240) = f1;
         p3 = (ts4_word)t2;
     }
-    return fn_888B1628((ts4_word)a0, (ts4_word)a1, (ts4_word)a2, (ts4_word)a3, (ts4_word)a4, (ts4_word)a5, (ts4_word)a6, (ts4_word)p3);
+    return ts4_cam_tracker_update_gap_888B1628((ts4_word)a0, (ts4_word)a1, (ts4_word)a2, (ts4_word)a3, (ts4_word)a4, (ts4_word)a5, (ts4_word)a6, (ts4_word)p3);
 }
 
 /* Swing_DLL.xex 0x888B7488: if_get u32@0x8, u32@0x0, ts4_if_get_u32_off0_888B1488 */
@@ -1787,7 +1787,7 @@ ts4_word ts4_if_get_u32_off8_888B7488(ts4_word a0, ts4_word a1, ts4_word a2, ts4
     return ts4_if_get_u32_off0_888B1488((ts4_word)a0, (ts4_word)a1, (ts4_word)a2, (ts4_word)a3, (ts4_word)a4, (ts4_word)a5, (ts4_word)a6, (ts4_word)p3);
 }
 
-/* Swing_DLL.xex 0x888B74A8: if_get u32@0x8, u32@0x0, fn_888B14F0 */
+/* Swing_DLL.xex 0x888B74A8: if_get u32@0x8, u32@0x0, ts4_cam_tracker_update_distance_888B14F0 */
 ts4_word ts4_if_get_u32_off8_888B74A8(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4, ts4_word a5, ts4_word a6, ts4_word a7, float f1)
 {
     ts4_word p3;
@@ -1801,10 +1801,10 @@ ts4_word ts4_if_get_u32_off8_888B74A8(ts4_word a0, ts4_word a1, ts4_word a2, ts4
         *(float *)((char *)(ts4_word)((t2 + t1)) + 184) = f1;
         p3 = (ts4_word)t2;
     }
-    return fn_888B14F0((ts4_word)a0, (ts4_word)a1, (ts4_word)a2, (ts4_word)a3, (ts4_word)a4, (ts4_word)a5, (ts4_word)a6, (ts4_word)p3);
+    return ts4_cam_tracker_update_distance_888B14F0((ts4_word)a0, (ts4_word)a1, (ts4_word)a2, (ts4_word)a3, (ts4_word)a4, (ts4_word)a5, (ts4_word)a6, (ts4_word)p3);
 }
 
-/* Swing_DLL.xex 0x888B74C8: if_get u32@0x8, u32@0x0, fn_888B1628 */
+/* Swing_DLL.xex 0x888B74C8: if_get u32@0x8, u32@0x0, ts4_cam_tracker_update_gap_888B1628 */
 ts4_word ts4_if_get_u32_off8_888B74C8(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4, ts4_word a5, ts4_word a6, ts4_word a7, float f1)
 {
     ts4_word p3;
@@ -1818,7 +1818,7 @@ ts4_word ts4_if_get_u32_off8_888B74C8(ts4_word a0, ts4_word a1, ts4_word a2, ts4
         *(float *)((char *)(ts4_word)((t2 + t1)) + 180) = f1;
         p3 = (ts4_word)t2;
     }
-    return fn_888B1628((ts4_word)a0, (ts4_word)a1, (ts4_word)a2, (ts4_word)a3, (ts4_word)a4, (ts4_word)a5, (ts4_word)a6, (ts4_word)p3);
+    return ts4_cam_tracker_update_gap_888B1628((ts4_word)a0, (ts4_word)a1, (ts4_word)a2, (ts4_word)a3, (ts4_word)a4, (ts4_word)a5, (ts4_word)a6, (ts4_word)p3);
 }
 
 /* Swing_DLL.xex 0x888BFA98: fn  */

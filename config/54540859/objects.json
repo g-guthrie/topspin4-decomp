@@ -16384,6 +16384,18 @@
       "src/xbox360/q5s_eng_wait_host_poll.c": {
         "status": "Matching",
         "source": "xbox360/q5s_eng_wait_host_poll.c"
+      },
+      "src/xbox360/q5s_cam_r6_publish.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_cam_r6_publish.c"
+      },
+      "src/xbox360/q5s_cam_r6_tracker.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_cam_r6_tracker.c"
+      },
+      "src/xbox360/q5s_cam_r6_xdata.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_cam_r6_xdata.c"
       }
     }
   }

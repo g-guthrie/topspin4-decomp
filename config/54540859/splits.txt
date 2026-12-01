@@ -56942,3 +56942,24 @@ src/xbox360/q5s_eng_rec80_assign.c:
 src/xbox360/q5s_eng_wait_host_poll.c:
 	.pdata      start:0x8810CC90 end:0x8810CC98
 	.text       start:0x88210318 end:0x882103FC
+
+src/xbox360/q5s_cam_r6_publish.c:
+	.pdata      start:0x8812E6A8 end:0x8812E6B0
+	.text       start:0x888B1860 end:0x888B1960
+
+src/xbox360/q5s_cam_r6_tracker.c:
+	.pdata      start:0x8812E640 end:0x8812E648
+	.pdata      start:0x8812E690 end:0x8812E698
+	.pdata      start:0x8812E698 end:0x8812E6A0
+	.pdata      start:0x8812E6B0 end:0x8812E6B8
+	.pdata      start:0x8812E6B8 end:0x8812E6C0
+	.text       start:0x888B0AF8 end:0x888B0C48
+	.text       start:0x888B14F0 end:0x888B1624
+	.text       start:0x888B1628 end:0x888B177C
+	.text       start:0x888B1960 end:0x888B19F4
+	.text       start:0x888B19F8 end:0x888B1ADC
+	.text       start:0x888B1AE0 end:0x888B1BF4
+
+src/xbox360/q5s_cam_r6_xdata.c:
+	.pdata      start:0x8812E600 end:0x8812E608
+	.text       start:0x888B0148 end:0x888B029C

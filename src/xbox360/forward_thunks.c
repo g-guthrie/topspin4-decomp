@@ -184,7 +184,7 @@ void fn_8888D120(void);
 void ts4_type_register_88890140(void);
 void ts4_publish_position_triples_888AEBF8(void);
 void ts4_emit_release_888AF2D0(void);
-void fn_888B1960(void);
+void ts4_cam_tracker_commit_888B1960(void);
 void ts4_destroy_all_children_888B1BF8(void);
 void ts4_call_seq_lbl_880DBEC0_888B83E8(void);
 void fn_888C5868(void);
@@ -417,7 +417,7 @@ TS4_FORWARD(888902E0, fn_8841B618)
 TS4_FORWARD(888B0C48, ts4_emit_release_888AF2D0)
 TS4_FORWARD(888B0E20, ts4_emit_release_888AF2D0)
 TS4_FORWARD(888B3C90, ts4_publish_position_triples_888AEBF8)
-TS4_FORWARD(888B5078, fn_888B1960)
+TS4_FORWARD(888B5078, ts4_cam_tracker_commit_888B1960)
 TS4_FORWARD(888B81E8, ts4_destroy_all_children_888B1BF8)
 TS4_FORWARD(888B82A0, ts4_destroy_all_children_888B1BF8)
 TS4_FORWARD(888B8D90, ts4_call_seq_lbl_880DBEC0_888B83E8)

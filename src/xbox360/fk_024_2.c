@@ -145,8 +145,8 @@ ts4_word ts4_if_get_u8_offec_888A8610();
 ts4_word fn_888A8778();
 ts4_word fn_888AA1C8();
 ts4_word ts4_if_get_u32_off0_888B1488();
-ts4_word fn_888B14F0();
-ts4_word fn_888B1628();
+ts4_word ts4_cam_tracker_update_distance_888B14F0();
+ts4_word ts4_cam_tracker_update_gap_888B1628();
 ts4_word ts4_store_scaled_ratio_and_update_888C1990();
 ts4_word fn_888F67B8();
 #ifndef _MSC_VER
