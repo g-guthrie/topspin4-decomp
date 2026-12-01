@@ -56963,3 +56963,19 @@ src/xbox360/q5s_cam_r6_tracker.c:
 src/xbox360/q5s_cam_r6_xdata.c:
 	.pdata      start:0x8812E600 end:0x8812E608
 	.text       start:0x888B0148 end:0x888B029C
+
+src/xbox360/q5s_rend_binding_tick.c:
+	.pdata      start:0x881256F0 end:0x881256F8
+	.text       start:0x886F31F8 end:0x886F3264
+
+src/xbox360/q5s_rend_script_cam.c:
+	.text       start:0x8877B418 end:0x8877B4D0
+
+src/xbox360/q5s_rend_node_pair.c:
+	.text       start:0x886FACC8 end:0x886FAD58
+
+src/xbox360/q5s_rend_mode_select.c:
+	.text       start:0x886EE7A0 end:0x886EE824
+
+src/xbox360/q5s_rend_frustum.c:
+	.text       start:0x886F13A0 end:0x886F1488

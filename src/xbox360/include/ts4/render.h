@@ -60,6 +60,34 @@ typedef struct Ts4RendNameMap {
     Ts4RendNameEntry *end;          /* +0x04 V 886FEB18 */
 } Ts4RendNameMap;
 
+/* Four floats (one shader constant register). */
+typedef struct Ts4RendVec4f {
+    float x, y, z, w;
+} Ts4RendVec4f;
+
+/* 0x80-byte block of the display's constant bank (g_Display+0x15650). Evidence: V 887074E0. */
+typedef struct Ts4RendConstBlock {
+    char pad_0000[0x40];
+    Ts4RendVec4f row[4];            /* +0x40 V 887074E0: rows 0-2 go to pixel shader c29-c31 */
+} Ts4RendConstBlock;
+
+/*
+ * The D3D device as the game's inlined SetPixelShaderConstantF sees it. Evidence: V 887074E0 (registers
+ * 29-31 at +0x1950.., pending mask at +8); the vertex shader bank at +0x780 and its mask at +0 are
+ * U near-miss 886F7110.
+ */
+#ifdef _MSC_VER
+typedef unsigned __int64 Ts4RendU64;
+#else
+typedef unsigned long long Ts4RendU64;
+#endif
+typedef struct Ts4RendDevice {
+    Ts4RendU64 pending_vs;          /* +0x00 U near-miss 886F7110 */
+    Ts4RendU64 pending_ps;          /* +0x08 V 887074E0: bit 63 - reg/4 set when a register group is written */
+    char pad_0010[0x1780 - 0x10];
+    Ts4RendVec4f ps_const[0x100];   /* +0x1780 V 887074E0 */
+} Ts4RendDevice;
+
 /*
  * g_Display, the Pam Display renderer singleton at lbl_88D45AD4 (renderer-map.md 1.1 [code]).
  * Only the fields proven by matched functions are named.
@@ -81,6 +109,10 @@ typedef struct Ts4RendDisplay {
     char pad_1D6C[0x1562C - 0x1D6C];
     int packet_count;               /* +0x1562C V 88703DC8: packets_end - packets_begin at sort time */
     int xdata_total_15630;          /* +0x15630 V 88700000: running sum of an xdata int child (0x9BD0BE71) */
+    char pad_15634[0x15650 - 0x15634];
+    Ts4RendConstBlock *const_blocks; /* +0x15650 V 887074E0: per-packet constant bank, 0x80 bytes per block */
+    char pad_15654[0x15720 - 0x15654];
+    Ts4RendDevice *device;          /* +0x15720 V 887074E0: D3D device (renderer-map.md 1.1) */
 } Ts4RendDisplay;
 
 #endif /* TS4_RENDER_H */

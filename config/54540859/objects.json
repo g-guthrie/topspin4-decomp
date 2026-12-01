@@ -16396,6 +16396,26 @@
       "src/xbox360/q5s_cam_r6_xdata.c": {
         "status": "Matching",
         "source": "xbox360/q5s_cam_r6_xdata.c"
+      },
+      "src/xbox360/q5s_rend_binding_tick.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_rend_binding_tick.c"
+      },
+      "src/xbox360/q5s_rend_script_cam.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_rend_script_cam.c"
+      },
+      "src/xbox360/q5s_rend_node_pair.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_rend_node_pair.c"
+      },
+      "src/xbox360/q5s_rend_mode_select.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_rend_mode_select.c"
+      },
+      "src/xbox360/q5s_rend_frustum.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_rend_frustum.c"
       }
     }
   }
