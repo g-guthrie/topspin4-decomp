@@ -126,6 +126,72 @@ class RenameGateTest(unittest.TestCase):
             self.assertEqual(R.check_specs(paths, runner=lambda cmd: output, symbols_text=SYMBOLS,
                                            seed_text=SEED, out=lambda *_: None), [])
 
+    def test_placeholder_aliases_make_fix_refs_output_resolvable(self):
+        # b251: fix_refs.py made the source call ts4_caller/_blkmov by name while the last
+        # build's split still names those relocations fn_88001000/fn_88003000. With both
+        # names at one address in the symbols the check tools read, that is one target.
+        aliases = R.placeholder_aliases(SYMBOLS + "ts4_table = .rdata:0x88100010; // type:object size:0x8\n"
+                                        "jumptable_88004000 = .text:0x88004000; // type:object size:0x10\n")
+        self.assertEqual(aliases, ["fn_88001000 = .text:0x88001000; // type:function size:0x20",
+                                   "fn_88003000 = .text:0x88003000; // type:function size:0x28",
+                                   "lbl_88100010 = .rdata:0x88100010; // type:object size:0x8"])
+        # No alias for a placeholder that exists, so an unnamed callee still prints RENAME.
+        self.assertFalse(any(a.startswith("fn_88002000") for a in aliases))
+
+    def test_merged_symbols_order(self):
+        build = "fn_88001000 = .text:0x88001000; // type:function size:0x20\n"
+        lines = R.merged_symbols(SYMBOLS, build).splitlines()
+        named = {}
+        for line in lines:  # the check tools keep the last name of an address
+            match = R.SYMBOL.match(line)
+            named[int(match.group(3), 16)] = match.group(1)
+        self.assertEqual(named[0x88001000], "fn_88001000")   # the split's own name of the function
+        self.assertEqual(named[0x88003000], "_blkmov")
+        names = R.read_names("\n".join(lines))
+        self.assertEqual(names["ts4_caller"], names["fn_88001000"])
+        self.assertEqual(names["_blkmov"], names["fn_88003000"])
+        self.assertNotIn("ts4_copy", names)
+        self.assertEqual(R.merged_symbols(SYMBOLS, None).count("ts4_caller ="), 1)
+
+    def test_matching_view(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "build" / "split" / "obj").mkdir(parents=True)
+            (root / "build" / "analysis").mkdir()
+            (root / "build" / "analysis" / "symbols.txt").write_text(
+                "fn_88001000 = .text:0x88001000; // type:function size:0x20\n")
+            (root / "symbols.txt").write_text(SYMBOLS)
+            for start in ({"TS4_MATCHING_DIR": str(root / "build")}, {}):
+                environ = dict(start)
+                with mock.patch.object(R, "SYMBOLS", root / "symbols.txt"), \
+                        mock.patch.object(R, "ROOT", root), R.matching_view(environ) as view:
+                    self.assertEqual(environ["TS4_MATCHING_DIR"], str(view))
+                    text = (view / "analysis" / "symbols.txt").read_text()
+                    self.assertIn("fn_88003000 = .text:0x88003000;", text)
+                    self.assertIn("_blkmov = .text:0x88003000;", text)
+                    if start:
+                        self.assertTrue((view / "split" / "obj").is_dir())
+                        self.assertTrue(text.rstrip().endswith("fn_88001000 = .text:0x88001000; // type:function size:0x20"))
+                self.assertEqual(environ, start)
+                self.assertFalse(view.exists())
+
+    def test_default_runner_checks_inside_the_view(self):
+        seen = []
+
+        def fake(cmd):
+            seen.append(R.os.environ.get("TS4_MATCHING_DIR"))
+            return 0, "MATCH\n"
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(R, "run_check", fake), \
+                mock.patch.dict(R.os.environ, {"TS4_MATCHING_DIR": tmp}):
+            (Path(tmp) / "split").mkdir()
+            (Path(tmp) / "symbols.txt").write_text(SYMBOLS)
+            paths = self.specs(tmp, {"source": "src/xbox360/a.c", "functions": {"ts4_a": "0x88001000"}})
+            with mock.patch.object(R, "SYMBOLS", Path(tmp) / "symbols.txt"):
+                self.assertEqual(R.check_specs(paths, symbols_text=SYMBOLS, seed_text=SEED, out=lambda *_: None), [])
+            self.assertEqual(R.os.environ["TS4_MATCHING_DIR"], tmp)
+        self.assertEqual(len(seen), 1)
+        self.assertIn("renamegate-", seen[0])
+
     def test_seed_gaps(self):
         base = SYMBOLS.replace("_blkmov =", "fn_88003000 =")
         self.assertEqual(R.seed_gaps(base, SYMBOLS, SEED),

@@ -27,18 +27,25 @@ tools/integrate_match.py runs step 1 before it changes anything, and tools/prebu
 runs both steps. Exit 0 when nothing fails.
 
 The checks read the split of TS4_MATCHING_DIR like the tools they run (--matching-dir sets it;
-without either they read work/matching, which is usually stale). A split older than a rename
-only adds RENAME lines for names that both symbol files already have, which are covered.
+without either they read work/matching, which is usually stale). That split is older than the
+batch: tools/fix_refs.py has already rewritten the source to call matched callees by their
+symbols.txt names, while the split's relocations still say fn_881B6B28. The check tools reject
+a known name against a placeholder they cannot resolve, so the gate runs them on a view of
+that build (matching_view) whose symbols file also carries, for every named symbol of
+config/54540859/symbols.txt, the placeholder of its address. Two names of one address are one
+target for the unchanged check tools; a name that no symbols file has still prints RENAME.
 The checks run one at a time, under nice.
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -117,15 +124,69 @@ def uncovered(printed: dict[str, str], renames: dict[str, str], functions: dict[
     return problems
 
 
+SYMBOL = re.compile(r"^(\S+) = (\.?\w+):0x([0-9A-Fa-f]+);(.*)$")
+
+
+def placeholder_aliases(symbols_text: str) -> list[str]:
+    """A fn_/lbl_ line for every named symbol whose address has no placeholder line."""
+    names, wanted = set(), {}
+    for line in symbols_text.splitlines():
+        match = SYMBOL.match(line)
+        if not match:
+            continue
+        name, section, address, rest = match.groups()
+        names.add(name)
+        if PLACEHOLDER.match(name) or name.startswith("jumptable_"):
+            continue
+        prefix = "fn" if section == ".text" and "type:function" in rest else "lbl"
+        wanted.setdefault(f"{prefix}_{int(address, 16):08X}", f"{section}:0x{address};{rest}")
+    return [f"{name} = {tail}" for name, tail in wanted.items() if name not in names]
+
+
+def merged_symbols(config_text: str, build_text: str | None) -> str:
+    """Symbols for a check of post-fix_refs sources against an older split: placeholder
+    aliases, then the current names, then the build's own names (the last line of an address
+    names it for a `name=0xADDR` mapping, and the split knows the build's names)."""
+    parts = placeholder_aliases(config_text) + config_text.splitlines()
+    if build_text is not None:
+        parts += build_text.splitlines()
+    return "\n".join(parts) + "\n"
+
+
+@contextlib.contextmanager
+def matching_view(environ=os.environ):
+    """A temporary TS4_MATCHING_DIR: the split in use, with merged_symbols as its symbols."""
+    value = environ.get("TS4_MATCHING_DIR")
+    base = Path(value).expanduser().absolute() if value else ROOT / "work" / "matching"
+    own = base / "analysis" / "symbols.txt"
+    with tempfile.TemporaryDirectory(prefix="renamegate-") as tmp:
+        view = Path(tmp)
+        (view / "analysis").mkdir()
+        (view / "analysis" / "symbols.txt").write_text(
+            merged_symbols(SYMBOLS.read_text(), own.read_text() if own.is_file() else None))
+        (view / "split").symlink_to((base / "split").resolve(), target_is_directory=True)
+        environ["TS4_MATCHING_DIR"] = str(view)
+        try:
+            yield view
+        finally:
+            if value is None:
+                del environ["TS4_MATCHING_DIR"]
+            else:
+                environ["TS4_MATCHING_DIR"] = value
+
+
 def run_check(cmd: list[str]) -> tuple[int, str]:
     result = subprocess.run(["nice", "-n", "10", *cmd], cwd=ROOT, capture_output=True, text=True,
                             errors="replace", env=os.environ)
     return result.returncode, result.stdout + result.stderr
 
 
-def check_specs(paths: list[Path], runner=run_check, symbols_text: str | None = None,
+def check_specs(paths: list[Path], runner=None, symbols_text: str | None = None,
                 seed_text: str | None = None, out=print) -> list[str]:
     """Run every spec's check; returns the failures ("<spec>: <reason>")."""
+    if runner is None:
+        with matching_view():
+            return check_specs(paths, run_check, symbols_text, seed_text, out)
     failures: list[str] = []
     specs: list[tuple[Path, dict]] = []
     for path in paths:
