@@ -423,52 +423,6 @@
    ]
   },
   {
-   "function": "ts4_span_find_886C4970",
-   "address": "0x886C4970",
-   "size": 156,
-   "checker": "fn_equiv/5",
-   "seed": 1,
-   "trials": 404,
-   "valid": 359,
-   "discarded": 45,
-   "blocks": 7,
-   "blocks_covered": 7,
-   "coverage": 1.0,
-   "verdict": "EQUIVALENT",
-   "source": "src/xbox360/eq_q5a_gameplay_small_i.c",
-   "source_sha256": "f030c659a43a0828da6edb94a500030484d34a2c3623f664e06a091e442f4b5d",
-   "flags": [
-    "/Oc"
-   ],
-   "trials_requested": 1000,
-   "spec_flags": [
-    "/Oc"
-   ]
-  },
-  {
-   "function": "ts4_range_normalize_886C5820",
-   "address": "0x886C5820",
-   "size": 156,
-   "checker": "fn_equiv/5",
-   "seed": 1,
-   "trials": 407,
-   "valid": 385,
-   "discarded": 22,
-   "blocks": 1,
-   "blocks_covered": 1,
-   "coverage": 1.0,
-   "verdict": "EQUIVALENT",
-   "source": "src/xbox360/eq_q5a_gameplay_small_i.c",
-   "source_sha256": "f030c659a43a0828da6edb94a500030484d34a2c3623f664e06a091e442f4b5d",
-   "flags": [
-    "/Oc"
-   ],
-   "trials_requested": 1000,
-   "spec_flags": [
-    "/Oc"
-   ]
-  },
-  {
    "function": "ts4_layer_weight_886C7C28",
    "address": "0x886C7C28",
    "size": 120,
@@ -487,29 +441,6 @@
     "/Oc"
    ],
    "trials_requested": 410,
-   "spec_flags": [
-    "/Oc"
-   ]
-  },
-  {
-   "function": "ts4_planner_copy_frame_886C80C0",
-   "address": "0x886C80C0",
-   "size": 152,
-   "checker": "fn_equiv/5",
-   "seed": 1,
-   "trials": 407,
-   "valid": 313,
-   "discarded": 94,
-   "blocks": 9,
-   "blocks_covered": 9,
-   "coverage": 1.0,
-   "verdict": "EQUIVALENT",
-   "source": "src/xbox360/eq_q5a_gameplay_small_i.c",
-   "source_sha256": "f030c659a43a0828da6edb94a500030484d34a2c3623f664e06a091e442f4b5d",
-   "flags": [
-    "/Oc"
-   ],
-   "trials_requested": 1000,
    "spec_flags": [
     "/Oc"
    ]

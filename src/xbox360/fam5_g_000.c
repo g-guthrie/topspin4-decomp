@@ -41,7 +41,7 @@ ts4_word ts4_create_linked_object_881542F8();
 ts4_word fn_8815A998();
 ts4_word fn_88165170();
 ts4_word ts4_string_assign_concat_8819B4C8();
-ts4_word fn_881BD170();
+ts4_word ts4_u32vec_assign_881BD170();
 ts4_word fn_8841A590();
 ts4_word fn_884A0420();
 ts4_word fn_884A04C8();
@@ -185,7 +185,7 @@ ts4_word ts4_call_seq_u8_off0_881BD0F0(ts4_word a0, ts4_word a1)
     *(ts4_word *)((char *)(ts4_word)(a0) + 16) = (ts4_word)t7;
     t8 = *(ts4_word *)((char *)(ts4_word)(a1) + 20);
     *(ts4_word *)((char *)(ts4_word)(a0) + 20) = (ts4_word)t8;
-    fn_881BD170((ts4_word)(a0 + 24), (ts4_word)(a1 + 24), (ts4_word)t6, (ts4_word)t5, (ts4_word)t4, (ts4_word)t3, (ts4_word)t8, (ts4_word)t7);
+    ts4_u32vec_assign_881BD170((ts4_word)(a0 + 24), (ts4_word)(a1 + 24), (ts4_word)t6, (ts4_word)t5, (ts4_word)t4, (ts4_word)t3, (ts4_word)t8, (ts4_word)t7);
     return a0;
 }
 

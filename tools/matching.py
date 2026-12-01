@@ -52367,6 +52367,26 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"?reset@Q5sR7ShotSlots@@QAAXXZ": 272},
     },
+    {
+        "source": "src/xbox360/q5s_anim_r7_debug.c",
+        "object": "q5s_anim_r7_debug.obj",
+        "symbols": {"ts4_anim_debug_format_commands_88644990": 176},
+    },
+    {
+        "source": "src/xbox360/q5s_anim_r7_prefix.c",
+        "object": "q5s_anim_r7_prefix.obj",
+        "symbols": {"ts4_anim_find_rec_unprefixed_88640968": 196},
+    },
+    {
+        "source": "src/xbox360/q5s_move_r7_ring.cpp",
+        "object": "q5s_move_r7_ring.obj",
+        "symbols": {"ts4_move_req_ring_take_8867C1A0": 432},
+    },
+    {
+        "source": "src/xbox360/q5s_move_r7_side.c",
+        "object": "q5s_move_r7_side.obj",
+        "symbols": {"ts4_move_side_hash_allowed_88660D10": 260},
+    },
 )
 
 

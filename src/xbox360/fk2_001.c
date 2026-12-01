@@ -207,7 +207,7 @@ ts4_word fn_88617D88();
 ts4_word ts4_id_registry_find_88618998();
 ts4_word fn_88636DC8();
 ts4_word ts4_msg_pool_service_get_8864DFF0();
-ts4_word fn_88660D10();
+ts4_word ts4_move_side_hash_allowed_88660D10();
 ts4_word fn_886ECC38();
 ts4_word ts4_rend_handle_vec_destroy_886F79F8();
 ts4_word fn_88708E28();
@@ -2761,11 +2761,11 @@ ts4_word ts4_loop_get_u32_off0_882666E0(ts4_word a0, ts4_word a1, ts4_word a2, t
     return p6;
 }
 
-/* Swing_DLL.xex 0x88269EE0: tailcall fn_88660D10 */
+/* Swing_DLL.xex 0x88269EE0: tailcall ts4_move_side_hash_allowed_88660D10 */
 ts4_word ts4_tailcall_fn_88660D10_88269EE0(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3)
 {
     (void)a2;
-    return fn_88660D10((ts4_word)a0, (ts4_word)a1, (ts4_word)a3);
+    return ts4_move_side_hash_allowed_88660D10((ts4_word)a0, (ts4_word)a1, (ts4_word)a3);
 }
 
 /* Swing_DLL.xex 0x8826A098: if_call_seq lbl_880F4854, u32@0x0, u32@0x8, ts4_destroy_owned_object, ts4_tsu_cleanup_end */

@@ -3,7 +3,7 @@
 typedef unsigned int cw2_u32;
 typedef unsigned char cw2_u8;
 
-void fn_881BD170(void *, void *);
+void ts4_u32vec_assign_881BD170(void *, void *);
 void fn_88166108(void *, void *);
 void ts4_destroy_rec30_range_88166178(void *, void *);
 void fn_88162CC8(void *, void *);
@@ -33,7 +33,7 @@ static struct Cw2E28 *cw2_copy28(struct Cw2E28 *first, struct Cw2E28 *last, stru
         dst->w4 = first->w4;
         dst->b = first->b;
         dst->w5 = first->w5;
-        fn_881BD170(dst->sub, first->sub);
+        ts4_u32vec_assign_881BD170(dst->sub, first->sub);
         ++first;
         ++dst;
     }

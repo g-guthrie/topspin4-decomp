@@ -65,7 +65,7 @@ struct Cw2Str {
     char *cap;
 };
 void ts4_byte_string_assign_88158908(struct Cw2Str *, struct Cw2Str *);
-void fn_881BD170(void *, void *);
+void ts4_u32vec_assign_881BD170(void *, void *);
 
 /* Swing_DLL.xex 0x8815CD28: assign a value (byte, two byte strings, word, sub-object) into every 0x2c-byte element of a range */
 struct Cw2ElemB {
@@ -83,6 +83,6 @@ void ts4_cw2_fill_range_8815CD28(struct Cw2ElemB *first, struct Cw2ElemB *last, 
         ts4_byte_string_assign_88158908(&first->s0, &val->s0);
         ts4_byte_string_assign_88158908(&first->s1, &val->s1);
         first->w = val->w;
-        fn_881BD170(first->sub, val->sub);
+        ts4_u32vec_assign_881BD170(first->sub, val->sub);
     }
 }

@@ -8,11 +8,11 @@ typedef unsigned short u16;
 #endif
 struct vec { u32 *first; u32 *last; };
 extern void *fn_88562DC0(void *dst, void *src, u32 n);
-extern void fn_88265530(struct vec *v, u32 *where, u32 n, u32 *value);
-extern void fn_88281CA8(struct vec *v, u32 *where, u32 n, u32 *value);
-extern void fn_8822AAE8(struct vec *v, u32 *where, u32 n, u32 *value);
-extern void fn_8826BE98(struct vec *v, u32 *where, u32 n, u32 *value);
-extern void fn_88265010(void *v, u16 *where, u32 n, u16 *value);
+extern void ts4_u32vec_fill_insert_88265530(struct vec *v, u32 *where, u32 n, u32 *value);
+extern void ts4_u32vec_fill_insert_88281CA8(struct vec *v, u32 *where, u32 n, u32 *value);
+extern void ts4_alloc_u32vec_fill_insert_8822AAE8(struct vec *v, u32 *where, u32 n, u32 *value);
+extern void ts4_u32vec_fill_insert_8826BE98(struct vec *v, u32 *where, u32 n, u32 *value);
+extern void ts4_u16vec_fill_insert_88265010(void *v, u16 *where, u32 n, u16 *value);
 INL u32 *cp(u32 *first, u32 *last, u32 *dest)
 {
     if (first != last) {
@@ -43,7 +43,7 @@ void ts4_vec_resize_881609C8(struct vec *v, u32 n)
         u32 *p = v->first + n;
         v->last = cp(v->last, v->last, p);
     } else {
-        fn_88265530(v, v->last, n - size, &zero);
+        ts4_u32vec_fill_insert_88265530(v, v->last, n - size, &zero);
     }
 }
 
@@ -57,7 +57,7 @@ void ts4_vec_resize_88176CD0(struct vec *v, u32 n)
         u32 *p = v->first + n;
         v->last = cp(v->last, v->last, p);
     } else {
-        fn_88281CA8(v, v->last, n - size, &zero);
+        ts4_u32vec_fill_insert_88281CA8(v, v->last, n - size, &zero);
     }
 }
 
@@ -71,7 +71,7 @@ void ts4_vec_resize_8821FCE0(struct vec *v, u32 n)
         u32 *p = v->first + n;
         v->last = cp(v->last, v->last, p);
     } else {
-        fn_8822AAE8(v, v->last, n - size, &zero);
+        ts4_alloc_u32vec_fill_insert_8822AAE8(v, v->last, n - size, &zero);
     }
 }
 
@@ -85,7 +85,7 @@ void ts4_vec_resize_8826B298(struct vec *v, u32 n)
         u32 *p = v->first + n;
         v->last = cp(v->last, v->last, p);
     } else {
-        fn_8826BE98(v, v->last, n - size, &zero);
+        ts4_u32vec_fill_insert_8826BE98(v, v->last, n - size, &zero);
     }
 }
 
@@ -99,6 +99,6 @@ void ts4_vec16_resize_88262F70(struct vec16 *v, u32 n)
         u16 *p = v->first + n;
         v->last = cp16(v->last, v->last, p);
     } else {
-        fn_88265010(v, v->last, n - size, &zero);
+        ts4_u16vec_fill_insert_88265010(v, v->last, n - size, &zero);
     }
 }

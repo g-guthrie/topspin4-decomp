@@ -8,7 +8,7 @@ typedef unsigned int u32;
 #endif
 struct vec16 { u16 *first; u16 *last; };
 extern void *fn_88562DC0(void *dst, void *src, u32 n);
-extern void fn_8815B9E8(struct vec16 *v, u16 *where, u32 n, u16 *value);
+extern void ts4_u16vec_fill_insert_8815B9E8(struct vec16 *v, u16 *where, u32 n, u16 *value);
 INL u16 *cp16(u16 *first, u16 *last, u16 *dest)
 {
     if (first != last) {
@@ -26,6 +26,6 @@ void ts4_vec16_resize_881593F8(struct vec16 *v, u32 n)
         u16 *p = v->first + n;
         v->last = cp16(v->last, v->last, p);
     } else {
-        fn_8815B9E8(v, v->last, n - size, &zero);
+        ts4_u16vec_fill_insert_8815B9E8(v, v->last, n - size, &zero);
     }
 }

@@ -3,7 +3,7 @@ extern int fn_88423730(void *p);
 extern void fn_88423858(void *p, int n);
 extern void fn_886E20A0(void *p, void *q);
 extern void ts4_if_call_seq_u32_off4_8857A748(void *p);
-extern void fn_88269C18(void *p);
+extern void ts4_zero_block_reset_88269C18(void *p);
 extern void RtlEnterCriticalSection(void *cs);
 extern void RtlLeaveCriticalSection(void *cs);
 extern void *fn_884F6858(void *p, int a);
@@ -32,9 +32,9 @@ void ts4_copy_state_886E2290(char *p, char *q)
 void ts4_call_twice_nested_88668FD8(char *p)
 {
     char *q = *(char **)(p + 0x28) + 0x5c;
-    fn_88269C18(q + *(int *)q);
+    ts4_zero_block_reset_88269C18(q + *(int *)q);
     q = *(char **)(p + 0x28) + 0x5c;
-    fn_88269C18(q + *(int *)q + 0x134);
+    ts4_zero_block_reset_88269C18(q + *(int *)q + 0x134);
 }
 #define CALL_TWICE_OFF(NAME, OFF) \
     void NAME(void *a, char *b, int c, int d, int e, int f) \

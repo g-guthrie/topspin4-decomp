@@ -188,7 +188,7 @@ extern void *memset(void *, int, unsigned int);
 #endif
 extern char * lbl_88D45B1C;
 extern u32 fn_886C48C8(char *, float);
-extern u32 fn_886C4970(char *, float);
+extern u32 ts4_swan_span_find_886C4970(char *, float);
 extern char * lbl_88D45A4C;
 extern char * lbl_88D45A48;
 extern char * lbl_88D459E8;
@@ -2172,7 +2172,7 @@ u32 ts4_forward_sub_object_88_with_float24_886C66B0(char *a)
 /* Swing_DLL.xex 0x886C6748 */
 u32 ts4_forward_sub_object_88_with_float24_886C6748(char *a)
 {
-    return fn_886C4970(a + 88, FL(a, 24));
+    return ts4_swan_span_find_886C4970(a + 88, FL(a, 24));
 }
 
 /* get_global_object_plus_340 */

@@ -118,7 +118,7 @@ u32 ts4_lookup_ok_8818C0C0(Cw4Lookup2 *self, void *a, void *b)
 
 /* 0x88177110: vector erase at the end of 0x28-byte entries (nothing to move), destroys [dest,end) */
 extern void fn_88150600(void *dst, void *src);
-extern void fn_881BD170(void *dst, void *src);
+extern void ts4_u32vec_assign_881BD170(void *dst, void *src);
 extern void ts4_destroy_ent28_range_88177288(void *begin, void *end);
 typedef struct Cw4VEnt28 { u32 w0; u32 w4; u8 text[0xc]; u32 w14; u8 body[0xc]; u8 b24; u8 pad[3]; } Cw4VEnt28;
 typedef struct Cw4VVec28 { Cw4VEnt28 *begin; Cw4VEnt28 *end; } Cw4VVec28;
@@ -132,7 +132,7 @@ void ts4_vec28_trim_88177110(Cw4VVec28 *v)
         dest->w4 = src->w4;
         fn_88150600(dest->text, src->text);
         dest->w14 = src->w14;
-        fn_881BD170(dest->body, src->body);
+        ts4_u32vec_assign_881BD170(dest->body, src->body);
         dest->b24 = src->b24;
         src++;
         dest++;

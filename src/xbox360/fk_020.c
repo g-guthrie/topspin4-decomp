@@ -66,7 +66,7 @@ ts4_word fn_8857C1F8();
 ts4_word ts4_crc32_cstr_seed_88608590();
 ts4_word fn_88617D28();
 ts4_word fn_88617D88();
-ts4_word fn_88644990();
+ts4_word ts4_anim_debug_format_commands_88644990();
 ts4_word ts4_reset_second_vec_8865A7D8();
 ts4_word fn_88660690();
 ts4_word ts4_reset_entries_8866EBC0();
@@ -1178,10 +1178,10 @@ void ts4_addr_lbl_880F3784_886C3FB8(ts4_word a0)
     return;
 }
 
-/* Swing_DLL.xex 0x886C4180: get u32@0xb8, fn_88644990 */
+/* Swing_DLL.xex 0x886C4180: get u32@0xb8, ts4_anim_debug_format_commands_88644990 */
 ts4_word ts4_get_u32_offb8_886C4180(ts4_word a0)
 {
-    return fn_88644990((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 184)), (ts4_word)a0);
+    return ts4_anim_debug_format_commands_88644990((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 184)), (ts4_word)a0);
 }
 
 /* Swing_DLL.xex 0x886C4478: get  */

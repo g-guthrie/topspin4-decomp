@@ -135,7 +135,7 @@ Cx27Ta0 *ts4_ta0_copy_back_88218788(Cx27Ta0 *first, Cx27Ta0 *last, Cx27Ta0 *dst)
 }
 
 typedef struct Cx27E2c { u32 f0, f4, f8; u8 sub[0xc]; u32 f18, f1c, f20, f24; u8 f28; u8 pad[3]; } Cx27E2c;
-extern void fn_881BD170(void *dst, void *src);
+extern void ts4_u32vec_assign_881BD170(void *dst, void *src);
 
 typedef struct Cx27Rec8 { u32 id; u32 *str; } Cx27Rec8;
 extern u32 fn_881519D0(void);
@@ -225,14 +225,14 @@ Cx27E5c *ts4_e5c_ucopy_88216528(Cx27E5c *first, Cx27E5c *last, Cx27E5c *dst)
 }
 
 typedef struct Cx27E270 { u8 head[0xc]; u8 a[0x64]; u8 b[0x200]; } Cx27E270;
-extern void fn_881BD170(void *dst, void *src);
+extern void ts4_u32vec_assign_881BD170(void *dst, void *src);
 
 /* 0x88217B08: construct copies of *val over [first, last) */
 void ts4_e270_fill_88217B08(Cx27E270 *first, Cx27E270 *last, Cx27E270 *val)
 {
     int i;
     while (first != last) {
-        fn_881BD170(first, val);
+        ts4_u32vec_assign_881BD170(first, val);
         for (i = 0; i < 0x64; i++) first->a[i] = val->a[i];
         for (i = 0; i < 0x200; i++) first->b[i] = val->b[i];
         first++;

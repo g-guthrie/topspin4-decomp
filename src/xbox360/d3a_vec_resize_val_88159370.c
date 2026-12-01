@@ -7,8 +7,8 @@ typedef unsigned int u32;
 #endif
 struct vec { u32 *first; u32 *last; };
 extern void *fn_88562DC0(void *dst, void *src, u32 n);
-extern void fn_88265530(struct vec *v, u32 *where, u32 n, u32 *value);
-extern void fn_88281CA8(struct vec *v, u32 *where, u32 n, u32 *value);
+extern void ts4_u32vec_fill_insert_88265530(struct vec *v, u32 *where, u32 n, u32 *value);
+extern void ts4_u32vec_fill_insert_88281CA8(struct vec *v, u32 *where, u32 n, u32 *value);
 INL u32 *cp(u32 *first, u32 *last, u32 *dest)
 {
     if (first != last) {
@@ -25,7 +25,7 @@ void ts4_vec_resize_val_88159370(struct vec *v, u32 n, u32 *value)
         u32 *p = v->first + n;
         v->last = cp(v->last, v->last, p);
     } else {
-        fn_88265530(v, v->last, n - size, value);
+        ts4_u32vec_fill_insert_88265530(v, v->last, n - size, value);
     }
 }
 void ts4_vec_resize_val_88161598(struct vec *v, u32 n, u32 *value)
@@ -35,6 +35,6 @@ void ts4_vec_resize_val_88161598(struct vec *v, u32 n, u32 *value)
         u32 *p = v->first + n;
         v->last = cp(v->last, v->last, p);
     } else {
-        fn_88281CA8(v, v->last, n - size, value);
+        ts4_u32vec_fill_insert_88281CA8(v, v->last, n - size, value);
     }
 }

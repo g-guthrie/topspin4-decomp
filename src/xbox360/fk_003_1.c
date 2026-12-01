@@ -96,7 +96,7 @@ ts4_word fn_881992A8();
 ts4_word ts4_string_copy_with_owner_8819ACC8();
 ts4_word ts4_if_call_seq_u32_off0_8819B0C8();
 ts4_word ts4_if_call_seq_u32_off0_8819C190();
-ts4_word fn_881BD170();
+ts4_word ts4_u32vec_assign_881BD170();
 ts4_word ts4_counted_ptr_assign_881C38D0();
 ts4_word ts4_ratio_counts_update_881C5BD8();
 ts4_word fn_881C86B0();

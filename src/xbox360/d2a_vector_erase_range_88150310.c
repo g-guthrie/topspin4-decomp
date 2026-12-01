@@ -46,7 +46,7 @@ Elem_88159558 *ts4_vector_erase_range_88159558(Vec_88159558 *v, Elem_88159558 *f
 
 typedef struct Elem_881B4740 { u8 bytes[12]; } Elem_881B4740;
 typedef struct Vec_881B4740 { u32 pad; Elem_881B4740 *end; } Vec_881B4740;
-extern void fn_881BD170(Elem_881B4740 *dst, Elem_881B4740 *src);
+extern void ts4_u32vec_assign_881BD170(Elem_881B4740 *dst, Elem_881B4740 *src);
 extern void ts4_loop_call_seq_u32_off0_881B68A8(Elem_881B4740 *first, Elem_881B4740 *last);
 
 /* Erases [first, last): shifts the tail down element by element, destroys the leftovers and shrinks the vector. */
@@ -56,7 +56,7 @@ Elem_881B4740 *ts4_vector_erase_range_881B4740(Vec_881B4740 *v, Elem_881B4740 *f
     int n = v->end - last;
     if (n > 0) {
         do {
-            fn_881BD170(d, (Elem_881B4740 *)((char *)d + ((char *)last - (char *)first)));
+            ts4_u32vec_assign_881BD170(d, (Elem_881B4740 *)((char *)d + ((char *)last - (char *)first)));
             ++d;
         } while (--n > 0);
     }

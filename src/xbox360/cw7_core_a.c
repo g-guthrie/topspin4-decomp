@@ -57,7 +57,7 @@ void ts4_each_call_881C2390(char *elems, u32 count)
 /* 0x881BD068: fill [first,last) with copies of *val (0x24-byte records, vector member at +0x18) */
 struct cw7_vec { u32 *begin, *end, *cap; };
 struct cw7_rec { u8 a, b, c; u32 d, e, f, g, h; struct cw7_vec v; };
-struct cw7_vec *fn_881BD170(struct cw7_vec *dst, const struct cw7_vec *src);
+struct cw7_vec *ts4_u32vec_assign_881BD170(struct cw7_vec *dst, const struct cw7_vec *src);
 void ts4_fill_range_rec_881BD068(struct cw7_rec *first, struct cw7_rec *last, const struct cw7_rec *val)
 {
     for (; first != last; first++) {
@@ -69,7 +69,7 @@ void ts4_fill_range_rec_881BD068(struct cw7_rec *first, struct cw7_rec *last, co
         first->f = val->f;
         first->g = val->g;
         first->h = val->h;
-        fn_881BD170(&first->v, &val->v);
+        ts4_u32vec_assign_881BD170(&first->v, &val->v);
     }
 }
 

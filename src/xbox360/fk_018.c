@@ -120,7 +120,7 @@ ts4_word fn_88638770();
 ts4_word fn_88638918();
 ts4_word ts4_rec50_find_by_name_8863A8F0();
 ts4_word ts4_view_look_at_8863AA58();
-ts4_word fn_8863AE08();
+ts4_word ts4_rtex_name_known_8863AE08();
 ts4_word fn_8863B6E8();
 ts4_word fn_8863B7B8();
 ts4_word fn_8863B9F0();
@@ -131,7 +131,7 @@ ts4_word ts4_if_call_seq_fn_88162BB8_8863EFF0();
 ts4_word fn_8863F068();
 ts4_word fn_8863F858();
 ts4_word fn_88640150();
-ts4_word fn_88640968();
+ts4_word ts4_anim_find_rec_unprefixed_88640968();
 ts4_word ts4_singleton_init_886412C0();
 ts4_word fn_88641970();
 ts4_word fn_88641A58();
@@ -2196,7 +2196,7 @@ ts4_word ts4_get_u32_off4_88640808(ts4_word a0)
     return fn_88640150((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 4)));
 }
 
-/* Swing_DLL.xex 0x88640898: call_seq ts4_assign_text_from_c_string, fn_8863AE08 */
+/* Swing_DLL.xex 0x88640898: call_seq ts4_assign_text_from_c_string, ts4_rtex_name_known_8863AE08 */
 ts4_word ts4_call_seq_ts4_assign_text_from_c_string_88640898(ts4_word a0)
 {
     ts4_word loc50[1];
@@ -2204,11 +2204,11 @@ ts4_word ts4_call_seq_ts4_assign_text_from_c_string_88640898(ts4_word a0)
     ts4_word t2;
 
     t1 = ts4_assign_text_from_c_string((ts4_word)(ts4_word)&loc50[0], (ts4_word)a0);
-    t2 = fn_8863AE08((ts4_word)t1);
+    t2 = ts4_rtex_name_known_8863AE08((ts4_word)t1);
     return t2;
 }
 
-/* Swing_DLL.xex 0x88641200: call_seq ts4_assign_text_from_c_string, fn_8863AE08 */
+/* Swing_DLL.xex 0x88641200: call_seq ts4_assign_text_from_c_string, ts4_rtex_name_known_8863AE08 */
 ts4_word ts4_call_seq_ts4_assign_text_from_c_string_88641200(void)
 {
     ts4_word loc50[1];
@@ -2216,14 +2216,14 @@ ts4_word ts4_call_seq_ts4_assign_text_from_c_string_88641200(void)
     ts4_word t2;
 
     t1 = ts4_assign_text_from_c_string((ts4_word)(ts4_word)&loc50[0]);
-    t2 = fn_8863AE08((ts4_word)t1);
+    t2 = ts4_rtex_name_known_8863AE08((ts4_word)t1);
     return t2;
 }
 
-/* Swing_DLL.xex 0x88641240: get u32@0x4, fn_88640968 */
+/* Swing_DLL.xex 0x88641240: get u32@0x4, ts4_anim_find_rec_unprefixed_88640968 */
 ts4_word ts4_get_u32_off4_88641240(ts4_word a0)
 {
-    return fn_88640968((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 4)));
+    return ts4_anim_find_rec_unprefixed_88640968((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 4)));
 }
 
 /* Swing_DLL.xex 0x88641E68: get u32@0x4, fn_88641970 */

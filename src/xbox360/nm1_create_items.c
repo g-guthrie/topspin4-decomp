@@ -4,7 +4,7 @@
  * locals in its own block (pad grid in docs/agents/near-misses/NM1.md). */
 typedef unsigned int W9U32;
 extern void *fn_88562DC0(void *dst, void *src, W9U32 n);
-extern void fn_88281CA8(void *v, void *pos, int n, W9U32 *val);
+extern void ts4_u32vec_fill_insert_88281CA8(void *v, void *pos, int n, W9U32 *val);
 extern void *lbl_88D45B38;
 extern void *ts4_node_dispatch_with_target_88613268(void *heap, W9U32 size, W9U32 alignment, W9U32 flags, W9U32 pool);
 extern void *fn_886E35B0(void *p);
@@ -54,7 +54,7 @@ void ts4_create_items_886E5670(W9Own *o, W9Src *src)
     if (n < (W9U32)(v->last - v->first))
         v->last = w9_copy(v->last, v->last, v->first + n);
     else
-        fn_88281CA8(v, v->last, n - (v->last - v->first), &zero);
+        ts4_u32vec_fill_insert_88281CA8(v, v->last, n - (v->last - v->first), &zero);
     for (i = 0; i < (int)n; i++) {
         W9Item *p;
         void *blk = ts4_node_dispatch_with_target_88613268(lbl_88D45B38, 0x610, 16, 0, 2);

@@ -19,7 +19,7 @@ typedef struct Binding {
 void *fn_88562DC0(void *dst, const void *src, unsigned int n);
 void ts4_fvec_resize_88158B28(FVec *v, unsigned n);
 void fn_8817A4F0(Map *m, void *target, Range *r);
-void fn_88281CA8(PVec *v, void **where, unsigned n, void **val);
+void ts4_u32vec_fill_insert_88281CA8(PVec *v, void **where, unsigned n, void **val);
 void ts4_fill_lookup_8890E810(void *table, Binding *b);
 static __forceinline void **copy_ptrs(void **first, void **last, void **dest)
 {
@@ -38,7 +38,7 @@ static __inline void pvec_resize(PVec *v, unsigned n, void *val)
     if (n < size)
         v->last = copy_ptrs(v->last, v->last, v->first + n);
     else
-        fn_88281CA8(v, v->last, n - size, &val);
+        ts4_u32vec_fill_insert_88281CA8(v, v->last, n - size, &val);
 }
 static __inline unsigned char binding_ready(const Binding *b)
 {

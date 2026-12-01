@@ -12,7 +12,7 @@ void ts4_step_array_elem_88649678(void *obj, ts4_word index, void *rec);
 void fn_886DBF40(void *a, ts4_word b, void *c, ts4_word d, int e, ts4_word f);
 void fn_886E7270(void *self);
 void fn_886E7798(void *self);
-void fn_886E7110(void *self);
+void ts4_swan_write_packed_vertices_886E7110(void *self);
 void fn_886D0F78(void *sub);
 
 extern char lbl_880F3794[];
@@ -105,6 +105,6 @@ void ga6_update_unless_typed_886E79A8(void *self)
     if (!ga6_descriptor_has_type()) {
         fn_886E7270(self);
         fn_886E7798(self);
-        fn_886E7110(self);
+        ts4_swan_write_packed_vertices_886E7110(self);
     }
 }

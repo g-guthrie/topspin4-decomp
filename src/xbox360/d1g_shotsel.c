@@ -45,7 +45,7 @@ D1G_NOINLINE void ts4_shot_select_row_8865ED78(struct Ts4PlayerController *pc)
 /* InputState.ShotTriggers element accessor used as the find_if predicate: &entry->raise. */
 extern ts4_u8 *ts4_fn_882720A0(struct Ts4ShotInput *entry);
 /* std::find_if over Ts4ShotInput[] with an accessor returning a bool pointer. */
-struct Ts4ShotInput *fn_88270780(struct Ts4ShotInput *first, struct Ts4ShotInput *last,
+struct Ts4ShotInput *ts4_rec8_find_if_88270780(struct Ts4ShotInput *first, struct Ts4ShotInput *last,
                                  ts4_u8 *(*pred)(struct Ts4ShotInput *));
 
 static struct Ts4ShotInput *ts4_rel_begin(struct Ts4RelArray *a)
@@ -66,7 +66,7 @@ static struct Ts4ShotInput *ts4_rel_end(struct Ts4RelArray *a)
 
 static struct Ts4ShotInput *ts4_rel_find_if(struct Ts4RelArray *a, ts4_u8 *(*pred)(struct Ts4ShotInput *))
 {
-    return fn_88270780(ts4_rel_begin(a), ts4_rel_end(a), pred);
+    return ts4_rec8_find_if_88270780(ts4_rel_begin(a), ts4_rel_end(a), pred);
 }
 
 /* Shot request: take the first held ShotTriggers id (Smash in an overhead situation), rebuild the

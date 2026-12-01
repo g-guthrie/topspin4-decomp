@@ -66,7 +66,7 @@ ts4_word fn_8857C1F8();
 ts4_word ts4_crc32_cstr_seed_88608590();
 ts4_word fn_88617D28();
 ts4_word fn_88617D88();
-ts4_word fn_88644990();
+ts4_word ts4_anim_debug_format_commands_88644990();
 ts4_word ts4_reset_second_vec_8865A7D8();
 ts4_word fn_88660690();
 ts4_word ts4_reset_entries_8866EBC0();

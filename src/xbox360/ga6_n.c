@@ -3,7 +3,7 @@
  */
 typedef unsigned int ts4_word;
 
-void fn_88644990(void *a, void *b);
+void ts4_anim_debug_format_commands_88644990(void *a, void *b);
 void fn_886D9CB0(void *a, float value);
 void ga6_run_while_type4_886D7A60(void *self, void *key);
 void ts4_if_addr_lbl_880F7AEC_88647200(void *obj);
@@ -68,7 +68,7 @@ void ga6_apply_flags_886DAD28(struct Ga6Scene *self)
     struct Ga6FlagBlock *flags = self->info->flags;
     if (flags->flag_14 && flags->id == self->owner->id) {
         if (flags->flag_17)
-            fn_88644990(self->target->w_b8, self->target);
+            ts4_anim_debug_format_commands_88644990(self->target->w_b8, self->target);
         if (flags->flag_16)
             fn_886D9CB0(self->sub_30, self->value);
     }
