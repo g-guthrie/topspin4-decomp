@@ -86,9 +86,11 @@ often than the linked candidate (inlined at some call site) gets
 from __future__ import annotations
 
 import argparse
+import atexit
 import os
 import re
 import shutil
+import signal
 import struct
 import subprocess
 import sys
@@ -640,6 +642,7 @@ def verify(source: Path, contexts: list[str], flags: list[str], pairs: list[tupl
     text_addresses = {e[2] for e in symbols if e[1] == ".text"}
     code_names |= {e.alias for e in aliases.entries if e.address in text_addresses}  # function stubs
     workdir = Path(tempfile.mkdtemp(prefix="ltcgcheck-", dir=scratch_parent()))
+    SCRATCH_DIRS.append(workdir)
     includes = ([] if no_include else [c for c, _ in pairs]) + list(extra_includes or [])
     image, map_symbols, alias = build(source, contexts, flags, includes, toolchain, wibo,
                                       workdir, code_names, verbose)
@@ -796,6 +799,24 @@ def explicit_command(args, contexts: list[str]) -> str:
     return " ".join(shlex.quote(p) for p in parts)
 
 
+SCRATCH_DIRS: list[Path] = []  # every scratch directory verify() made in this process
+
+
+def remove_scratch() -> None:
+    """Delete the scratch directories of this run (main() registers it unless --keep is given)."""
+    while SCRATCH_DIRS:
+        shutil.rmtree(SCRATCH_DIRS.pop(), ignore_errors=True)
+
+
+def remove_scratch_at_exit() -> None:
+    """Remove the scratch on any exit of the command line tool: success, FAIL, error or SIGTERM."""
+    atexit.register(remove_scratch)
+    try:
+        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+    except ValueError:  # not the main thread
+        pass
+
+
 def scratch_parent() -> Path:
     """Where the ltcgcheck-* scratch directories go: work/, or TS4_LTCG_SCRATCH (one per worker of a
     parallel run, so a worker that is killed leaves its scratch where the runner can remove it)."""
@@ -833,7 +854,8 @@ def main() -> int:
                         help="on FAIL, do not also try without the /INCLUDEs and without the callee sources")
     parser.add_argument("--auto-tries", type=int, default=12,
                         help="on FAIL, how many smaller links to try at most (default 12)")
-    parser.add_argument("--keep", action="store_true", help="keep the scratch directory")
+    parser.add_argument("--keep", action="store_true",
+                        help="keep the scratch directory (default: removed on exit, also after a FAIL)")
     parser.add_argument("--quiet", action="store_true", help="omit listings for failures")
     parser.add_argument("--setup", action="store_true", help="prepare work/ltcg-toolchain and exit")
     parser.add_argument("--toolchain", type=Path, default=TOOLCHAIN)
@@ -844,6 +866,8 @@ def main() -> int:
         return 0
     if args.source is None or not args.mappings:
         parser.error("source and at least one mapping are required")
+    if not args.keep:
+        remove_scratch_at_exit()
 
     from fn_asm import disassemble, find_function
 
@@ -880,7 +904,8 @@ def main() -> int:
             if not drop_includes and args.auto_context:
                 bad = bad or failing_context(error, contexts, manual)
             if bad is None and not drop_includes:
-                print(f"scratch: {error.workdir}")
+                if args.keep:
+                    print(f"scratch: {error.workdir}")
                 raise
             if error.workdir and not args.keep:
                 shutil.rmtree(error.workdir, ignore_errors=True)
@@ -974,8 +999,10 @@ def main() -> int:
             print(f"{'*' if i in res.diff_words else ' '} {left.ljust(width)} | {right}")
     for old, new in sorted(renames.items()):
         print(f"RENAME {old} -> {new}")
-    if args.keep or failures:
+    if args.keep:
         print(f"scratch: {workdir}")
+    elif failures:
+        print("scratch removed; pass --keep to inspect it")
     return 1 if failures else 0
 
 

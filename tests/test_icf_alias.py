@@ -308,7 +308,8 @@ class Integrate(unittest.TestCase):
     def test_spec_with_aliases(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
-            scratch_tree(tmp, ("integrate_match.py", "xcoff.py", "icf_alias.py", "ltcg_route.py"))
+            scratch_tree(tmp, ("integrate_match.py", "xcoff.py", "icf_alias.py", "ltcg_route.py",
+                               "rename_gate.py"))
             config = tmp / "config" / "54540859"
             (config / "symbols.txt").write_text(
                 "fn_8819C360 = .text:0x8819C360; // type:function size:0x8C\n"
@@ -333,7 +334,9 @@ class Integrate(unittest.TestCase):
                 paths.append(str(tmp / f"s{index}.json"))
                 Path(paths[-1]).write_text(json.dumps(spec))
             env = {k: v for k, v in os.environ.items() if k != "TS4_MATCHING_DIR"}
-            run = subprocess.run([sys.executable, "tools/integrate_match.py", *paths], cwd=tmp, env=env,
+            # The rename gate needs the project compiler; tests/test_prebuild_gates.py covers it.
+            gate_off = "--skip-rename-gate"
+            run = subprocess.run([sys.executable, "tools/integrate_match.py", gate_off, *paths], cwd=tmp, env=env,
                                  capture_output=True, text=True)
             self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
             self.assertIn("?Set@W@@QAAXPBGH@Z = .text:0x8819C360;", (config / "symbols.txt").read_text())
@@ -349,7 +352,7 @@ class Integrate(unittest.TestCase):
                                             "kind": "cxx", "evidence": "e"}})
             (tmp / "src" / "xbox360" / "other.cpp").write_text("\n")
             Path(paths[0]).write_text(json.dumps(bad))
-            run = subprocess.run([sys.executable, "tools/integrate_match.py", paths[0]], cwd=tmp, env=env,
+            run = subprocess.run([sys.executable, "tools/integrate_match.py", gate_off, paths[0]], cwd=tmp, env=env,
                                  capture_output=True, text=True)
             self.assertNotEqual(run.returncode, 0)
             self.assertNotIn("x_alias", (config / "icf_aliases.json").read_text())

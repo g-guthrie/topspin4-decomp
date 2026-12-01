@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Register verified candidate units in the canonical matching configuration.
 
-Usage: python3 tools/integrate_match.py spec.json [spec.json ...]
+Usage: python3 tools/integrate_match.py [--skip-rename-gate] spec.json [spec.json ...]
+
+Before anything is changed, every spec's own check is run (tools/rename_gate.py): a spec
+whose check fails, or prints a RENAME line that no spec of the run carries, is rejected
+and nothing is integrated. --skip-rename-gate omits that (bulk generator batches whose
+specs were checked by the generator itself; say so in the batch notes).
 
 Each spec is JSON:
   {
@@ -44,6 +49,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from xcoff import ROOT, read_coff  # noqa: E402
 import ltcg_route  # noqa: E402
 import icf_alias  # noqa: E402
+import rename_gate  # noqa: E402
 
 CONFIG = ROOT / "config" / "54540859"
 SYMBOLS = CONFIG / "symbols.txt"
@@ -87,9 +93,16 @@ def split_ranges() -> list[tuple[int, int]]:
 
 
 def main() -> int:
-    specs = [json.loads(Path(p).read_text()) for p in sys.argv[1:]]
-    if not specs:
+    paths = [a for a in sys.argv[1:] if a != "--skip-rename-gate"]
+    if not paths or any(a.startswith("--") for a in paths):
         raise SystemExit(__doc__)
+    specs = [json.loads(Path(p).read_text()) for p in paths]
+    if len(paths) == len(sys.argv) - 1:
+        failures = rename_gate.check_specs([Path(p) for p in paths])
+        if failures:
+            raise SystemExit(f"rename gate: {len(failures)} failure(s); nothing was integrated")
+    else:
+        print("rename gate skipped (--skip-rename-gate)")
 
     lines = SYMBOLS.read_text().splitlines()
     by_name: dict[str, int] = {}
@@ -189,7 +202,12 @@ def main() -> int:
         for old, new in spec.get("renames", {}).items():
             if old not in by_name:
                 if new in by_name:
-                    continue  # already renamed by an earlier spec
+                    # Already renamed (an earlier spec, or symbols.txt edited by hand): the
+                    # seed must still get the name, a fresh analysis starts from it.
+                    if new not in seed_names:
+                        new_seed.append(lines[by_name[new]])
+                        seed_names.add(new)
+                    continue
                 raise SystemExit(f"unknown symbol {old}")
             applied_renames[old] = new
             line = rename(by_name[old], new)

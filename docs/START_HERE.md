@@ -132,8 +132,8 @@ python3 tools/fn_asm.py fn_XXXXXXXX                       # original asm with re
 python3 tools/fn_check.py src/xbox360/foo.c ts4_name=0xADDR [...] [--flags /GS-]
 # write work/specs/<FAMILY>/<stem>.json: {"source","flags","functions":{name:addr},"renames":{}}
 python3 tools/fix_refs.py work/specs/<FAMILY>/*.json      # placeholder refs, and callers of renamed functions
-python3 tools/integrate_match.py work/specs/<FAMILY>/*.json
-python3 tools/ltcg_precheck.py --split-dir work/matching-<last>/split  # seconds; catches LTCG failures first
+python3 tools/integrate_match.py work/specs/<FAMILY>/*.json   # runs the rename gate first
+python3 tools/prebuild_gate.py --split-dir work/matching-<last>/split work/specs/<FAMILY>/*.json  # must exit 0
 python3 tools/matching.py --fresh-analysis ...           # the authority; must pass (~40 min)
 python3 tools/sync_progress.py --work-dir work/matching-<this>  # match.json, progress, README, report.json.gz
 python3 tools/link_probe.py --wrapper <wibo-pr110> --linker-dir <X360 dir> --write  # optional
@@ -141,6 +141,19 @@ python3 -m unittest discover -s tests && python3 tools/validate_link_status.py \
   && python3 tools/validate_decomp_dev_report.py && python3 tools/check_no_game_data.py
 ```
 
+- **Pre-build gate.** `tools/prebuild_gate.py` runs every cheap check that has cost a full
+  build and reports all failures, not the first (`--specs work/bNNN.specs` takes a list file;
+  `-j 2` at most). Its steps also run alone:
+  - `tools/rename_gate.py [specs]`: runs each spec's own check and rejects a spec that fails or
+    prints a `RENAME old -> new` line no spec carries in `"renames"`; also checks that every name
+    new in `symbols.txt` is in `symbols.seed.txt` (a fresh analysis starts from the seed).
+    `integrate_match.py` runs it before changing anything (`--skip-rename-gate` for generator batches).
+  - `tools/header_guard.py`: for each changed `src/xbox360/include/ts4/*.h`, host-compiles every
+    includer and reports type names defined in both a header and a source (cl C2011). Known
+    host-check debt is in `config/host_check_baseline.json`; only new failures count.
+  - `tools/ltcg_precheck.py --split-dir <last passing build>/split`: the build's LTCG check on
+    every affected unit, including untracked sources and units added since that split.
+  `fn_check_ltcg.py` now removes its `work/ltcgcheck-*` scratch on exit; pass `--keep` to inspect it.
 - **Bulk generator.** `tools/asm2c` matched more than 10k small functions; see
   `tools/asm2c/README.md`.
 - **Agent briefs.** Briefs for subagents are in `docs/agents/`.
