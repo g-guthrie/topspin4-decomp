@@ -231,7 +231,7 @@ ts4_word ritem_lists_find_by_key20_8876D210();
 ts4_word ritem_lists_find_by_key18_8876D2C0();
 ts4_word fn_8876D560();
 ts4_word fn_88773A18();
-ts4_word fn_88778208();
+ts4_word ts4_rend_font_text_width_88778208();
 ts4_word fn_88778BE8();
 ts4_word fn_887818A0();
 ts4_word ts4_if_get_ts4_if_call_seq_u32_lbl_88D459E4_8883F238_8878C820();
@@ -4225,7 +4225,7 @@ ts4_word ts4_if_get_fn_881AA7A0_887A5E48(ts4_word a0, ts4_word a1)
         fn_887A33A8((ts4_word)(a1 + 16), (ts4_word)(ts4_word)&loc50[0], (ts4_word)0);
         t12 = loc50[0];
         t13 = loc60[1];
-        fn_88778208((ts4_word)t13, (ts4_word)t12);
+        ts4_rend_font_text_width_88778208((ts4_word)t13, (ts4_word)t12);
         ts4_call_seq_u32_off0_881B1B08((ts4_word)(ts4_word)&loc58[0], (ts4_word)a0);
         ts4_call_seq_u32_off0_8819AD80((ts4_word)(ts4_word)&loc50[0]);
         ts4_call_seq_u32_off0_8819AD80((ts4_word)(ts4_word)&loc60[0]);

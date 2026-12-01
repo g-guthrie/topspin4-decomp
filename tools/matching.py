@@ -52254,6 +52254,12 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"ts4_xdata_flush_buffer_88911A00": 368},
     },
+    {
+        "source": "src/xbox360/q5s_rend_state_switch.c",
+        "object": "q5s_rend_state_switch.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_rend_state_dispatch_empty_886ED218": 100},
+    },
 )
 
 

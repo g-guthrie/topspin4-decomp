@@ -10,7 +10,7 @@ typedef unsigned long ts4_word;
 
 ts4_word ts4_small_string256_from_cstr_881A5020(ts4_word);
 ts4_word ts4_loop_get_u32_off0_886F5AE0(ts4_word, ts4_word);
-ts4_word fn_88719330(ts4_word);
+ts4_word ts4_rend_elem_request_88719330(ts4_word);
 ts4_word fn_887230E8(ts4_word, ts4_word);
 
 ts4_word ts4_get_handle_and_dispatch_88723268(ts4_word a0)
@@ -31,6 +31,6 @@ ts4_word ts4_get_handle_and_dispatch_88723268(ts4_word a0)
         return ((2147483648) | 16389);
     }
     t4 = fn_887230E8((ts4_word)a0, (ts4_word)t3);
-    fn_88719330((ts4_word)(ts4_word)&loc50[0]);
+    ts4_rend_elem_request_88719330((ts4_word)(ts4_word)&loc50[0]);
     return t4;
 }

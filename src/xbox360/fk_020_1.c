@@ -105,7 +105,7 @@ ts4_word ts4_remove_id_886E61E0();
 ts4_word ts4_call_seq_lbl_880F345C_886E8448();
 ts4_word ts4_loop_get_u32_off48_886ECE38();
 ts4_word ts4_teardown_886F1900();
-ts4_word fn_886F5A00();
+ts4_word ts4_rend_load_table_query_886F5A00();
 ts4_word ts4_elem_state_ready_886F5CB8();
 ts4_word fn_886F6128();
 ts4_word fn_887000D8();

@@ -103,7 +103,7 @@ ts4_word fn_886C73B8();
 ts4_word ts4_remove_id_886E61E0();
 ts4_word ts4_loop_get_u32_off48_886ECE38();
 ts4_word ts4_teardown_886F1900();
-ts4_word fn_886F5A00();
+ts4_word ts4_rend_load_table_query_886F5A00();
 ts4_word ts4_elem_state_ready_886F5CB8();
 ts4_word fn_886F6128();
 ts4_word fn_887000D8();
@@ -2153,10 +2153,10 @@ ts4_word ts4_if_call_seq_u32_lbl_88D45AA0_886F44C0(ts4_word a0, ts4_word a1, ts4
     return p3;
 }
 
-/* Swing_DLL.xex 0x886F5AD8: get u32@0x0, fn_886F5A00 */
+/* Swing_DLL.xex 0x886F5AD8: get u32@0x0, ts4_rend_load_table_query_886F5A00 */
 ts4_word ts4_get_u32_off0_886F5AD8(ts4_word a0)
 {
-    return fn_886F5A00((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 0)));
+    return ts4_rend_load_table_query_886F5A00((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 0)));
 }
 
 /* Swing_DLL.xex 0x886F6400: call_seq ts4_object_finalize, u32@0x38 */

@@ -72,7 +72,7 @@ void ts4_ptrvec_add_88223000(Cx12H *h, u32 val)
 }
 
 extern void fn_8825B438(void *, void *);
-extern void fn_886F79F8(void *);
+extern void ts4_rend_handle_vec_destroy_886F79F8(void *);
 Cx12Elt *ts4_elt14_erase_range_88226670(Cx12V *v, Cx12Elt *dst, Cx12Elt *last)
 {
     Cx12Elt *d = dst;
@@ -88,7 +88,7 @@ Cx12Elt *ts4_elt14_erase_range_88226670(Cx12V *v, Cx12Elt *dst, Cx12Elt *last)
     e = v->end;
     {
         Cx12Elt *p = d;
-        while (p != e) { fn_886F79F8(p); p++; }
+        while (p != e) { ts4_rend_handle_vec_destroy_886F79F8(p); p++; }
     }
     v->end = d;
     return dst;

@@ -56484,3 +56484,79 @@ src/xbox360/q5s_input_langhash.c:
 src/xbox360/q5s_input_xdreset.cpp:
 	.pdata      start:0x88130320 end:0x88130328
 	.text       start:0x88911A00 end:0x88911B70
+
+src/xbox360/q5s_rend_ramp.c:
+	.text       start:0x886EBDA0 end:0x886EBDC4
+
+src/xbox360/q5s_rend_state_switch.c:
+	.text       start:0x886ED218 end:0x886ED27C
+
+src/xbox360/q5s_rend_key_module.c:
+	.pdata      start:0x88125520 end:0x88125528
+	.text       start:0x886ED5B0 end:0x886ED624
+
+src/xbox360/q5s_rend_node.c:
+	.pdata      start:0x881259E8 end:0x881259F0
+	.text       start:0x886FC238 end:0x886FC2A4
+
+src/xbox360/q5s_rend_display_flags.c:
+	.pdata      start:0x88125C40 end:0x88125C48
+	.text       start:0x88701CE0 end:0x88701D64
+
+src/xbox360/q5s_rend_elem_pool.c:
+	.text       start:0x88719330 end:0x887193A8
+
+src/xbox360/q5s_rend_font.c:
+	.pdata      start:0x88127788 end:0x88127790
+	.text       start:0x88778208 end:0x88778298
+
+src/xbox360/q5s_rend_locked_reset.c:
+	.pdata      start:0x881279E0 end:0x881279E8
+	.text       start:0x8877D0E8 end:0x8877D178
+
+src/xbox360/q5s_rend_handle_scan.c:
+	.pdata      start:0x88125A98 end:0x88125AA0
+	.text       start:0x886FDAC8 end:0x886FDB74
+
+src/xbox360/q5s_rend_queue_msg.c:
+	.pdata      start:0x88127518 end:0x88127520
+	.text       start:0x88770830 end:0x887708D0
+
+src/xbox360/q5s_rend_load_table.c:
+	.pdata      start:0x881257A0 end:0x881257A8
+	.pdata      start:0x881257B0 end:0x881257B8
+	.pdata      start:0x88126220 end:0x88126228
+	.pdata      start:0x88126D40 end:0x88126D48
+	.pdata      start:0x88126D58 end:0x88126D60
+	.text       start:0x886F5A00 end:0x886F5AD8
+	.text       start:0x886F5BD0 end:0x886F5C7C
+	.text       start:0x887193A8 end:0x887194CC
+	.text       start:0x88745678 end:0x88745730
+	.text       start:0x88745E38 end:0x88745F58
+
+src/xbox360/q5s_rend_item_owner.c:
+	.pdata      start:0x881254C8 end:0x881254D0
+	.text       start:0x886ECB70 end:0x886ECC38
+
+src/xbox360/q5s_rend_xdata_default.c:
+	.pdata      start:0x88125860 end:0x88125868
+	.pdata      start:0x88125870 end:0x88125878
+	.pdata      start:0x881258A8 end:0x881258B0
+	.text       start:0x886F7CD8 end:0x886F7D9C
+	.text       start:0x886F7E68 end:0x886F7F30
+	.text       start:0x886F85B0 end:0x886F86F4
+
+src/xbox360/q5s_rend_xdata_build.c:
+	.pdata      start:0x881258A0 end:0x881258A8
+	.text       start:0x886F8450 end:0x886F8518
+
+src/xbox360/q5s_rend_xdata_query.c:
+	.pdata      start:0x88125830 end:0x88125838
+	.pdata      start:0x88125890 end:0x88125898
+	.pdata      start:0x88125898 end:0x881258A0
+	.text       start:0x886F77D8 end:0x886F78C4
+	.text       start:0x886F8188 end:0x886F82C4
+	.text       start:0x886F82C8 end:0x886F8450
+
+src/xbox360/q5s_rend_handle_vec.c:
+	.text       start:0x886F79F8 end:0x886F7A70

@@ -13,7 +13,7 @@ ts4_word fn_8816CAA0(ts4_word, ts4_word);
 ts4_word ts4_small_string256_from_cstr_881A5020(ts4_word);
 ts4_word ts4_node_dispatch_with_target_88613268(ts4_word, ts4_word, ts4_word, ts4_word, ts4_word);
 ts4_word ts4_loop_get_u32_off0_886F5AE0(ts4_word, ts4_word);
-ts4_word fn_88719330(ts4_word);
+ts4_word ts4_rend_elem_request_88719330(ts4_word);
 ts4_word ts4_registry_dispatch_888860A0(ts4_word);
 
 ts4_word ts4_read_stream_string_88736A60(ts4_word a0)
@@ -42,6 +42,6 @@ ts4_word ts4_read_stream_string_88736A60(ts4_word a0)
     *(unsigned char *)((char *)(ts4_word)(t8) + t6) = (unsigned char)0;
     fn_8816CAA0((ts4_word)a0, (ts4_word)t8);
     ts4_registry_dispatch_888860A0((ts4_word)t8);
-    fn_88719330((ts4_word)(ts4_word)&loc50[0]);
+    ts4_rend_elem_request_88719330((ts4_word)(ts4_word)&loc50[0]);
     return 1;
 }

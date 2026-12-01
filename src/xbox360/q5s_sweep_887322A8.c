@@ -9,7 +9,7 @@ typedef struct { Ts4VertexElement *first; Ts4VertexElement *last; u32 x; Ts4Vert
 void ts4_call_seq_fn_88255AA0_88714730(Ts4VertexElementVec *v);
 void ts4_vector_grow_append_88226CF8(Ts4VertexElementVec *v, Ts4VertexElement *at, const Ts4VertexElement *x);
 u32 fn_887312A8(void *c, Ts4VertexElementVec *v);
-void fn_886F79F8(Ts4VertexElementVec *v);
+void ts4_rend_handle_vec_destroy_886F79F8(Ts4VertexElementVec *v);
 extern char *lbl_88D45AD4;
 typedef struct { u32 a; u32 b; u32 pad[1]; u32 c; u32 pad2[10]; u32 d; } Ts4VertexDeclOut;
 void ts4_vdecl_build_pos_uv_color_887322A8(void *self, Ts4VertexDeclOut *o) {
@@ -27,5 +27,5 @@ void ts4_vdecl_build_pos_uv_color_887322A8(void *self, Ts4VertexDeclOut *o) {
   } while (--n);
   o->b = fn_887312A8(*(char**)(lbl_88D45AD4+0x24)+0x84, &v);
   o->a = 0; o->c = 0x18; o->d = 0x15;
-  fn_886F79F8(&v);
+  ts4_rend_handle_vec_destroy_886F79F8(&v);
 }

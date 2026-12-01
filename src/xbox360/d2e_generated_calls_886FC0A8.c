@@ -156,7 +156,7 @@ ts4_word ritem_lists_find_by_key18_8876D2C0();
 ts4_word fn_8876D560();
 ts4_word fn_88771868();
 ts4_word fn_88773A18();
-ts4_word fn_88778208();
+ts4_word ts4_rend_font_text_width_88778208();
 ts4_word fn_88778BE8();
 ts4_word fn_887818A0();
 ts4_word ts4_if_get_ts4_if_call_seq_u32_lbl_88D459E4_8883F238_8878C820();
