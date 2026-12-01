@@ -126,7 +126,7 @@ ts4_word ts4_if_set_u32_off0_8862BE08();
 ts4_word ts4_if_set_u32_off0_8862C0E8();
 ts4_word ts4_if_get_u32_offc_886EFA20();
 ts4_word ts4_if_get_u32_offc_886EFA70();
-ts4_word fn_886EFAC0();
+ts4_word ts4_rend_rec_cursor_next_886EFAC0();
 ts4_word fn_886EFD38();
 ts4_word ts4_if_call_seq_u32_off14_886FBF18();
 ts4_word fn_886FC638();

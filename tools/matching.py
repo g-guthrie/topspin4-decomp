@@ -52260,6 +52260,12 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"ts4_rend_state_dispatch_empty_886ED218": 100},
     },
+    {
+        "source": "src/xbox360/q5s_pub_school_points.c",
+        "object": "q5s_pub_school_points.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_school_play_add_points_888FBD40": 364},
+    },
 )
 
 

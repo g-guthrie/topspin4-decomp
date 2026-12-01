@@ -6756,5 +6756,229 @@
   "symbols": {
    "ts4_world_trigger_update": 276
   }
+ },
+ {
+  "source": "src/xbox360/q5s_pub_thread.c",
+  "object": "q5s_pub_thread.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/me_renderer_store_time_bind_shaders_8873B890.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "fn_8873B890"
+  ],
+  "symbols": {
+   "ts4_pub_thread_main_889055A0": 92
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_pub_hash_reset.c",
+  "object": "q5s_pub_hash_reset.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/fam2_hash_find_null.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_hash_find_arg_88180F08"
+  ],
+  "symbols": {
+   "ts4_hash_reset_C750E1AC_888E7278": 144
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_pub_channel_set.c",
+  "object": "q5s_pub_channel_set.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/me_ts4_reset_obj_888F4E70.c",
+   "flags(/Ob1):src/xbox360/cx26_core_b.c",
+   "flags(/Ob1):src/xbox360/cx11_core_c.c",
+   "flags(/Ob1):src/xbox360/d7w_node_visit_8860DBC8.cpp",
+   "flags(/Ob1):src/xbox360/cw4_core_a.c",
+   "flags(/Ob1):src/xbox360/fk2_004.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_reset_obj_888F4E70",
+   "ts4_destroy_owned_object",
+   "ts4_find_range_owner_8860D360",
+   "ts4_node_visit_8860DBC8",
+   "ts4_destroy_ent16_range_881816D8",
+   "ts4_if_call_seq_lbl_880F7EE4_88617D28"
+  ],
+  "symbols": {
+   "ts4_pub_channel_set_dtor_888FD860": 228
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_pub_slot_scan.c",
+  "object": "q5s_pub_slot_scan.obj",
+  "context": [
+   "src/xbox360/fk6_000.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_if_set_u32_off0_8862BE08"
+  ],
+  "symbols": {
+   "ts4_pub_scan_slot_flags_888E7F68": 260
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_pub_visibility.c",
+  "object": "q5s_pub_visibility.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/fam2_handle_forward.c",
+   "src/xbox360/fk6_000.c",
+   "flags(/Ob1):src/xbox360/clone_byte_with_object_context.c",
+   "flags(/Ob1):src/xbox360/d2a_init_range_and_run_service_opt_88164450.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_handle_forward_88150770",
+   "ts4_handle_forward_88610778",
+   "ts4_if_set_u32_off0_8862C0E8",
+   "ts4_clone_byte_with_object_context",
+   "ts4_init_range_and_run_service_opt_88164450"
+  ],
+  "symbols": {
+   "ts4_pub_set_visible_888E1380": 320
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_pub_worker_launch.c",
+  "object": "q5s_pub_worker_launch.obj",
+  "context": [
+   "flags(/O1):src/xbox360/fk3_o1_000.c",
+   "flags(/Ob1):flags(/O1):src/xbox360/resume_thread.c",
+   "src/xbox360/cx11_core_b.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_loop_call_seq_fn_88563230_88884B20",
+   "ts4_resume_thread"
+  ],
+  "symbols": {
+   "ts4_pub_launch_worker_88906708": 312
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_pub_ready_query.c",
+  "object": "q5s_pub_ready_query.obj",
+  "context": [
+   "src/xbox360/fk6_000.c",
+   "src/xbox360/me_mode_ready_888EE7E8.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_if_set_u32_off0_8862BE08",
+   "ts4_mode_ready_888EE7E8"
+  ],
+  "symbols": {
+   "ts4_pub_ready_888F19A8": 388
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_rend_cursor.c",
+  "object": "q5s_rend_cursor.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_rend_rec_cursor_next_886EFAC0": 104
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_rend_packet_sort.cpp",
+  "object": "q5s_rend_packet_sort.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_rend_sort_packets_88703DC8": 80
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_rend_handle_ready.cpp",
+  "object": "q5s_rend_handle_ready.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_rend_binding_ready_d_886EF330": 132,
+   "ts4_rend_binding_ready_c_886EF3B8": 132
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_rend_request.cpp",
+  "object": "q5s_rend_request.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_rend_run_pending_request_886FCC50": 132
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_rend_hash_filter.cpp",
+  "object": "q5s_rend_hash_filter.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_rend_hash_not_excluded_886F0440": 136
+  }
  }
 ]

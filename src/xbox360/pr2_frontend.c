@@ -85,7 +85,7 @@ extern u8 ts4_loop_get_u32_off10_882109B8(void *);
 extern u8 ts4_script_string_equals(void *value, const char *text);
 extern u32 fn_8857C8C8(void);
 extern void ts4_if_set_u32_off314_887993C8(RuiMgr *m, u32 v);
-extern void fn_888E7278(u32 v);
+extern void ts4_hash_reset_C750E1AC_888E7278(u32 v);
 extern void fn_8890AA50(u32 a, Tri t);
 extern void ts4_assign_formatted_text(Str *dst, const char *text);
 extern void fn_887BFDA8(RuiMgr *m, Str *name, u32 a, u32 b, u32 c);
@@ -167,7 +167,7 @@ void ts4_loading_mgr_begin_8890BAF8(LoadingMgr *self, LoadReq *req, u32 unused, 
             if (req->f1c == 0)
                 ts4_if_set_u32_off314_887993C8(lbl_88D45A60, 0);
         } else if (!lbl_88D4591A && req->f1c != 0 && req->f1c != 0xBC6C8EFB && !req->b34) {
-            fn_888E7278(req->f24);
+            ts4_hash_reset_C750E1AC_888E7278(req->f24);
         }
         if (req->f1c == 0) {
             Str t;

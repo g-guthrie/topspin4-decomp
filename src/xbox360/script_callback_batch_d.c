@@ -10,7 +10,7 @@ void ts4_hash_lookup_null_release_888E3908(void);
 void ts4_hash_lookup_null_release_888E38A8(void);
 void fn_881B4590(void *object);
 ts4_script_u32 fn_888E7498(int content_id);
-void fn_888E1380(void *object, ts4_script_u32 visible);
+void ts4_pub_set_visible_888E1380(void *object, ts4_script_u32 visible);
 void fn_888E14C0(ts4_script_u32 visible);
 ts4_script_u32 ts4_script_string_equals(void *value, const char *text);
 
@@ -52,7 +52,7 @@ ts4_script_u32 ts4_script_set_furniture_visibility(struct TS4ScriptContext *cont
     struct TS4ScriptValue *value;
     if (context->arguments->count > 0) value = context->arguments->first_value;
     else value = g_ts4_default_script_value;
-    fn_888E1380(lbl_88D45954, ts4_script_string_equals(value->payload, g_ts4_true_string));
+    ts4_pub_set_visible_888E1380(lbl_88D45954, ts4_script_string_equals(value->payload, g_ts4_true_string));
     return 0;
 }
 
