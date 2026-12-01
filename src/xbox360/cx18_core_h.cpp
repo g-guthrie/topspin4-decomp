@@ -11,7 +11,7 @@ struct Cx18MObj : Cx18Base0, Cx18Base1 { u8 pad50[0x180 - 0x50]; int id180; };
 extern "C" {
 typedef struct Cx18Mgr { u8 pad0[0x20]; Cx18MObj **begin; Cx18MObj **end; } Cx18Mgr;
 extern u8 ts4_pad_signed_in_not_flagged_88867310(int id);
-extern void fn_889254C8(void *obj, int flag);
+extern void ts4_glue_release_current_889254C8(void *obj, int flag);
 
 /* 0x88867D00: when the id is valid, find the object with that id and poke its second base if it holds a member */
 void ts4_mgr_poke_by_id_88867D00(Cx18Mgr *m, int id)
@@ -25,7 +25,7 @@ void ts4_mgr_poke_by_id_88867D00(Cx18Mgr *m, int id)
         }
         if (found != 0) {
             Cx18Base1 *sub = found;
-            if (sub != 0 && sub->f0c != 0) fn_889254C8(sub, 1);
+            if (sub != 0 && sub->f0c != 0) ts4_glue_release_current_889254C8(sub, 1);
         }
     }
 }

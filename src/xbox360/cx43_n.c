@@ -134,7 +134,7 @@ typedef struct Cx43Lo { u8 pad[0x48]; u32 w48; u8 pad1[0xa0 - 0x4c]; u8 sub[0xc]
 typedef struct Cx43U { u8 pad[0x2c]; Cx43Lo *p2c; u8 pad1[0xb4 - 0x30]; u32 wb4; int wb8; u8 pad2[0x18c - 0xbc]; Cx43Rec *p18c; } Cx43U;
 extern Cx43Pls *lbl_88D459E0;
 extern void ts4_if_get_fn_8883F238_88848698(void *o, u32 a);
-extern void fn_889254C8(void *o, u32 a);
+extern void ts4_glue_release_current_889254C8(void *o, u32 a);
 u32 ts4_online_unload_profile(Cx43U *self)
 {
     u32 z = 0;
@@ -161,7 +161,7 @@ u32 ts4_online_unload_profile(Cx43U *self)
     {
         u8 *sub = self->p2c->sub;
         if (*(u32 *)(sub + 0xc) != 0) {
-            fn_889254C8(sub, 1);
+            ts4_glue_release_current_889254C8(sub, 1);
             self->wb4 = z;
             return 1;
         }

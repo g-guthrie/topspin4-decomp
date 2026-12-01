@@ -22,15 +22,46 @@ typedef struct Ts4RendHandle {
 } Ts4RendHandle;
 
 /*
+ * Display layer record, 0xB0 bytes, array at g_Display+0x1D54. Evidence: V 886F3C28 (frames, current),
+ * V 88701E80 (+0x8E, +0xA4).
+ */
+typedef struct Ts4RendLayer {
+    char pad_0000[0x18];
+    unsigned short *frames_begin;   /* +0x18 V 886F3C28 */
+    unsigned short *frames_end;     /* +0x1C V 886F3C28 */
+    char pad_0020[0x8E - 0x20];
+    short value_8e;                 /* +0x8E V 88701E80: set for every layer of an xdata object */
+    unsigned short current;         /* +0x90 V 886F3C28: selected frame */
+    char pad_0092[0xA4 - 0x92];
+    signed char state_a4;           /* +0xA4 V 88701E80: set to -1 together with value_8e */
+    char pad_00a5[0xB0 - 0xA5];
+} Ts4RendLayer;
+
+/* Node of a per-object layer chain (g_Display+0x60 table). Evidence: V 88701E80. */
+typedef struct Ts4RendLayerLink {
+    struct Ts4RendLayerLink *next;  /* +0x00 V 88701E80 */
+    int layer;                      /* +0x04 V 88701E80: index into the layer array */
+} Ts4RendLayerLink;
+
+/* Table at g_Display+0x60: chain heads indexed by an object's slot (+0x18 of the resolved object). */
+typedef struct Ts4RendLayerTable {
+    Ts4RendLayerLink **heads;       /* +0x00 V 88701E80 */
+} Ts4RendLayerTable;
+
+/*
  * g_Display, the Pam Display renderer singleton at lbl_88D45AD4 (renderer-map.md 1.1 [code]).
  * Only the fields proven by matched functions are named.
  */
 typedef struct Ts4RendDisplay {
-    char pad_0000[0x164];
+    char pad_0000[0x60];
+    Ts4RendLayerTable *layer_table; /* +0x60 V 88701E80 */
+    char pad_0064[0x164 - 0x64];
     void *queue_164;                /* +0x164 V 88770830: render command queue (active) */
     void *queue_168;                /* +0x168 V 88770830: used when queue_164 == queue_16C */
     void *queue_16C;                /* +0x16C V 88770830 */
-    char pad_0170[0x1D64 - 0x170];
+    char pad_0170[0x1D54 - 0x170];
+    Ts4RendLayer *layers;           /* +0x1D54 V 886F3C28 88701E80 */
+    char pad_1D58[0x1D64 - 0x1D58];
     unsigned int *packets_begin;    /* +0x1D64 V 88703DC8 8875F308: sorted render-packet pointer array */
     unsigned int *packets_end;      /* +0x1D68 V 88703DC8 8875F308 */
     char pad_1D6C[0x1562C - 0x1D6C];

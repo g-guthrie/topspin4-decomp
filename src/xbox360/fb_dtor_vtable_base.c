@@ -105,7 +105,7 @@ extern char lbl_880E7208;
 extern char lbl_880E7230;
 extern char lbl_880E7258;
 extern char lbl_880EA318;
-extern void fn_887EB6F0(Ts4Object *object);
+extern void ts4_glue_svc_dtor_887EB6F0(Ts4Object *object);
 extern char lbl_880EA60C;
 extern char lbl_880E4BA0;
 extern char lbl_880EF46C;
@@ -250,7 +250,7 @@ TS4_DTOR(ts4_dtor_vtable_base_881BB6D0, lbl_880E71E0, fn_88617D28) /* Swing_DLL.
 TS4_DTOR(ts4_dtor_vtable_base_881BB730, lbl_880E7208, fn_88617D28) /* Swing_DLL.xex 0x881BB730 */
 TS4_DTOR(ts4_dtor_vtable_base_881BB790, lbl_880E7230, fn_88617D28) /* Swing_DLL.xex 0x881BB790 */
 TS4_DTOR(ts4_dtor_vtable_base_881BB7F0, lbl_880E7258, fn_88617D28) /* Swing_DLL.xex 0x881BB7F0 */
-TS4_DTOR(ts4_dtor_vtable_base_88211510, lbl_880EA318, fn_887EB6F0) /* Swing_DLL.xex 0x88211510 */
+TS4_DTOR(ts4_dtor_vtable_base_88211510, lbl_880EA318, ts4_glue_svc_dtor_887EB6F0) /* Swing_DLL.xex 0x88211510 */
 TS4_DTOR(ts4_dtor_vtable_base_88211E80, lbl_880EA60C, fn_88617D28) /* Swing_DLL.xex 0x88211E80 */
 TS4_DTOR(ts4_dtor_vtable_base_88212A60, lbl_880E4BA0, fn_8860BBD8) /* Swing_DLL.xex 0x88212A60 */
 TS4_DTOR(ts4_dtor_vtable_base_88212D18, lbl_880EF46C, fn_8860BBD8) /* Swing_DLL.xex 0x88212D18 */

@@ -1,13 +1,13 @@
 /* Family FAM2: global hash-table lookups with the null handle (Swing_DLL.xex 0x8884A070..0x888E3908).
    Each looks HASH up in the table held by lbl_88D458F0 via ts4_hash_find_881AB900, passing the null handle
    {0, 0xFFFFF, 0} by value; variants return the entry, the address of the entry's +0xc field, or
-   release the entry (fn_889254C8 with 1) when its +0xc word is set. */
+   release the entry (ts4_glue_release_current_889254C8 with 1) when its +0xc word is set. */
 typedef unsigned int u32;
 typedef struct Ts4Handle12 { u32 a, b, c; } Ts4Handle12;
 typedef struct Ts4HashEntry { u32 f0, f4, f8, f0c; } Ts4HashEntry;
 extern void *lbl_88D458F0;
 extern Ts4HashEntry *ts4_hash_find_881AB900(void *table, u32 hash, Ts4Handle12 h);
-extern void fn_889254C8(Ts4HashEntry *entry, u32 flag);
+extern void ts4_glue_release_current_889254C8(Ts4HashEntry *entry, u32 flag);
 
 static __inline Ts4HashEntry *hash_lookup_null(u32 hash)
 {
@@ -38,7 +38,7 @@ void ts4_hash_lookup_null_release_##A(void) \
 { \
     Ts4HashEntry *e = hash_lookup_null(HASH); \
     if (e->f0c) \
-        fn_889254C8(e, 1); \
+        ts4_glue_release_current_889254C8(e, 1); \
 }
 
 /* Release as above, then clear the owner's word at OFF. */
@@ -48,7 +48,7 @@ void ts4_hash_lookup_null_release_clear_##A(char *self) \
 { \
     Ts4HashEntry *e = hash_lookup_null(HASH); \
     if (e->f0c) \
-        fn_889254C8(e, 1); \
+        ts4_glue_release_current_889254C8(e, 1); \
     *(u32 *)(self + OFF) = 0; \
 }
 
@@ -60,7 +60,7 @@ void ts4_hash_lookup_null_release_if_##A(char *self) \
     if (*(int *)(self + OFF) != 0) { \
         Ts4HashEntry *e = hash_lookup_null(HASH); \
         if (e->f0c) \
-            fn_889254C8(e, 1); \
+            ts4_glue_release_current_889254C8(e, 1); \
         *(int *)(self + OFF) = 0; \
     } \
 }

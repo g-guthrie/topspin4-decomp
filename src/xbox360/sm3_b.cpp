@@ -32,7 +32,7 @@ extern void fn_888B24E8(float);
 extern void ts4_bind_child_by_id_888BB5A8(void *, int, int);
 extern void *lbl_88D45960;
 extern void fn_888E8A80(void *, void *);
-extern void fn_889254C8(void *, int);
+extern void ts4_glue_release_current_889254C8(void *, int);
 extern void ts4_report_component_event(void *, int, u32, float);
 extern char *lbl_88D41FC4;
 extern char *lbl_88D45A60;
@@ -596,7 +596,7 @@ void ts4_add_clamp_f34_888C0E80(char *self, int a) { int v = *(int *)(self + 0x3
 void ts4_set_rel_array_word_24_889A0C60(char *self, u32 *src) { char *q = *(char **)(self + 0x24) + 0x214; *(u32 *)(q + *(int *)q + 0x24) = *src; }
 
 /* 0x8883DD28: if sub-object (this+0x80) word +0xC is set, call helper(sub, 1) */
-void ts4_call_with_flag_if_sub_fc_8883DD28(char *self) { char *s = self + 0x80; if (*(u32 *)(s + 0xc)) fn_889254C8(s, 1); }
+void ts4_call_with_flag_if_sub_fc_8883DD28(char *self) { char *s = self + 0x80; if (*(u32 *)(s + 0xc)) ts4_glue_release_current_889254C8(s, 1); }
 
 /* 0x888D9878: report component event A3AE3B93 for the component at +0x48 with constant float */
 void ts4_report_event_a3ae3b93_888D9878(char *self) { ts4_report_component_event(*(void **)(self + 0x48), -1, 0xA3AE3B93u, g_ts4_event_value); }

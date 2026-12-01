@@ -167,7 +167,7 @@ ts4_word fn_888429E8();
 ts4_word ts4_reltbl_record_da554856_mode_88843650();
 ts4_word fn_8884C160();
 ts4_word ts4_hash_lookup_null_release_clear_8884CB50();
-ts4_word fn_88864E48();
+ts4_word ts4_glue_copy_two_words_88864E48();
 ts4_word fn_88865AB0();
 ts4_word ts4_format_save_dir_88866980();
 ts4_word fn_88866DA0();
@@ -185,7 +185,7 @@ ts4_word fn_88879AA8();
 ts4_word fn_88879B28();
 ts4_word fn_8887EEB0();
 ts4_word fn_88882868();
-ts4_word fn_889254C8();
+ts4_word ts4_glue_release_current_889254C8();
 ts4_word ts4_if_call_seq_u32_off0_889C6EF0();
 ts4_word cx19_luaM_growaux_889CE7D8();
 #ifndef _MSC_VER

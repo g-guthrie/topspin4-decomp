@@ -4,7 +4,7 @@
 
 extern void fn_881B9148(void *);
 extern void fn_88617D28(void *);
-extern void fn_887EB6F0(void *);
+extern void ts4_glue_svc_dtor_887EB6F0(void *);
 extern char lbl_880EA318[];
 extern char lbl_880EA60C[];
 

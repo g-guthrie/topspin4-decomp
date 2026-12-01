@@ -56731,3 +56731,40 @@ src/xbox360/q5s_rend_request.cpp:
 
 src/xbox360/q5s_rend_hash_filter.cpp:
 	.text       start:0x886F0440 end:0x886F04C8
+
+src/xbox360/q5s_glue2_cur_release.cpp:
+	.pdata      start:0x881309B8 end:0x881309C0
+	.text       start:0x889254C8 end:0x88925578
+
+src/xbox360/q5s_glue2_item_release.cpp:
+	.pdata      start:0x881317A8 end:0x881317B0
+	.text       start:0x88941780 end:0x88941820
+
+src/xbox360/q5s_glue2_opt_flags.c:
+	.pdata      start:0x88133988 end:0x88133990
+	.text       start:0x889B4418 end:0x889B44BC
+
+src/xbox360/q5s_glue2_slot_io.cpp:
+	.pdata      start:0x8812D4C0 end:0x8812D4C8
+	.pdata      start:0x8812D4C8 end:0x8812D4D0
+	.pdata      start:0x8812D590 end:0x8812D598
+	.text       start:0x88870430 end:0x888704EC
+	.text       start:0x888705A0 end:0x88870744
+	.text       start:0x88871A50 end:0x88871B04
+
+src/xbox360/q5s_glue2_svc_dtor.cpp:
+	.pdata      start:0x88129E38 end:0x88129E40
+	.text       start:0x887EB6F0 end:0x887EB760
+
+src/xbox360/q5s_glue2_text_parse.c:
+	.pdata      start:0x8812CF78 end:0x8812CF80
+	.pdata      start:0x8812CF80 end:0x8812CF88
+	.text       start:0x88864D78 end:0x88864EF8
+
+src/xbox360/q5s_math_quat_unpack.c:
+	.pdata      start:0x88108C78 end:0x88108C80
+	.text       start:0x88180228 end:0x88180344
+
+src/xbox360/q5s_math_color_sync.c:
+	.text       start:0x8827AD68 end:0x8827AE94
+	.text       start:0x8827B5E0 end:0x8827B70C

@@ -58,9 +58,9 @@ int ts4_db_bump_counter_88840430(Cx14Db *self, u32 key, u8 up)
 /* ---- manager with a vector of object pointers at +0x20/+0x24 ---- */
 typedef struct Cx14MObj { char pad0[0x8c]; void *f8c; char pad90[0x180 - 0x90]; int id180; int id184; } Cx14MObj;
 typedef struct Cx14Mgr { char pad0[0x20]; Cx14MObj **begin; Cx14MObj **end; } Cx14Mgr;
-extern int fn_889254C8(void *, int);
+extern int ts4_glue_release_current_889254C8(void *, int);
 
-/* 0x8883D038: find the object with id180 == id and, if its +0xc member is set, call fn_889254C8(obj, 1) */
+/* 0x8883D038: find the object with id180 == id and, if its +0xc member is set, call ts4_glue_release_current_889254C8(obj, 1) */
 void ts4_mgr_poke_by_id180_8883D038(Cx14Mgr *m, int id)
 {
     Cx14MObj **e = m->end;
@@ -72,7 +72,7 @@ void ts4_mgr_poke_by_id180_8883D038(Cx14Mgr *m, int id)
             break;
         }
     }
-    if (found != 0 && *(void **)((char *)found + 0xc) != 0) fn_889254C8(found, 1);
+    if (found != 0 && *(void **)((char *)found + 0xc) != 0) ts4_glue_release_current_889254C8(found, 1);
 }
 
 typedef struct Cx14VObj { void **vt; } Cx14VObj;
