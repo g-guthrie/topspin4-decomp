@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: still 7 off (best 6); lever N over the four out stores (16 masks) x orders first,group,n,female,count / first,group,female,n,count / n first: best 6 (fgnxc, masks 2/10/11/14/15). */
 /* nearmiss: 7 off (LTCG, context pp1_pool_primer.c, /Oc); loop, strcmp intrinsic and r30 result register exact. Blocker: found-block scheduling: the target stores first, group, female, count and loads count (lwzx) before the female extrwi; every source order tried (12 variants, perm_auto 192 candidates, C and C++) keeps group/first and count/female swapped. 0x888BFFE0 head-morph group lookup. */
 typedef unsigned char u8;
 #ifdef _MSC_VER

@@ -17780,6 +17780,22 @@
       "src/xbox360/q5s_nmo4_nm_slot_owner_ctor.c": {
         "status": "Matching",
         "source": "xbox360/q5s_nmo4_nm_slot_owner_ctor.c"
+      },
+      "src/xbox360/q5s_nmo5_nm_ball_emitter_ctor.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo5_nm_ball_emitter_ctor.c"
+      },
+      "src/xbox360/q5s_nmo5_nm_node60_create.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo5_nm_node60_create.cpp"
+      },
+      "src/xbox360/q5s_nmo5_nm_pool_ctor.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo5_nm_pool_ctor.cpp"
+      },
+      "src/xbox360/q5s_nmo5_nm_tex_sets_release.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo5_nm_tex_sets_release.c"
       }
     }
   }

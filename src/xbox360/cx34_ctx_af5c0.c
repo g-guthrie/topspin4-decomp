@@ -10,7 +10,7 @@ extern float g_ts4_script_constants[];
 #ifdef _MSC_VER
 __declspec(noinline)
 #endif
-char *fn_888AF5C0(char *self)
+char *ts4_ball_emitter_ctor_888AF5C0(char *self)
 {
     float g0 = g_ts4_script_constants[0];
     float g1 = g_ts4_script_constants[0x424 / 4];

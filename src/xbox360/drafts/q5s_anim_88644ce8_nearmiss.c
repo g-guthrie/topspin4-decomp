@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: still 3 off; lever N on out_a / out_b / both (3), da/db locals (3), out[0] form (3), and every form that stores out_b first, including a pointer-store and inline put2(a, b, va, vb) helpers that store b first from precomputed locals: 30 (the computation follows the first store). */
 /* nearmiss: 3 off; only the two output stores are swapped (target stores *out_b before *out_a). Every source that stores *out_b first flips the i/j int->float conversion order and the whole FP register assignment (20-33 off, all 24 lerp orders and 8 conversion orders tried, perm_auto 450 candidates). Based on src/xbox360/w5a_f.c. */
 /* W5A: bilinear lattice gradient difference. */
 typedef struct W5aCell { float v[4]; } W5aCell;

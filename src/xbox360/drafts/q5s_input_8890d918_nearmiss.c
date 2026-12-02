@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: still 2 off (plain /Oc and LTCG /Oc +/- pp1, also as C++); tried pointer local for &cur (before the first store and in the preheader), *it++ form, end loaded inside the if, early-return form, cur/prev/nxt hoisted, st3 through a block pointer, st3 with splats into locals first: all 2; reload inside the loop or prev before nxt: 25-27. */
 /* nearmiss: 2 off; 0x8890D918 preheader picks r10 for the &cur temp feeding lvx128 v63 where the target uses r3 (allocator choice, R3; perm_auto targeted 138 candidates, no gain) */
 #include "vx1_vector.h"
 #ifdef _MSC_VER

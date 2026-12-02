@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: still 6 off; lever N on a, b, both, pointer pair, value_a/value_b through a float pointer: all 6; float copies sunk after the forward call (13), b only sunk (14), both copies inside block 1 (9), by-value inline setf(rec, key, float v) helper (103, LTCG inlines the children). */
 /* nearmiss: 6 off; instruction scheduling of the two float copies against the first child call's
    argument setup (target: addi r5 / lfs / addi r4 / lfs / addi r3 / stfs / stfs; ours starts with
    the lfs). Everything else (slots, key order, handle slots via block-scoped temporaries) matches.

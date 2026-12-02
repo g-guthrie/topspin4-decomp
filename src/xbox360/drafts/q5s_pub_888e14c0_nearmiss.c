@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: note the body below gives 12 off (size 0x120) on LTCG /Oc with or without pp1; the 7-off form is v = (u32)q5s_pub_xd_bool(on). v = (u32)-(int)(on == 1) gives 5 off: addi r4/r3 then land in the target slots, but the select is branchless (subi/cntlzw/extrwi/neg) where the target branches (li -1; beq; li 0). Also tried: lever N on v (12/7), if/else and t-local forms (13), int helper (10), (u32)(on == 1 ? -1 : 0) (10), __int64 ternary (7), by-value inline/forceinline set(h, u32 v) with each value form (same counts). */
 /* nearmiss: 7 off (LTCG /Oc); blocker: target schedules addi r4,r1,0x58 / addi r3,r1,0x60 before the cmplwi+select, ours after the stw; comma expr, pointer locals, C++ const& param, early-return and perm_auto (78 candidates) did not move them. */
 #ifndef _MSC_VER
 #define __int64 long long

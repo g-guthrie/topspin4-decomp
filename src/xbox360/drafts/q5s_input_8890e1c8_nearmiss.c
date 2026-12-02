@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: still 2 off; tried lo read before v (4: registers follow, schedule does not), mx/mn helpers (4), hi local, m declared first, const Range alias, both loads inside the sel args, pointer copy of x (lever A): all 2. */
 /* nearmiss: 2 off (LTCG /Oc, pool primer); the lfs *x and lfs r->lo loads are swapped (target loads *x first). C++ const member form gives the same 2 off. */
 #ifdef _MSC_VER
 extern float __fself(float, float, float);

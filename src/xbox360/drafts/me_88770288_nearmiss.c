@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: still 2 off (/Oc); lever N grid on the k2 and v stores (pointer/direct x both orders, 7 forms): all 2, the lwz +0x48 is always scheduled before lis 0x8118. */
 /* agP 2026-11-19: 8822AFE8 constant family (tips agO r3); not retried beyond pointer-local value store, still 2. */
 /* NEAR MISS (agO round 2, 2026-11-19): 2 off on plain and LTCG (/Oc): lwz of +0x48 is scheduled before lis 0x8118 instead of after.
  * Same residue as 888E1FC0/887011A8 (value passed by address to 8822AFE8). */

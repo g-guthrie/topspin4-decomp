@@ -517,7 +517,7 @@ void ts4_load_four_handles_888BF898(char *self)
     }
 }
 
-extern char *fn_888AF5C0(char *self);
+extern char *ts4_ball_emitter_ctor_888AF5C0(char *self);
 extern char lbl_880DC6F0[];
 
 /* 0x888ADD08: advance the current slot index at +0xB5 (wrapping through +0xE8/+0xE9) and reload the pair */

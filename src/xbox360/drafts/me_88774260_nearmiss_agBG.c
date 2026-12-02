@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: still 3 off (/Oc); tried int z = 0 arg local, a copy q = p for the crc arg, result through a local, lever N on o->h, if (1) wrapper, fn(0, p = st.p), crc on st.p with p kept for destroy: all 3; Str copy / ?: / if (p) destroy: 23-25; st.p read at both calls (reloaded, 25) is the only form that puts li r3,0 first. */
 /* nearmiss: 3 off; target loads st.p into r30 right after li r3,0; C local variants same 3 off; C++ member + Str RAII puts this in r30 (worse) */
 /*
  * DRAFT (not part of the matching build). 0x88774260 (0xA0): base init (fn_8876FBD0), hash the self-relative name

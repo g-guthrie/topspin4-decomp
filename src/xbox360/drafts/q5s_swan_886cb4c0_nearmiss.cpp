@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: the header command (LTCG /Oc /DV=25, contexts flags(/Ob1):fam2_handle_forward.c + q5s_glue3_handle.cpp) now gives 71 off (size 0x150 vs 0x158; the by-value handle passing to 88923530 differs: ld r4 / rldicr), so a context changed since; not retried further. */
 /* nearmiss: 5 off with /DV=25 (LTCG /Oc; context flags(/Ob1):fam2_handle_forward.c + q5s_glue3_handle.cpp, no pool primer); blocker: scheduler order of the item fill (target lwz key; stfs weight; lwz id; lwz count; lwz cap; stb used; stw key; cmpw; stw id) - 10 statement orders tried */
 /* Swing animation: flatten the clip groups into the resolved pair table (Swing_DLL.xex, LTCG, /Oc). */
 typedef unsigned int u32;

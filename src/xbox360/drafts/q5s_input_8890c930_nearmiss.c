@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: MATCHED in src/xbox360/q5s_nmo5_nm_tex_sets_release.c (spec work/specs/Q5S/q5s_nmo5_nm_tex_sets_release.json, LTCG /Oc + pp1). Fix: per-iteration pointer locals ci = &c[i]; gi = &t->gpu[i]; (cpu first) set the IV init order. */
 /* nearmiss: 2 off (/Oc); IV init order of addi r29,r11,0x14 / addi r28,r3,0x28 swapped; perm_auto cannot mutate the inline release helper */
 /* Input/UI: release of the per-pad texture sets (Swing_DLL.xex 0x8890C930).
  * Each of the `count` sets has four {physical, ...} slots and four heap-allocated CPU copies;

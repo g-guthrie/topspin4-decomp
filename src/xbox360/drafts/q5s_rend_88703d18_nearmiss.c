@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: still 6 off; tried the global read twice (as in 88618BB8), a forceinline find(id) helper with the result direct/local/pointer-stored (lever N), and a real call to ts4_call_with_global_88618BB8 on LTCG auto-context (explicit: --include ts4_id_registry_find_88618998 --context q5s_eng_id_registry_find.c sm2_misc_k.c pp1): all 6, the id lis/ori still sinks into the call arm. */
 /* nearmiss: 6 off (plain and LTCG /Oc); 0x88703D18 cache registry entry 0xF5DD52E9 at +0x38.
  * Blocker: target materialises the id (lis r4/ori) and li r11,0 before the null test of
  * lbl_88D45B38; cl sinks the id into the call arm. Tried forceinline helpers (value/pointer/

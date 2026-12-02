@@ -23,7 +23,7 @@ extern int cx19_lua_tolwstring_888348A0(void *L, int idx);
 extern char lbl_880C9684[];
 extern float g_ts4_event_value;
 extern char lbl_880DC810[];
-extern void fn_888AF5C0(void *self);
+extern void ts4_ball_emitter_ctor_888AF5C0(void *self);
 
 extern double ts4_lua_tonumber_88822420(void *L, int idx);
 extern int lib3_lua_isnumber_88822650(void *L, int idx);

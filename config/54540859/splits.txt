@@ -58412,3 +58412,20 @@ src/xbox360/q5s_nmo4_nm_slot_table_put.c:
 src/xbox360/q5s_nmo4_nm_slot_owner_ctor.c:
 	.pdata      start:0x8812FE08 end:0x8812FE10
 	.text       start:0x888FD948 end:0x888FD9C8
+
+src/xbox360/q5s_nmo5_nm_ball_emitter_ctor.c:
+	.text       start:0x888AF5C0 end:0x888AF650
+
+src/xbox360/q5s_nmo5_nm_node60_create.cpp:
+	.pdata      start:0x88129ED0 end:0x88129ED8
+	.text       start:0x887EC8C0 end:0x887EC964
+
+src/xbox360/q5s_nmo5_nm_pool_ctor.cpp:
+	.pdata      start:0x88109C38 end:0x88109C40
+	.pdata      start:0x88109C68 end:0x88109C70
+	.text       start:0x8819A0B0 end:0x8819A184
+	.text       start:0x8819A508 end:0x8819A5DC
+
+src/xbox360/q5s_nmo5_nm_tex_sets_release.c:
+	.pdata      start:0x88130188 end:0x88130190
+	.text       start:0x8890C930 end:0x8890CA90

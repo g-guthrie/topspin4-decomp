@@ -12167,5 +12167,66 @@
   "symbols": {
    "ts4_slot_owner_ctor_888FD948": 128
   }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo5_nm_ball_emitter_ctor.c",
+  "object": "q5s_nmo5_nm_ball_emitter_ctor.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_ball_emitter_ctor_888AF5C0": 144
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo5_nm_node60_create.cpp",
+  "object": "q5s_nmo5_nm_node60_create.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_anlz_node60_create_887EC8C0": 164
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo5_nm_pool_ctor.cpp",
+  "object": "q5s_nmo5_nm_pool_ctor.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "??0?$Q5sNmo5Pool@$0CA@$0BA@@@QAA@XZ": 212,
+   "??0?$Q5sNmo5Pool@$0BA@$0CA@@@QAA@XZ": 212
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo5_nm_tex_sets_release.c",
+  "object": "q5s_nmo5_nm_tex_sets_release.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_tex_sets_release_8890C930": 352
+  }
  }
 ]

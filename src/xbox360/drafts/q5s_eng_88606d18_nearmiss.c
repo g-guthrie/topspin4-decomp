@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: 8 -> 2 off (LTCG /Oc + pp1, also plain): stores in natural order f6c, f70, f74, fa8, fac, fb0 with f6c and f74 stored through a pointer to the field (lever N; 54 of 64 pointer masks give 2). Left: stw 0xa8 vs the on9c-loop subi r10 swapped. Tried on top: 6 loop forms (pointer walk, count-down, u32 index, one local), grouped q[] stores (size grows), adjacent-swap and sub-permutation orders x 8 masks (96), 150 random orders x 3 masks: none below 2. */
 /* nearmiss: 8 off (best, perm_auto autobest order); same instructions, the li r11,0 / li r9,6 / li r8,1
  * schedule differs. Insensitive to: store order, chained stores, loop order/form, C vs C++, grouped sub-structs
  * {flags; u32 a,b,c} at +0x60/+0x9C. Blocker: list-scheduler order of the constant loads; revisit once a sister
@@ -24,7 +25,11 @@ void ts4_slot_table_reset_88606D18(Ts4SlotTable *t)
 {
     int i;
     memset(t->words30, 0, sizeof(t->words30));
-    t->f70 = 0; t->f74 = 0; t->fa8 = 0; t->fac = 0; t->f6c = 0;
+    { unsigned int *p = &t->f6c; *p = 0; }
+    t->f70 = 0;
+    { unsigned int *p = &t->f74; *p = 0; }
+    t->fa8 = 0;
+    t->fac = 0;
     t->fb0 = 0;
     for (i = 0; 6 > i; i++)
         t->on9c[i] = 1;

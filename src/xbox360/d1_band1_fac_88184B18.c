@@ -22,7 +22,7 @@ extern void *lbl_880DC524[];
 extern void *fn_888B1D08(void *self);
 extern void *lbl_880DC680[];
 extern void *fn_888B9410(void *self);
-extern void *fn_888AF5C0(void *self);
+extern void *ts4_ball_emitter_ctor_888AF5C0(void *self);
 extern void *fn_888B1230(void *self);
 extern void *ts4_hash_obj_ctor_888B0FF8(void *self);
 extern void *fn_888B0CA8(void *self);
@@ -53,7 +53,7 @@ void *ts4_create_object_88188F80(void)
 {
     char *p = (char *)ts4_node_dispatch_with_target_88613268(lbl_88D45B38, 128, 4, 0, 2);
     if (p != 0) {
-        return fn_888AF5C0(p);
+        return ts4_ball_emitter_ctor_888AF5C0(p);
     }
     return 0;
 }
@@ -62,7 +62,7 @@ void *ts4_create_object_88188FD8(void)
 {
     char *p = (char *)ts4_node_dispatch_with_target_88613268(lbl_88D45B38, 128, 4, 0, 0);
     if (p != 0) {
-        return fn_888AF5C0(p);
+        return ts4_ball_emitter_ctor_888AF5C0(p);
     }
     return 0;
 }

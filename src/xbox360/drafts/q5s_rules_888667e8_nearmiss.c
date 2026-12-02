@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: 9 -> 2 off (plain /Oc; LTCG+pp1 also 2); body below: out->c2 stored through a pointer to the field (lever N; c3 alone or c2+c3 also 2, c1 alone 5, others 9-17; all 128 masks over the seven out stores: best 2). Left: li r4,0 (get() argument) vs lwz 0x50 (info.w[0]) swapped. Tried on top: lever N on each info zero store (2), Src local for the vcall (2), out->b after the call (14), w0 via a block local (2), u32/u8 get() argument type (2), pointer-walked zero stores (2), = {0} and loop init (size changes). */
 /* nearmiss: 9 off (f=0x888667E8, plain route); blocker: load schedule of the zeroed 8-word info block after ts4_call_seq_fn_88582018_88885388. Target loads +0x54 first and stores w0 (stw +8) before the byte +0xC; ours loads +0x64/+0x68 first. Store order in source does not move it; 348-candidate perm_auto run without gain. The callee 0x88885388 widens a SYSTEMTIME-like block of 8 u16 into 8 words (year, month, weekday, day, hour, minute, second, ms), so the all-u32 Info is right; the remaining lever is the declaration form (ctor/aggregate init) of that local. */
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -36,14 +37,13 @@ void f(int idx, u32 b, Out *out, u32 d)
             if (p->src) {
                 Info info;
                 char *x;
-                info.w[0] = 0; info.w[1] = 0; info.w[2] = 0; info.w[3] = 0;
-                info.w[4] = 0; info.w[5] = 0; info.w[6] = 0; info.w[7] = 0;
+                info.w[0] = 0; info.w[1] = 0; info.w[2] = 0; info.w[3] = 0; info.w[4] = 0; info.w[5] = 0; info.w[6] = 0; info.w[7] = 0;
                 ts4_call_seq_fn_88582018_88885388(&info);
                 out->b = b;
                 out->w0 = info.w[0];
                 out->c0 = (u8)info.w[1];
                 out->c1 = (u8)info.w[3];
-                out->c2 = (u8)info.w[4];
+                { u8 *p_ = &out->c2; *p_ = (u8)info.w[4]; }
                 out->c3 = (u8)info.w[5];
                 out->c4 = (u8)info.w[6];
                 x = p->src->vt->get(p->src, 0);

@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: still 2 off; tried lever N on one (pointer store), one declared/assigned in the inner block, one = 1 before the vt write, after the init call, an inline set_u32(h, u32 v) helper (inline/forceinline; copy inside gives 7), LTCG+pp1: all 2 (or worse). */
 /* nearmiss: 2 off; store of the constant 1 passed by address to ts4_get_u32_off0_8822AFE8 is scheduled one slot early (stw before mr r4; same open family as 888E1FC0/887011A8). Plain route, /Oc. */
 typedef unsigned int u32;
 typedef unsigned char u8;

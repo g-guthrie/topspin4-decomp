@@ -599,29 +599,6 @@
    ]
   },
   {
-   "function": "ts4_node60_create_887EC8C0",
-   "address": "0x887EC8C0",
-   "size": 164,
-   "checker": "fn_equiv/5",
-   "seed": 1,
-   "trials": 413,
-   "valid": 386,
-   "discarded": 27,
-   "blocks": 3,
-   "blocks_covered": 3,
-   "coverage": 1.0,
-   "verdict": "EQUIVALENT",
-   "source": "src/xbox360/eq_q5a_gameplay_small_i.c",
-   "source_sha256": "f030c659a43a0828da6edb94a500030484d34a2c3623f664e06a091e442f4b5d",
-   "flags": [
-    "/Oc"
-   ],
-   "trials_requested": 1000,
-   "spec_flags": [
-    "/Oc"
-   ]
-  },
-  {
    "function": "ts4_stack_top_887F1F00",
    "address": "0x887F1F00",
    "size": 100,

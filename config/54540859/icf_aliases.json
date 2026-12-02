@@ -461,6 +461,20 @@
    "address": "0x888C80A0",
    "kind": "cxx",
    "evidence": "0x888C80A0 matches byte for byte as the C++ constructor ??0Ts4Nmo4RegObj@@QAA@XZ (plain /Oc) with the range id stored through a pointer to the field; C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_pool_32x16_ctor_8819A0B0",
+   "canonical": "??0?$Q5sNmo5Pool@$0CA@$0BA@@@QAA@XZ",
+   "address": "0x8819A0B0",
+   "kind": "cxx",
+   "evidence": "0x8819A0B0 matches byte for byte only as the C++ constructor of Q5sNmo5Pool<32,16> (inlined bucket, header and lock constructors; the vtable base is built before the members). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_pool_16x32_ctor_8819A508",
+   "canonical": "??0?$Q5sNmo5Pool@$0BA@$0CA@@@QAA@XZ",
+   "address": "0x8819A508",
+   "kind": "cxx",
+   "evidence": "0x8819A508 is the Q5sNmo5Pool<16,32> instance of the same constructor (vtable lbl_880DD798, lock at +0x3A0); it matches byte for byte only as that C++ constructor. The alias is the name for C callers."
   }
  ]
 }

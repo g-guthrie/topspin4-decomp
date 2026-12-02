@@ -235,7 +235,7 @@ ts4_word fn_888380A8();
 ts4_word ts4_input_thread_slot_data_88883CD0();
 ts4_word fn_888860A0();
 ts4_word ts4_if_get_u32_off8_88890718();
-ts4_word fn_888AF5C0();
+ts4_word ts4_ball_emitter_ctor_888AF5C0();
 ts4_word ts4_if_call_seq_lbl_880D72B0_88912A38();
 ts4_word ts4_loop_call_seq_lbl_880D6268_8892AF80();
 #ifndef _MSC_VER
@@ -1950,7 +1950,7 @@ ts4_word ts4_if_call_seq_lbl_880DC5DC_88188800(ts4_word a0, ts4_word a1)
     return a0;
 }
 
-/* Swing_DLL.xex 0x88189240: if_call_seq u32@lbl_88D45B38, ts4_node_dispatch_with_target_88613268, fn_888AF5C0, lbl_880DC8A0, u32@0x84, u32@0x0 */
+/* Swing_DLL.xex 0x88189240: if_call_seq u32@lbl_88D45B38, ts4_node_dispatch_with_target_88613268, ts4_ball_emitter_ctor_888AF5C0, lbl_880DC8A0, u32@0x84, u32@0x0 */
 ts4_word ts4_if_call_seq_u32_lbl_88D45B38_88189240(void)
 {
     ts4_word t2;
@@ -1958,7 +1958,7 @@ ts4_word ts4_if_call_seq_u32_lbl_88D45B38_88189240(void)
 
     t2 = ts4_node_dispatch_with_target_88613268((ts4_word)(*(ts4_word *)lbl_88D45B38), (ts4_word)148, (ts4_word)4, (ts4_word)0, (ts4_word)2);
     if ((ts4_word)t2 != 0) {
-        t3 = fn_888AF5C0((ts4_word)t2);
+        t3 = ts4_ball_emitter_ctor_888AF5C0((ts4_word)t2);
         *(ts4_word *)((char *)(ts4_word)(t3) + 132) = (ts4_word)0;
         *(ts4_word *)((char *)(ts4_word)(t3) + 0) = (ts4_word)(ts4_word)lbl_880DC8A0;
         *(ts4_word *)((char *)(ts4_word)(t3) + 140) = (ts4_word)0;
@@ -1969,7 +1969,7 @@ ts4_word ts4_if_call_seq_u32_lbl_88D45B38_88189240(void)
     return 0;
 }
 
-/* Swing_DLL.xex 0x881892B8: if_call_seq u32@lbl_88D45B38, ts4_node_dispatch_with_target_88613268, fn_888AF5C0, lbl_880DC8A0, u32@0x84, u32@0x0 */
+/* Swing_DLL.xex 0x881892B8: if_call_seq u32@lbl_88D45B38, ts4_node_dispatch_with_target_88613268, ts4_ball_emitter_ctor_888AF5C0, lbl_880DC8A0, u32@0x84, u32@0x0 */
 ts4_word ts4_if_call_seq_u32_lbl_88D45B38_881892B8(void)
 {
     ts4_word t2;
@@ -1977,7 +1977,7 @@ ts4_word ts4_if_call_seq_u32_lbl_88D45B38_881892B8(void)
 
     t2 = ts4_node_dispatch_with_target_88613268((ts4_word)(*(ts4_word *)lbl_88D45B38), (ts4_word)148, (ts4_word)4, (ts4_word)0, (ts4_word)0);
     if ((ts4_word)t2 != 0) {
-        t3 = fn_888AF5C0((ts4_word)t2);
+        t3 = ts4_ball_emitter_ctor_888AF5C0((ts4_word)t2);
         *(ts4_word *)((char *)(ts4_word)(t3) + 132) = (ts4_word)0;
         *(ts4_word *)((char *)(ts4_word)(t3) + 0) = (ts4_word)(ts4_word)lbl_880DC8A0;
         *(ts4_word *)((char *)(ts4_word)(t3) + 140) = (ts4_word)0;

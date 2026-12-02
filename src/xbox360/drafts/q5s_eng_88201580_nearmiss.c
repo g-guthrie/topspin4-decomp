@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: still 13 off; lever N on each of the 8 zero stores (singletons): 13; global read via ?:, forceinline getter, pointer to the global: 13-15; a = global then if(!a) form and moving pn: size changes; LTCG auto-context: 15. */
 /* nearmiss: 13 off; only the prologue schedule differs: target places the lbl_88D3E418 load after the 0x10 zero store and interleaves mr r31/r30 with the first stores; C, C++ ctor (member init + EngStr ctor/operator=) and perm_auto (180 candidates, best 11) give the earlier load. Candidate link also resolves lbl_88D3E418 to a different section (lis 0x8802 / +0x10), which may be the scheduling cause. */
 /* 0x88201580: copy-construct the 0x44-byte list payload used by ts4_dlist_insert_before_88204538: default-init
  * (zero words, +0x2c string set to the shared empty rep from the string allocator lbl_88D3E418, slot 4), then
