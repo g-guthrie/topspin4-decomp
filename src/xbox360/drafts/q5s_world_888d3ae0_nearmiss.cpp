@@ -5,6 +5,9 @@
  *   --include ts4_vector_grow_append_8817F248 --context src/xbox360/q5s_cont_r6_bitvec_at.cpp
  *   --context flags(/Ob1):src/xbox360/q5s_cont_bititer.cpp --context src/xbox360/me_ts4_vector_grow_append_8817F248.c
  *   --context src/xbox360/pp1_pool_primer.c */
+/* nmo7 2026-12-02: 64 -> 63 off with the 888D3908 levers (begin() re-reading `(char*)this + off`; key compare through an inline
+ *   helper changed nothing here); size still 0x2ac vs 0x2b4: the missing rate reload after the clrrwi ctx copy is the clrrwi-idiom
+ *   blocker (same family as 888CDBC8), so not pursued further. See src/xbox360/drafts/q5s_nmo7_888D3908_nearmiss.cpp (7 off). */
 /* Swing_DLL.xex (world): walk the 0x44-byte entries of the table at +0x8C of the owner's data and
  * append {index, scaled time, 0} records for entries whose bit is set in the owner's bit vector:
  * kind 0x336AEBDF entries when the mode byte says so (mode 1: matching key), kind 0x74DF0601

@@ -58442,3 +58442,23 @@ src/xbox360/q5s_nmo6_nm_world_bits.cpp:
 	.pdata      start:0x8812E9D0 end:0x8812E9D8
 	.pdata      start:0x8812E9D8 end:0x8812E9E0
 	.text       start:0x888C1400 end:0x888C15A0
+
+src/xbox360/q5s_nmo7_nm_bitvec_reserve.cpp:
+	.pdata      start:0x88108150 end:0x88108158
+	.text       start:0x8816FB48 end:0x8816FC24
+
+src/xbox360/q5s_nmo7_nm_current_owner_dtor.cpp:
+	.pdata      start:0x8810F7A0 end:0x8810F7A8
+	.text       start:0x8827DB68 end:0x8827DBEC
+
+src/xbox360/q5s_nmo7_nm_world_bits_clear.cpp:
+	.pdata      start:0x8812E9E0 end:0x8812E9E8
+	.text       start:0x888C15A0 end:0x888C1620
+
+src/xbox360/q5s_nmo7_nm_world_marks_dtor.cpp:
+	.pdata      start:0x8812F3D8 end:0x8812F3E0
+	.text       start:0x888D9898 end:0x888D9964
+
+src/xbox360/q5s_nmo7_nm_world_tracks_dtor.cpp:
+	.pdata      start:0x8812F3D0 end:0x8812F3D8
+	.text       start:0x888D9500 end:0x888D9700

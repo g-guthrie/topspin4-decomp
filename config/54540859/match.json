@@ -41582,15 +41582,20 @@
     {"source":"src/xbox360/q5s_nmo6_nm_bitvec_erase_range.cpp","symbol":"ts4_bitvec_erase_range_88170328","text_range":"0x88170328-0x88170394","pdata_range":"0x88108188-0x88108190","matched_code_bytes":108,"function_match_percent":100.0},
     {"source":"src/xbox360/q5s_nmo6_nm_player_list_flag.cpp","symbol":"ts4_glue_player_list_flag_8884C028","text_range":"0x8884C028-0x8884C160","pdata_range":"0x8812C838-0x8812C840","matched_code_bytes":312,"function_match_percent":100.0},
     {"source":"src/xbox360/q5s_nmo6_nm_world_bits.cpp","symbol":"ts4_world_bits_set_all_888C1400","text_range":"0x888C1400-0x888C14D0","pdata_range":"0x8812E9D0-0x8812E9D8","matched_code_bytes":208,"function_match_percent":100.0},
-    {"source":"src/xbox360/q5s_nmo6_nm_world_bits.cpp","symbol":"ts4_world_bits_clear_all_888C14D0","text_range":"0x888C14D0-0x888C15A0","pdata_range":"0x8812E9D8-0x8812E9E0","matched_code_bytes":208,"function_match_percent":100.0}
+    {"source":"src/xbox360/q5s_nmo6_nm_world_bits.cpp","symbol":"ts4_world_bits_clear_all_888C14D0","text_range":"0x888C14D0-0x888C15A0","pdata_range":"0x8812E9D8-0x8812E9E0","matched_code_bytes":208,"function_match_percent":100.0},
+    {"source":"src/xbox360/q5s_nmo7_nm_bitvec_reserve.cpp","symbol":"ts4_bitvec_reserve_8816FB48","text_range":"0x8816FB48-0x8816FC24","pdata_range":"0x88108150-0x88108158","matched_code_bytes":220,"function_match_percent":100.0},
+    {"source":"src/xbox360/q5s_nmo7_nm_current_owner_dtor.cpp","symbol":"ts4_current_owner_dtor_8827DB68","text_range":"0x8827DB68-0x8827DBEC","pdata_range":"0x8810F7A0-0x8810F7A8","matched_code_bytes":132,"function_match_percent":100.0},
+    {"source":"src/xbox360/q5s_nmo7_nm_world_bits_clear.cpp","symbol":"ts4_world_bits_clear_888C15A0","text_range":"0x888C15A0-0x888C1620","pdata_range":"0x8812E9E0-0x8812E9E8","matched_code_bytes":128,"function_match_percent":100.0},
+    {"source":"src/xbox360/q5s_nmo7_nm_world_marks_dtor.cpp","symbol":"ts4_world_marks_dtor_888D9898","text_range":"0x888D9898-0x888D9964","pdata_range":"0x8812F3D8-0x8812F3E0","matched_code_bytes":204,"function_match_percent":100.0},
+    {"source":"src/xbox360/q5s_nmo7_nm_world_tracks_dtor.cpp","symbol":"ts4_world_tracks_dtor_888D9500","text_range":"0x888D9500-0x888D9700","pdata_range":"0x8812F3D0-0x8812F3D8","matched_code_bytes":512,"function_match_percent":100.0}
   ],
-  "matched_code_bytes": 3716088,
+  "matched_code_bytes": 3717284,
   "module_total_code_bytes": 10154020,
-  "module_matched_code_percent": 36.59721,
+  "module_matched_code_percent": 36.60899,
   "module_total_functions": 46733,
-  "module_matched_functions": 34751,
-  "module_matched_functions_percent": 74.360725,
-  "module_total_units": 27247,
-  "module_complete_units": 4447,
-  "note": "The canonical whole-module report verifies all thirty-four thousand seven hundred fifty-one functions at 100%; functions with .pdata also have relocation-aware matching sections. Progress reports code bytes only; source units are provisional measurement units until original object boundaries are independently proven."
+  "module_matched_functions": 34756,
+  "module_matched_functions_percent": 74.37143,
+  "module_total_units": 27254,
+  "module_complete_units": 4452,
+  "note": "The canonical whole-module report verifies all thirty-four thousand seven hundred fifty-six functions at 100%; functions with .pdata also have relocation-aware matching sections. Progress reports code bytes only; source units are provisional measurement units until original object boundaries are independently proven."
 }

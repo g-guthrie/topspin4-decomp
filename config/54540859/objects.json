@@ -17808,6 +17808,26 @@
       "src/xbox360/q5s_nmo6_nm_world_bits.cpp": {
         "status": "Matching",
         "source": "xbox360/q5s_nmo6_nm_world_bits.cpp"
+      },
+      "src/xbox360/q5s_nmo7_nm_bitvec_reserve.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo7_nm_bitvec_reserve.cpp"
+      },
+      "src/xbox360/q5s_nmo7_nm_current_owner_dtor.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo7_nm_current_owner_dtor.cpp"
+      },
+      "src/xbox360/q5s_nmo7_nm_world_bits_clear.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo7_nm_world_bits_clear.cpp"
+      },
+      "src/xbox360/q5s_nmo7_nm_world_marks_dtor.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo7_nm_world_marks_dtor.cpp"
+      },
+      "src/xbox360/q5s_nmo7_nm_world_tracks_dtor.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo7_nm_world_tracks_dtor.cpp"
       }
     }
   }
