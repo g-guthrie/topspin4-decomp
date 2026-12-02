@@ -146,7 +146,7 @@ ts4_word ts4_small_string256_from_cstr_ptr_8822AE40();
 ts4_word fn_8822BF98();
 ts4_word ts4_loop_call_seq_u32_off20_88233618();
 ts4_word fn_8823DD50();
-ts4_word fn_88262528();
+ts4_word ts4_keyed_state_reset_88262528();
 ts4_word fn_8826ACB8();
 ts4_word ts4_set_u8_off0_8826B918();
 ts4_word ts4_loop_get_u32_off4_8826C568();
@@ -1598,7 +1598,7 @@ ts4_word ts4_loop_call_seq_u32_off1c_886E8308(ts4_word a0, ts4_word a1, ts4_word
     if ((ts4_word)p5 != (ts4_word)p10) {
         lv12 = (ts4_word)p5;
         do {
-            t13 = fn_88262528((ts4_word)lv12);
+            t13 = ts4_keyed_state_reset_88262528((ts4_word)lv12);
             p14 = (ts4_word)(lv12 + 368);
             lv12 = p14;
         } while ((ts4_word)p14 != (ts4_word)p10);
