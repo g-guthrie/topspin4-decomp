@@ -40,7 +40,7 @@ void ts4_gfx_set_state_2948_low_88738B88(char *self, u32 v)
 
 typedef struct Cx46XRef { int node; u32 offset; } Cx46XRef;
 CX46_INL u8 cx46_xref_invalid(Cx46XRef *r) { return r->node == 0 || r->offset == 0xfffff; }
-extern void fn_88721F10(void *self);
+extern void ts4_rmod_base_ctor_88721F10(void *self);
 extern void ts4_if_call_seq_u32_lbl_88D45B38_88255AA0(u32 *p);
 extern void ts4_if_call_seq_u32_off0_882240E8(void *p);
 extern void *ts4_if_call_seq_lbl_880F7EE4_88617D28(void *p);
@@ -85,7 +85,7 @@ CX46_INL void cx46_avec_init(Cx46AVec *v, u32 z)
 /* 0x88724548: constructor with an allocator-backed vector at +0x44 */
 char *ts4_ctor_avec_88724548(char *self)
 {
-    fn_88721F10(self);
+    ts4_rmod_base_ctor_88721F10(self);
     *(char **)self = lbl_880F22E8;
     cx46_avec_init((Cx46AVec *)(self + 0x44), 0);
     W(self, 8) = 0xfd66898fu;
@@ -117,7 +117,7 @@ CX46_INL void cx46_pair_init(char *s)
 /* 0x88723AD0: constructor with a sub-object at +0x38 and a block of cleared fields */
 char *ts4_ctor_cleared_88723AD0(char *self)
 {
-    fn_88721F10(self);
+    ts4_rmod_base_ctor_88721F10(self);
     *(char **)self = lbl_880F21E8;
     fn_8816D1A8(self + 0x38);
     W(self, 0x54) = 0;

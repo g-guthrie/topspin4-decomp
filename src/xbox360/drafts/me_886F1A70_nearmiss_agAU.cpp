@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 2 off plain and LTCG (pp1 /Oc). Raw Node* out-param forms (head loaded into a named local after the call, n != map.head, &map.head taken before the call, a copied found local) all 2; the C versions are 3-4 (lhzx operand order). The callee fn_8821FC68 is not matched, so lever G cannot be tried. */
 /* nearmiss: 2 off (plain /Oc, check: fn_check.py <this> '?Apply@Obj@@QAAXH@Z=0x886F1A70' --flags /Oc); the two loads
  * after the find call are swapped: the target loads map.head (lwz r8,0x18(r31)) before the found node
  * (lwz r11,0x54(r1)) and compares cmplw node,head; registers already agree. This is the C++ member form the

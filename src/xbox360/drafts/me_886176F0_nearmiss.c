@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 2 off. Tried pointer-local record (pt->...), address-taken zero local (lever A), pointer-local rng, chained assignment (10), zeroing loop (23); LTCG with the callee source fam4_v_001.c as context: flags(/Ob0) 2 off, plain inlines it (24). */
 /* nearmiss (q5s 2026-11-24): 2 off; addi r3,r1,0x50 must precede first zero store; tried C++ Rng member+LocalTime ctor, t.Fill(), =T(), ={0,...}, pads 0-8 */
 /* NEAR MISS 0x886176F0 (2 instructions off on plain /Oc and LTCG, work/army/ME/v.py chk, matching-b129):
  * seed the random generator from the local clock. Zeroes an 8-int local time record, fills it through

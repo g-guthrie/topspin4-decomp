@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: MATCHED in src/xbox360/q5s_nmo4_nm_rend_slot_owner_dtor.c (LTCG /Oc, no context): Ts4RendOwnedPtr *h = &o->owned_110 taken before the two stores; this draft can go. */
 /* nearmiss: 8 off (LTCG /Oc, empty context); same blocker as the escalated sisters 0x88720B70/0x88720E48:
  * with the instance pointer as a plain global the register numbering is the target's (li r11,0 allocated
  * first) but the owned_110 load is scheduled before the two stores; with the instance pointer made

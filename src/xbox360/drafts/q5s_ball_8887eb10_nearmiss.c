@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 2 off (documented LTCG context). Vtable stored through a pointer to the field (block-local or hoisted pointer): 2; i = 9 before/after the vtable store: 3; do-while counter: 2. */
 /* nearmiss: 2 off (Swing_DLL.xex 0x8887EB10, slot-array dtor). li r27,9 and the vtable stw are swapped.
  * Concrete blocker: the target reloads lbl_88D45B38 only after calls, which MSVC does only when the global is
  * address-taken in the LTCG link. The accessor below gets from 6 off to 2; the remaining schedule needs the real

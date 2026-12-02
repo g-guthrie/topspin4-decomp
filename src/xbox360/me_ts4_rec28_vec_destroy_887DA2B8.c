@@ -5,7 +5,7 @@ typedef struct Rec28 { unsigned int a; unsigned int b; unsigned int c; unsigned 
 typedef struct Rec28Vec { Rec28 *first; Rec28 *last; Rec28 *end; } Rec28Vec;
 void ts4_destroy_owned_object(void *obj);
 void fn_881BD2A0(Vec *dst, const Vec *src);
-void fn_887D56F0(Rec28 *r);
+void ts4_rec28_dtor_887D56F0(Rec28 *r);
 
 static __inline Rec28 *rec28_copy(const Rec28 *first, const Rec28 *last, Rec28 *dest)
 {
@@ -23,7 +23,7 @@ static __inline Rec28 *rec28_copy(const Rec28 *first, const Rec28 *last, Rec28 *
 static __inline void rec28_destroy(Rec28 *first, Rec28 *last)
 {
     for (; first != last; ++first)
-        fn_887D56F0(first);
+        ts4_rec28_dtor_887D56F0(first);
 }
 
 static __inline void rec28_vec_erase(Rec28Vec *v, Rec28 *first, Rec28 *last)

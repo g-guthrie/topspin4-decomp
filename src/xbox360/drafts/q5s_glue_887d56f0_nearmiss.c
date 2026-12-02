@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: MATCHED in src/xbox360/q5s_nmo4_nm_rec28_dtor.c (LTCG /Oc: new end stored through a pointer to the field, `Elem20 **pl = &v->last; *pl = p;`; memcpy of the end also matches); this draft can go. */
 /* nearmiss: 2 off; target stores the new end pointer (stw r11,4(r8)) before the lwz r3,0(r8) reload, ours swaps them. perm_auto --ltcg (37 candidates) found nothing better. Check: fn_check_ltcg --flags /Oc --auto-context. Caller already matched: me_ts4_rec28_vec_destroy_887DA2B8.c */
 #ifndef _MSC_VER
 #define __forceinline inline

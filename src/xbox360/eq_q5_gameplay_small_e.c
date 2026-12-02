@@ -149,7 +149,7 @@ typedef struct Q5SlotObj {
     u8 b15c;
 } Q5SlotObj;
 extern void *fn_88617D88(void *self);
-extern void fn_888FA078(Q5Slot3c *slot);
+extern void ts4_slot_rec_ctor_888FA078(Q5Slot3c *slot);
 extern char lbl_880DBD08[];
 
 /* Swing_DLL.xex 0x888FD948 */
@@ -160,7 +160,7 @@ Q5SlotObj *ts4_slot_obj_ctor_888FD948(Q5SlotObj *o)
     fn_88617D88(o);
     o->vtbl = lbl_880DBD08;
     for (i = 0; i < 4; i++)
-        fn_888FA078(&o->slots[i]);
+        ts4_slot_rec_ctor_888FA078(&o->slots[i]);
     o->w10c = 0;
     o->w110 = 0;
     o->w114 = 0;

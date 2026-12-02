@@ -163,10 +163,10 @@ extern void ts4_service_dtor_8871E3F8(Ts4Object *object);
 extern void fn_8821B0E8(Ts4Object *object);
 extern void fn_88721C40(Ts4Object *object);
 extern void fn_8873DF48(Ts4Object *object);
-extern void fn_88720E48(Ts4Object *object);
+extern void ts4_rend_singleton_dtor_88720E48(Ts4Object *object);
 extern void fn_88720DA0(Ts4Object *object);
-extern void fn_88720B70(Ts4Object *object);
-extern void fn_887205F0(Ts4Object *object);
+extern void ts4_rend_singleton_dtor_88720B70(Ts4Object *object);
+extern void ts4_rend_slot_owner_dtor_887205F0(Ts4Object *object);
 extern void ts4_rend_vec_object_22e8_dtor_88720518(Ts4Object *object);
 extern void ts4_rend_vec_object_2420_dtor_88720470(Ts4Object *object);
 extern void fn_887201F0(Ts4Object *object);
@@ -438,10 +438,10 @@ TS4_DTOR(ts4_dtor_wrapper_8821B098, ts4_service_dtor_8871E3F8, ts4_tsu_cleanup_e
 TS4_DTOR(ts4_dtor_wrapper_8821B380, fn_8821B0E8, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x8821B380 */
 TS4_DTOR(ts4_dtor_wrapper_8821B3D0, fn_88721C40, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x8821B3D0 */
 TS4_DTOR(ts4_dtor_wrapper_8821BFC0, fn_8873DF48, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x8821BFC0 */
-TS4_DTOR(ts4_dtor_wrapper_8821C0B8, fn_88720E48, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x8821C0B8 */
+TS4_DTOR(ts4_dtor_wrapper_8821C0B8, ts4_rend_singleton_dtor_88720E48, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x8821C0B8 */
 TS4_DTOR(ts4_dtor_wrapper_8821C108, fn_88720DA0, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x8821C108 */
-TS4_DTOR(ts4_dtor_wrapper_8821C318, fn_88720B70, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x8821C318 */
-TS4_DTOR(ts4_dtor_wrapper_8821C3B0, fn_887205F0, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x8821C3B0 */
+TS4_DTOR(ts4_dtor_wrapper_8821C318, ts4_rend_singleton_dtor_88720B70, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x8821C318 */
+TS4_DTOR(ts4_dtor_wrapper_8821C3B0, ts4_rend_slot_owner_dtor_887205F0, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x8821C3B0 */
 TS4_DTOR(ts4_dtor_wrapper_8821C558, ts4_rend_vec_object_22e8_dtor_88720518, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x8821C558 */
 TS4_DTOR(ts4_dtor_wrapper_8821C5A8, ts4_rend_vec_object_2420_dtor_88720470, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x8821C5A8 */
 TS4_DTOR(ts4_dtor_wrapper_8821C728, fn_887201F0, ts4_tsu_cleanup_end) /* Swing_DLL.xex 0x8821C728 */

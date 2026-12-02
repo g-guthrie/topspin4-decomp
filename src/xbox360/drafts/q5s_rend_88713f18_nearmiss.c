@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 2 off (addi r31 data vs stfs f1 home of value). Tried LTCG with the callees as context (fam2_handle_forward.c, fk_000.c; plain inlines them, flags(/Ob0)/(/Ob1) stay 2), pointer locals for &value/&key, data assigned after k_group, &self->data inline at both calls: all 2. */
 /* nearmiss: 2 off; see blocker in hand-in (param home-store order) */
 /* Renderer objects that own a 12-byte xdata handle: typed reads and writes of its children.
  * LTCG route, /Oc. */

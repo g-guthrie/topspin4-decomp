@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 2 off (plain and LTCG /Oc). Tried pointer-to-field stores in the PV ctor (first, last, end, p[0..2]), body vs init-list PV ctor, a user Sub() {}, Inner arg via a local, Sub holding a char[0x1c] with the call in the Sub ctor (this and &inner): all 2. */
 /* nearmiss: 2 off; addi r3,r11,4 (argument of the inlined member ctor at +0x5c) is scheduled one zero store earlier than in the target (before stw 0x18 instead of after). Member grouping of the 12 pre-call zero stores (8 partitions), base-class split, three inline forms of the +0x5c sub-object ctor, /Oc and LTCG all give the same 2; perm_auto cannot permute a constructor. Vtable of Sub is lbl_880F9574 (out-of-line Sub ctor 0x88600F98). */
 typedef unsigned int u32;
 typedef unsigned char u8;

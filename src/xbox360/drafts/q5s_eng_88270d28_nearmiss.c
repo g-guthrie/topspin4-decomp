@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 2 off (LTCG /Oc + pp1). The head is the loop-carried stwu 0x80(r9); tried pointer-to-field head / sub.a / sub.b stores (lever N), memcpy head before or after sub[0] (lever D: 2 / 5), head through the void* argument, head store after sub[0] via pointer (5): no change. */
 /* nearmiss: 2 off (fn_check_ltcg /Oc, pp1_pool_primer context); concrete blocker: store scheduling of head vs sub[0].a
  * (the target stores sub[0].a before head); member-helper and statement-order variants and tools/perm_auto.py -j 1 found nothing. */
 typedef struct Ts4Sub18 { int a; int b; int c; int d; int extra; int e; } Ts4Sub18;

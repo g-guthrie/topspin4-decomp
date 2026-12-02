@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: MATCHED in src/xbox360/q5s_nmo4_nm_blob_rec_value.c (plain /Oc: address-taken copy of the loaded self-relative offset); this draft can go. */
 /* NEAR MISS (agO round 3, 2026-11-19): 4 off on plain and LTCG (/Oc), registers only: the self-relative add writes r9 (over the
  * offset) in the target and r11 (over the base) here. The int result = 0 local gives the target's r31 zero. */
 /* Swing_DLL.xex 0x889A0BE8: follows the self-relative pointer at self->+0x24 +0x214 to its record, looks up the record's +0x30 key

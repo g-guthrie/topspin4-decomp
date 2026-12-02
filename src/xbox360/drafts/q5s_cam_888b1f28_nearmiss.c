@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: still 4 off (LTCG, auto-context explicit list). Tried pointer to id taken at entry (passed to 8822AFE8), idv read through it, v->x read into a local before idv, idv assigned after k_x / after the first put, a separate compare copy with &idv passed: all 4 (or 20-21). The home stw of id stays first. */
 /* nearmiss: 4 off; prologue store order: the `stw r7,0xec(r1)` home store of the address-taken id
  * parameter is scheduled before `mr r31,r3; std r5` here, after `lfs f31,0(r6)` in the target.
  * Without the `idv` copy the id is reloaded from its home for the 0xFFFFF compare (~20 off);

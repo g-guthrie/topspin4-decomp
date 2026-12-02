@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 2 off plain and LTCG (pp1 /Oc). Tried an inline step() helper returning settled, pointer-to-field steps++ (lever N), for(;;) with a break (3), for with i++ in the header (14), !(settled || i >= 600), chained i = settled = 0, i < 600 first (32). */
 /* nearmiss (q5s 2026-11-24): 2 off; r30/r11 zero-init order; C++ member worse (4-5) */
 /* agK 2026-11-19: top pads 0-7: all 2 (pad-insensitive). */
 /* agentA2 2026-11-18: still 2 best; for-loop early return (36), int settled (34), comma init (15), bool C++ (6), int i<600 (3), constant inline (39). */

@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: MATCHED in src/xbox360/q5s_nmo4_nm_rmod_ctor.c (LTCG /Oc, same contexts: 0xFFFFF id stored through a pointer to the field; lever N); this draft can go. */
 /* nearmiss: 2 off (LTCG /Oc, --include fn_88636DC8 --context flags(/Ob1):src/xbox360/me_ts4_ctor_register_current_88636DC8.c + pool primer); vt store and ori r8,r10,0xffff swapped. Blocker: base ctor fn_88636DC8 has no shared type for the class yet; the base layout (vector at +0x2c/+0x30 per dtor 0x88911FC0) may change inlining/scheduling. */
 typedef unsigned int u32;
 typedef struct IdSlot { int a; int id; int b; } IdSlot;

@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 4 off (LTCG and plain /Oc). Tried pointer-to-field / memcpy for *inst = 0, inst store before the vtable store, the iface store through a pointer, inst/self pointers taken before the iface store, a zero local, and a real C++ dtor chain (Root/Singleton/Iface members): always 4 off (li r11,0 / addi r7 and mr r3 / stw r7 swapped). A direct global store makes it 9 off. Lever P (inst, iface, self or owned pointer taken before the vtable store): still 4. */
 /* nearmiss: 4 off (LTCG); li r11,0 is scheduled after addi r7 (lbl_880F5118) and mr r3,r31 after the vtable store. Taking the address of lbl_88D45B08 fixed the register numbering (was 9 off). No concrete blocker found yet: open. */
 #include "include/ts4/ts4.h"
 extern char lbl_880F5170[];

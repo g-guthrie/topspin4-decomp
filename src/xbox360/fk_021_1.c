@@ -101,7 +101,7 @@ ts4_word fn_8871F260();
 ts4_word fn_88721100();
 ts4_word ts4_call_seq_u32_off540_88721838();
 ts4_word ts4_ctor_vec_owner_88721CB0();
-ts4_word fn_88721F10();
+ts4_word ts4_rmod_base_ctor_88721F10();
 ts4_word fn_88722AB0();
 ts4_word fn_88722CA8();
 ts4_word fn_88725348();

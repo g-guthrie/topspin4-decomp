@@ -55,7 +55,7 @@ typedef struct Tbl1c { u8 pad[0x1c]; Pair8 *begin; Pair8 *end; } Tbl1c;
 typedef struct SvcV { u8 pad[0x4c]; u8 *(*get)(void *, int); } SvcV;
 typedef struct SvcO { SvcV *vt; } SvcO;
 extern void fn_888D0838(void *, u32);
-extern void fn_888D0F00(void *, u32, u32);
+extern void ts4_cue_assign_free_888D0F00(void *, u32, u32);
 extern void ts4_if_call_seq_fn_888C39A0_888D8078(u32, u32, u32, u32);
 extern void fn_889ACF20(void *);
 extern void *lbl_88D45B1C;
@@ -207,7 +207,7 @@ u32 ts4_script_forward_flag_u32_88786330(Ctx *c)
     u32 flag = ts4_script_string_equals(arg_at(c->args, 0)->pad, g_ts4_true_string);
     u32 v = (u32)arg_number(arg_at(c->args, 1));
     void *g = lbl_88D45954;
-    if (g) fn_888D0F00(g, flag, v);
+    if (g) ts4_cue_assign_free_888D0F00(g, flag, v);
     return 0;
 }
 

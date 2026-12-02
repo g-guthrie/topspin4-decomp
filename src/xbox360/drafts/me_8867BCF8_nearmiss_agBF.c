@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 2 off (LTCG, same contexts + pp1). Tried first-then-end loads, end-first local, a dc_destroy(first, end) helper (args or named locals), while form, address-taken end pointer: all 2; reloading v->end in the loop test is 8. */
 /* 0x8867BCF8 near miss (agBF, 2 off): clears three vectors of a gameplay object: a byte vector at +0xa8
  * (self-erase via memmove fn_88562DC0), an 8-byte record vector at +0x9c (per-element ts4_zero_field4_8890D7C0,
  * then ts4_dc8_erase_8826B830), and an 8-byte POD vector at +0x90 (inline erase copy loop).

@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 2 off plain. Under LTCG (pp1 /Oc) the lis order/registers MATCH (vt hi r10, global hi r9) but the vt store is hoisted above stb +0x20 (4 off); taking &lbl_88D45B2C, global as array element, or helpers taking &global restore the barrier but also the wrong lis order (2). Tried lever N on vt / global / fields, memcpy vt, vt via helper parameter, global as struct/void*/volatile, all 120 store orders under LTCG (best 3). Lever P (s28 / vt pointer taken before the stores): still 4 under LTCG. */
 /* NEAR MISS (agAQ, b191): 2 off, plain /Oc. lis r9/r10 swapped: target puts the vtable hi in r10
    and the global hi in r9. Tried: store reorders, extern decl order, global pointer local, vtable as
    void*[], LTCG, extern C .cpp. */

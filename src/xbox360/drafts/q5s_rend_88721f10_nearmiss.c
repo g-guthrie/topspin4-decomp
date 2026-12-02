@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: MATCHED in src/xbox360/q5s_nmo4_nm_rmod_base_ctor.c (LTCG /Oc, no context): clear t[0].start through a pointer to the field (lever N); this draft can go. */
 /* nearmiss: 6 off (LTCG, /Oc, no context), store scheduling only; same instructions and size 0xA4.
  * Target emits the allocator temporary's 'stw r30,0x50(r1)' first (before 'addi r3,r1,0x50' and the vtable
  * store) and the five zero stores +4,+8,+0xC,+0x14,+0x1C together before the call; this candidate emits the

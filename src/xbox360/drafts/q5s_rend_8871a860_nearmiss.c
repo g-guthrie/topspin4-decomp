@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 2 off (LTCG /Oc, same contexts). Tried pointer-to-field store (pointer taken before or after the call), copy of r before the store, return through the pointer (15), memcpy store (15), early return in the true path (21): all 2 or worse. */
 /* nearmiss: 2 off; target's false path is `mr r3,r31; stb r31,0xb8(r4)`, ours stores first then copies
  * (LTCG /Oc, context me_pass_mat_drawable_88714F10.c + d3c_find_typed_entry_887818A0.c + pool primer).
  * No concrete later-improving reason: scheduling of the return copy against the byte store. Tried: return of

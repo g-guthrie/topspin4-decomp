@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: still 3 off; tried pointer store of 4 (lever N), memcpy of the four (lever D), pk=&k3 and a pointer-read four local, v assigned by comma inside &k3/o1/count args: all 3 off; block-merged stb 7 off, {k,v} pair struct 12 off. */
 /* nearmiss: 3 off (q5s 2026-11-24); concrete blocker: constant passed by address (stack temp) is stored one slot earlier than in the target; C++ const-ref member setter same 3 off, by-value 7 off (same family as 88701280). 2026-12-01: the target gives the constant 4 r4 where ours gives r5 (one more volatile register is taken before it) and emits it after the stb; assigning v inside any argument of the lookup call is inert (3 off), by-value setter helpers give 6 to 10 off. */
 /* NEAR MISS (agO, 2026-11-19): 3 off on plain and LTCG (/Oc): the constant 4 for field 0x735BAF9F is materialised before
  * the stb in our build, after it in the target (same residue as 888E1FC0). */

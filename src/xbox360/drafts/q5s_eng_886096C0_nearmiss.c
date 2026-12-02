@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 11 off (LTCG /Oc + pp1). Tried pointer-to-field stores (w6c, w70, w74, wb0) and memcpy of w6c (lever N/D), p[0..2] word pointer (26), mode loop as pointer walk / count-down / per-element pointer: all 11. */
 /* nearmiss: 11 off (scheduling only: the six zero stores at +0x6C..+0xB0 interleave with the mode-loop setup li/addi in the target; tried field arrays, float fields, an inline 3-word clear helper, perm_auto 161 candidates best 10). Concrete blocker: no source form found for the scheduler order; needs a scheduling probe. */
 typedef unsigned int u32;
 typedef unsigned short u16;

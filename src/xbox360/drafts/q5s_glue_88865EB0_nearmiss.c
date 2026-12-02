@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: MATCHED in src/xbox360/q5s_nmo4_nm_dlc_archive.c (LTCG /Oc, context q5s_eng_format_text.c + pool primer only: index, owner, f8, then memcpy of id; lever D); this draft can go. */
 /* nearmiss: 2 off (0x88865EB0, LTCG /Oc, contexts q5s_eng_format_text.c + flags(/Ob1):q5s_eng_crc.c + pool primer).
  * Open: target stores owner (r7) second and id (r5) late through r31; every order of the four stores (24) and
  * argument-store, id copy, C++ member forms keep the id store second. perm_auto: no gain in 103 candidates. */

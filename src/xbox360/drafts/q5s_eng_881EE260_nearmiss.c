@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 6 off (n/buckets swap). Tried address-taken n, address-taken buckets in the loop, hoisted n, pointer p, byte counter + do/while, break-then-test (10-17 off). */
 /* nearmiss: 6 off (LTCG, NO /Oc (twllei-free but checked without); pp1_pool_primer.c). Hash table begin(): out pointer r3,
  * table r4. Only n (target r9) and buckets (target r8) registers are swapped. A C++ member version
  * (?begin@HTab@@QAA?AUHPos@@XZ) gives the same swap. Blocker: register-swap family (regalloc.md R3), no lever found. */

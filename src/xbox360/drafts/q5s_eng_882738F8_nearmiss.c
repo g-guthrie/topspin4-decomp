@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 2 off (ori r8 vs r7). Tried lever A (address-taken hash local, address-taken call result), pointer-to-field store, memcpy of a hash array (lever D), pointer-local msg: all 2 off with the same LTCG context. */
 /* nearmiss: 2 off (LTCG /Oc, context flags(/Ob1):me_keyed_entry_dispatch_88657C70.c + pp1_pool_primer.c, --include ts4_keyed_entry_dispatch_88657C70).
  * Only the hash constant register differs: target `lis r8; ori r7,r8,0x50ea; stw r7`, candidate keeps r8.
  * Tried: local, inline getter, one-member struct (Ga3Id) by value through an inline setter, volatile store, int field,

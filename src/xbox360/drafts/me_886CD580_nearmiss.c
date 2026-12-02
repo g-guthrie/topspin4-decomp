@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 5 off. Address-taken copies (`T v; T *pv=&v; *pv=x;`) of idx, column, idx*stride, begin, e, stride, the byte difference and the e load: no change. */
 /* agentB 2026-11-18 pass 2: still 5 off (plain and LTCG). Pads 0-18 (7, 15 give 6), column-first, block temps for column/index/row,
  * volatile column read, declaration swap column/mask, eindex2/eindex4, byte-difference index: all 5. */
 /* NEAR MISS 0x886CD580: 5 off, register swap between entry index and column. */

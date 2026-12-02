@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: MATCHED (both 0x8819A0B0 and sister 0x8819A508) in src/xbox360/q5s_nmo5_nm_pool_ctor.cpp (LTCG /Oc + pp1): header order self, f14, f0c, f10, f18, f1a, then f1c through a pointer to the field (lever N; found by a 128-way pointer/direct grid); this draft can go. */
 /* nearmiss: 6 off; target schedules `mr r28,r3` / `addi r31,r3,0x20` between the Hdr stores
  * (after the vptr store); every Hdr store order tried (and perm_auto, 148 candidates) keeps them after the
  * header block. Concrete blocker: needs the original Hdr declaration (likely a base class with its

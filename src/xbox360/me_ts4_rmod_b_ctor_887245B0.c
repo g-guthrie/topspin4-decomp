@@ -9,11 +9,11 @@ typedef struct Ts4RModB {
     Ts4IdSlot s1;               /* +0x48 */
 } Ts4RModB;
 extern const void *lbl_880F2348[];
-void fn_88721F10(void *self);
+void ts4_rmod_base_ctor_88721F10(void *self);
 static __inline void ts4_id_slot_init(Ts4IdSlot *s) { s->a = 0; s->b = 0; s->id = 0xFFFFF; }
 Ts4RModB *ts4_rmod_b_ctor_887245B0(Ts4RModB *m)
 {
-    fn_88721F10(m);
+    ts4_rmod_base_ctor_88721F10(m);
     m->vt = lbl_880F2348;
     ts4_id_slot_init(&m->s0);
     ts4_id_slot_init(&m->s1);

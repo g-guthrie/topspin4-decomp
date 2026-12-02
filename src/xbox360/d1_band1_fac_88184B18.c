@@ -9,7 +9,7 @@ extern void *fn_888DDF98(void *self);
 extern void *fn_888DDE20(void *self);
 extern void *fn_888E1EE0(void *self);
 extern void *ts4_object_ctor_888D03A0(void *self);
-extern void *fn_888C80A0(void *self);
+extern void *ts4_registered_obj_ctor_888C80A0(void *self);
 extern void *fn_88617D88(void *self);
 extern void *lbl_880DB954[];
 extern void *ts4_call_seq_fn_88617D88_888C7F30(void *self);

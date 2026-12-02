@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 2 off (LTCG /Oc + pp1). Lever N on the header ctors: pointer-to-field type_hash or weak store: 2; pointer-to-field refs or f10: 9. */
 /* nearmiss: 2 off (LTCG /Oc, --context src/xbox360/pp1_pool_primer.c; nm1 2026-12-01): the derived vtable's `lis r4` is
  * scheduled one slot later (after the type-hash stw at +0x8) than in the target. Now written with real C++ classes
  * (no volatile): non-polymorphic base {weak, hash} + polymorphic refcount header keeps the base vtable store and the

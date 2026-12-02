@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: f MATCHED in src/xbox360/q5s_nmo4_nm_slot_table_put.c (plain /Oc; LTCG + pp1 too): u8 *pu = &cur->used taken before the a store, *pu = 1 between a and b (lever N). Pointer store before a: 2. */
 /* nearmiss: 2 off (f=0x88869008, plain route); blocker: store schedule of the found slot. Target: li 1; stw a; stb used; stw b..e. Every position of "used = 1" among the five stores, bool (C++), a 5-word struct copy, an inline setter and a 363-candidate perm_auto run all give stw a; stw b; stb used. g (0x888692D0) of this file matched and lives in q5s_rules_xdata_lookup.c. */
 typedef unsigned int u32;
 typedef unsigned char u8;

@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 2 off (plain /Oc /DV=1). Lever N on state (pointer-to-field store first, after bit, via a hoisted int *ps) and lever D (memcpy of a zero into state, first or last): 2 (4 when the state store follows a and b). */
 /* nearmiss: 2 off with /Oc /DV=1 /DW=0 (plain or LTCG); blocker: scheduler puts `li bit,1` before `stw state` at the inner-loop pre-header for every statement order / loop form tried (target: stw; li; mr; mr); perm_auto 314 candidates no gain */
 /* 0x886C98E8: for each (index) pair in a list, run the matching probe over
  * the indexed group's ids and over the global default id, collecting two

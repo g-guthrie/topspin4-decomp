@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: MATCHED in src/xbox360/q5s_nmo4_nm_slot_owner_ctor.c (LTCG /Oc, pp1 context): store the +0x154 clear through a pointer to the field (lever N); the same on +0x15C, on the window words, or memcpy of the 1: 2. */
 /* agAR near-miss, 2 off: li r8,1 is scheduled before the first stw r11,0x10c (target: after). Same family as 888FA078 draft. Loop and other stores match. */
 
 typedef unsigned int u32; typedef unsigned char u8;

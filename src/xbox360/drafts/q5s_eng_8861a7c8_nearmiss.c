@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: still 3 off (plain and LTCG explicit auto-context); tried v before/after last/first loads (6 orders), last via pointer-to-field (lever N), &child pointer local, find helper, /O2; /O1,/Os 55 off. */
 /* nearmiss: 3 off; target schedules stw r6,0x8c(r1) and addi r3,r3,0x24 before lwz r10,0x28(r11) (instruction scheduling of first load); perm_auto --targeted 286 candidates found nothing, C++ member form 64 off. */
 /* 0x8861A7C8: attach a child to a service's child list (vector of pointers at +0x24). If an entry whose +4 field
  * equals parent exists, insert before it (before != 0) or after it; otherwise append (append != 0) or insert at the

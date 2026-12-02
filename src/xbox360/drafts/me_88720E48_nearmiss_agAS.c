@@ -1,3 +1,5 @@
+/* nmo4 2026-12-02: MATCHED in src/xbox360/q5s_nmo4_nm_rend_singleton_dtors.c (LTCG /Oc, no context): pointer to the owned member taken before the vtable and instance stores; this draft can go. */
+/* nmo4 2026-12-02: still 3 off plain (LTCG 3-10). Pointer-to-field vtable store before/after the global clear and pointer to the global (block or hoisted), both orders: 3 or 10. */
 /* agAS near-miss (3 off, plain /Oc): singleton-clearing dtor. The target emits lis(vt) before lis(global) and stores the vtable before the global clear; writing the clear first gets the order of the lis pair wrong, writing it second (or LTCG ctx=[]) is 8-10 off. Same family as agAQ 88888C80. */
 typedef struct PtrVec { void **first; void **last; void *alloc; } PtrVec;
 typedef struct Obj { void *vt; char p4[0x20]; PtrVec v; char p30[0x14]; void *owned; } Obj;

@@ -454,6 +454,13 @@
    "address": "0x88606DD0",
    "kind": "cxx",
    "evidence": "0x88606DD0 matches byte for byte as the C++ member ?Get60@Q5sNmo3ByteTab@@QAAEH@Z (LTCG /Oc); the C (obj, index) form gives add r11,r3,r4."
+  },
+  {
+   "alias": "ts4_registered_obj_ctor_888C80A0",
+   "canonical": "??0Ts4Nmo4RegObj@@QAA@XZ",
+   "address": "0x888C80A0",
+   "kind": "cxx",
+   "evidence": "0x888C80A0 matches byte for byte as the C++ constructor ??0Ts4Nmo4RegObj@@QAA@XZ (plain /Oc) with the range id stored through a pointer to the field; C callers cannot spell the decorated name."
   }
  ]
 }

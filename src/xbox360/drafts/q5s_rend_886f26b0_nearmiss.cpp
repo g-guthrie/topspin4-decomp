@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: plain /Oc is 15 off (size 0x48); LTCG + pp1 /Oc is 2 off (lfs before lvx128). Tried lever N (pointer to v_00 / f_28, taken first or inline), a vector local, explicit g_ts4_script_constants[71] (8 off), pointer locals (15), and moving the vector or the float store to each of the 9 positions (20 orders, all 2): the store order in the source does not matter. */
 /* nearmiss: 2 off; blocker: order of the two constant loads. Target materialises &lbl_880FC650 first and does
  * lvx before lfs (pool +0x11C = 1e10f); every form gives the pool address first and lfs before lvx. All stores
  * are in the target's order with this statement order. Tried: literal vs g_ts4_script_constants[0x11C/4],

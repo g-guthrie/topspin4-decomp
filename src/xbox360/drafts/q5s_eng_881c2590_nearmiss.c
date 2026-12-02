@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 6 off. Tried address-taken copies of count (before/inside the if), of data, of n; named count local; byte-offset forms (off + base, base + n*24); LTCG pool primer and LTCG with the sister's context (q5s_eng_refptr_release.cpp, cx27_gi_a.c, --include both callees): all 6. */
 /* nearmiss: 6 off; register numbering only in the shrink arm (target loads count into r11, n*2 into r10; ours swaps). Tried: n<s->count, local count, inline drop_tail helpers (3 forms), C++ member form, /Oc, /Ob1, perm_auto targeted+random ~1000 candidates. Check: python3 tools/fn_check.py <this> ts4_sb18_set_capacity_881C2590=0x881C2590 */
 /* eng r15: resize of the 24-byte-ref small buffer (inline storage 0x2d0 bytes, data/count/cap at +0x2d0). */
 typedef unsigned int u32;

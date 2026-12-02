@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: MATCHED in src/xbox360/q5s_nmo4_nm_registered_obj.cpp (plain /Oc, ??0Ts4Nmo4RegObj@@QAA@XZ): R ctor stores hi (0xFFFFF) through a pointer to the field (lever N). Pointer-to-field w1c / vt / lo: 2; LTCG: 2-3. */
 /* DRAFT (agAV, 2 off, plain /Oc, spec key ??0D@@QAA@XZ): 0x888C80A0 constructor on base fn_88617D88 that
  * registers itself in lbl_88D4595C. Only the `lis r7` for lbl_88D4595C is scheduled one slot early
  * (target puts it after the vtable store). Member-struct / /Ox / init-list variants all stay 2 off. */

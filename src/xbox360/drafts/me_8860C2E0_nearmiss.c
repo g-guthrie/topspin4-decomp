@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 2 off (LTCG /Oc). Tried pointer-to-field byte stores (b10, b11, both via pb[1]), memcpy of b10, pointer-to-field fc: 4-6; moving b10 or b11 to each of the 7 statement positions: 3-6. */
 /* nearmiss (q5s 2026-11-24): 2 off; stb +0x10 scheduled after addi r3,0x18; tried C++ polymorphic class+Lock member (20), nested Lock, fl[2], void**pv, Lock* local */
 /* NEAR MISS (agO round 3, 2026-11-19): 2 off on plain and LTCG (/Oc): stb +0x10 and addi r3,r3,0x18 are swapped.
  * Lookalike of 88889240; the state_init/pv form there makes this one worse (10 off). */

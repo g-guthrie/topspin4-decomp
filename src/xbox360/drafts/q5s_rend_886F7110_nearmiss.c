@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 1 off (srwi vs rldicl). Tried u32 field, inline setter with u32/int count, XDK-style MASKENCODE (30), named u32 shift local, `& 63` (rldicl 62,58), (u64) cast; (unsigned short)/(int) casts give srwi but 8 off, (u32)(r>>2) 16 off. */
 /* nearmiss: g5 1 off (g4 8 off), fn_check_ltcg /Oc + pp1_pool_primer; blocker: pending-mask shift count is rldicl in ours vs srwi in target with an unsigned count, and the (int) cast form (g4) gives srwi but moves the stores. Same inline D3D SetVertexShaderConstantF form as open 0x888C00A0 / 0x8890C618; ~50 count forms and perm_auto (240 s) did not find it. Revisit when one of that family matches. */
 #include "include/ts4/render.h"
 typedef unsigned int u32;

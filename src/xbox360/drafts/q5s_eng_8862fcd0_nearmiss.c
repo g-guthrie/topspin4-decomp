@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 2 off (plain and LTCG /Oc + pp1). Tried query(dev, full.p) without the local (17), fp via a pointer to full.p (lever A+), fp assigned inside the call, arg copy local, casts, local device pointer: all 2; full.p = fp write-back (13), struct copy of full (21). */
 /* nearmiss: 2 off; regalloc copy direction only: target loads full.p into r31 then mr r4,r31, ours lwz r4 then mr r31,r4. Insensitive to C vs C++ (dtor + virtual Query), local scoping/decl order, void* types; perm_auto 80 candidates baseline. Retry with a matched sister (0x8862FD80 family) that shows the original local form. */
 /* File-system mount: build "<root><path>" as an engine string and pass it to the device
  * (eng subsystem, Q5S round 3; string helpers from me_ts4_text_construct_cstr_88152D58.c and cl2_c.c). */

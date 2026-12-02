@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: still 6 off; tried pointer locals for the three outs, pointer stores in target slot order (0x58,0x54,0x50), block-scoped pointer stores, memcpy zero (lever D) for one/two/all three outs (6 off), memset (32 off, size grows). The addi-before-stw interleave is not reachable from source shape. */
 /* nearmiss: 6 off (0x888C6320, LTCG /Oc, --include ts4_entry_node_counts_8886FED0 --context flags(/Ob1):src/xbox360/q5s_rules_entry.c src/xbox360/pp1_pool_primer.c); blocker: scheduler phase only - target emits addi rN,r1,slot before each stw 0 to the three out slots, we emit the stw first; 15 source shapes (init orders, chained, array, struct, inline wrapper, C++) identical */
 /* World entry-node index wrap (Swing_DLL.xex, LTCG, /Oc). */
 typedef unsigned int u32;

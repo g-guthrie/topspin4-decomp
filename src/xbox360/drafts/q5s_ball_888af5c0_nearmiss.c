@@ -1,3 +1,4 @@
+/* nmo5 2026-12-02: MATCHED in src/xbox360/q5s_nmo5_nm_ball_emitter_ctor.c (LTCG /Oc + pp1): the base word +4 cleared through a pointer to the field (lever N); this draft can go. */
 /* nearmiss: 4 off (Swing_DLL.xex 0x888AF5C0, emitter ctor, vtable 0x880DC550); i1 is the best form.
  * Diffs: li r11,0 / lis r7 order and the 1.0f lfs scheduled before stw f4. Tried: base class (C++), local zero,
  * accessor for g_ts4_event_value, constants array (worse). Concrete blocker: g_ts4_event_value has no matched

@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 2 off. 0x8817C510 is in the LTCG range: LTCG /Oc + pp1 is also 2 off. Pointer-to-field / memcpy first store (levers N, D), pair pointer (12), arg local, comma-expression arg, walking table pointer: all 2. With the matched callee q5s_cont_r6_slot_reset.c as context (/Ob1 on the caller so it is not inlined) the subi r3 is scheduled before stw -4 exactly as in the target, but LTCG then knows the leaf callee keeps r8/r9, so the loop lives in volatile regs (48 off, size 0xdc). --include of the callee and nogl: do not restore the standard convention (nogl: is back to 2). */
 /* nearmiss: 2 off (perm best 2, 138 candidates); the target computes `addi r3,r31,-0x12c` (the reset argument)
  * before the first clear store `stw r30,-4(r31)`, ours right after it. Tried: iterator pointer, &s->tables[i] at the
  * call, inline pair/word clear helpers (IV base moves, 12 off), word pointer at +0x12C. check: fn_check plain. */

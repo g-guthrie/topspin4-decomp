@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: MATCHED in src/xbox360/q5s_nmo4_nm_node_enter.cpp (LTCG /Oc: name written first with memcpy, then state; lever D); this draft can go. */
 /* nearmiss: 2 off; LTCG /Oc + pool primer: target stores node->name (+0x18) before node->state (+0x8); every statement order, local, setter and perm_auto (103 candidates) gives state first. Odds improve with the real node class (shared type) whose setter may be a matched callee inlined from context. */
 struct TS4GlueNode887EAFF8 {
     virtual void v0();

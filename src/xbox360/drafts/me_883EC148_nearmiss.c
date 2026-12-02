@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: still 4 off (/O1 plain). Lever N on ref.p / ref.vt (block pointers, both pointers taken first), memcpy stores after flags (lever D), vt store after flags: all 4 (each ref store is one slot early relative to li r7 / li r5). */
 /* 0x883EC148: reads a "lnkd" chunk: two words, a flag mask (masked by lbl_8803973C|38|40) when version >= 0x3B0000, then a "cond" chunk into a ref (vtable lbl_880398A0) through 883E78C0, builds the entry (883E7E08) and registers it in the bank at +0x18 (883E4EC8); releases the ref (slot 7). 0x21 on a wrong chunk id. */
 /* Near miss (agAB, /O1): 4 off, the two ref init stores (p=0 at +0x70, vt at +0x68) are scheduled before the first
  * read call's li r7/li r5, the target puts each after one. Store order, a pointer local, an init helper, /Os, a C++ ctor

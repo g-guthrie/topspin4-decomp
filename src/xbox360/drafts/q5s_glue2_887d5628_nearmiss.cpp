@@ -1,3 +1,4 @@
+/* nmo4 2026-12-02: MATCHED in src/xbox360/q5s_nmo4_nm_keyflag_add.cpp (LTCG /Oc: cached last, memcpy(&last[-1].key, key, 4) then the flag store; lever D); this draft can go. */
 /* nearmiss: 2 off; tail stores swapped: target emits stw key (-0x10) before stb flag (-0x4) off one reload of last; with a cached back pointer cl schedules the independent stb first, and a direct last[-1] form reloads last twice. perm_auto: 359 candidates on the reload form, best 4 off (baseline). */
 struct TS4GlueKeyFlag14 {
     unsigned int f0;
