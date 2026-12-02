@@ -1,3 +1,4 @@
+/* nmo8 2026-12-02: still 7 off. Tried AH: a volatile read of full.p and a volatile full struct give 11 (the load goes to r31 and is scheduled late); an early volatile read gives 11; volatile tmp.p or s.p gives 7; char *volatile fp gives 21. */
 /* nearmiss: 7 off; same blocker as drafts/q5s_eng_8862fcd0_nearmiss.c: target loads full.p into a saved reg (lwz r29) then mr r6,r29, ours lwz r6 then mr r31,r6 (plus arg-move order). Insensitive to inline helper param, local scoping, direct full.p. Both sisters share it, so one source idiom fixes both. */
 /* File-system mount: look up "<root><path>" through the device (eng subsystem, Q5S round 3;
  * string helpers from me_ts4_text_construct_cstr_88152D58.c and cl2_c.c, lookup 0x8861AB10 from fk_018.c). */

@@ -1,3 +1,4 @@
+/* nmo8 2026-12-02: still 7 off (fmadds operand order). Pointer copies, locals and struct return of K/x/base all stay 7. */
 /* nearmiss: 7 off; the two linear branches give fmadds (K[0x2ac], x) where the target has (x, K[0x2ac]) (param first; rules A-D of fp-operand-order.md tried: K/x locals, helpers, double casts, K*x, LTCG); the 0xEAC0D73B branch is off only in f-register numbering around the fcfid of n. Plain /Oc. */
 typedef unsigned char u8;
 typedef unsigned int u32;

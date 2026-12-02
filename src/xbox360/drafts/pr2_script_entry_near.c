@@ -1,3 +1,4 @@
+/* nmo8 2026-12-02: 887AED08 and 887C26D0 are matched in nmo8 (q5s_nmo8_nm_tcr_require_sign_in.c, q5s_nmo8_nm_script_change_scene.c). 8878DC68 is still 2 off: the vtable store is scheduled before mr r6,r31. Tried N store via pointer, a volatile vt store, and a u32 k local (two placements). */
 /*
  * DRAFTS (not byte-matched): Lua entry points from frontend-map section 2.1.
  *

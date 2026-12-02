@@ -1308,29 +1308,6 @@
    "spec_flags": []
   },
   {
-   "function": "ts4_queue_device_job_888DA288",
-   "address": "0x888DA288",
-   "size": 104,
-   "checker": "fn_equiv/5",
-   "seed": 1,
-   "trials": 169,
-   "valid": 169,
-   "discarded": 0,
-   "blocks": 1,
-   "blocks_covered": 1,
-   "coverage": 1.0,
-   "verdict": "EQUIVALENT",
-   "source": "src/xbox360/eq_q5_gameplay_small_d.c",
-   "source_sha256": "550b6afe0cd469a796a2a222b838663b43adfa8f510a9e03c22cd0c33e34a6ca",
-   "flags": [
-    "/Oc"
-   ],
-   "trials_requested": 410,
-   "spec_flags": [
-    "/Oc"
-   ]
-  },
-  {
    "function": "ts4_bind_A3794455_888DA428",
    "address": "0x888DA428",
    "size": 136,

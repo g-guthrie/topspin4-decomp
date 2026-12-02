@@ -1,3 +1,4 @@
+/* nmo8 2026-12-02: still 16 off. Tried AF one-word struct ids for the 881AB900 and 88923530 hashes (singly and both; plain, /Oc and LTCG), and Id-typed setup fields (stored by struct-return helper and by .hash stores). Blockers unchanged. */
 /* nearmiss: 16 off (plain and LTCG /Oc); concrete blocker: scheduling tie in the null-handle setup (target: lis r9,0xf; lis r10,lbl_88D458F0; li r11,0; lis r4 ... ld r5) and lis/ori grouping of the three hash constants in the tail; function-scope single handle makes it worse (43 off); perm_auto and 720 store-order permutations found nothing better. */
 /*
  * pub: King of the Court, in-game preparation (Swing_DLL.xex 0x888E3FF0). Plain route, no flags.

@@ -1,3 +1,4 @@
+/* nmo8 2026-12-02: MATCHED as src/xbox360/q5s_nmo8_nm_rend_key_objects_call.c (LTCG /Oc, `volatile` local vector, lever AH). */
 /* nearmiss: size 0xF4 vs 0xF0 (LTCG, /Oc, no context). Only the iterator set-up after the collect call differs:
  * target loads begin into r30 and end into r29 directly, copies begin into the walking iterator r31
  * (mr r31,r30) and compares r30 with r29; this candidate loads end through r11, makes the walking iterator the

@@ -1,3 +1,4 @@
+/* nmo8 2026-12-02: 88672130 is still 6 off (z load order); every variant tried gives 11. */
 /* NEAR MISS fn_88672130 push point out of rect margin: 6 off (same size 0x278, same 15 relocs), LTCG + pp1_pool_primer.c, /Oc.
  * Remaining: z (lfs 0x8(r4)) is loaded where the target loads half_x (lfs 0x20(r1), between the two std spills);
  * the target computes |x| - half_x before loading z. Declaring z with its initializer (z = p->v[2]) took it from 11 to 6;

@@ -171,7 +171,7 @@ ts4_word fn_8870ECE0();
 ts4_word fn_8870FE00();
 ts4_word fn_88717218();
 ts4_word fn_88718288();
-ts4_word fn_8871B870();
+ts4_word ts4_rend_call_key_objects_D99D0011_8871B870();
 ts4_word ts4_input_thread_slot_data_88883CD0();
 ts4_word ts4_if_call_seq_u32_lbl_88D45B38_88884DE0();
 ts4_word ts4_if_call_seq_fn_888AA6C0_888AA8D0();
@@ -3018,7 +3018,7 @@ void ts4_loop_get_u32_off34_8871B960(ts4_word a0)
                 p10 = (ts4_word)t9;
             }
             if ((ts4_word)(p10 & 0xff) != 0 && (ts4_word)(*(unsigned char *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(t1) + 12))) + 104)) != 0) {
-                fn_8871B870((ts4_word)a0);
+                ts4_rend_call_key_objects_D99D0011_8871B870((ts4_word)a0);
             }
         }
         t16 = *(ts4_word *)((char *)(ts4_word)(a0) + 84);

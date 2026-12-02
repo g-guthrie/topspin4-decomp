@@ -58462,3 +58462,70 @@ src/xbox360/q5s_nmo7_nm_world_marks_dtor.cpp:
 src/xbox360/q5s_nmo7_nm_world_tracks_dtor.cpp:
 	.pdata      start:0x8812F3D0 end:0x8812F3D8
 	.text       start:0x888D9500 end:0x888D9700
+
+src/xbox360/q5s_nmo8_nm_block_range_commit.c:
+	.pdata      start:0x8811DB28 end:0x8811DB30
+	.pdata      start:0x8811DB30 end:0x8811DB38
+	.text       start:0x88589748 end:0x885897C4
+	.text       start:0x885897C8 end:0x88589844
+
+src/xbox360/q5s_nmo8_nm_cs_table_dtor.c:
+	.pdata      start:0x88109C48 end:0x88109C50
+	.pdata      start:0x88109C78 end:0x88109C80
+	.text       start:0x8819A1D8 end:0x8819A230
+	.text       start:0x8819A630 end:0x8819A688
+
+src/xbox360/q5s_nmo8_nm_device_select_deferred.c:
+	.pdata      start:0x8812F3F8 end:0x8812F400
+	.text       start:0x888DA288 end:0x888DA2F0
+
+src/xbox360/q5s_nmo8_nm_glue_hash_post.cpp:
+	.pdata      start:0x8812C858 end:0x8812C860
+	.text       start:0x8884C268 end:0x8884C314
+
+src/xbox360/q5s_nmo8_nm_hd_obj_ctor.c:
+	.pdata      start:0x88133F90 end:0x88133F98
+	.text       start:0x889C7050 end:0x889C70A0
+
+src/xbox360/q5s_nmo8_nm_match_type_apply.c:
+	.pdata      start:0x8812F8C0 end:0x8812F8C8
+	.text       start:0x888E6FF8 end:0x888E70F0
+
+src/xbox360/q5s_nmo8_nm_msg_list_tick.c:
+	.pdata      start:0x88133E88 end:0x88133E90
+	.text       start:0x889C5950 end:0x889C5A24
+
+src/xbox360/q5s_nmo8_nm_rend_key_objects_call.c:
+	.pdata      start:0x88126318 end:0x88126320
+	.text       start:0x8871B870 end:0x8871B960
+
+src/xbox360/q5s_nmo8_nm_script_change_scene.c:
+	.pdata      start:0x88129140 end:0x88129148
+	.text       start:0x887C26D0 end:0x887C2794
+
+src/xbox360/q5s_nmo8_nm_string_table_lookup.c:
+	.pdata      start:0x8810B200 end:0x8810B208
+	.text       start:0x881C5598 end:0x881C5624
+
+src/xbox360/q5s_nmo8_nm_string_table_lookup_default.c:
+	.pdata      start:0x8810BE78 end:0x8810BE80
+	.text       start:0x881EB2B0 end:0x881EB370
+
+src/xbox360/q5s_nmo8_nm_strpair_node_alloc.c:
+	.pdata      start:0x8810C428 end:0x8810C430
+	.text       start:0x881F7848 end:0x881F78BC
+
+src/xbox360/q5s_nmo8_nm_tcr_actions_init.c:
+	.pdata      start:0x8812FA90 end:0x8812FA98
+	.text       start:0x888EE390 end:0x888EE480
+
+src/xbox360/q5s_nmo8_nm_tcr_require_sign_in.c:
+	.pdata      start:0x88128EA8 end:0x88128EB0
+	.text       start:0x887AED08 end:0x887AEE30
+
+src/xbox360/q5s_nmo8_nm_tcr_sign_in.c:
+	.pdata      start:0x8812EB38 end:0x8812EB40
+	.pdata      start:0x8812F410 end:0x8812F418
+	.text       start:0x88778CD0 end:0x88778CE4
+	.text       start:0x888C5618 end:0x888C56D4
+	.text       start:0x888DA4B0 end:0x888DA5A8

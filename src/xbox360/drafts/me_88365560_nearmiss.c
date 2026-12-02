@@ -1,3 +1,4 @@
+/* nmo8 2026-12-02: still 5 off on plain /Oc (add/extsb registers). Tried signed char, a pointer, address-taken, int, a speed local, memcpy, a vibrato pointer store, a wave local, a ternary, a reversed add, declaration order. LTCG gives size 0x80; /O1 gives 62. */
 /* Swing_DLL.xex 0x88365560: MOD-style vibrato step: waveform (sine table lbl_88B3A48C, ramp, square, CRT rand) by waveCtl & 3,
  * out->vibrato = +/-(depth * wave) >> 7, position advances by speed and wraps at 0x20. agAE: /Oc.
  * NEAR MISS (register-only, 5 lines): an `int` return type on vib_wave (with the ramp inline still u8) produces the

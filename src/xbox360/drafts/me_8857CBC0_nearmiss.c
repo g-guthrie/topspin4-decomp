@@ -1,3 +1,4 @@
+/* nmo8 2026-12-02: still 3 off on /O1 (mr r29,r5 placement). Tried declaration swaps, a late init, a ternary end, else orders, !n. /Os, /Ob0, /Oi- and /Ox /Os give 3; /O2 gives 50. */
 /* Swing_DLL.xex 0x8857CBC0: wildcard name match (near miss, 3 off under /O1).
  * Remaining diff: the target emits mr r29,r5 before the stw r6 param home; ours after it.
  * The s/n register copies of the address-taken params are what give r29/r28 and no reload after tolower. */

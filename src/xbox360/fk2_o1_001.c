@@ -207,8 +207,8 @@ ts4_word ts4_if_get_u32_lbl_88C32048_885844E8();
 ts4_word fn_88584728();
 ts4_word fn_885854A0();
 ts4_word fn_885887B8();
-ts4_word fn_88589748();
-ts4_word fn_885897C8();
+ts4_word ts4_block_alloc_bind_commit_88589748();
+ts4_word ts4_block_alloc_commit_885897C8();
 ts4_word fn_88589A50();
 ts4_word fn_8858AF70();
 ts4_word ts4_call_seq_fn_8858E5C8_8858CE30();
@@ -2985,7 +2985,7 @@ ts4_word ts4_if_call_seq_u32_off50_88589DD0(ts4_word a0, ts4_word a1)
     if ((int)t6 == 0 && (ts4_word)(*(ts4_word *)((char *)(ts4_word)(t3) + 16)) == 1) {
         t8 = *(unsigned char *)((char *)(ts4_word)(t3) + 53);
         if ((int)(t8 & 0x8) != 0) {
-            t11 = fn_88589748((ts4_word)a0, (ts4_word)t3, (ts4_word)1);
+            t11 = ts4_block_alloc_bind_commit_88589748((ts4_word)a0, (ts4_word)t3, (ts4_word)1);
             if ((int)t11 >= 0) {
                 t12 = *(unsigned char *)((char *)(ts4_word)(t3) + 53);
                 if ((int)(t12 & 0x2) == 0 && (ts4_word)(*(ts4_word *)((char *)(ts4_word)(t3) + 20)) != 0) {
@@ -3000,7 +3000,7 @@ ts4_word ts4_if_call_seq_u32_off50_88589DD0(ts4_word a0, ts4_word a1)
             }
         } else {
             if ((int)(t8 & 0x10) != 0) {
-                fn_88589748((ts4_word)a0, (ts4_word)t3, (ts4_word)0);
+                ts4_block_alloc_bind_commit_88589748((ts4_word)a0, (ts4_word)t3, (ts4_word)0);
             }
         }
     }
@@ -3011,7 +3011,7 @@ ts4_word ts4_if_call_seq_u32_off50_88589DD0(ts4_word a0, ts4_word a1)
     return t26;
 }
 
-/* Swing_DLL.xex 0x8858AD00: if_call_seq u32@0x0, u32@0x4, u32@0x18, u32@0x4, u32@0x18, fn_885897C8 */
+/* Swing_DLL.xex 0x8858AD00: if_call_seq u32@0x0, u32@0x4, u32@0x18, u32@0x4, u32@0x18, ts4_block_alloc_commit_885897C8 */
 ts4_word ts4_if_call_seq_u32_off0_8858AD00(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4, ts4_word a5, ts4_word a6, ts4_word a7)
 {
     ts4_word p10;
@@ -3039,7 +3039,7 @@ ts4_word ts4_if_call_seq_u32_off0_8858AD00(ts4_word a0, ts4_word a1, ts4_word a2
         t4 = *(ts4_word *)((char *)(ts4_word)(a2) + 4);
         t5 = *(ts4_word *)((char *)(ts4_word)(a1) + 24);
         if ((ts4_word)t4 != (ts4_word)t5) {
-            t6 = fn_885897C8((ts4_word)a0, (ts4_word)a1);
+            t6 = ts4_block_alloc_commit_885897C8((ts4_word)a0, (ts4_word)a1);
             p12 = (ts4_word)t6;
             if ((int)t6 >= 0) {
                 if ((ts4_word)t4 > (ts4_word)t5) {

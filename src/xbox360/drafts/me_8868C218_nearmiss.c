@@ -1,3 +1,4 @@
+/* nmo8 2026-12-02: still 2 off on LTCG (fneg vs lwz). Tried Z pointer copies, a vector pointer, a pc local, address-taken lim, pos first, negate at the compare. /O1 and /Os give 78; /Ob0 gives 2. */
 /* agP 2026-11-19: pointer locals for at_net_depth / pc->state (no volatile): 3 off both routes; volatile version stays 2. */
 /* agentA2 2026-11-18: still 2 (LTCG): lim=0 init then assign, block-local d with lim=-d, pc copy local; volatile lim 78. */
 /* NEAR MISS fn_8868C218 repositioning behaviour switch: 2 off (same size 0x17C), LTCG + pp1_pool_primer.c, /Oc.

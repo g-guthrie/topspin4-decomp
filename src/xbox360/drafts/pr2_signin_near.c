@@ -1,3 +1,4 @@
+/* nmo8 2026-12-02: 88778CD0, 888C5618 and 888DA4B0 are matched in q5s_nmo8_nm_tcr_sign_in.c; 888DA288 is matched in q5s_nmo8_nm_device_select_deferred.c. 8878A5D8 is still 84 off with AF ids and volatile flags. */
 /*
  * DRAFTS (not byte-matched) for the sign-in waits, frontend-map section 1.3.
  * Matched neighbours are in src/xbox360/pr2_signin.c.
