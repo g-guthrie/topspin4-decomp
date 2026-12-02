@@ -131,7 +131,7 @@ ts4_word fn_8863DF58();
 ts4_word ts4_log_line_8863EF50();
 ts4_word ts4_if_call_seq_fn_88162BB8_8863EFF0();
 ts4_word fn_8863F068();
-ts4_word fn_8863F858();
+ts4_word ts4_bucket_table_reset_8863F858();
 ts4_word fn_88640150();
 ts4_word ts4_anim_find_rec_unprefixed_88640968();
 ts4_word ts4_singleton_init_886412C0();

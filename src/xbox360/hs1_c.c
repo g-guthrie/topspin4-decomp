@@ -163,19 +163,19 @@ void ts4_buffer_view_init_881A5210(char *self, unsigned int n)
 /* Swing_DLL.xex 0x881D9190 */
 extern char lbl_880E8624[];
 extern char lbl_880DD088[];
-void fn_881992A8(void *heap, void *p);
+void ts4_handler_run_node_881992A8(void *heap, void *p);
 void fn_881F26C0(void *first, void *last);
 /* destructor: reset vtable, free the buffers at +0x30, +0x20, destroy+free the range at +0x10/+0x14, restore base vtable */
 void ts4_dtor_free_buffers_881D9190(void **self)
 {
     void **sub;
     *(void *volatile *)self = lbl_880E8624;
-    { void *v = *(void * volatile *)&self[12]; if (v) fn_881992A8(0, v); }
-    { void *v = *(void * volatile *)&self[8]; if (v) fn_881992A8(0, v); }
+    { void *v = *(void * volatile *)&self[12]; if (v) ts4_handler_run_node_881992A8(0, v); }
+    { void *v = *(void * volatile *)&self[8]; if (v) ts4_handler_run_node_881992A8(0, v); }
     sub = self + 3;
     if (sub[1]) {
         fn_881F26C0(sub[1], sub[2]);
-        if (sub[1]) fn_881992A8(0, sub[1]);
+        if (sub[1]) ts4_handler_run_node_881992A8(0, sub[1]);
     }
     *(void *volatile *)self = lbl_880DD088;
 }
@@ -183,19 +183,19 @@ void ts4_dtor_free_buffers_881D9190(void **self)
 /* Swing_DLL.xex 0x88209AC0 */
 extern char lbl_880E9E98[];
 extern char lbl_880DD088[];
-void fn_881992A8(void *heap, void *p);
+void ts4_handler_run_node_881992A8(void *heap, void *p);
 void fn_881F26C0(void *first, void *last);
 /* destructor: reset vtable, free the buffers at +0x30, +0x20, destroy+free the range at +0x10/+0x14, restore base vtable */
 void ts4_dtor_free_buffers_88209AC0(void **self)
 {
     void **sub;
     *(void *volatile *)self = lbl_880E9E98;
-    { void *v = *(void * volatile *)&self[12]; if (v) fn_881992A8(0, v); }
-    { void *v = *(void * volatile *)&self[8]; if (v) fn_881992A8(0, v); }
+    { void *v = *(void * volatile *)&self[12]; if (v) ts4_handler_run_node_881992A8(0, v); }
+    { void *v = *(void * volatile *)&self[8]; if (v) ts4_handler_run_node_881992A8(0, v); }
     sub = self + 3;
     if (sub[1]) {
         fn_881F26C0(sub[1], sub[2]);
-        if (sub[1]) fn_881992A8(0, sub[1]);
+        if (sub[1]) ts4_handler_run_node_881992A8(0, sub[1]);
     }
     *(void *volatile *)self = lbl_880DD088;
 }

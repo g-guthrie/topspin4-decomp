@@ -246,7 +246,7 @@ extern void *ts4_svc_sum_entry_sizes_8860E208(void *svc, u32 id);
 extern void *ts4_node_dispatch_with_target_88613268(void *heap, u32 size, u32 align, u32 a, u32 b);
 extern void ts4_format_save_dir_88866980(void *self, char *buf, u32 n);
 extern void fn_8861A008(void *svc, u32 id, void *p, char *buf);
-extern void *fn_888CFFA8(void *self, void *node);
+extern void *ts4_world_read_profile_blobs_888CFFA8(void *self, void *node);
 extern void ts4_registry_dispatch_888860A0(void *node);
 extern char *lbl_88D45B38;
 

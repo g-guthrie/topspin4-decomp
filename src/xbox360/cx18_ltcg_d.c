@@ -55,7 +55,7 @@ void ts4_format_save_path_entry_88867E68(u32 id, u32 number, char *dst, u32 size
 
 extern void *ts4_if_call_seq_u32_lbl_88D459E4_8883F238(void);
 extern void ts4_id_list_remove_886220F8(void *svc, void *p);
-extern void fn_886223B0(void *svc, void *p, const char *text);
+extern void ts4_watch_register_path_886223B0(void *svc, void *p, const char *text);
 
 /* 0x88868148: build the save path text for the object and tell the service about its +8 member */
 void ts4_announce_save_path_88868148(char *self, u32 number)
@@ -73,7 +73,7 @@ void ts4_announce_save_path_88868148(char *self, u32 number)
     }
     {
         void *svc2 = ts4_if_call_seq_u32_lbl_88D459E4_8883F238();
-        fn_886223B0(svc2, member, path);
+        ts4_watch_register_path_886223B0(svc2, member, path);
     }
 }
 

@@ -81,7 +81,7 @@ ts4_word ts4_guarded_update_88151560();
 ts4_word ts4_rb_tree_increment_8815D480();
 ts4_word fn_8816C2F0();
 ts4_word fn_8816CAA0();
-ts4_word fn_88171F50();
+ts4_word ts4_cfg_record_assign_88171F50();
 ts4_word ts4_vector_grow_append_scalar4_88174A38();
 ts4_word ts4_if_call_seq_u32_off24_8817BDD8();
 ts4_word ts4_if_call_seq_u32_off8_8817E578();
@@ -107,7 +107,7 @@ ts4_word ts4_svc_name_get_88611620();
 ts4_word ts4_if_call_seq_fn_881F04B8_886131F0();
 ts4_word ts4_node_dispatch_with_target_88613268();
 ts4_word ts4_pad_record_find_88614938();
-ts4_word fn_88617788();
+ts4_word ts4_module_register_88617788();
 ts4_word fn_88627EC0();
 ts4_word fn_88628C48();
 ts4_word ts4_if_set_u32_off0_8862BE08();
@@ -835,7 +835,7 @@ void ts4_if_call_seq_u32_offa8_887E7EF0(ts4_word a0, ts4_word a1, ts4_word a2, t
     if ((ts4_word)t3 != 0) {
         t15 = *(ts4_word *)((char *)(ts4_word)(a0) + 168);
         *(unsigned char *)((char *)(ts4_word)(a0) + 782) = (unsigned char)1;
-        fn_88171F50((ts4_word)(t15 + 160), (ts4_word)(t2 + 144));
+        ts4_cfg_record_assign_88171F50((ts4_word)(t15 + 160), (ts4_word)(t2 + 144));
     } else {
         t5 = *(unsigned char *)((char *)(ts4_word)(t2) + 205);
         if ((ts4_word)t5 != 0) {
@@ -1746,7 +1746,7 @@ void ts4_if_get_u32_off5c_888CCBE8(ts4_word a0)
             ((ts4_word (*)(ts4_word, ts4_word, ts4_word, ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(t8) + 0))) + 92))))((ts4_word)t8, (ts4_word)t7, (ts4_word)(a0 + 100), (ts4_word)t9);
             t15 = ((ts4_word (*)(ts4_word, ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(a0) + 8))) + 76))))((ts4_word)(a0 + 8), (ts4_word)0);
             t16 = *(ts4_word *)((char *)(ts4_word)(a0) + 92);
-            fn_88617788((ts4_word)t16, (ts4_word)(*(ts4_word *)((char *)(ts4_word)(t15) + 12)));
+            ts4_module_register_88617788((ts4_word)t16, (ts4_word)(*(ts4_word *)((char *)(ts4_word)(t15) + 12)));
             t19 = *(ts4_word *)((char *)(ts4_word)(a0) + 92);
             ts4_if_call_seq_u32_off8_8817E578((ts4_word)(*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)lbl_88D4592C)) + 44)), (ts4_word)t19, (ts4_word)1);
             *(unsigned char *)((char *)(ts4_word)(a0) + 613) = (unsigned char)1;

@@ -1,7 +1,7 @@
 /* Swing_DLL.xex, MSVC 16.00.10224.00 /O2 /Oi. One macro per cluster; one line per original address. */
 typedef unsigned int u32;
 
-void fn_881992A8(void *, void *);
+void ts4_handler_run_node_881992A8(void *, void *);
 void *fn_8818BC98(void *);
 void *ts4_hold_dtor_881909D0(void *);
 void *ts4_if_call_seq_u32_off8_881929F8(void *);
@@ -39,14 +39,14 @@ void *fn_887B5C98(void *);
 void *fn_887B6788(void *);
 void *fn_887C44E8(void *);
 
-/* Calls destructor-like callee on self, then if (flags & 1) calls fn_881992A8(0, self); returns self.
+/* Calls destructor-like callee on self, then if (flags & 1) calls ts4_handler_run_node_881992A8(0, self); returns self.
    Looks like a scalar deleting destructor; callee roles not established. */
 #define DTOR_THEN_CONDITIONAL_FREE(name, dtor) \
 void *name(void *self, u32 flags) \
 { \
     dtor(self); \
     if (flags & 1) { \
-        fn_881992A8(0, self); \
+        ts4_handler_run_node_881992A8(0, self); \
     } \
     return self; \
 }

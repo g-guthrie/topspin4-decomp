@@ -67,7 +67,7 @@ ts4_word fn_88569D30();
 ts4_word ts4_crc32_cstr_seed_88608590();
 ts4_word fn_8860BBD8();
 ts4_word ts4_svc_name_get_88611620();
-ts4_word fn_88617788();
+ts4_word ts4_module_register_88617788();
 ts4_word fn_88617D28();
 ts4_word fn_88617D88();
 ts4_word fn_88804B18();

@@ -217,7 +217,7 @@ ts4_word fn_88188130(ts4_word, float);
 ts4_word ts4_node_list_run_8818A530();
 ts4_word fn_8818EB10();
 ts4_word ts4_dispatch2_88199068();
-ts4_word fn_881992A8();
+ts4_word ts4_handler_run_node_881992A8();
 ts4_word fn_88199F00();
 ts4_word ts4_if_get_u32_lbl_88D45B38_8819A938();
 ts4_word ts4_string_copy_with_owner_8819ACC8();
@@ -692,7 +692,7 @@ ts4_word ts4_if_get_u32_off10_88190B00(ts4_word a0)
     return (*(ts4_word *)((char *)(ts4_word)(a0) + 72));
 }
 
-/* Swing_DLL.xex 0x88192AC8: if_call_seq u32@0x14, u32@0x1c, u32@0x14, fn_881992A8, u32@0x14, ts4_dispatch2_88199068 */
+/* Swing_DLL.xex 0x88192AC8: if_call_seq u32@0x14, u32@0x1c, u32@0x14, ts4_handler_run_node_881992A8, u32@0x14, ts4_dispatch2_88199068 */
 void ts4_if_call_seq_u32_off14_88192AC8(ts4_word a0, ts4_word a1)
 {
     ts4_word p11;
@@ -710,14 +710,14 @@ void ts4_if_call_seq_u32_off14_88192AC8(ts4_word a0, ts4_word a1)
             t6 = ts4_dispatch2_88199068((ts4_word)0, (ts4_word)a1, (ts4_word)(ts4_word)&loc50[0]);
             t7 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 20);
             if ((ts4_word)t7 != 0) {
-                fn_881992A8((ts4_word)0, (ts4_word)t7);
+                ts4_handler_run_node_881992A8((ts4_word)0, (ts4_word)t7);
             }
             *(volatile ts4_word *)((char *)(ts4_word)(a0) + 20) = (ts4_word)t6;
             p11 = (ts4_word)0;
         } else {
             t3 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 20);
             if ((ts4_word)t3 != 0) {
-                fn_881992A8((ts4_word)0, (ts4_word)t3);
+                ts4_handler_run_node_881992A8((ts4_word)0, (ts4_word)t3);
             }
             *(volatile ts4_word *)((char *)(ts4_word)(a0) + 20) = (ts4_word)0;
             p11 = (ts4_word)0;
@@ -820,7 +820,7 @@ ts4_word ts4_if_call_seq_fn_88199F00_88199E90(ts4_word a0)
         ts4_node_list_run_8818A530((ts4_word)0);
         *(ts4_word *)((char *)(ts4_word)(a0) + 4) = (ts4_word)0;
         *(ts4_word *)((char *)(ts4_word)(a0) + 0) = (ts4_word)0;
-        t5 = fn_881992A8((ts4_word)0, (ts4_word)a0);
+        t5 = ts4_handler_run_node_881992A8((ts4_word)0, (ts4_word)a0);
         p6 = (ts4_word)t5;
     }
     return p6;

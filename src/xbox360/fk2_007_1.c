@@ -223,7 +223,7 @@ ts4_word fn_888CCFF0();
 ts4_word fn_888CD190();
 ts4_word fn_888CD2B8();
 ts4_word fn_888CE8D0();
-ts4_word fn_888CF650();
+ts4_word ts4_world_assign_item_tags_888CF650();
 ts4_word fn_888D3648();
 ts4_word fn_888D7920();
 ts4_word ts4_if_call_seq_fn_8817EA90_888D84B8();

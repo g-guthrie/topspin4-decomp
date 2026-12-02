@@ -41,7 +41,7 @@ void ts4_zero_record_887D55E0(Cx52O55E0 *o)
 
 typedef struct Cx52S3 { u32 a, b, c; } Cx52S3;
 extern void fn_887D93F0(Cx52S3 *, u32, u32, u32);
-extern u32 fn_881BBC78(void *, void *, u32, Cx52S3 *);
+extern u32 ts4_glue_filter_items_881BBC78(void *, void *, u32, Cx52S3 *);
 extern void fn_887DA2B8(Cx52S3 *);
 /* 0x887DACE0: run the lookup with a zeroed scratch triple that is filled by fn_887D93F0 and released afterwards; returns whether it found something. */
 u8 ts4_lookup_with_scratch_887DACE0(void *a, void *b, u32 c, u32 d, u32 e)
@@ -50,7 +50,7 @@ u8 ts4_lookup_with_scratch_887DACE0(void *a, void *b, u32 c, u32 d, u32 e)
     u8 r;
     s.a = 0; s.b = 0; s.c = 0;
     fn_887D93F0(&s, d, e, 0);
-    r = 0 < fn_881BBC78(a, b, c, &s);
+    r = 0 < ts4_glue_filter_items_881BBC78(a, b, c, &s);
     fn_887DA2B8(&s);
     return r;
 }

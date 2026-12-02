@@ -77,14 +77,14 @@ void ts4_fill_range_rec_881BD068(struct cw7_rec *first, struct cw7_rec *last, co
 /* 0x881C70D8: drop one reference (23-bit counter) held by *ref; free the object at zero; clear *ref */
 struct cw7_rc { u32 w0, w4; u32 hi : 8; u32 rc : 23; u32 flag : 1; };
 void fn_881C6E30(struct cw7_rc *);
-void fn_881992A8(void *, void *);
+void ts4_handler_run_node_881992A8(void *, void *);
 void ts4_release_ref_881C70D8(struct cw7_rc **ref)
 {
     struct cw7_rc *o = *ref;
     o->rc--;
     if (o->rc == 0) {
         fn_881C6E30(o);
-        fn_881992A8(0, o);
+        ts4_handler_run_node_881992A8(0, o);
     }
     *ref = 0;
 }

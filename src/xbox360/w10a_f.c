@@ -9,7 +9,7 @@ extern void *ts4_thread_slot_word_exchange_88198CE0(void *p);
 extern void *ts4_node_dispatch_with_target_88613268(void *heap, u32 size, u32 alignment, u32 flags, u32 pool);
 extern void *fn_88640DC8(void *p);
 extern void fn_88640A30(void *p);
-extern void fn_881992A8(void *a, void *b);
+extern void ts4_handler_run_node_881992A8(void *a, void *b);
 A6O *ts4_singleton_init_886412C0(A6O *s)
 {
     void *lock;
@@ -25,7 +25,7 @@ A6O *ts4_singleton_init_886412C0(A6O *s)
     old = s->w4;
     if (old) {
         fn_88640A30(old);
-        fn_881992A8(0, old);
+        ts4_handler_run_node_881992A8(0, old);
     }
     s->w4 = fresh;
     ts4_thread_slot_word_exchange_88198CE0(lock);

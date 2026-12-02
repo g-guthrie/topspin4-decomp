@@ -211,7 +211,7 @@ void ts4_session_dtor_888B8D98(Q5Session *self)
 extern void *lbl_88D45B38;
 extern void *ts4_if_call_seq_u32_lbl_88D459E4_8883F238(void);
 extern void *ts4_node_dispatch_with_target_88613268(void *heap, u32 size, u32 align, u32 a, u32 b);
-extern unsigned char fn_888CFE38(u32 id, u32 *packet);
+extern unsigned char ts4_world_read_profile_settings_888CFE38(u32 id, u32 *packet);
 extern void ts4_format_save_dir_88866980(u32 id, char *out, u32 size);
 extern void fn_8862A1F0(void *mgr, const u32 *data, u32 size, const char *dir);
 extern void ts4_registry_dispatch_888860A0(void *p);
@@ -225,7 +225,7 @@ unsigned char ts4_save_apply_packet_888DDD70(u32 id, int kind)
     unsigned char ok = 0;
     void *mgr = ts4_if_call_seq_u32_lbl_88D459E4_8883F238();
     u32 *p = (u32 *)ts4_node_dispatch_with_target_88613268(lbl_88D45B38, 3000, 1, 0, 0);
-    if (fn_888CFE38(id, p)) {
+    if (ts4_world_read_profile_settings_888CFE38(id, p)) {
         u32 *cur = p;
         u32 k = q5_read_u32(&cur);
         u32 size = q5_read_u32(&cur);

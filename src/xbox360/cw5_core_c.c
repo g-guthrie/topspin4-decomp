@@ -12,9 +12,9 @@ extern void *memcpy(void *, const void *, unsigned int);
 #include <string.h>
 #endif
 
-char *fn_8819B5F8(char **self, u32 newlen);
+char *ts4_string_get_buffer_8819B5F8(char **self, u32 newlen);
 void *fn_88562DC0(void *, void *, u32);
-u32 fn_881992A8(u32, void *);
+u32 ts4_handler_run_node_881992A8(u32, void *);
 u32 ts4_thread_slot_word_exchange_88198CE0(u32);
 void ts4_string_unshare_8819B308(char **self);
 char *ts4_wide_to_narrow_copy_88199DC0(char *dst, int cap, const unsigned short *src);
@@ -28,7 +28,7 @@ char **ts4_string_assign_from_wide_8819B208(char **self, const unsigned short *s
             const unsigned short *p = src;
             do { p++; n++; } while (*p != 0);
             if (n > 0) {
-                char *buf = fn_8819B5F8(self, n);
+                char *buf = ts4_string_get_buffer_8819B5F8(self, n);
                 ts4_wide_to_narrow_copy_88199DC0(buf, n, src);
                 ((int *)*self)[-3] = n;
                 (*self)[n] = 0;
@@ -48,7 +48,7 @@ void ts4_string_assign_range_8819B448(char **self, char *from, int n)
     } else {
         u32 off = from - *self;
         u32 len = ((u32 *)*self)[-3];
-        char *nb = fn_8819B5F8(self, n);
+        char *nb = ts4_string_get_buffer_8819B5F8(self, n);
         if (!(off > len))
             fn_88562DC0(nb, nb + off, n);
         else
@@ -180,7 +180,7 @@ char **ts4_string_trim_leading_8819BB70(char **self)
     if ((char *)p != *r) {
         int off = (char *)p - *r;
         int len;
-        char *nb = fn_8819B5F8(r, ((int *)*r)[-3]);
+        char *nb = ts4_string_get_buffer_8819B5F8(r, ((int *)*r)[-3]);
         len = ((int *)*r)[-3] - off;
         fn_88562DC0(nb, nb + off, len + 1);
         ((int *)*r)[-3] = len;
@@ -207,7 +207,7 @@ char **ts4_string_trim_trailing_backslashes_8819BC18(char **self)
     }
     if (run != 0) {
         int n = run - start;
-        fn_8819B5F8(self, n);
+        ts4_string_get_buffer_8819B5F8(self, n);
         ((int *)*self)[-3] = n;
         (*self)[n] = 0;
     }
@@ -226,7 +226,7 @@ struct cw5_blk *ts4_block_clone_88199C08(struct cw5_blk_owner *self, struct cw5_
     u32 keep = nb->f8;
     memcpy(nb, src, total);
     nb->f8 = keep;
-    fn_881992A8(0, src);
+    ts4_handler_run_node_881992A8(0, src);
     ts4_thread_slot_word_exchange_88198CE0(saved);
     return nb;
 }

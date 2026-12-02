@@ -65,7 +65,7 @@ char *ts4_init_flags_888CED28(char *self)
 
 extern void ts4_format_save_name_888677D0(u32 id, char *out);
 extern void *ts4_if_call_seq_u32_lbl_88D459E4_8883F238(void);
-extern void fn_886223B0(void *a, u32 i, char *name);
+extern void ts4_watch_register_path_886223B0(void *a, u32 i, char *name);
 
 extern char lbl_880DB4B8[];
 extern char ts4_vtbl_Ts4TrackerShell880D6B70[];
@@ -109,7 +109,7 @@ extern void ts4_xform_record_set_88187BC0(char *a, char *b);
 extern char *ts4_pad_record_find_88614938(char *o, u32 i);
 extern u32 ts4_if_call_seq_u32_off0_8857B180(int id, char *out);
 
-extern void *fn_88617788(char *o, u32 id);
+extern void *ts4_module_register_88617788(char *o, u32 id);
 extern char lbl_880D7B28[];
 extern char *lbl_88D45908;
 

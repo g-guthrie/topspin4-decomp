@@ -205,13 +205,13 @@ void ts4_pv_erase_range_8820AF78(Cx25bPV *v, u32 idx, u32 n)
 }
 
 /* ---- three owned buffers ---- */
-extern void fn_881992A8(u32 z, void *p);
+extern void ts4_handler_run_node_881992A8(u32 z, void *p);
 typedef struct Cx25bBuf { u32 a; void *ptr; u32 n; u32 d; } Cx25bBuf;
 typedef struct Cx25bTri { u8 pad[0xc]; Cx25bBuf b0; Cx25bBuf b1; Cx25bBuf b2; } Cx25bTri;
 static __inline void cx25b_free_buf(Cx25bBuf *b)
 {
     if (b->ptr != 0) {
-        fn_881992A8(0, b->ptr);
+        ts4_handler_run_node_881992A8(0, b->ptr);
         b->ptr = 0;
     }
     b->n = 0;
@@ -225,7 +225,7 @@ u32 ts4_tri_clear_88209F50(Cx25bTri *t)
     Cx25bBuf *b = &t->b0;
     if (b->ptr != 0) {
         fn_881F26C0(b->ptr, b->n);
-        if (b->ptr != 0) fn_881992A8(0, b->ptr);
+        if (b->ptr != 0) ts4_handler_run_node_881992A8(0, b->ptr);
         b->ptr = 0;
     }
     b->n = 0;
@@ -234,7 +234,7 @@ u32 ts4_tri_clear_88209F50(Cx25bTri *t)
     {
         Cx25bBuf *c = &t->b2;
         if (c->ptr != 0) {
-            fn_881992A8(0, c->ptr);
+            ts4_handler_run_node_881992A8(0, c->ptr);
             c->ptr = 0;
         }
         c->n = 0;
@@ -277,7 +277,7 @@ void ts4_pv_resize_881F2510(Cx25bPV2 *v, u32 n)
     if (n == 0) {
         if (v->data != 0) {
             fn_881F26C0(v->data, v->count);
-            if (v->data != 0) fn_881992A8(0, v->data);
+            if (v->data != 0) ts4_handler_run_node_881992A8(0, v->data);
             v->data = 0;
         }
         v->count = 0;
@@ -290,7 +290,7 @@ void ts4_pv_resize_881F2510(Cx25bPV2 *v, u32 n)
             fn_881F26C0(v->data + n, v->count - n);
             nb = (u32 *)ts4_if_call_seq_u32_off0_8818C588(v, n * 4);
             fn_88562DC0(nb, v->data, v->count * 4);
-            if (v->data != 0) fn_881992A8(0, v->data);
+            if (v->data != 0) ts4_handler_run_node_881992A8(0, v->data);
             v->data = nb;
             v->cap = n;
             v->count = n;
@@ -322,7 +322,7 @@ void ts4_pv_reserve_881F25F0(Cx25bPV2 *v, u32 n)
             nb = (u32 *)ts4_if_call_seq_u32_off0_8818C588(v, nc * 4);
             if (nb != 0) {
                 fn_88562DC0(nb, v->data, v->count * 4);
-                if (v->data != 0) fn_881992A8(0, v->data);
+                if (v->data != 0) ts4_handler_run_node_881992A8(0, v->data);
                 v->data = nb;
                 v->cap = nc;
             }

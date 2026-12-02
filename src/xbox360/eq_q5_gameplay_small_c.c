@@ -104,7 +104,7 @@ typedef struct Q5SaveTable { int off; } Q5SaveTable;
 typedef struct Q5SaveOwner { char pad0[0x1c]; Q5SaveTable *slots; } Q5SaveOwner;
 extern void ts4_format_save_name_888677D0(u32 id, char *out);
 extern void *ts4_if_call_seq_u32_lbl_88D459E4_8883F238(void);
-extern void fn_886223B0(void *mgr, u32 i, char *name);
+extern void ts4_watch_register_path_886223B0(void *mgr, u32 i, char *name);
 
 /* Swing_DLL.xex 0x888D66C8 */
 /* byte-gap: 6 off; register numbering of the slot address and the order of the last two argument moves */
@@ -114,7 +114,7 @@ void ts4_save_slot_publish_name_888D66C8(Q5SaveOwner *self, u32 i)
     Q5SaveTable *t = self->slots;
     Q5SaveSlot *s = (Q5SaveSlot *)((char *)t + i * sizeof(Q5SaveSlot) + t->off);
     ts4_format_save_name_888677D0(s->id, name);
-    fn_886223B0(ts4_if_call_seq_u32_lbl_88D459E4_8883F238(), i, name);
+    ts4_watch_register_path_886223B0(ts4_if_call_seq_u32_lbl_88D459E4_8883F238(), i, name);
 }
 
 /* ---- 0x88669040: run the pending rebuild / clear / refresh requests.

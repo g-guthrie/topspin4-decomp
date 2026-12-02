@@ -29,7 +29,7 @@ ts4_word fn_881B9148();
 ts4_word fn_881BF3E8();
 ts4_word ts4_xvariant_assign_881C6168();
 ts4_word ts4_if_call_seq_u32_off380_881C63E0();
-ts4_word fn_881C6808();
+ts4_word ts4_xvariant_copy_n_881C6808();
 ts4_word fn_881C68D0();
 ts4_word fn_8841A510();
 ts4_word fn_8841C678();
@@ -75,7 +75,7 @@ void ts4_if_call_seq_ts4_if_call_seq_u32_off2d0_881C2330_881BF330(ts4_word a0, t
         fn_881C68D0((ts4_word)(q81), (ts4_word)(*(ts4_word *)((char *)(ts4_word)(a2) + 900)));
         t6 = *(ts4_word *)((char *)(ts4_word)(a2) + 900);
         t7 = *(ts4_word *)((char *)(ts4_word)(a2) + 896);
-        fn_881C6808((ts4_word)(*(ts4_word *)((char *)(ts4_word)((q81)) + 896)), (ts4_word)t7, (ts4_word)t6);
+        ts4_xvariant_copy_n_881C6808((ts4_word)(*(ts4_word *)((char *)(ts4_word)((q81)) + 896)), (ts4_word)t7, (ts4_word)t6);
         ts4_xvariant_assign_881C6168((ts4_word)((q81) + 912), (ts4_word)(q83));
         t11 = *(unsigned char *)((char *)(ts4_word)(a0) + 1768);
         *(float *)((char *)(ts4_word)(a0) + 1760) = f1;

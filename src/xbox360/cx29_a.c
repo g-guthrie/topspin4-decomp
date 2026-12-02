@@ -8,7 +8,7 @@ typedef unsigned int cx_uptr;
 typedef unsigned long cx_uptr;
 #endif
 
-char *fn_8819B5F8(char **self, u32 newlen);
+char *ts4_string_get_buffer_8819B5F8(char **self, u32 newlen);
 void *fn_88562DC0(void *dst, const void *src, u32 n);
 
 /* 0x8819BD70: out = substring of src starting at start with count characters (both clamped) */
@@ -89,7 +89,7 @@ char **ts4_string_trim_8819BA78(char **self)
         } while (*p != 0);
         if (last != 0) {
             int n = (int)(last - *self);
-            fn_8819B5F8(self, n);
+            ts4_string_get_buffer_8819B5F8(self, n);
             ((int *)*self)[-3] = n;
             (*self)[n] = 0;
         }
@@ -102,7 +102,7 @@ char **ts4_string_trim_8819BA78(char **self)
     }
     if (p != *self) {
         int off = (int)(p - *self);
-        char *nb = fn_8819B5F8(self, ((int *)*self)[-3]);
+        char *nb = ts4_string_get_buffer_8819B5F8(self, ((int *)*self)[-3]);
         int len = ((int *)*self)[-3] - off;
         fn_88562DC0(nb, nb + off, len + 1);
         ((int *)*self)[-3] = len;

@@ -21,7 +21,7 @@ extern char lbl_880E83EC[];
 extern char lbl_880E9660[];
 extern char lbl_880E96D8[];
 ts4_word ts4_if_call_seq_u32_offc_8818F850();
-ts4_word fn_881992A8();
+ts4_word ts4_handler_run_node_881992A8();
 ts4_word ts4_call_seq_u32_off0_8819AD80();
 ts4_word ts4_if_call_seq_u32_off0_8819B0C8();
 ts4_word ts4_string_right_8819BE18();
@@ -75,7 +75,7 @@ void ts4_if_call_seq_u32_off3c_881D5988(ts4_word a0)
     }
     t6 = *(ts4_word *)((char *)(ts4_word)(a0) + 44);
     if ((ts4_word)t6 != 0) {
-        fn_881992A8((ts4_word)0, (ts4_word)t6);
+        ts4_handler_run_node_881992A8((ts4_word)0, (ts4_word)t6);
     }
     ts4_call_seq_u32_offc_881CCDF0((ts4_word)a0);
     return;

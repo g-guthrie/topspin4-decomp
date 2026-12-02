@@ -115,7 +115,7 @@ u32 ts4_seq_step_881D7A10(Cw8Seq *self, u32 arg)
 typedef struct Cw8RawVec { u32 begin; void *data; u32 count; u32 cap; } Cw8RawVec;
 typedef struct Cw8TripleVec { u8 pad0[0xc]; Cw8RawVec a; Cw8RawVec b; Cw8RawVec c; } Cw8TripleVec;
 extern void fn_881F26C0(void *data, u32 count);
-extern void fn_881992A8(u32 zero, void *ptr);
+extern void ts4_handler_run_node_881992A8(u32 zero, void *ptr);
 
 /* 0x881D93B0: destroy the three owned vectors (the first runs element destructors) and report success */
 u32 ts4_triple_vec_clear_881D93B0(Cw8TripleVec *self)
@@ -126,7 +126,7 @@ u32 ts4_triple_vec_clear_881D93B0(Cw8TripleVec *self)
     if (v->data != 0) {
         fn_881F26C0(v->data, v->count);
         if (v->data != 0) {
-            fn_881992A8(0, v->data);
+            ts4_handler_run_node_881992A8(0, v->data);
         }
         v->data = (void *)(cw8_uptr)zero;
     }
@@ -135,7 +135,7 @@ u32 ts4_triple_vec_clear_881D93B0(Cw8TripleVec *self)
     v->cap = zero;
     v->begin = zero;
     if (w->data != 0) {
-        fn_881992A8(0, w->data);
+        ts4_handler_run_node_881992A8(0, w->data);
         w->data = (void *)(cw8_uptr)zero;
     }
     w->count = zero;
@@ -143,7 +143,7 @@ u32 ts4_triple_vec_clear_881D93B0(Cw8TripleVec *self)
     w->begin = zero;
     w->cap = zero;
     if (v->data != 0) {
-        fn_881992A8(0, v->data);
+        ts4_handler_run_node_881992A8(0, v->data);
         v->data = (void *)(cw8_uptr)zero;
     }
     v->count = zero;
@@ -187,7 +187,7 @@ void ts4_ref_holder_dtor_881D7008(Cw8RefHolder *self)
     if (v->data != 0) {
         ts4_str_release_each_8820ADD8(v->data, v->count);
         if (v->data != 0) {
-            fn_881992A8(0, v->data);
+            ts4_handler_run_node_881992A8(0, v->data);
         }
     }
     ts4_str_release(self->str);
@@ -221,7 +221,7 @@ void ts4_grow_reserve_2c_881DA2C0(Cw8Grow *v, u32 n)
                 return;
             fn_88562DC0(p, v->data, v->count * 0x2c);
             if (v->data != 0)
-                fn_881992A8(0, v->data);
+                ts4_handler_run_node_881992A8(0, v->data);
             v->data = p;
             v->cap = newcap;
         }
@@ -252,7 +252,7 @@ void ts4_grow_reserve_8_881DA390(Cw8Grow *v, u32 n)
                 return;
             fn_88562DC0(p, v->data, v->count * 8);
             if (v->data != 0)
-                fn_881992A8(0, v->data);
+                ts4_handler_run_node_881992A8(0, v->data);
             v->data = p;
             v->cap = newcap;
         }

@@ -6,7 +6,7 @@ typedef unsigned int cw5_uptr;
 #else
 typedef unsigned long cw5_uptr;
 #endif
-char *fn_8819B5F8(char **self, u32 newlen);
+char *ts4_string_get_buffer_8819B5F8(char **self, u32 newlen);
 
 /* 0x881996B0: true when the call on the global handle returns nonzero */
 extern void *lbl_88D45B38;
@@ -119,7 +119,7 @@ void ts4_string_append_range_8819B2A0(char **self, char *from, u32 count)
     u32 off = from - b;
     u32 len = ((u32 *)b)[-3];
     u32 newlen = len + count;
-    char *nb = fn_8819B5F8(self, newlen);
+    char *nb = ts4_string_get_buffer_8819B5F8(self, newlen);
     if (!(off > len)) from = nb + off;
     memcpy(nb + len, from, count);
     ((u32 *)*self)[-3] = newlen;
@@ -146,7 +146,7 @@ char *ts4_string_make_unique_8819B390(char **self)
 void ts4_string_assign_concat_8819B4C8(char **self, const char *a, u32 na, const char *b, u32 nb)
 {
     u32 total = na + nb;
-    char *nbuf = fn_8819B5F8(self, total);
+    char *nbuf = ts4_string_get_buffer_8819B5F8(self, total);
     memcpy(nbuf, a, na);
     memcpy(nbuf + na, b, nb);
     ((u32 *)*self)[-3] = total;
@@ -189,7 +189,7 @@ int ts4_if_fn_88567730(int);
 char **ts4_string_map_chars_8819BA08(char **self)
 {
     u32 len = ((u32 *)*self)[-3];
-    char *p = fn_8819B5F8(self, len);
+    char *p = ts4_string_get_buffer_8819B5F8(self, len);
     if (*p != 0) {
         do {
             *p = (char)ts4_if_fn_88567730(*p);

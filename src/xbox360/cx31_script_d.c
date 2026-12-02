@@ -36,7 +36,7 @@ extern void *ts4_find_service(u32 id);
 typedef struct VO2 { void **vt; u8 pad[0x20]; int f24; u8 f28[8]; } VO2;
 typedef struct Acc { u8 pad[0x10]; void *src; u8 pad14[0xb8]; u32 fcc, fd0, fd4; int fd8; u8 fdc; } Acc;
 extern VO2 *ts4_if_call_seq_u32_lbl_88D45B38_88215110(void *p);
-extern void fn_881AAE70(void *dst, void *src);
+extern void ts4_wstring_assign_881AAE70(void *dst, void *src);
 extern void fn_88778BE8(void *self, int code);
 extern void ts4_tailcall_fn_88584548_8857AFE8(int a);
 typedef struct Hold94 { u8 pad[0x94]; u8 f94[4]; } Hold94;
@@ -48,7 +48,7 @@ void ts4_cx31_check_state_88784BF8(Acc *self)
     VO2 *o = ts4_if_call_seq_u32_lbl_88D45B38_88215110(self->src);
     ((void (*)(VO2 *))o->vt[3])(o);
     if (o->f24 == 3) {
-        fn_881AAE70(lbl_88D45A60->f94, o->f28);
+        ts4_wstring_assign_881AAE70(lbl_88D45A60->f94, o->f28);
         self->fcc = 0x4DBF870Fu;
         self->fd0 = 0xF13EBA2Cu;
         self->fd4 = 0xC4B86D10u;

@@ -27,7 +27,7 @@ struct W11aMid { unsigned char pad[0x48]; W11aSrc *src; };
 struct W11aObj2 { void **vtbl; unsigned pad4; W11aMid *mid; W11aVec vec; };
 
 extern "C" {
-void fn_8826B510(W11aVec *v);
+void ts4_id_vector_check_8826B510(W11aVec *v);
 
 /* 0x886619C0: start every entry that has a handle, a positive count and is not started yet (slot 0xA), then virtual call 11. */
 void ts4_start_entries_886619C0(W11aObj *self)
@@ -56,6 +56,6 @@ void ts4_service_entries_8866D248(W11aObj2 *self)
     }
     big = *self->mid->src->big;
     if (big.flag != 0)
-        fn_8826B510(vec);
+        ts4_id_vector_check_8826B510(vec);
 }
 }

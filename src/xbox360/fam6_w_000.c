@@ -94,7 +94,7 @@ ts4_word fn_8816CAA0();
 float ts4_if_get_u32_off0_8816CCE0();
 ts4_word fn_8816D1A8();
 ts4_word ts4_find_by_key_or_default_8816D220();
-ts4_word fn_881ABB20();
+ts4_word ts4_script_table_publish3_881ABB20();
 ts4_word fn_881AD260();
 ts4_word ts4_lua_ref_reset_881B19A0();
 ts4_word fn_881B91A0();
@@ -141,7 +141,7 @@ ts4_word fn_8884C268();
 ts4_word fn_88853540();
 ts4_word ts4_find_child_by_id_888AD568();
 ts4_word fn_888C2560();
-ts4_word fn_888C28A0();
+ts4_word ts4_world_replay_debug_text_888C28A0();
 ts4_word fn_888C4B70();
 ts4_word fn_888C4E08();
 ts4_word fn_888C75E8();
@@ -2049,7 +2049,7 @@ ts4_word ts4_if_call_seq_fn_88150600_88798080(ts4_word a0, ts4_word a1)
     return p13;
 }
 
-/* Swing_DLL.xex 0x887BADD0: if_call_seq fn_887BAB70, u32@lbl_88D45A60, fn_8879CC98, fn_887BA228, fn_881ABB20, ts4_call_seq_u32_off18_88837CB0 */
+/* Swing_DLL.xex 0x887BADD0: if_call_seq fn_887BAB70, u32@lbl_88D45A60, fn_8879CC98, fn_887BA228, ts4_script_table_publish3_881ABB20, ts4_call_seq_u32_off18_88837CB0 */
 ts4_word ts4_if_call_seq_fn_887BAB70_887BADD0(ts4_word a0, ts4_word a1)
 {
     unsigned char b80;
@@ -2070,7 +2070,7 @@ ts4_word ts4_if_call_seq_fn_887BAB70_887BADD0(ts4_word a0, ts4_word a1)
         loc60[6] = (ts4_word)0;
         loc60[2] = (ts4_word)0;
         loc60[4] = (ts4_word)0;
-        fn_881ABB20((ts4_word)(ts4_word)&loc50[0], (ts4_word)a0, (ts4_word)(ts4_word)&loc60[0]);
+        ts4_script_table_publish3_881ABB20((ts4_word)(ts4_word)&loc50[0], (ts4_word)a0, (ts4_word)(ts4_word)&loc60[0]);
         ts4_call_seq_u32_off18_88837CB0((ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)&loc60[0]);
         ts4_lua_ref_reset_881B19A0((ts4_word)(ts4_word)&loc60[0]);
         fn_887BA228((ts4_word)(ts4_word)&loc80[0]);
@@ -2685,7 +2685,7 @@ ts4_word ts4_loop_set_u32_off0_888E75B8(ts4_word a0, ts4_word a1)
     return a0;
 }
 
-/* Swing_DLL.xex 0x888FDE30: if_get u8@0x43, fn_888C28A0, u32@0x30, lbl_88C6B8EC, u32@lbl_88D45934, u32@lbl_88D45964 */
+/* Swing_DLL.xex 0x888FDE30: if_get u8@0x43, ts4_world_replay_debug_text_888C28A0, u32@0x30, lbl_88C6B8EC, u32@lbl_88D45934, u32@lbl_88D45964 */
 void ts4_if_get_u8_off43_888FDE30(ts4_word a0)
 {
     unsigned char b80;
@@ -2702,7 +2702,7 @@ void ts4_if_get_u8_off43_888FDE30(ts4_word a0)
 
     t1 = *(unsigned char *)((char *)(ts4_word)(a0) + 67);
     if ((ts4_word)t1 == 0) {
-        fn_888C28A0((ts4_word)a0);
+        ts4_world_replay_debug_text_888C28A0((ts4_word)a0);
     }
     t4 = *(ts4_word *)((char *)(ts4_word)(a0) + 48);
     if ((ts4_word)t4 == (ts4_word)((2627207168) | 39591)) {

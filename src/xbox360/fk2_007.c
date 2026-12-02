@@ -220,7 +220,7 @@ ts4_word fn_888CCFF0();
 ts4_word fn_888CD190();
 ts4_word fn_888CD2B8();
 ts4_word fn_888CE8D0();
-ts4_word fn_888CF650();
+ts4_word ts4_world_assign_item_tags_888CF650();
 ts4_word fn_888D3648();
 ts4_word fn_888D7920();
 ts4_word ts4_if_call_seq_fn_8817EA90_888D84B8();
@@ -3493,7 +3493,7 @@ ts4_word ts4_if_addr_fn_8883F238_888F3338(ts4_word a0, ts4_word a1)
         ts4_if_get_u32_off0_8892FE20((ts4_word)(ts4_word)&loc60[0], (ts4_word)t8, (ts4_word)0, (ts4_word)0, (ts4_word)0, (ts4_word)0);
         t10 = loc60[0];
         t12 = ((ts4_word (*)(ts4_word, ts4_word))((*(ts4_word *)((char *)(ts4_word)(t10) + 76))))((ts4_word)(ts4_word)&loc60[0], (ts4_word)0);
-        fn_888CF650((ts4_word)a0, (ts4_word)(t12 + 128), (ts4_word)0);
+        ts4_world_assign_item_tags_888CF650((ts4_word)a0, (ts4_word)(t12 + 128), (ts4_word)0);
         fn_88929E70((ts4_word)(ts4_word)&loc60[0]);
         t15 = loc50[0];
         t16 = *(ts4_word *)((char *)(ts4_word)(t15) + 4);

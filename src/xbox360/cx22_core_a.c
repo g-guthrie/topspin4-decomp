@@ -144,7 +144,7 @@ Cx22TwoVec3c *ts4_create_two_vec_object_88238F60(void)
 typedef struct Cx22TNode { u32 f0; struct Cx22TNode *parent; struct Cx22TNode *left; struct Cx22TNode *right; int key; } Cx22TNode;
 typedef struct Cx22THead { u32 f0; Cx22TNode *head; u32 size; } Cx22THead;
 extern Cx22TNode *fn_882401D0(Cx22THead *t, const int *v);
-extern void fn_8815D7D0(Cx22TNode *node, Cx22TNode **root);
+extern void ts4_rb_tree_rebalance_8815D7D0(Cx22TNode *node, Cx22TNode **root);
 
 /* 0x8823D8F8: insert a value next to a hint node (to the left when forced, at the head, or when smaller), link it, rebalance and bump the count */
 Cx22TNode **ts4_tree_insert_8823D8F8(Cx22TNode **out, Cx22THead *t, u32 addleft, Cx22TNode *where, const int *val, u32 addright)
@@ -171,7 +171,7 @@ Cx22TNode **ts4_tree_insert_8823D8F8(Cx22TNode **out, Cx22THead *t, u32 addleft,
     node->left = 0;
     {
         u32 n;
-        fn_8815D7D0(node, &t->head->parent);
+        ts4_rb_tree_rebalance_8815D7D0(node, &t->head->parent);
         n = t->size;
         *out = node;
         t->size = n + 1;

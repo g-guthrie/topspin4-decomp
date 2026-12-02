@@ -6,7 +6,7 @@ typedef unsigned int cw9_uptr;
 typedef unsigned long cw9_uptr;
 #endif
 
-extern void fn_881992A8(u32, void *);
+extern void ts4_handler_run_node_881992A8(u32, void *);
 extern void ts4_call_seq_u32_off4_881F0400(void *node);
 extern u32 fn_881F0388(void *ht, u32 n);
 extern void ts4_hashtable_rehash_881EFE08(void *ht, u32 n);
@@ -72,7 +72,7 @@ void ts4_hashtable_clear_881EEE60(Cw9HT *ht)
             }
         }
     }
-    if (ht->buckets != 0) fn_881992A8(0, ht->buckets);
+    if (ht->buckets != 0) ts4_handler_run_node_881992A8(0, ht->buckets);
     ht->buckets = 0;
     ht->count = 0;
     if (ht->depth == 0) fn_881C5AA8(ht, fn_881F0388(ht, 0), 0);

@@ -4,7 +4,7 @@ typedef unsigned char u8;
 
 /* One-word id. The struct copy of the current id keeps the target's load order (current id, then *id). */
 typedef struct Q5EvId { u32 v; } Q5EvId;
-/* Event record handed to fn_888CC9D8 (0x30 bytes). */
+/* Event record handed to ts4_world_event_push_888CC9D8 (0x30 bytes). */
 typedef struct Q5Event {
     u32 a;          /* +0x00 */
     u32 hash;       /* +0x04 event type hash */
@@ -32,7 +32,7 @@ typedef struct Q5EvOwner {
 } Q5EvOwner;
 extern float g_ts4_event_value;
 extern const float g_ts4_script_constants[];
-extern void fn_888CC9D8(Q5EvOwner *o, Q5Event *e);
+extern void ts4_world_event_push_888CC9D8(Q5EvOwner *o, Q5Event *e);
 
 /* 0x888D7230: when the owner has a handler, is enabled, is in state 0x39A2A9F0 and not busy, and *id differs
  * from the current id, post event 0x4AA6A6E3 for *id. */
@@ -55,7 +55,7 @@ void ts4_post_event_4aa6a6e3_888D7230(Q5EvOwner *o, Q5EvId *id)
             e.b = 0;
             e.g = 0;
             e.hash = 0x4AA6A6E3u;
-            fn_888CC9D8(o, &e);
+            ts4_world_event_push_888CC9D8(o, &e);
         }
     }
 }

@@ -44,7 +44,7 @@ typedef struct Ts4BucketTable38 {
 } Ts4BucketTable38;
 
 extern void *fn_881F0388(void *table, int flag);
-extern void fn_881992A8(void *context, void *memory);
+extern void ts4_handler_run_node_881992A8(void *context, void *memory);
 extern void fn_881C5AA8(void *table, void *value, int flag);
 extern void fn_881906E8(Ts4BucketTable14 *table, Ts4BucketNode14 *node);
 extern void fn_881C5B50(Ts4BucketTable8 *table, Ts4BucketNode8 *node);
@@ -71,7 +71,7 @@ void ts4_clear_bucket_table_881902D0(Ts4BucketTable14 *table)
         }
     }
     if (table->buckets != 0) {
-        fn_881992A8(0, table->buckets);
+        ts4_handler_run_node_881992A8(0, table->buckets);
     }
     table->buckets = 0;
     table->bucket_count_field = 0;
@@ -99,7 +99,7 @@ void ts4_clear_bucket_table_881C5878(Ts4BucketTable8 *table)
         }
     }
     if (table->buckets != 0) {
-        fn_881992A8(0, table->buckets);
+        ts4_handler_run_node_881992A8(0, table->buckets);
     }
     table->buckets = 0;
     table->bucket_count_field = 0;
@@ -127,7 +127,7 @@ void ts4_clear_bucket_table_881EF198(Ts4BucketTable8 *table)
         }
     }
     if (table->buckets != 0) {
-        fn_881992A8(0, table->buckets);
+        ts4_handler_run_node_881992A8(0, table->buckets);
     }
     table->buckets = 0;
     table->bucket_count_field = 0;
@@ -155,7 +155,7 @@ void ts4_clear_bucket_table_881EF750(Ts4BucketTable38 *table)
         }
     }
     if (table->buckets != 0) {
-        fn_881992A8(0, table->buckets);
+        ts4_handler_run_node_881992A8(0, table->buckets);
     }
     table->buckets = 0;
     table->bucket_count_field = 0;
@@ -183,7 +183,7 @@ void ts4_clear_bucket_table_881EFA60(Ts4BucketTable8 *table)
         }
     }
     if (table->buckets != 0) {
-        fn_881992A8(0, table->buckets);
+        ts4_handler_run_node_881992A8(0, table->buckets);
     }
     table->buckets = 0;
     table->bucket_count_field = 0;
@@ -211,7 +211,7 @@ void ts4_clear_bucket_table_8827B998(Ts4BucketTable8 *table)
         }
     }
     if (table->buckets != 0) {
-        fn_881992A8(0, table->buckets);
+        ts4_handler_run_node_881992A8(0, table->buckets);
     }
     table->buckets = 0;
     table->bucket_count_field = 0;

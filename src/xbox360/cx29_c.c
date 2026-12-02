@@ -13,7 +13,7 @@ cx_uptr RtlLeaveCriticalSection(cx_uptr);
 cx_uptr RtlInitializeCriticalSection(cx_uptr);
 void *ts4_dispatch2_88199068(void *a, u32 size, void *req);
 u32 ts4_thread_slot_word_exchange_88198CE0(void *);
-void fn_881992A8(void *, void *);
+void ts4_handler_run_node_881992A8(void *, void *);
 struct cx_holder { void *vt; u32 f4; u8 cs[0x1c]; };
 extern char lbl_880DCF30[];
 extern void *lbl_88D3E3A4;
@@ -251,7 +251,7 @@ u32 ts4_container_teardown_8818D840(struct cx_td *self)
     ts4_loop_get_u32_off14_8818E928(self);
     ts4_if_call_seq_u32_off4_8818EAB8(self->base + 4);
     if (self->f4c != 0)
-        fn_881992A8(0, self->f4c);
+        ts4_handler_run_node_881992A8(0, self->f4c);
     self->f4c = 0;
     in = (struct cx_inner *)(self->base + 0x14);
     fn_8818ECC0(in);
@@ -338,7 +338,7 @@ void ts4_grow_reserve_40_8818EF90(struct cx_grow *v, u32 n)
                 return;
             fn_88562DC0(p, v->data, v->count << 6);
             if (v->data != 0)
-                fn_881992A8(0, v->data);
+                ts4_handler_run_node_881992A8(0, v->data);
             v->data = p;
             v->cap = newcap;
         }

@@ -11,11 +11,11 @@ struct Mod {
 extern "C" {
 extern Mod *lbl_88D45908;
 extern const char lbl_880D7B28[];
-extern void fn_88617788(void *reg, u32 hash);
+extern void ts4_module_register_88617788(void *reg, u32 hash);
 void fn_888CE028(void)
 {
     Mod *m = lbl_88D45908;
-    fn_88617788(m, 0x57666C4D);
+    ts4_module_register_88617788(m, 0x57666C4D);
     m->open(lbl_880D7B28, 0, 0, 0, 0, 0);
     m->handle = m->query(0);
 }

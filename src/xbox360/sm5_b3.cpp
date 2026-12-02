@@ -12,7 +12,7 @@ extern void ts4_sort_ptrs_8822A1E8(void *, void *, u8);
 extern void fn_8875DCD8(void *, void *, int);
 extern void ts4_format_text(char *, u32, const char *, ...);
 extern void ts4_forward_varargs_88606270(void *, int, const char *, void *);
-extern void fn_881AAF10(void *, void *);
+extern void ts4_wstring_assign_cstr_881AAF10(void *, void *);
 extern void fn_88617D88(void *);
 extern char *fn_88617D88r(void *);
 extern void fn_8857BA40(void *, int, int);

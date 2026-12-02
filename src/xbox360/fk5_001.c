@@ -189,8 +189,8 @@ ts4_word ts4_u32_vec_push_back_881898E8();
 ts4_word ts4_vector_grow_append_88189E18();
 ts4_word ts4_if_get_RtlEnterCriticalSection_8818A4C8();
 ts4_word ts4_thread_slot_word_exchange_88198CE0();
-ts4_word fn_881992A8();
-ts4_word fn_881ABB20();
+ts4_word ts4_handler_run_node_881992A8();
+ts4_word ts4_script_table_publish3_881ABB20();
 ts4_word fn_881AC7D0();
 ts4_word ts4_lua_ref_attach_881B18E0();
 ts4_word ts4_lua_ref_reset_881B19A0();
@@ -277,7 +277,7 @@ ts4_word fn_888CBDA8();
 ts4_word ts4_world_timeline_insert();
 ts4_word fn_888D82E0();
 ts4_word ts4_world_pick_variant_888D8368();
-ts4_word fn_888DD560();
+ts4_word ts4_world_forward_record_888DD560();
 ts4_word ts4_pub_ready_888F19A8();
 ts4_word fn_88909988();
 ts4_word fn_8890E8B0();
@@ -442,7 +442,7 @@ ts4_word ts4_if_get_u32_off720_8819A338(ts4_word a0, ts4_word a1)
     if ((int)t6 < 512) {
         ts4_if_get_RtlEnterCriticalSection_8818A4C8((ts4_word)((((int)((int)t6 / 16) * 56) + a0) + 32), (ts4_word)a1);
     } else {
-        fn_881992A8((ts4_word)0, (ts4_word)a1);
+        ts4_handler_run_node_881992A8((ts4_word)0, (ts4_word)a1);
     }
     ts4_thread_slot_word_exchange_88198CE0((ts4_word)t5);
     t13 = ((ts4_word (*)(ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)((a0 + 1824)) + 0))) + 8))))((ts4_word)(a0 + 1824));
@@ -462,7 +462,7 @@ ts4_word ts4_if_get_u32_off3a0_8819A790(ts4_word a0, ts4_word a1)
     if ((int)t6 < 256) {
         ts4_if_get_RtlEnterCriticalSection_8818A4C8((ts4_word)((((int)((int)t6 / 16) * 56) + a0) + 32), (ts4_word)a1);
     } else {
-        fn_881992A8((ts4_word)0, (ts4_word)a1);
+        ts4_handler_run_node_881992A8((ts4_word)0, (ts4_word)a1);
     }
     ts4_thread_slot_word_exchange_88198CE0((ts4_word)t5);
     t13 = ((ts4_word (*)(ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)((a0 + 928)) + 0))) + 8))))((ts4_word)(a0 + 928));
@@ -3871,7 +3871,7 @@ ts4_word ts4_if_get_u32_off8_888092A8(ts4_word a0, ts4_word a1, ts4_word a2)
             loc70[2] = (ts4_word)0;
             loc70[4] = (ts4_word)0;
             ((ts4_word (*)(ts4_word, ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(t6) + 0))) + 40))))((ts4_word)(ts4_word)&loc58[0], (ts4_word)t6);
-            fn_881ABB20((ts4_word)(ts4_word)&loc58[0], (ts4_word)a1, (ts4_word)(ts4_word)&loc70[0]);
+            ts4_script_table_publish3_881ABB20((ts4_word)(ts4_word)&loc58[0], (ts4_word)a1, (ts4_word)(ts4_word)&loc70[0]);
             ts4_call_seq_u32_off18_88837CB0((ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)&loc70[0]);
             ts4_lua_ref_reset_881B19A0((ts4_word)(ts4_word)&loc70[0]);
             p13 = (ts4_word)1;
@@ -5026,7 +5026,7 @@ ts4_word ts4_loop_call_seq_u32_off20_888DF008(ts4_word a0)
             if ((int)t5 == (int)t8) {
                 t10 = *(ts4_word *)((char *)(ts4_word)(lv7) + 4);
                 if ((ts4_word)t10 == (ts4_word)((2898788352) | 35534)) {
-                    t19 = fn_888DD560((ts4_word)a0, (ts4_word)lv7);
+                    t19 = ts4_world_forward_record_888DD560((ts4_word)a0, (ts4_word)lv7);
                     p20 = (ts4_word)t19;
                 } else {
                     if ((ts4_word)t10 == (ts4_word)((2910388224) | 28399)) {

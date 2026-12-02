@@ -48,7 +48,7 @@ typedef unsigned int u32_a;
 u32_a ts4_node_dispatch_with_target_88613268(void *heap, u32 size, u32 alignment, u32 flags, u32 pool);
 char *fn_888AF5C0(void *);
 extern char lbl_880DC930[];
-void *fn_8819B5F8(void *, int);
+void *ts4_string_get_buffer_8819B5F8(void *, int);
 u8 ts4_if_fn_88567730(int);
 
 void ts4_vector_word3_assign_88218FE0(void *, void *);

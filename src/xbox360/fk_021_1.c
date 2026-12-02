@@ -70,7 +70,7 @@ ts4_word ts4_if_call_seq_u32_lbl_88D45B38_881629B0();
 ts4_word fn_88166BC0();
 ts4_word ts4_if_call_seq_u32_off0_8816D140();
 ts4_word fn_8816D1A8();
-ts4_word fn_881AAE70();
+ts4_word ts4_wstring_assign_881AAE70();
 ts4_word fn_881B9148();
 ts4_word ts4_counted_ptr_assign_881C38D0();
 ts4_word ts4_if_call_seq_u32_lbl_88D45B38_88215B88();

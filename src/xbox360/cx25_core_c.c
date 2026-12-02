@@ -73,7 +73,7 @@ void ts4_prvec_assign_8820ACE8(Cx25cPrVec *d, Cx25cPrVec *s)
 typedef struct Cx25cSub { u32 p0; u32 sub4; } Cx25cSub;
 typedef struct Cx25cCh Cx25cCh;
 struct Cx25cCh { u32 p0; void (*cb)(void); u32 p8; Cx25cCh *parent; Cx25cSub *sub; int refs; };
-extern void fn_881992A8(u32 z, void *p);
+extern void ts4_handler_run_node_881992A8(u32 z, void *p);
 extern void ts4_if_call_seq_u32_off0_881C8B60(void *p);
 
 /* 0x881F8B58: drop one count; at zero free the sub-object, run the callback and move on to the parent (volatile view keeps the store/load order) */
@@ -88,7 +88,7 @@ void ts4_chain_release_881F8B58(Cx25cCh *o)
         Cx25cSub *s = o->sub;
         if (s != 0) {
             ts4_if_call_seq_u32_off0_881C8B60(&s->sub4);
-            fn_881992A8(0, s);
+            ts4_handler_run_node_881992A8(0, s);
         }
         ((volatile Cx25cCh *)o)->sub = zero;
         cb = ((volatile Cx25cCh *)o)->cb;
@@ -108,7 +108,7 @@ void ts4_chain_release_881F8B58(Cx25cCh *o)
 typedef struct Cx25cE2c { u8 pad[0x2c]; } Cx25cE2c;
 typedef struct Cx25cV2c { u32 p0; Cx25cE2c *data; u32 count; u32 cap; } Cx25cV2c;
 extern void ts4_ref_holder_dtor_881D7008(Cx25cE2c *e);
-extern void fn_881992A8(u32 z, void *p);
+extern void ts4_handler_run_node_881992A8(u32 z, void *p);
 
 /* 0x8820AC88: destroy every element, then free the buffer */
 void ts4_v2c_destroy_8820AC88(Cx25cV2c *v)
@@ -122,7 +122,7 @@ void ts4_v2c_destroy_8820AC88(Cx25cV2c *v)
             p++;
             ts4_ref_holder_dtor_881D7008(e);
         }
-        if (v->data != 0) fn_881992A8(0, v->data);
+        if (v->data != 0) ts4_handler_run_node_881992A8(0, v->data);
     }
 }
 

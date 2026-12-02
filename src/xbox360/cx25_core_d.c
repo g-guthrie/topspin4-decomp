@@ -1,7 +1,7 @@
 /* CX25 part d: bucketed hash table rehash (three node layouts), plain route, no flags. */
 typedef unsigned int u32;
 typedef unsigned char u8;
-extern void fn_881992A8(u32, void *);
+extern void ts4_handler_run_node_881992A8(u32, void *);
 extern u32 fn_881F0388(void *ht, u32 n);
 extern void fn_881C5AA8(void *ht, u32 n, u32 flag);
 extern void ts4_if_call_seq_u32_off14_881FBD30(void *ht, u32 n);
@@ -51,7 +51,7 @@ void ts4_hashtable_rehash_881EFE08(Cx25dHTA *ht, u32 n)
             node = nx;
         }
     }
-    if (ht->buckets != 0) fn_881992A8(0, ht->buckets);
+    if (ht->buckets != 0) ts4_handler_run_node_881992A8(0, ht->buckets);
     fn = (float)n;
     low = (u32)(ht->f24 * fn);
     ht->buckets = nb;
@@ -99,7 +99,7 @@ void ts4_hashtable_rehash_881EF828(Cx25dHTB *ht, u32 n)
             node = nx;
         }
     }
-    if (ht->buckets != 0) fn_881992A8(0, ht->buckets);
+    if (ht->buckets != 0) ts4_handler_run_node_881992A8(0, ht->buckets);
     fn = (float)n;
     low = (u32)(ht->f24 * fn);
     ht->buckets = nb;
@@ -147,7 +147,7 @@ void ts4_hashtable_rehash_881EFC90(Cx25dHTC *ht, u32 n)
             node = nx;
         }
     }
-    if (ht->buckets != 0) fn_881992A8(0, ht->buckets);
+    if (ht->buckets != 0) ts4_handler_run_node_881992A8(0, ht->buckets);
     fn = (float)n;
     low = (u32)(ht->f24 * fn);
     ht->buckets = nb;
@@ -190,7 +190,7 @@ void ts4_hashtable_rehash_881F0008(Cx25dHTA *ht, u32 n)
             node = nx;
         }
     }
-    if (ht->buckets != 0) fn_881992A8(0, ht->buckets);
+    if (ht->buckets != 0) ts4_handler_run_node_881992A8(0, ht->buckets);
     fn = (float)n;
     low = (u32)(ht->f24 * fn);
     ht->buckets = nb;

@@ -48,7 +48,7 @@ ts4_word fn_88195368();
 ts4_word ts4_if_get_u32_lbl_88D3E3A4_88195DF0(ts4_word, ts4_word, ts4_word, ts4_word, ts4_word, ts4_word, ts4_word);
 ts4_word ts4_if_get_u32_lbl_88D3E3A4_88195EE0(ts4_word, ts4_word, ts4_word, ts4_word, ts4_word, ts4_word, ts4_word);
 ts4_word fn_88198F20();
-ts4_word fn_881992A8(ts4_word, ts4_word);
+ts4_word ts4_handler_run_node_881992A8(ts4_word, ts4_word);
 ts4_word ts4_if_call_seq_u32_off0_8819B0C8(ts4_word, ts4_word);
 ts4_word ts4_string_assign_concat_8819B4C8(ts4_word, ts4_word, ts4_word, ts4_word, ts4_word, ts4_word);
 ts4_word fn_8819C3F0(ts4_word, ts4_word, ts4_word, ts4_word, ts4_word, ts4_word);
@@ -467,14 +467,14 @@ ts4_word ts4_if_call_seq_u32_lbl_88D3E3A8_8818AF58(ts4_word a0, ts4_word a1, ts4
     return a0;
 }
 
-/* Swing_DLL.xex 0x8818B270: if_call_seq lbl_880DD020, u32@0x0, fn_8818B590, lbl_880DD088, u32@0x0, fn_881992A8 */
+/* Swing_DLL.xex 0x8818B270: if_call_seq lbl_880DD020, u32@0x0, fn_8818B590, lbl_880DD088, u32@0x0, ts4_handler_run_node_881992A8 */
 ts4_word ts4_if_call_seq_lbl_880DD020_8818B270(ts4_word a0, ts4_word a1)
 {
     *(ts4_word *)((char *)(a0) + 0) = (ts4_word)(ts4_word)lbl_880DD020;
     fn_8818B590((ts4_word)a0);
     *(ts4_word *)((char *)(a0) + 0) = (ts4_word)(ts4_word)lbl_880DD088;
     if ((ts4_word)(a1 & 0x1) != 0) {
-        fn_881992A8((ts4_word)0, (ts4_word)a0);
+        ts4_handler_run_node_881992A8((ts4_word)0, (ts4_word)a0);
     }
     return a0;
 }
@@ -527,14 +527,14 @@ ts4_word ts4_get_u32_0x8_88198B38(ts4_word a0, ts4_word a1)
     return (*(ts4_word *)((char *)(a1) + -8));
 }
 
-/* Swing_DLL.xex 0x881994D8: if_call_seq lbl_880DD6D8, u32@0x0, fn_88198F20, lbl_880DD088, u32@0x0, fn_881992A8 */
+/* Swing_DLL.xex 0x881994D8: if_call_seq lbl_880DD6D8, u32@0x0, fn_88198F20, lbl_880DD088, u32@0x0, ts4_handler_run_node_881992A8 */
 ts4_word ts4_if_call_seq_lbl_880DD6D8_881994D8(ts4_word a0, ts4_word a1)
 {
     *(ts4_word *)((char *)(a0) + 0) = (ts4_word)(ts4_word)lbl_880DD6D8;
     fn_88198F20();
     *(ts4_word *)((char *)(a0) + 0) = (ts4_word)(ts4_word)lbl_880DD088;
     if ((ts4_word)(a1 & 0x1) != 0) {
-        fn_881992A8((ts4_word)0, (ts4_word)a0);
+        ts4_handler_run_node_881992A8((ts4_word)0, (ts4_word)a0);
     }
     return a0;
 }

@@ -142,7 +142,7 @@ void ts4_vec28_trim_88177110(Cw4VVec28 *v)
 }
 
 /* 0x8818B2F0: grow a heap buffer in steps of +0x10 until it holds at least `want` bytes, copying old contents */
-extern void fn_881992A8(void *a, void *p);
+extern void ts4_handler_run_node_881992A8(void *a, void *p);
 typedef struct Cw4GrowBuf { u8 pad[0x10]; u32 step; u32 pad1; u32 size; u32 pad2; void *data; } Cw4GrowBuf;
 void ts4_growbuf_reserve_8818B2F0(Cw4GrowBuf *b, u32 want)
 {
@@ -163,7 +163,7 @@ void ts4_growbuf_reserve_8818B2F0(Cw4GrowBuf *b, u32 want)
             req2[1] = 0;
             p = ts4_dispatch2_88199068(0, n, req2);
             memcpy(p, b->data, b->size);
-            if (b->data != 0) fn_881992A8(0, b->data);
+            if (b->data != 0) ts4_handler_run_node_881992A8(0, b->data);
         }
         b->data = p;
         b->size = n;

@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern void *fn_88562DC0(void *, void *, u32);
-extern void fn_881992A8(u32, void *);
+extern void ts4_handler_run_node_881992A8(u32, void *);
 extern void *ts4_if_call_seq_u32_off0_8818C588(void *self, u32 bytes);
 
 /* Hash-table style storage with an inline buffer: when the heap block is too small, copy the
@@ -88,7 +88,7 @@ void ts4_arr24_reserve_881EF510(Cw9Arr24 *a, u32 n)
             nd = ts4_if_call_seq_u32_off0_8818C588(a, nc * 24);
             if (nd == 0) return;
             fn_88562DC0(nd, a->data, a->size * 24);
-            if (a->data != 0) fn_881992A8(0, a->data);
+            if (a->data != 0) ts4_handler_run_node_881992A8(0, a->data);
             a->data = nd;
             a->cap = nc;
         }

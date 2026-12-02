@@ -1,7 +1,7 @@
 /* Twin of 0x881EF828 (ts4_hashtable_rehash_881EF828 in src/xbox360/cx25_core_d.c). Node chain at +0x14, val at +0x18. */
 typedef unsigned int u32;
 typedef unsigned char u8;
-extern void fn_881992A8(u32, void *);
+extern void ts4_handler_run_node_881992A8(u32, void *);
 extern u32 fn_881F0388(void *ht, u32 n);
 extern void fn_881C5AA8(void *ht, u32 n, u32 flag);
 extern void *ts4_dispatch2_88199068(u32 z, u32 bytes, void *tag);
@@ -48,7 +48,7 @@ void ts4_hashtable_rehash_88190570(Cx25dHTR *ht, u32 n)
             node = nx;
         }
     }
-    if (ht->buckets != 0) fn_881992A8(0, ht->buckets);
+    if (ht->buckets != 0) ts4_handler_run_node_881992A8(0, ht->buckets);
     fn = (float)n;
     low = (u32)(ht->f24 * fn);
     ht->buckets = nb;

@@ -58,7 +58,7 @@ ts4_word fn_885B4B80();
 ts4_word fn_885B4CE8();
 ts4_word ts4_crc32_cstr_seed_88608590();
 ts4_word ts4_handle_fwd_slot6c_8860A988();
-ts4_word fn_8860F6A0();
+ts4_word ts4_find_service_by_path_8860F6A0();
 ts4_word fn_88617D88();
 ts4_word fn_88625478();
 ts4_word fn_886290B0();
@@ -312,7 +312,7 @@ void ts4_if_get_u8_offc_885ECFF0(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word
     return;
 }
 
-/* Swing_DLL.xex 0x8862BE08: if_set u32@0x0, u32@0x8, u32@0x4, fn_8860F6A0, u32@0x0, u32@0x30 */
+/* Swing_DLL.xex 0x8862BE08: if_set u32@0x0, u32@0x8, u32@0x4, ts4_find_service_by_path_8860F6A0, u32@0x0, u32@0x30 */
 ts4_word ts4_if_set_u32_off0_8862BE08(int a0, ts4_word a1)
 {
     ts4_word t317;
@@ -333,7 +333,7 @@ ts4_word ts4_if_set_u32_off0_8862BE08(int a0, ts4_word a1)
     *(volatile ts4_word *)((char *)(ts4_word)(a0) + 0) = (ts4_word)0;
     *(volatile ts4_word *)((char *)(ts4_word)(a0) + 8) = (ts4_word)0;
     *(volatile ts4_word *)((char *)(ts4_word)(a0) + 4) = (ts4_word)((983040) | 65535);
-    t1 = fn_8860F6A0((ts4_word)a1, (ts4_word)(ts4_word)&loc70[0]);
+    t1 = ts4_find_service_by_path_8860F6A0((ts4_word)a1, (ts4_word)(ts4_word)&loc70[0]);
     if ((ts4_word)t1 != 0) {
         t217 = (*(volatile ts4_word *)((char *)(ts4_word)(t1) + 0));
         t117 = t217;
@@ -359,7 +359,7 @@ ts4_word ts4_if_set_u32_off0_8862BE08(int a0, ts4_word a1)
     return a0;
 }
 
-/* Swing_DLL.xex 0x8862C0E8: if_set u32@0x0, u32@0x8, u32@0x4, fn_8860F6A0, u32@0x0, u32@0x30 */
+/* Swing_DLL.xex 0x8862C0E8: if_set u32@0x0, u32@0x8, u32@0x4, ts4_find_service_by_path_8860F6A0, u32@0x0, u32@0x30 */
 ts4_word ts4_if_set_u32_off0_8862C0E8(ts4_word a0, ts4_word a1)
 {
     ts4_word loc70[256];
@@ -375,7 +375,7 @@ ts4_word ts4_if_set_u32_off0_8862C0E8(ts4_word a0, ts4_word a1)
     *(ts4_word *)(0 + (char *)(ts4_word)(a0)) = (ts4_word)0;
     *(ts4_word *)((char *)(ts4_word)(a0) + 8) = (ts4_word)0;
     *(ts4_word *)((char *)(ts4_word)(a0) + 4) = (ts4_word)((983040) | 65535);
-    t1 = fn_8860F6A0((ts4_word)a1, (ts4_word)(ts4_word)&loc70[0]);
+    t1 = ts4_find_service_by_path_8860F6A0((ts4_word)a1, (ts4_word)(ts4_word)&loc70[0]);
     if ((ts4_word)t1 != 0) {
         if ((ts4_word)((((ts4_word (*)(ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(t1) + 0))) + 48))))((ts4_word)t1)) & 0xff) != 0) {
             fn_886290B0((ts4_word)(ts4_word)&loc470[0]);
