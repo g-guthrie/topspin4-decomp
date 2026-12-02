@@ -475,6 +475,27 @@
    "address": "0x8819A508",
    "kind": "cxx",
    "evidence": "0x8819A508 is the Q5sNmo5Pool<16,32> instance of the same constructor (vtable lbl_880DD798, lock at +0x3A0); it matches byte for byte only as that C++ constructor. The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_query_entry_ctor_882101A8",
+   "canonical": "??0Q5sNmo9QeObj@@QAA@ABIABUQ5sNmo9QeStr@@I0I11EIUQ5sNmo9QeTriple@@II@Z",
+   "address": "0x882101A8",
+   "kind": "cxx",
+   "evidence": "0x882101A8 matches byte for byte (LTCG /Oc) as the C++ constructor ??0Q5sNmo9QeObj@@QAA@ABIABUQ5sNmo9QeStr@@I0I11EIUQ5sNmo9QeTriple@@II@Z; as a C function the member-init zero stores schedule before the name store. C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_rec_table_singleton_dtor_887A0388",
+   "canonical": "??1Q5sNmo9RuObj@@QAA@XZ",
+   "address": "0x887A0388",
+   "kind": "cxx",
+   "evidence": "0x887A0388 matches byte for byte (LTCG /Oc) as the C++ destructor ??1Q5sNmo9RuObj@@QAA@XZ with its members as subobjects (fam3_service_dtor.cpp model). C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_vec_shell_service_dtor_88639130",
+   "canonical": "??1Q5sNmo9SvObj@@QAA@XZ",
+   "address": "0x88639130",
+   "kind": "cxx",
+   "evidence": "0x88639130 matches byte for byte (LTCG /Oc) as the C++ destructor ??1Q5sNmo9SvObj@@QAA@XZ with its members as subobjects; the same sequence as a C function is 5 off (instance-pointer lis scheduled early). C callers cannot spell the decorated name."
   }
  ]
 }

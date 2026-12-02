@@ -123,7 +123,7 @@ ts4_word fn_88918908();
 ts4_word ts4_if_call_seq_u32_off24_88929630();
 ts4_word fn_8892AF80();
 ts4_word ts4_if_call_seq_u32_off14_88936980();
-ts4_word fn_88936F98();
+ts4_word ts4_online_state_dtor_88936F98();
 ts4_word fn_88938660();
 ts4_word fn_88938740();
 ts4_word ts4_call_seq_fn_88617D88_88945A10();

@@ -58529,3 +58529,62 @@ src/xbox360/q5s_nmo8_nm_tcr_sign_in.c:
 	.text       start:0x88778CD0 end:0x88778CE4
 	.text       start:0x888C5618 end:0x888C56D4
 	.text       start:0x888DA4B0 end:0x888DA5A8
+
+src/xbox360/q5s_nmo9_nm_court_mirror_to_side.c:
+	.text       start:0x887CEB00 end:0x887CEB60
+
+src/xbox360/q5s_nmo9_nm_dual_base_singleton_dtor.c:
+	.pdata      start:0x88121AE0 end:0x88121AE8
+	.text       start:0x8861F380 end:0x8861F3FC
+
+src/xbox360/q5s_nmo9_nm_dual_vt_obj_init.c:
+	.text       start:0x88935018 end:0x88935084
+
+src/xbox360/q5s_nmo9_nm_game_heap_service_dtor.cpp:
+	.pdata      start:0x88121750 end:0x88121758
+	.text       start:0x88618AB8 end:0x88618B68
+
+src/xbox360/q5s_nmo9_nm_heapbuf_service_deleting_dtors.cpp:
+	.pdata      start:0x8810D568 end:0x8810D570
+	.pdata      start:0x8810D580 end:0x8810D588
+	.pdata      start:0x8810D5B8 end:0x8810D5C0
+	.pdata      start:0x8810D5C0 end:0x8810D5C8
+	.text       start:0x8821C158 end:0x8821C1EC
+	.text       start:0x8821C280 end:0x8821C314
+	.text       start:0x8821C5F8 end:0x8821C68C
+	.text       start:0x8821C690 end:0x8821C724
+
+src/xbox360/q5s_nmo9_nm_obj_type_name.c:
+	.pdata      start:0x8810B650 end:0x8810B658
+	.text       start:0x881CFED8 end:0x881CFFC0
+
+src/xbox360/q5s_nmo9_nm_online_state_dtor.c:
+	.pdata      start:0x881311A8 end:0x881311B0
+	.text       start:0x88936F98 end:0x8893700C
+
+src/xbox360/q5s_nmo9_nm_owned_slots_singleton_dtor.c:
+	.pdata      start:0x88132228 end:0x88132230
+	.text       start:0x8895B408 end:0x8895B4D8
+
+src/xbox360/q5s_nmo9_nm_query_entry_ctor.cpp:
+	.pdata      start:0x8810CC80 end:0x8810CC88
+	.text       start:0x882101A8 end:0x882102A4
+
+src/xbox360/q5s_nmo9_nm_rec_table_singleton_dtor.cpp:
+	.pdata      start:0x881289A8 end:0x881289B0
+	.text       start:0x887A0388 end:0x887A0494
+
+src/xbox360/q5s_nmo9_nm_session_context_dtor.cpp:
+	.pdata      start:0x88131120 end:0x88131128
+	.text       start:0x88935DF8 end:0x88935E70
+
+src/xbox360/q5s_nmo9_nm_vec6_singleton_dtor.c:
+	.pdata      start:0x881322F8 end:0x88132300
+	.text       start:0x8895FED0 end:0x8895FF70
+
+src/xbox360/q5s_nmo9_nm_vec_shell_service_dtor.cpp:
+	.pdata      start:0x881225C0 end:0x881225C8
+	.text       start:0x88639130 end:0x886391E0
+
+src/xbox360/q5s_nmo9_nm_vt_pair_uninit_fill_n.cpp:
+	.text       start:0x8823F898 end:0x8823F928

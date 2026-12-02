@@ -13,6 +13,8 @@
  *   - a volatile read of l->base fixes the load order (3 off -> 1 off).
  * Remaining blocker: target `add r3, r9, r10` (off + base, with base loaded first); every form tried emits the
  * first-loaded operand first (add r3, r10, r9).
+ * nmo9 2026-12-02: still 1 off. Tried `&(*(u8 *volatile *)&l->base)[e->off]` (1), a u32 off local first (1),
+ * `e->off + volatile base` (1), a `u8 *volatile *pb = &l->base` pointer-to-field with an index (3).
  * Tried: operand order, index form, += form, inline helpers, swapped pointer/offset field types (e->ptr + l->off),
  * volatile on either or both fields, int casts, memcmp/copy inline at both sites, C++. */
 #ifdef _MSC_VER

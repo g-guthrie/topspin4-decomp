@@ -17888,6 +17888,62 @@
       "src/xbox360/q5s_nmo8_nm_tcr_sign_in.c": {
         "status": "Matching",
         "source": "xbox360/q5s_nmo8_nm_tcr_sign_in.c"
+      },
+      "src/xbox360/q5s_nmo9_nm_court_mirror_to_side.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo9_nm_court_mirror_to_side.c"
+      },
+      "src/xbox360/q5s_nmo9_nm_dual_base_singleton_dtor.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo9_nm_dual_base_singleton_dtor.c"
+      },
+      "src/xbox360/q5s_nmo9_nm_dual_vt_obj_init.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo9_nm_dual_vt_obj_init.c"
+      },
+      "src/xbox360/q5s_nmo9_nm_game_heap_service_dtor.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo9_nm_game_heap_service_dtor.cpp"
+      },
+      "src/xbox360/q5s_nmo9_nm_heapbuf_service_deleting_dtors.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo9_nm_heapbuf_service_deleting_dtors.cpp"
+      },
+      "src/xbox360/q5s_nmo9_nm_obj_type_name.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo9_nm_obj_type_name.c"
+      },
+      "src/xbox360/q5s_nmo9_nm_online_state_dtor.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo9_nm_online_state_dtor.c"
+      },
+      "src/xbox360/q5s_nmo9_nm_owned_slots_singleton_dtor.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo9_nm_owned_slots_singleton_dtor.c"
+      },
+      "src/xbox360/q5s_nmo9_nm_query_entry_ctor.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo9_nm_query_entry_ctor.cpp"
+      },
+      "src/xbox360/q5s_nmo9_nm_rec_table_singleton_dtor.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo9_nm_rec_table_singleton_dtor.cpp"
+      },
+      "src/xbox360/q5s_nmo9_nm_session_context_dtor.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo9_nm_session_context_dtor.cpp"
+      },
+      "src/xbox360/q5s_nmo9_nm_vec6_singleton_dtor.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo9_nm_vec6_singleton_dtor.c"
+      },
+      "src/xbox360/q5s_nmo9_nm_vec_shell_service_dtor.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo9_nm_vec_shell_service_dtor.cpp"
+      },
+      "src/xbox360/q5s_nmo9_nm_vt_pair_uninit_fill_n.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo9_nm_vt_pair_uninit_fill_n.cpp"
       }
     }
   }

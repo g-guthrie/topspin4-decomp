@@ -6,7 +6,13 @@
  * Function 0x888B12E8: publish the tracker's three outputs to the data-tree handle at lbl_88D45964+0x74.
  * Check: fn_check_ltcg --include 88165D80/88164450/88610778/clone_byte --context
  * d2a_init_range_and_run_service_opt_88164450.c fam2_handle_forward.c clone_byte_with_object_context.c
- * pp1_pool_primer.c --flags /Oc. */
+ * pp1_pool_primer.c --flags /Oc.
+ * nmo9 2026-12-02: still 3 off. MSVC anchors an address constant at the symbol base (offset 0): with offsets 1 and
+ * 0x928 r31 = sym+0 and both calls add. So the target's anchor lbl_880CB15E is a symbol base and the other two
+ * are negative offsets from it. Every negative spelling (scalar or array lbl_880CB15E, `- 0x927`, `+ -0x927`,
+ * `[-0x927]`, a u32 cast, a held local) is not folded into an address constant: the base is hoisted into r30 and
+ * the subi is CSE'd into r31 (98 off). No effect: evaluation order (a local made first), struct with two
+ * members, ternary flag helper (plain or forceinline). */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
