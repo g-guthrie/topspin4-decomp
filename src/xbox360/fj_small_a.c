@@ -167,8 +167,8 @@ extern u32 ts4_lookup_then_forward_883183D8(char *);
 extern void * lbl_88D45B18;
 extern u32 fn_88638188(void *, int, int);
 extern char lbl_880D1F18;
-extern char * fn_881934E8(char *);
-extern char * fn_88193748(char *);
+extern char * ts4_tf_flush_881934E8(char *);
+extern char * ts4_tf_start_88193748(char *);
 extern u32 fn_8857BA40(char *, int, int, int);
 extern u32 fn_88276028(int, int);
 extern u32 fn_88888668(int, int);
@@ -1827,14 +1827,14 @@ void ts4_init_vtable_only_88995480(char *a)
 /* Swing_DLL.xex 0x8818ADB8 */
 char * ts4_call_if_field52_zero_8818ADB8(char *a)
 {
-    if ((int)W(a, 52) == 0) return fn_881934E8(a);
+    if ((int)W(a, 52) == 0) return ts4_tf_flush_881934E8(a);
     return a;
 }
 
 /* Swing_DLL.xex 0x8818AE50 */
 char * ts4_call_if_field52_zero_8818AE50(char *a)
 {
-    if ((int)W(a, 52) == 0) return fn_88193748(a);
+    if ((int)W(a, 52) == 0) return ts4_tf_start_88193748(a);
     return a;
 }
 

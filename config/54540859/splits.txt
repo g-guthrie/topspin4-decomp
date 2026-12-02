@@ -59090,3 +59090,60 @@ src/xbox360/q5s_nmo17_nm_str_find_last_of_881AD708.c:
 src/xbox360/q5s_nmo17_nm_vec_rec_construct_881CB720.c:
 	.pdata      start:0x8810B470 end:0x8810B478
 	.text       start:0x881CB720 end:0x881CB790
+
+src/xbox360/q5s_nmo18_nm_bfile_dtor_busy.c:
+	.pdata      start:0x881098E0 end:0x881098E8
+	.pdata      start:0x88109900 end:0x88109908
+	.text       start:0x88193C70 end:0x88193CF4
+	.text       start:0x88193FB0 end:0x88194028
+
+src/xbox360/q5s_nmo18_nm_bfile_helper_sdtor.c:
+	.pdata      start:0x88109910 end:0x88109918
+	.text       start:0x88194160 end:0x8819424C
+
+src/xbox360/q5s_nmo18_nm_glue_filter_make.c:
+	.pdata      start:0x8810AEA0 end:0x8810AEA8
+	.text       start:0x881BBD68 end:0x881BBE70
+
+src/xbox360/q5s_nmo18_nm_lua_check_udata.c:
+	.pdata      start:0x8810A8E0 end:0x8810A8E8
+	.text       start:0x881B3548 end:0x881B3640
+
+src/xbox360/q5s_nmo18_nm_luaobj4_create.c:
+	.pdata      start:0x8810A8C8 end:0x8810A8D0
+	.pdata      start:0x8810A8D0 end:0x8810A8D8
+	.text       start:0x881B3368 end:0x881B34F8
+
+src/xbox360/q5s_nmo18_nm_rec36_insert_n.c:
+	.pdata      start:0x8810AE88 end:0x8810AE90
+	.text       start:0x881BBA48 end:0x881BBC00
+
+src/xbox360/q5s_nmo18_nm_relarr_obj_assign.c:
+	.pdata      start:0x8810A900 end:0x8810A908
+	.text       start:0x881B3870 end:0x881B396C
+
+src/xbox360/q5s_nmo18_nm_runner_post_request.c:
+	.pdata      start:0x88109960 end:0x88109968
+	.text       start:0x88195858 end:0x88195948
+
+src/xbox360/q5s_nmo18_nm_runner_read_tell.c:
+	.pdata      start:0x881099C8 end:0x881099D0
+	.pdata      start:0x88109A18 end:0x88109A20
+	.text       start:0x88196558 end:0x8819665C
+	.text       start:0x88196E20 end:0x88196E84
+
+src/xbox360/q5s_nmo18_nm_runner_seek.c:
+	.pdata      start:0x88109A10 end:0x88109A18
+	.text       start:0x88196D68 end:0x88196E1C
+
+src/xbox360/q5s_nmo18_nm_tp_runner_fwd.c:
+	.pdata      start:0x88109880 end:0x88109888
+	.pdata      start:0x88109888 end:0x88109890
+	.pdata      start:0x88109890 end:0x88109898
+	.pdata      start:0x88109898 end:0x881098A0
+	.pdata      start:0x881098A0 end:0x881098A8
+	.text       start:0x88193438 end:0x88193938
+
+src/xbox360/q5s_nmo18_nm_wstr_fork.c:
+	.pdata      start:0x88109E20 end:0x88109E28
+	.text       start:0x8819C460 end:0x8819C528

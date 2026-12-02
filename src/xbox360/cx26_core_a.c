@@ -18,7 +18,7 @@ extern void *ts4_find_range_owner_8860D360(void *heap, void *p);
 extern void ts4_node_visit_8860DBC8(void *a, void *p);
 extern void fn_885651F8(void *p);
 extern void *ts4_set_table_0_8841B478(void *p);
-extern void fn_881935D8(void *p);
+extern void ts4_tf_close_881935D8(void *p);
 extern void *fn_88562DC0(void *dst, void *src, u32 n);
 extern void ts4_destroy_owned_object(void *p);
 extern void *ts4_if_call_seq_u32_lbl_88D45B38_88162340(void *ctx, u32 n);
@@ -57,7 +57,7 @@ void ts4_release_slot_8818ADD0(Cx26Ad *self)
         self->f44 = 0;
         *pp = 0;
     } else {
-        fn_881935D8(self);
+        ts4_tf_close_881935D8(self);
     }
     self->f44 = 0;
 }

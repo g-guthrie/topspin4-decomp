@@ -18400,6 +18400,54 @@
       "src/xbox360/q5s_nmo17_nm_vec_rec_construct_881CB720.c": {
         "status": "Matching",
         "source": "xbox360/q5s_nmo17_nm_vec_rec_construct_881CB720.c"
+      },
+      "src/xbox360/q5s_nmo18_nm_bfile_dtor_busy.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo18_nm_bfile_dtor_busy.c"
+      },
+      "src/xbox360/q5s_nmo18_nm_bfile_helper_sdtor.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo18_nm_bfile_helper_sdtor.c"
+      },
+      "src/xbox360/q5s_nmo18_nm_glue_filter_make.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo18_nm_glue_filter_make.c"
+      },
+      "src/xbox360/q5s_nmo18_nm_lua_check_udata.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo18_nm_lua_check_udata.c"
+      },
+      "src/xbox360/q5s_nmo18_nm_luaobj4_create.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo18_nm_luaobj4_create.c"
+      },
+      "src/xbox360/q5s_nmo18_nm_rec36_insert_n.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo18_nm_rec36_insert_n.c"
+      },
+      "src/xbox360/q5s_nmo18_nm_relarr_obj_assign.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo18_nm_relarr_obj_assign.c"
+      },
+      "src/xbox360/q5s_nmo18_nm_runner_post_request.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo18_nm_runner_post_request.c"
+      },
+      "src/xbox360/q5s_nmo18_nm_runner_read_tell.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo18_nm_runner_read_tell.c"
+      },
+      "src/xbox360/q5s_nmo18_nm_runner_seek.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo18_nm_runner_seek.c"
+      },
+      "src/xbox360/q5s_nmo18_nm_tp_runner_fwd.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo18_nm_tp_runner_fwd.c"
+      },
+      "src/xbox360/q5s_nmo18_nm_wstr_fork.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo18_nm_wstr_fork.c"
       }
     }
   }

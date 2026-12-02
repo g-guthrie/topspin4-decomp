@@ -8,8 +8,8 @@ typedef struct Ts4VObject {
 
 extern void RtlEnterCriticalSection(void *section);
 extern void RtlLeaveCriticalSection(void *section);
-extern void fn_88193438(void *self);
-extern void fn_88193840(void *self);
+extern void ts4_tf_tell_88193438(void *self);
+extern void ts4_tf_query_88193840(void *self);
 extern int ts4_tailcall_fn_88582F30_8857A128(void *p);
 extern void fn_881E19C0(void);
 extern void fn_881DFE70(void);

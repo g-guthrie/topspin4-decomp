@@ -17,8 +17,8 @@ void fn_881A84E8(void);
 void fn_881A88D8(void);
 void fn_881AE608(void);
 void ts4_lua_ref_reset_881B19A0(void);
-void fn_881B3368(void);
-void fn_881B3430(void);
+void ts4_luaobj4_create_881B3368(void);
+void ts4_luaobj4_create_881B3430(void);
 void fn_881B5CF8(void);
 void fn_881B5D88(void);
 void fn_881B5E18(void);
@@ -217,8 +217,8 @@ void ts4_tsu_notify_object(void);
 
 TS4_FORWARD(88150000, fn_88628098)
 TS4_FORWARD(88189410, fn_88188B48)
-TS4_FORWARD(881B2DD0, fn_881B3368)
-TS4_FORWARD(881B2DD8, fn_881B3430)
+TS4_FORWARD(881B2DD0, ts4_luaobj4_create_881B3368)
+TS4_FORWARD(881B2DD8, ts4_luaobj4_create_881B3430)
 TS4_FORWARD(881B7100, fn_881B5CF8)
 TS4_FORWARD(881B7198, fn_881B5E18)
 TS4_FORWARD(881B7230, ts4_obj48_new_mode2_881B5EA8)
