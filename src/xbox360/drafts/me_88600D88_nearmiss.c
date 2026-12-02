@@ -1,3 +1,4 @@
+/* nmo3 2026-12-02: MATCHED as ts4_obj_from_blob_88600D88 in src/xbox360/q5s_nmo3_nm_xdata_objvec.c (lever: declare ts4_make_by_key_889BD910 with u16 parameters). */
 /* nearmiss (q5s 2026-11-24): 2 off; reg of size-8 (r10 vs r8); tried block scopes, size-=8, sizeof form, nested if */
 /* NEAR MISS 0x88600D88 (2 instructions off on plain /Oc and LTCG, work/army/ME/v.py chk, matching-b129):
  * create an object from a serialized blob. The 8-byte header {u16 type, u16 sub, int} is copied and the object is

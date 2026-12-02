@@ -11888,5 +11888,106 @@
    "ts4_read_record_885F8390": 208,
    "ts4_read_record_885F8460": 224
   }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo3_nm_byte_table.cpp",
+  "object": "q5s_nmo3_nm_byte_table.obj",
+  "context": [],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "?Get6c@Q5sNmo3ByteTab@@QAAEH@Z": 12,
+   "?Get60@Q5sNmo3ByteTab@@QAAEH@Z": 12
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo3_nm_ent_iter.c",
+  "object": "q5s_nmo3_nm_ent_iter.obj",
+  "context": [
+   "flags(/Ob0):src/xbox360/q5s_nmo3_nm_ent_table.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_ent_iter_find_child_8860A7A8": 56
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo3_nm_ent_table.c",
+  "object": "q5s_nmo3_nm_ent_table.obj",
+  "context": [],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_ent_find_child_key_8860A2A8": 96
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo3_nm_xdata_objvec.c",
+  "object": "q5s_nmo3_nm_xdata_objvec.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_obj_from_blob_88600D88": 116,
+   "ts4_objvec_read_88604150": 256,
+   "ts4_read_u32_count_88603EF0": 48
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo3_nm_xdata_ring.c",
+  "object": "q5s_nmo3_nm_xdata_ring.obj",
+  "context": [
+   "src/xbox360/fam3_msg_dtor.cpp",
+   "src/xbox360/d2e_registry_dispatch_888860A0.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_msg_buffer_alloc_88278620",
+   "ts4_msg_pool_service_get_8864DFF0",
+   "ts4_registry_dispatch_888860A0"
+  ],
+  "symbols": {
+   "ts4_ring_grow_88604860": 192,
+   "ts4_ring_reserve_88604920": 204
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo3_nm_xdata_span.c",
+  "object": "q5s_nmo3_nm_xdata_span.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/me_ts4_write_short_string_88603D78.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "fn_88603D78"
+  ],
+  "symbols": {
+   "ts4_span_read_885F60C0": 268,
+   "ts4_span_read_885F6240": 268,
+   "ts4_write_record_885F6618": 188
+  }
  }
 ]

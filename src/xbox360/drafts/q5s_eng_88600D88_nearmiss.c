@@ -1,3 +1,4 @@
+/* nmo3 2026-12-02: MATCHED as ts4_obj_from_blob_88600D88 in src/xbox360/q5s_nmo3_nm_xdata_objvec.c (lever: declare ts4_make_by_key_889BD910 with u16 parameters). */
 /* nearmiss: 2 off; only the register of `size - 8` (target r10, candidate r8; subi + its stw). Blocker: register
  * choice is unchanged by every lever tried: perm_auto --targeted 200 s -j 1 (158 candidates, no gain), C++ member
  * form (Key::Create, virtual bool Load), opaque nogl contexts for either or both callees. Earlier tries are in

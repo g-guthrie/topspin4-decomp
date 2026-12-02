@@ -440,6 +440,20 @@
    "address": "0x885E39F8",
    "kind": "cxx",
    "evidence": "0x885E39F8 matches byte for byte only on /O1 as the C++ member ?GetCell@Ts4Nmo2CellGrid@@QAAEHH@Z; as a C function or on /Oc the row+j sum lands in r10 instead of reusing r11. The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_byte_table_get_6c_88606DC0",
+   "canonical": "?Get6c@Q5sNmo3ByteTab@@QAAEH@Z",
+   "address": "0x88606DC0",
+   "kind": "cxx",
+   "evidence": "0x88606DC0 matches byte for byte as the C++ member ?Get6c@Q5sNmo3ByteTab@@QAAEH@Z (LTCG /Oc); the C (obj, index) form gives add r11,r3,r4."
+  },
+  {
+   "alias": "ts4_byte_table_get_60_88606DD0",
+   "canonical": "?Get60@Q5sNmo3ByteTab@@QAAEH@Z",
+   "address": "0x88606DD0",
+   "kind": "cxx",
+   "evidence": "0x88606DD0 matches byte for byte as the C++ member ?Get60@Q5sNmo3ByteTab@@QAAEH@Z (LTCG /Oc); the C (obj, index) form gives add r11,r3,r4."
   }
  ]
 }

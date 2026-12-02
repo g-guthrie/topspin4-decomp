@@ -17684,6 +17684,30 @@
       "src/xbox360/q5s_nmo2_nm_xdata_blob.c": {
         "status": "Matching",
         "source": "xbox360/q5s_nmo2_nm_xdata_blob.c"
+      },
+      "src/xbox360/q5s_nmo3_nm_byte_table.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo3_nm_byte_table.cpp"
+      },
+      "src/xbox360/q5s_nmo3_nm_ent_iter.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo3_nm_ent_iter.c"
+      },
+      "src/xbox360/q5s_nmo3_nm_ent_table.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo3_nm_ent_table.c"
+      },
+      "src/xbox360/q5s_nmo3_nm_xdata_objvec.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo3_nm_xdata_objvec.c"
+      },
+      "src/xbox360/q5s_nmo3_nm_xdata_ring.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo3_nm_xdata_ring.c"
+      },
+      "src/xbox360/q5s_nmo3_nm_xdata_span.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo3_nm_xdata_span.c"
       }
     }
   }
