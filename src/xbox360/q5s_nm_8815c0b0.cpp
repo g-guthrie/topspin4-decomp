@@ -7,7 +7,7 @@
 extern "C" {
 extern void *lbl_88D45B38;
 void *ts4_if_call_seq_fn_88883CD0_8860D250(void *heap);
-void *fn_88613570(void *alloc, unsigned int size, unsigned int align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(void *alloc, unsigned int size, unsigned int align, void *owner);
 }
 
 struct Entry32 { unsigned int w[8]; };
@@ -52,7 +52,7 @@ void Entry32Vector::_M_insert_overflow(Entry32 *pos, const Entry32 &x, unsigned 
     unsigned int len = old_size + ts4_max(old_size, fill_len);
     Entry32 *new_start = 0;
     if (len != 0)
-        new_start = (Entry32 *)fn_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0,
+        new_start = (Entry32 *)ts4_node_alloc_for_owner_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0,
                                        len * sizeof(Entry32), 4, &_M_end_of_storage);
     Entry32 *new_finish = __uninitialized_move(_M_start, pos, new_start, __true_type(), __false_type());
     if (fill_len == 1) {

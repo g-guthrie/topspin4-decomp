@@ -4,7 +4,7 @@ typedef struct Rec76 { unsigned int w[19]; } Rec76;
 typedef struct Rec76Store { unsigned int alloc; Rec76 *end; } Rec76Store;
 typedef struct Rec76AVec { Rec76 *first; Rec76 *last; Rec76Store store; } Rec76AVec;
 void ts4_if_call_seq_u32_lbl_88D45B38_88255AA0(unsigned int *alloc);
-void *fn_88613570(unsigned int alloc, unsigned int size, unsigned int align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(unsigned int alloc, unsigned int size, unsigned int align, void *owner);
 Rec76 *fn_88166AF8(Rec76 *dest, const Rec76 *src);
 
 static __inline Rec76 *rec76_ucopy(const Rec76 *first, const Rec76 *last, Rec76 *dest)
@@ -32,7 +32,7 @@ Rec76AVec *fn_8825EB00(Rec76AVec *v, const Rec76AVec *src)
     v->last = 0;
     rec76_store_init(&v->store);
     p = 0;
-    if (n != 0) p = (Rec76 *)fn_88613570(v->store.alloc, n * sizeof(Rec76), 4, &v->store.alloc);
+    if (n != 0) p = (Rec76 *)ts4_node_alloc_for_owner_88613570(v->store.alloc, n * sizeof(Rec76), 4, &v->store.alloc);
     v->first = p;
     v->last = p;
     v->store.end = p + n;

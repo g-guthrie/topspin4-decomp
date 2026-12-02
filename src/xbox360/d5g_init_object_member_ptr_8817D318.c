@@ -15,7 +15,7 @@ typedef unsigned long ts4_word;
 
 extern char lbl_880DB670[];
 extern char lbl_88D45B38[];
-ts4_word fn_88613570();
+ts4_word ts4_node_alloc_for_owner_88613570();
 ts4_word fn_88617D88();
 ts4_word ts4_if_call_seq_fn_88883CD0_8860D250();
 
@@ -41,7 +41,7 @@ ts4_word ts4_init_object_member_ptr_8817D318(ts4_word a0)
     } else {
         p4 = (ts4_word)0;
     }
-    t5 = fn_88613570((ts4_word)p4, (ts4_word)20, (ts4_word)4, (ts4_word)(a0 + 60));
+    t5 = ts4_node_alloc_for_owner_88613570((ts4_word)p4, (ts4_word)20, (ts4_word)4, (ts4_word)(a0 + 60));
     sub[1] = 0;
     sub[0] = t5;
     *(volatile unsigned char *)((char *)(ts4_word)(t5) + 0) = (unsigned char)0;

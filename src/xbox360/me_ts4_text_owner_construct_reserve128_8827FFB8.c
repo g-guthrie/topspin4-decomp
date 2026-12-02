@@ -4,13 +4,13 @@ typedef struct UVec { unsigned int *first; unsigned int *last; unsigned int *end
 typedef struct Owner { char text[0x800]; UVec items; struct Owner *self; } Owner;
 extern void *lbl_88D45B38;
 void *ts4_if_call_seq_fn_88883CD0_8860D250(void *heap);
-void *fn_88613570(void *alloc, unsigned int size, unsigned int align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(void *alloc, unsigned int size, unsigned int align, void *owner);
 void *fn_88562DC0(void *dst, const void *src, unsigned int n);
 void ts4_destroy_owned_object(void *obj);
 
 static __forceinline unsigned int *allocate(UVec *v, unsigned int n)
 {
-    return (unsigned int *)fn_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0, n * sizeof(unsigned int), 4, &v->end);
+    return (unsigned int *)ts4_node_alloc_for_owner_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0, n * sizeof(unsigned int), 4, &v->end);
 }
 
 static __inline void copy_elems(unsigned int *first, unsigned int *last, unsigned int *dest)

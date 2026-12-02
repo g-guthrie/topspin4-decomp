@@ -10,7 +10,7 @@ typedef struct Rec16Store { unsigned int alloc; Rec16 *end; } Rec16Store;
 typedef struct Rec16AVec { Rec16 *first; Rec16 *last; Rec16Store store; } Rec16AVec;
 typedef struct StoreLists { Pair8AVec pairs; U32AVec ids; Rec16AVec recs; unsigned int flags; } StoreLists;
 void ts4_if_call_seq_u32_lbl_88D45B38_88255AA0(unsigned int *alloc);
-void *fn_88613570(unsigned int alloc, unsigned int size, unsigned int align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(unsigned int alloc, unsigned int size, unsigned int align, void *owner);
 void *fn_88562DC0(void *dst, const void *src, unsigned int n);
 U32AVec *fn_88235D80(U32AVec *v, const U32AVec *src);
 Rec16AVec *fn_88255C08(Rec16AVec *v, const Rec16AVec *src);
@@ -41,7 +41,7 @@ static __inline void pair8_avec_copy(Pair8AVec *v, const Pair8AVec *src)
     v->last = 0;
     pair8_store_init(&v->store);
     p = 0;
-    if (n != 0) p = (Pair8 *)fn_88613570(v->store.alloc, n * sizeof(Pair8), 4, &v->store.alloc);
+    if (n != 0) p = (Pair8 *)ts4_node_alloc_for_owner_88613570(v->store.alloc, n * sizeof(Pair8), 4, &v->store.alloc);
     v->first = p;
     v->last = p;
     v->store.end = p + n;

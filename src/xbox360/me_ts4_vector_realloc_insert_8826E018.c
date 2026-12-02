@@ -5,7 +5,7 @@ typedef struct Vec { Item *begin; Item *end; Item *cap; } Vec;
 extern char ts4_vtbl_Ts4TrackerShell880D6B70;
 extern void *lbl_88D45B38;
 void *ts4_if_call_seq_fn_88883CD0_8860D250(void *g);
-void *fn_88613570(void *alloc, unsigned size, unsigned align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(void *alloc, unsigned size, unsigned align, void *owner);
 void ts4_loop_get_u32_off0_8826DF58(Item *first, Item *last);
 void ts4_destroy_owned_object(void *p);
 static __inline Item *ucopy(Item *first, Item *last, Item *dest)
@@ -27,7 +27,7 @@ void ts4_vector_realloc_insert_8826E018(Vec *v, Item *where, const Item *val, un
     Item *nb = 0;
     Item *d;
     if (newcap)
-        nb = (Item *)fn_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0, newcap * 8, 4, &v->cap);
+        nb = (Item *)ts4_node_alloc_for_owner_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0, newcap * 8, 4, &v->cap);
     d = ucopy(v->begin, where, nb);
     if (n == 1) {
         if (d) { d->vtbl = &ts4_vtbl_Ts4TrackerShell880D6B70; d->v = val->v; }

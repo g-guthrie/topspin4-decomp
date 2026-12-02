@@ -1,10 +1,10 @@
 /* 0x88234C48: std::vector 140-byte items _Insert_n grow path with an allocator member at +8: allocate max(2*size,
  * size+n) items from it, copy-construct (fn_88260E90) prefix, n copies and (unless at_end) the tail, then release the old block. */
 typedef struct Item { unsigned char w[140]; } Item;
-void *fn_88613570(void *alloc, unsigned size, unsigned align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(void *alloc, unsigned size, unsigned align, void *owner);
 typedef struct Alloc { void *h; } Alloc;
 typedef struct Vec { Item *begin; Item *end; Alloc alloc; Item *cap; } Vec;
-static __inline Item *allocate(Alloc *a, unsigned n) { return (Item *)fn_88613570(a->h, n * 140, 4, a); }
+static __inline Item *allocate(Alloc *a, unsigned n) { return (Item *)ts4_node_alloc_for_owner_88613570(a->h, n * 140, 4, a); }
 void fn_88260E90(Item *dest, const Item *src);
 void ts4_if_call_seq_u32_off4_88260BE0(Vec *v);
 static __inline Item *ucopy(Item *first, Item *last, Item *dest)

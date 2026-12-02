@@ -1,13 +1,13 @@
-/* 0x88234F70: std::vector<20-byte item> reallocating insert with an allocator member at +8 (fn_88613570 alloc; free via 0x886131F0 when lbl_88D45B38 is set, else fn_885651F8). */
+/* 0x88234F70: std::vector<20-byte item> reallocating insert with an allocator member at +8 (ts4_node_alloc_for_owner_88613570 alloc; free via 0x886131F0 when lbl_88D45B38 is set, else fn_885651F8). */
 /* Matched on /Oc plain and LTCG (work/army/ME/v.py chk); 0x881B9EA0 copy loops + 0x88234C48 Alloc member. */
 typedef struct Item { int w[5]; } Item;
 extern void *lbl_88D45B38;
-void *fn_88613570(void *alloc, unsigned size, unsigned align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(void *alloc, unsigned size, unsigned align, void *owner);
 void ts4_if_call_seq_fn_881F04B8_886131F0(void *g, void *p, void *h);
 void fn_885651F8(void *p);
 typedef struct Alloc { void *h; } Alloc;
 typedef struct Vec { Item *begin; Item *end; Alloc alloc; Item *cap; } Vec;
-static __inline Item *allocate(Alloc *a, unsigned n) { return (Item *)fn_88613570(a->h, n * 20, 4, a); }
+static __inline Item *allocate(Alloc *a, unsigned n) { return (Item *)ts4_node_alloc_for_owner_88613570(a->h, n * 20, 4, a); }
 static __inline void deallocate(Alloc *a, Item *p)
 {
     if (p) {

@@ -156,7 +156,7 @@ ts4_word fn_886074E8();
 ts4_word ts4_find_handler_slot5_886077C0();
 ts4_word ts4_crc32_cstr_seed_88608590();
 ts4_word ts4_dispatch_to_target_88608FE0();
-ts4_word fn_8860B180();
+ts4_word ts4_cursor_step_up_if_named_8860B180();
 ts4_word ts4_if_get_u32_off10_8860B230();
 ts4_word fn_8860B2A8();
 ts4_word fn_8860BBD8();
@@ -2013,7 +2013,7 @@ ts4_word ts4_get_u32_off0_88615938(ts4_word a0, ts4_word a1, ts4_word a2, ts4_wo
     return t8;
 }
 
-/* Swing_DLL.xex 0x886171D8: if_get u8@0x8, fn_8860B180, fn_88616F58 */
+/* Swing_DLL.xex 0x886171D8: if_get u8@0x8, ts4_cursor_step_up_if_named_8860B180, fn_88616F58 */
 ts4_word ts4_if_get_u8_off8_886171D8(ts4_word a0)
 {
     unsigned char t1;
@@ -2022,7 +2022,7 @@ ts4_word ts4_if_get_u8_off8_886171D8(ts4_word a0)
     if ((ts4_word)t1 == 0) {
         return fn_88616F58((ts4_word)a0);
     }
-    return fn_8860B180((ts4_word)a0);
+    return ts4_cursor_step_up_if_named_8860B180((ts4_word)a0);
 }
 
 /* Swing_DLL.xex 0x886171F0: if_set u32@0x4, u32@0x1c, u32@0x8, u32@0x20, u32@0x10, u32@0x14 */

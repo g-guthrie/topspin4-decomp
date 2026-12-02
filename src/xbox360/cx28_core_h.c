@@ -13,7 +13,7 @@ typedef struct cx28_vec16 {
 
 extern void *lbl_88D45B38;
 extern void *ts4_if_call_seq_fn_88883CD0_8860D250(void *);
-extern void *fn_88613570(void *owner, cx28_u32 size, cx28_u32 align, void *cap_ptr);
+extern void *ts4_node_alloc_for_owner_88613570(void *owner, cx28_u32 size, cx28_u32 align, void *cap_ptr);
 extern void ts4_destroy_owned_object(void *);
 
 typedef struct cx28_e12 {
@@ -44,7 +44,7 @@ void ts4_cx28_vec12_grow_88162858(cx28_vec12 *v, cx28_e12 *pos)
     buf = 0;
     if (ncap != 0) {
         void *o = lbl_88D45B38;
-        buf = (cx28_e12 *)fn_88613570(o ? ts4_if_call_seq_fn_88883CD0_8860D250(o) : 0, ncap * 12, 4, &v->cap);
+        buf = (cx28_e12 *)ts4_node_alloc_for_owner_88613570(o ? ts4_if_call_seq_fn_88883CD0_8860D250(o) : 0, ncap * 12, 4, &v->cap);
     }
     d = buf;
     for (s = v->begin; s != pos; s++, d++) {

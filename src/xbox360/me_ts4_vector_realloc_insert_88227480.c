@@ -3,7 +3,7 @@
 typedef struct Item { unsigned char w[48]; } Item;
 typedef struct Vec { Item *begin; Item *end; void *alloc; Item *cap; } Vec;
 extern void *lbl_88D45B38;
-void *fn_88613570(void *alloc, unsigned size, unsigned align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(void *alloc, unsigned size, unsigned align, void *owner);
 void ts4_get_u32_off0_88224E60(Item *dest, const Item *src);
 void ts4_if_call_seq_fn_881F04B8_886131F0(void *g, Item *p, void *a);
 void fn_885651F8(Item *p);
@@ -29,7 +29,7 @@ void ts4_vector_realloc_insert_88227480(Vec *v, Item *where, const Item *val, un
     slot = &v->alloc;
     nb = 0;
     if (newcap)
-        nb = (Item *)fn_88613570(*slot, newcap * 48, 16, slot);
+        nb = (Item *)ts4_node_alloc_for_owner_88613570(*slot, newcap * 48, 16, slot);
     d = ucopy(v->begin, where, nb);
     if (n == 1) {
         if (d) ts4_get_u32_off0_88224E60(d, val);

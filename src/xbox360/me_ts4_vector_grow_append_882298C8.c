@@ -1,4 +1,4 @@
-/* 0x882298C8: std::vector<0xa0-byte item> grow step without an insert (allocate max(2*size, size+1), copy [begin, where), end = new prefix end; copy fn_88224D50, old storage released by ts4_if_call_seq_u32_off4_88229B60(v)); allocator member at +8 (fn_88613570; free via 0x886131F0 or fn_885651F8). */
+/* 0x882298C8: std::vector<0xa0-byte item> grow step without an insert (allocate max(2*size, size+1), copy [begin, where), end = new prefix end; copy fn_88224D50, old storage released by ts4_if_call_seq_u32_off4_88229B60(v)); allocator member at +8 (ts4_node_alloc_for_owner_88613570; free via 0x886131F0 or fn_885651F8). */
 /* Matched on /Oc plain and LTCG (work/army/ME/v.py chk); PREFIX form of the grow-append template (model 0x882289F8). */
 typedef struct Item { int w[40]; } Item;
 typedef struct Alloc { void *h; } Alloc;
@@ -6,8 +6,8 @@ typedef struct Vec { Item *begin; Item *end; Alloc alloc; Item *cap; } Vec;
 void ts4_if_call_seq_u32_off4_88229B60(Vec *v);
 extern void *lbl_88D45B38;
 void *ts4_if_call_seq_fn_88883CD0_8860D250(void *g);
-void *fn_88613570(void *alloc, unsigned size, unsigned align, void *owner);
-static __inline Item *allocate(Alloc *a, unsigned n) { return (Item *)fn_88613570(a->h, n * 160, 16, a); }
+void *ts4_node_alloc_for_owner_88613570(void *alloc, unsigned size, unsigned align, void *owner);
+static __inline Item *allocate(Alloc *a, unsigned n) { return (Item *)ts4_node_alloc_for_owner_88613570(a->h, n * 160, 16, a); }
 void fn_88224D50(Item *d, const Item *s);
 static __inline void construct(Item *d, const Item *s) { fn_88224D50(d, s); }
 static __inline Item *ucopy(Item *first, Item *last, Item *dest)

@@ -14,7 +14,7 @@ typedef struct Rec304Store { unsigned int alloc; Rec304 *end; } Rec304Store;
 typedef struct Rec304AVec { Rec304 *first; Rec304 *last; Rec304Store store; } Rec304AVec;
 typedef struct StoreTables { Rec20AVec a; Rec304AVec b; Rec24AVec c; Rec32AVec d; unsigned int x; unsigned int y; } StoreTables;
 void ts4_if_call_seq_u32_lbl_88D45B38_88255AA0(unsigned int *alloc);
-void *fn_88613570(unsigned int alloc, unsigned int size, unsigned int align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(unsigned int alloc, unsigned int size, unsigned int align, void *owner);
 Rec20AVec *fn_88261188(Rec20AVec *v, const Rec20AVec *src);
 Rec24AVec *fn_88261360(Rec24AVec *v, const Rec24AVec *src);
 Rec32AVec *fn_88261450(Rec32AVec *v, const Rec32AVec *src);
@@ -38,7 +38,7 @@ static __inline void rec304_avec_copy(Rec304AVec *v, const Rec304AVec *src)
     v->last = 0;
     rec304_store_init(&v->store);
     p = 0;
-    if (n != 0) p = (Rec304 *)fn_88613570(v->store.alloc, n * sizeof(Rec304), 16, &v->store.alloc);
+    if (n != 0) p = (Rec304 *)ts4_node_alloc_for_owner_88613570(v->store.alloc, n * sizeof(Rec304), 16, &v->store.alloc);
     v->first = p;
     v->last = p;
     v->store.end = p + n;

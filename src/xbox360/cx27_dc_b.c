@@ -4,7 +4,7 @@ typedef unsigned char u8;
 extern void *lbl_88D45B38;
 extern void ts4_if_call_seq_fn_881F04B8_886131F0(void *owner, void *item, u32 extra);
 extern void fn_885651F8(void *p);
-extern void *fn_88613570(void *heap, u32 size, u32 align, void *a);
+extern void *ts4_node_alloc_for_owner_88613570(void *heap, u32 size, u32 align, void *a);
 
 /* ---- grow-and-append of 4-byte handles ---- */
 extern void ts4_destroy_owned_object(void *p);
@@ -121,4 +121,4 @@ extern void *memcpy(void *, const void *, unsigned int);
 extern void *lbl_88D45B38;
 extern void ts4_if_call_seq_fn_881F04B8_886131F0(void *owner, void *item, u32 extra);
 extern void fn_885651F8(void *p);
-extern void *fn_88613570(void *heap, u32 size, u32 align, void *a);
+extern void *ts4_node_alloc_for_owner_88613570(void *heap, u32 size, u32 align, void *a);

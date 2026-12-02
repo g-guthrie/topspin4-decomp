@@ -65,7 +65,7 @@ Cw2ByteVec *ts4_cw2_byte_vec_assign_8815AE40(Cw2ByteVec *t, Cw2ByteVec *x)
 }
 
 void *ts4_if_call_seq_fn_88883CD0_8860D250(void *heap);
-void *fn_88613570(void *heap, cw2_u32 bytes, cw2_u32 align, void *cap_ptr);
+void *ts4_node_alloc_for_owner_88613570(void *heap, cw2_u32 bytes, cw2_u32 align, void *cap_ptr);
 
 }
 
@@ -76,7 +76,7 @@ static inline void *cw2_alloc(void *cap_ptr, cw2_u32 bytes)
         h = ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38);
     else
         h = 0;
-    return fn_88613570(h, bytes, 4, cap_ptr);
+    return ts4_node_alloc_for_owner_88613570(h, bytes, 4, cap_ptr);
 }
 
 static inline const cw2_u32 &cw2_max(const cw2_u32 &a, const cw2_u32 &b)

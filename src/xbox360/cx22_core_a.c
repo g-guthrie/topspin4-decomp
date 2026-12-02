@@ -181,7 +181,7 @@ Cx22TNode **ts4_tree_insert_8823D8F8(Cx22TNode **out, Cx22THead *t, u32 addleft,
 
 /* ---- global block map ---- */
 extern void *ts4_if_call_seq_fn_88883CD0_8860D250(void *g);
-extern void *fn_88613570(void *alloc, u32 size, u32 align, void *owner);
+extern void *ts4_node_alloc_for_owner_88613570(void *alloc, u32 size, u32 align, void *owner);
 
 /* 0x8822D3D0: set up the global block map with eight slots and one 0x78-byte block in the middle slot */
 void ts4_init_global_deque_8822D3D0(void)
@@ -193,11 +193,11 @@ void ts4_init_global_deque_8822D3D0(void)
     char *first;
     char *last;
     d->mapsize = 8;
-    d->map = (char **)fn_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0, 0x20, 4, &d->map);
+    d->map = (char **)ts4_node_alloc_for_owner_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0, 0x20, 4, &d->map);
     mid = d->map + ((d->mapsize - 1) >> 1);
     end = mid + 1;
     for (p = mid; p < end; p++)
-        *p = (char *)fn_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0, 0x78, 4, &d->mapsize);
+        *p = (char *)ts4_node_alloc_for_owner_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0, 0x78, 4, &d->mapsize);
     d->fc = mid;
     first = *mid;
     d->f1c = end - 1;

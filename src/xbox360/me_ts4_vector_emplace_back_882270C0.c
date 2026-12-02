@@ -6,8 +6,8 @@ typedef struct Vec { Item *begin; Item *end; Alloc alloc; Item *cap; } Vec;
 void ts4_if_call_seq_u32_off4_882287D8(Vec *v);
 extern void *lbl_88D45B38;
 void *ts4_if_call_seq_fn_88883CD0_8860D250(void *g);
-void *fn_88613570(void *alloc, unsigned size, unsigned align, void *owner);
-static __inline Item *allocate(Alloc *a, unsigned n) { return (Item *)fn_88613570(a->h, n * 20, 4, a); }
+void *ts4_node_alloc_for_owner_88613570(void *alloc, unsigned size, unsigned align, void *owner);
+static __inline Item *allocate(Alloc *a, unsigned n) { return (Item *)ts4_node_alloc_for_owner_88613570(a->h, n * 20, 4, a); }
 Item *ts4_uninit_copy_rec14_88233E30(Item *first, Item *last, Item *dest);
 static __inline void grow(Vec *v, Item *where)
 {

@@ -4,7 +4,7 @@ typedef struct Rec20 { unsigned int w[5]; } Rec20;
 typedef struct Rec20Store { unsigned int alloc; Rec20 *end; } Rec20Store;
 typedef struct Rec20AVec { Rec20 *first; Rec20 *last; Rec20Store store; } Rec20AVec;
 void ts4_if_call_seq_u32_lbl_88D45B38_88255AA0(unsigned int *alloc);
-void *fn_88613570(unsigned int alloc, unsigned int size, unsigned int align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(unsigned int alloc, unsigned int size, unsigned int align, void *owner);
 
 static __inline Rec20 *rec20_ucopy(const Rec20 *first, const Rec20 *last, Rec20 *dest)
 {
@@ -31,7 +31,7 @@ Rec20AVec *fn_88261188(Rec20AVec *v, const Rec20AVec *src)
     v->last = 0;
     rec20_store_init(&v->store);
     p = 0;
-    if (n != 0) p = (Rec20 *)fn_88613570(v->store.alloc, n * sizeof(Rec20), 4, &v->store.alloc);
+    if (n != 0) p = (Rec20 *)ts4_node_alloc_for_owner_88613570(v->store.alloc, n * sizeof(Rec20), 4, &v->store.alloc);
     v->first = p;
     v->last = p;
     v->store.end = p + n;

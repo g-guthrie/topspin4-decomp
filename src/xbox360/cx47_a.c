@@ -277,7 +277,7 @@ void ts4_dtor_88744B98(char *self)
 }
 extern char lbl_880F20EC[];
 
-extern u32 *fn_88613570(u32 owner, u32 size, u32 align, void *cap_ptr);
+extern u32 *ts4_node_alloc_for_owner_88613570(u32 owner, u32 size, u32 align, void *cap_ptr);
 extern void fn_882342F0(u32 *first, u32 *last, u32 *dst);
 extern void ts4_loop_call_seq_u32_off4_88229AF0(void *v);
 typedef struct Cx47PV4 { u32 *first; u32 *last; u32 pool; u32 *cap; } Cx47PV4;
@@ -301,11 +301,11 @@ Cx47PV4 *ts4_ctor_8875D840(Cx47PV4 *self)
         int n = last - first;
         u32 *p;
         if (first != 0) {
-            p = fn_88613570(self->pool, 0x13880, 4, &self->pool);
+            p = ts4_node_alloc_for_owner_88613570(self->pool, 0x13880, 4, &self->pool);
             fn_882342F0(first, last, p);
             ts4_loop_call_seq_u32_off4_88229AF0(self);
         } else {
-            p = fn_88613570(self->pool, 0x13880, 4, &self->pool);
+            p = ts4_node_alloc_for_owner_88613570(self->pool, 0x13880, 4, &self->pool);
         }
         self->first = p;
         self->last = p + n;

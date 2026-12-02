@@ -219,9 +219,9 @@ ts4_uptr ts4_if_call_seq_lbl_880F90BC_886049F0(ts4_uptr, ts4_uptr, ts4_uptr, ts4
 ts4_uptr ts4_slots_run_88606788(ts4_uptr);
 ts4_uptr ts4_crc32_cstr_seed_88608590(ts4_uptr, ts4_uptr);
 ts4_uptr ts4_hash_normalized_path_886090A0(ts4_uptr, ts4_uptr);
-ts4_uptr fn_8860A168(ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr);
+ts4_uptr ts4_link_table_find_flagged_key_8860A168(ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr);
 ts4_uptr ts4_ent_find_child_key_8860A2A8(ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr);
-ts4_uptr fn_8860A308(ts4_uptr, ts4_uptr, ts4_uptr);
+ts4_uptr ts4_link_table_last_child_8860A308(ts4_uptr, ts4_uptr, ts4_uptr);
 ts4_uptr ts4_loop_call_seq_RtlEnterCriticalSection_8860D8E8(ts4_uptr);
 ts4_uptr ts4_node_dispatch_8860DCF8(ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr);
 ts4_uptr fn_8860FA68(ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr, ts4_uptr);

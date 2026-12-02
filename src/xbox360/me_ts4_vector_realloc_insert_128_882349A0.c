@@ -2,14 +2,14 @@
 /* Matched on /Oc plain and LTCG (work/army/ME/v.py chk); _Ucopy must return early on an empty range. */
 typedef struct Item { int w[32]; } Item;
 extern void *lbl_88D45B38;
-void *fn_88613570(void *alloc, unsigned size, unsigned align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(void *alloc, unsigned size, unsigned align, void *owner);
 void ts4_if_call_seq_fn_881F04B8_886131F0(void *g, void *p, void *h);
 void fn_885651F8(void *p);
 void *fn_88562DC0(void *dst, const void *src, unsigned n);
 Item *fn_8823F758(Item *dest, unsigned n, const Item *val);
 typedef struct Alloc { void *h; } Alloc;
 typedef struct Vec { Item *begin; Item *end; Alloc alloc; Item *cap; } Vec;
-static __inline Item *allocate(Alloc *a, unsigned n) { return (Item *)fn_88613570(a->h, n * 128, 16, a); }
+static __inline Item *allocate(Alloc *a, unsigned n) { return (Item *)ts4_node_alloc_for_owner_88613570(a->h, n * 128, 16, a); }
 static __inline void deallocate(Alloc *a, Item *p)
 {
     if (p) {

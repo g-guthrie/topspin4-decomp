@@ -4,7 +4,7 @@ typedef struct Rec24 { unsigned int w[6]; } Rec24;
 typedef struct Rec24Store { unsigned int alloc; Rec24 *end; } Rec24Store;
 typedef struct Rec24AVec { Rec24 *first; Rec24 *last; Rec24Store store; } Rec24AVec;
 void ts4_if_call_seq_u32_lbl_88D45B38_88255AA0(unsigned int *alloc);
-void *fn_88613570(unsigned int alloc, unsigned int size, unsigned int align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(unsigned int alloc, unsigned int size, unsigned int align, void *owner);
 
 static __inline Rec24 *rec24_ucopy(const Rec24 *first, const Rec24 *last, Rec24 *dest)
 {
@@ -31,7 +31,7 @@ Rec24AVec *fn_88261360(Rec24AVec *v, const Rec24AVec *src)
     v->last = 0;
     rec24_store_init(&v->store);
     p = 0;
-    if (n != 0) p = (Rec24 *)fn_88613570(v->store.alloc, n * sizeof(Rec24), 4, &v->store.alloc);
+    if (n != 0) p = (Rec24 *)ts4_node_alloc_for_owner_88613570(v->store.alloc, n * sizeof(Rec24), 4, &v->store.alloc);
     v->first = p;
     v->last = p;
     v->store.end = p + n;

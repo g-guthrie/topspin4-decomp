@@ -112,7 +112,7 @@ ts4_word ts4_if_get_ts4_memset_886098F0();
 ts4_word fn_8860BBD8();
 ts4_word fn_8860D250();
 ts4_word ts4_node_dispatch_with_target_88613268();
-ts4_word fn_88613570();
+ts4_word ts4_node_alloc_for_owner_88613570();
 ts4_word ts4_pool_release_all_88616160();
 ts4_word fn_88617D28();
 ts4_word fn_88617D88();
@@ -466,7 +466,7 @@ ts4_word ts4_if_call_seq_lbl_880F3458_882605A0(ts4_word a0, ts4_word a1)
     return a0;
 }
 
-/* Swing_DLL.xex 0x88260D28: call_seq fn_88255AA0, u32@0x0, fn_88255AA0, u32@0x4, u32@0x0, fn_88613570 */
+/* Swing_DLL.xex 0x88260D28: call_seq fn_88255AA0, u32@0x0, fn_88255AA0, u32@0x4, u32@0x0, ts4_node_alloc_for_owner_88613570 */
 ts4_word ts4_call_seq_fn_88255AA0_88260D28(ts4_word a0)
 {
     ts4_word loc50[1];
@@ -477,7 +477,7 @@ ts4_word ts4_call_seq_fn_88255AA0_88260D28(ts4_word a0)
     *(ts4_word *)((char *)(ts4_word)(a0) + 0) = (ts4_word)0;
     fn_88255AA0((ts4_word)a0);
     *(ts4_word *)((char *)(ts4_word)(a0) + 4) = (ts4_word)0;
-    t4 = fn_88613570((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 0)), (ts4_word)96, (ts4_word)8, (ts4_word)a0);
+    t4 = ts4_node_alloc_for_owner_88613570((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 0)), (ts4_word)96, (ts4_word)8, (ts4_word)a0);
     *(ts4_word *)((char *)(ts4_word)(a0) + 4) = (ts4_word)t4;
     return a0;
 }
@@ -633,7 +633,7 @@ ts4_word ts4_if_call_seq_u32_lbl_88D45B38_88262470(void)
     return 0;
 }
 
-/* Swing_DLL.xex 0x882624C8: if_call_seq u32@lbl_88D45B38, fn_8860D250, fn_88613570 */
+/* Swing_DLL.xex 0x882624C8: if_call_seq u32@lbl_88D45B38, fn_8860D250, ts4_node_alloc_for_owner_88613570 */
 ts4_word ts4_if_call_seq_u32_lbl_88D45B38_882624C8(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4, ts4_word a5, ts4_word a6, ts4_word a7)
 {
     ts4_word p3;
@@ -654,7 +654,7 @@ ts4_word ts4_if_call_seq_u32_lbl_88D45B38_882624C8(ts4_word a0, ts4_word a1, ts4
     } else {
         p3 = (ts4_word)0;
     }
-    t4 = fn_88613570((ts4_word)p3, (ts4_word)(a1 << 4), (ts4_word)16, (ts4_word)a0);
+    t4 = ts4_node_alloc_for_owner_88613570((ts4_word)p3, (ts4_word)(a1 << 4), (ts4_word)16, (ts4_word)a0);
     return t4;
 }
 
@@ -686,7 +686,7 @@ ts4_word ts4_if_call_seq_lbl_880F3794_88262D90(ts4_word a0, ts4_word a1)
     return a0;
 }
 
-/* Swing_DLL.xex 0x88263C38: if_call_seq u32@lbl_88D45B38, fn_8860D250, fn_88613570 */
+/* Swing_DLL.xex 0x88263C38: if_call_seq u32@lbl_88D45B38, fn_8860D250, ts4_node_alloc_for_owner_88613570 */
 ts4_word ts4_if_call_seq_u32_lbl_88D45B38_88263C38(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4, ts4_word a5, ts4_word a6, ts4_word a7)
 {
     ts4_word p3;
@@ -707,11 +707,11 @@ ts4_word ts4_if_call_seq_u32_lbl_88D45B38_88263C38(ts4_word a0, ts4_word a1, ts4
     } else {
         p3 = (ts4_word)0;
     }
-    t4 = fn_88613570((ts4_word)p3, (ts4_word)(a1 << 3), (ts4_word)4, (ts4_word)a0);
+    t4 = ts4_node_alloc_for_owner_88613570((ts4_word)p3, (ts4_word)(a1 << 3), (ts4_word)4, (ts4_word)a0);
     return t4;
 }
 
-/* Swing_DLL.xex 0x88263C98: if_call_seq u32@lbl_88D45B38, fn_8860D250, fn_88613570 */
+/* Swing_DLL.xex 0x88263C98: if_call_seq u32@lbl_88D45B38, fn_8860D250, ts4_node_alloc_for_owner_88613570 */
 ts4_word ts4_if_call_seq_u32_lbl_88D45B38_88263C98(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4, ts4_word a5, ts4_word a6, ts4_word a7)
 {
     ts4_word p3;
@@ -732,11 +732,11 @@ ts4_word ts4_if_call_seq_u32_lbl_88D45B38_88263C98(ts4_word a0, ts4_word a1, ts4
     } else {
         p3 = (ts4_word)0;
     }
-    t4 = fn_88613570((ts4_word)p3, (ts4_word)((a1 + (a1 << 1)) << 2), (ts4_word)4, (ts4_word)a0);
+    t4 = ts4_node_alloc_for_owner_88613570((ts4_word)p3, (ts4_word)((a1 + (a1 << 1)) << 2), (ts4_word)4, (ts4_word)a0);
     return t4;
 }
 
-/* Swing_DLL.xex 0x88263D00: if_call_seq u32@lbl_88D45B38, fn_8860D250, fn_88613570 */
+/* Swing_DLL.xex 0x88263D00: if_call_seq u32@lbl_88D45B38, fn_8860D250, ts4_node_alloc_for_owner_88613570 */
 ts4_word ts4_if_call_seq_u32_lbl_88D45B38_88263D00(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4, ts4_word a5, ts4_word a6, ts4_word a7)
 {
     ts4_word p3;
@@ -757,11 +757,11 @@ ts4_word ts4_if_call_seq_u32_lbl_88D45B38_88263D00(ts4_word a0, ts4_word a1, ts4
     } else {
         p3 = (ts4_word)0;
     }
-    t4 = fn_88613570((ts4_word)p3, (ts4_word)(a1 << 2), (ts4_word)2, (ts4_word)a0);
+    t4 = ts4_node_alloc_for_owner_88613570((ts4_word)p3, (ts4_word)(a1 << 2), (ts4_word)2, (ts4_word)a0);
     return t4;
 }
 
-/* Swing_DLL.xex 0x88267070: if_call_seq u32@lbl_88D45B38, fn_8860D250, fn_88613570 */
+/* Swing_DLL.xex 0x88267070: if_call_seq u32@lbl_88D45B38, fn_8860D250, ts4_node_alloc_for_owner_88613570 */
 ts4_word ts4_if_call_seq_u32_lbl_88D45B38_88267070(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4, ts4_word a5, ts4_word a6, ts4_word a7)
 {
     ts4_word p3;
@@ -782,7 +782,7 @@ ts4_word ts4_if_call_seq_u32_lbl_88D45B38_88267070(ts4_word a0, ts4_word a1, ts4
     } else {
         p3 = (ts4_word)0;
     }
-    t4 = fn_88613570((ts4_word)p3, (ts4_word)(a1 << 5), (ts4_word)16, (ts4_word)a0);
+    t4 = ts4_node_alloc_for_owner_88613570((ts4_word)p3, (ts4_word)(a1 << 5), (ts4_word)16, (ts4_word)a0);
     return t4;
 }
 
@@ -1087,7 +1087,7 @@ ts4_word ts4_if_call_seq_u32_lbl_88D45B38_8826CD50(void)
     return 0;
 }
 
-/* Swing_DLL.xex 0x8826E550: if_call_seq u32@lbl_88D45B38, fn_8860D250, fn_88613570 */
+/* Swing_DLL.xex 0x8826E550: if_call_seq u32@lbl_88D45B38, fn_8860D250, ts4_node_alloc_for_owner_88613570 */
 ts4_word ts4_if_call_seq_u32_lbl_88D45B38_8826E550(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4, ts4_word a5, ts4_word a6, ts4_word a7)
 {
     ts4_word p3;
@@ -1108,7 +1108,7 @@ ts4_word ts4_if_call_seq_u32_lbl_88D45B38_8826E550(ts4_word a0, ts4_word a1, ts4
     } else {
         p3 = (ts4_word)0;
     }
-    t4 = fn_88613570((ts4_word)p3, (ts4_word)((a1 + (a1 << 1)) << 4), (ts4_word)16, (ts4_word)a0);
+    t4 = ts4_node_alloc_for_owner_88613570((ts4_word)p3, (ts4_word)((a1 + (a1 << 1)) << 4), (ts4_word)16, (ts4_word)a0);
     return t4;
 }
 
@@ -2347,7 +2347,7 @@ ts4_word ts4_get_u32_off4_88279F38(ts4_word a0)
     return (*(ts4_word *)((char *)(ts4_word)(a0) + 4));
 }
 
-/* Swing_DLL.xex 0x8827A758: if_call_seq u32@lbl_88D45B38, fn_8860D250, fn_88613570 */
+/* Swing_DLL.xex 0x8827A758: if_call_seq u32@lbl_88D45B38, fn_8860D250, ts4_node_alloc_for_owner_88613570 */
 ts4_word ts4_if_call_seq_u32_lbl_88D45B38_8827A758(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4, ts4_word a5, ts4_word a6, ts4_word a7)
 {
     ts4_word p3;
@@ -2368,7 +2368,7 @@ ts4_word ts4_if_call_seq_u32_lbl_88D45B38_8827A758(ts4_word a0, ts4_word a1, ts4
     } else {
         p3 = (ts4_word)0;
     }
-    t4 = fn_88613570((ts4_word)p3, (ts4_word)(a1 << 4), (ts4_word)4, (ts4_word)a0);
+    t4 = ts4_node_alloc_for_owner_88613570((ts4_word)p3, (ts4_word)(a1 << 4), (ts4_word)4, (ts4_word)a0);
     return t4;
 }
 

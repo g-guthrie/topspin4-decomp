@@ -3,7 +3,7 @@
  * The list's allocator constructor first makes sure the default pool exists (inline registry lookup
  * of id 0xDE83167B, else ts4_if_call_seq_fn_88883CD0_8860D250), fetches the pool into a dead
  * temporary and then into the list's pool word; the list then allocates its sentinel node
- * (fn_88613570) and links it to itself.
+ * (ts4_node_alloc_for_owner_88613570) and links it to itself.
  *
  * Swing_DLL.xex 0x8816D788 (0xAC, the list constructor itself, 0xC-byte nodes)
  * Swing_DLL.xex 0x889377F8 (0xDC, vt lbl_880D5C8C, list at +0x0C with 0xC-byte nodes, member ctor
@@ -34,7 +34,7 @@ extern Q5sNmo11PlSessD *g_ts4_session_context;
 extern u32 ts4_id_registry_find_88618998(void *reg, u32 id);
 extern u32 ts4_if_call_seq_fn_88883CD0_8860D250(void *reg);
 extern u32 ts4_if_call_seq_u32_lbl_88D45B38_8816DFB8(u32 *slot);
-extern Q5sNmo11PlNode *fn_88613570(u32 pool, u32 size, u32 align, Q5sNmo11PlList *owner);
+extern Q5sNmo11PlNode *ts4_node_alloc_for_owner_88613570(u32 pool, u32 size, u32 align, Q5sNmo11PlList *owner);
 extern void fn_8816DEA0(void *sub);
 
 static __forceinline void q5s_nmo11_pl_touch(void)
@@ -61,7 +61,7 @@ static __forceinline void q5s_nmo11_pl_list_init(Q5sNmo11PlList *l, u32 size)
     l->pool = 0;
     ts4_if_call_seq_u32_lbl_88D45B38_8816DFB8(&l->pool);
     l->head = 0;
-    n = fn_88613570(l->pool, size, 4, l);
+    n = ts4_node_alloc_for_owner_88613570(l->pool, size, 4, l);
     n->next = n;
     n->prev = n;
     l->head = n;

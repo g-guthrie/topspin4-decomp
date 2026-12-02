@@ -7,14 +7,14 @@ typedef struct Entry12Vec { Entry12 *first; Entry12 *last; Entry12 *end; } Entry
 typedef struct EntryTable { Entry12Vec entries; TextOwner names; unsigned int count; unsigned int cursor; unsigned char enabled; } EntryTable;
 extern void *lbl_88D45B38;
 void *ts4_if_call_seq_fn_88883CD0_8860D250(void *heap);
-void *fn_88613570(void *alloc, unsigned int size, unsigned int align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(void *alloc, unsigned int size, unsigned int align, void *owner);
 void *fn_88562DC0(void *dst, const void *src, unsigned int n);
 void ts4_destroy_owned_object(void *obj);
 TextOwner *fn_8827FFB8(TextOwner *o);
 
 static __forceinline Entry12 *allocate(Entry12Vec *v, unsigned int n)
 {
-    return (Entry12 *)fn_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0, n * sizeof(Entry12), 4, &v->end);
+    return (Entry12 *)ts4_node_alloc_for_owner_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0, n * sizeof(Entry12), 4, &v->end);
 }
 
 static __inline void copy_elems(Entry12 *first, Entry12 *last, Entry12 *dest)

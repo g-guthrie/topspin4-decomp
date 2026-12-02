@@ -6,12 +6,12 @@ typedef struct Source { unsigned char p0[0x14]; unsigned char *base; } Source;
 typedef struct Owner { unsigned int f0; Source *src; unsigned char *block; V4Vec items; } Owner;
 extern void *lbl_88D45B38;
 void *ts4_if_call_seq_fn_88883CD0_8860D250(void *heap);
-void *fn_88613570(void *alloc, unsigned int size, unsigned int align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(void *alloc, unsigned int size, unsigned int align, void *owner);
 void ts4_destroy_owned_object(void *obj);
 
 static __forceinline __vector4 *allocate(V4Vec *v, unsigned int n)
 {
-    return (__vector4 *)fn_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0, n * sizeof(__vector4), 16, &v->end);
+    return (__vector4 *)ts4_node_alloc_for_owner_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0, n * sizeof(__vector4), 16, &v->end);
 }
 
 static __forceinline void reserve(V4Vec *v, unsigned int n)

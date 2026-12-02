@@ -1,10 +1,10 @@
-/* 0x8817B198: std::vector<8-byte item> reallocating insert of n copies of *val at where (the _Insert_n grow path), no flag. Storage comes from the lbl_88D45B38 allocator path (fn_88613570 with the optional ts4_input_thread_slot_data_88883CD0 hook, align 4). */
+/* 0x8817B198: std::vector<8-byte item> reallocating insert of n copies of *val at where (the _Insert_n grow path), no flag. Storage comes from the lbl_88D45B38 allocator path (ts4_node_alloc_for_owner_88613570 with the optional ts4_input_thread_slot_data_88883CD0 hook, align 4). */
 /* Matched on /Oc (work/army/ME/v.py chk). The newcap sum uses an inline ternary to reproduce the operand order. */
 typedef struct Item { int w[2]; } Item;
 typedef struct Vec { Item *begin; Item *end; Item *cap; } Vec;
 extern void *lbl_88D45B38;
 void *ts4_if_call_seq_fn_88883CD0_8860D250(void *g);
-void *fn_88613570(void *alloc, unsigned size, unsigned align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(void *alloc, unsigned size, unsigned align, void *owner);
 void ts4_destroy_owned_object(void *p);
 static __inline Item *ucopy(Item *first, Item *last, Item *dest)
 {
@@ -25,7 +25,7 @@ void ts4_vector_realloc_insert_8817B198(Vec *v, Item *where, const Item *val, un
     Item *nb = 0;
     Item *d;
     if (newcap)
-        nb = (Item *)fn_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0, newcap * 8, 4, &v->cap);
+        nb = (Item *)ts4_node_alloc_for_owner_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0, newcap * 8, 4, &v->cap);
     d = ucopy(v->begin, where, nb);
     if (n == 1) {
         if (d) *d = *val;

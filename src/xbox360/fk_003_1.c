@@ -145,7 +145,7 @@ ts4_word ts4_crc32_cstr_seed_88608590();
 ts4_word fn_8860BBD8();
 ts4_word fn_8860D250();
 ts4_word ts4_node_dispatch_with_target_88613268();
-ts4_word fn_88613570();
+ts4_word ts4_node_alloc_for_owner_88613570();
 ts4_word fn_88617D28();
 ts4_word fn_88617D88();
 ts4_word fn_886E81D8();

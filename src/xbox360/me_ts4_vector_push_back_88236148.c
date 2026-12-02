@@ -1,4 +1,4 @@
-/* 0x88236148: std::vector<0x80-byte item> push_back: unchecked construct call fn_8823F928 on end when end != cap, else the grow-append body inlined with where = end (out-of-line ucopy fn_8823F998, old storage released by the tidy call); allocator member at +8 (fn_88613570, align 16). */
+/* 0x88236148: std::vector<0x80-byte item> push_back: unchecked construct call fn_8823F928 on end when end != cap, else the grow-append body inlined with where = end (out-of-line ucopy fn_8823F998, old storage released by the tidy call); allocator member at +8 (ts4_node_alloc_for_owner_88613570, align 16). */
 /* Matched on /Oc plain only (work/army/ME/v.py chk); the grow path is the 0x882116A0 model as a static inline insert1 (ga.py PUSH mode). */
 typedef struct Item { int w[32]; } Item;
 typedef struct Alloc { void *h; } Alloc;
@@ -6,8 +6,8 @@ typedef struct Vec { Item *begin; Item *end; Alloc alloc; Item *cap; } Vec;
 void ts4_if_call_seq_u32_off4_88234BD0(Vec *v);
 extern void *lbl_88D45B38;
 void *ts4_if_call_seq_fn_88883CD0_8860D250(void *g);
-void *fn_88613570(void *alloc, unsigned size, unsigned align, void *owner);
-static __inline Item *allocate(Alloc *a, unsigned n) { return (Item *)fn_88613570(a->h, n * 128, 16, a); }
+void *ts4_node_alloc_for_owner_88613570(void *alloc, unsigned size, unsigned align, void *owner);
+static __inline Item *allocate(Alloc *a, unsigned n) { return (Item *)ts4_node_alloc_for_owner_88613570(a->h, n * 128, 16, a); }
 void fn_8823F928(Item *d, const Item *s);
 static __inline void construct(Item *d, const Item *s) { fn_8823F928(d, s); }
 Item *fn_8823F998(Item *first, Item *last, Item *dest);

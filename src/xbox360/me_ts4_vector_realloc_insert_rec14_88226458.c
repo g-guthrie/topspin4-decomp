@@ -2,10 +2,10 @@
 /* Matched on /Oc plain only (work/army/ME/v.py chk); LTCG inlines the uninit copy (40 off). Adapted from 0x88234C48. */
 typedef struct Head { unsigned char w[16]; } Head;
 typedef struct Item { Head h; int a; } Item;
-void *fn_88613570(void *alloc, unsigned size, unsigned align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(void *alloc, unsigned size, unsigned align, void *owner);
 typedef struct Alloc { void *h; } Alloc;
 typedef struct Vec { Item *begin; Item *end; Alloc alloc; Item *cap; } Vec;
-static __inline Item *allocate(Alloc *a, unsigned n) { return (Item *)fn_88613570(a->h, n * 20, 4, a); }
+static __inline Item *allocate(Alloc *a, unsigned n) { return (Item *)ts4_node_alloc_for_owner_88613570(a->h, n * 20, 4, a); }
 Item *ts4_uninit_copy_rec14_88233C68(Item *first, Item *last, Item *dest);
 void fn_88162768(Head *dest, const Head *src);
 void ts4_loop_call_seq_u32_off4_8825C148(Vec *v);

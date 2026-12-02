@@ -4,7 +4,7 @@ typedef struct Item { void *buf; int w[22]; } Item;
 typedef struct Vec { Item *begin; Item *end; Item *cap; } Vec;
 extern void *lbl_88D45B38;
 void *ts4_if_call_seq_fn_88883CD0_8860D250(void *g);
-void *fn_88613570(void *alloc, unsigned size, unsigned align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(void *alloc, unsigned size, unsigned align, void *owner);
 void ts4_destroy_owned_object(void *p);
 void ts4_item5c_copy_ctor_88181BF0(Item *d, const Item *s);
 static __inline void construct(Item *d, const Item *s) { ts4_item5c_copy_ctor_88181BF0(d, s); }
@@ -27,7 +27,7 @@ void ts4_vector_grow_append_8817EF28(Vec *v, Item *where, const Item *val)
     Item *nb = 0;
     Item *d;
     if (newcap)
-        nb = (Item *)fn_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0, newcap * 0x5c, 4, &v->cap);
+        nb = (Item *)ts4_node_alloc_for_owner_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0, newcap * 0x5c, 4, &v->cap);
     d = ucopy(v->begin, where, nb);
     if (n == 1) {
         if (d) construct(d, val);

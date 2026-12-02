@@ -4,7 +4,7 @@ typedef struct Rec64 { unsigned __int64 q[8]; } Rec64;
 typedef struct Rec64Store { unsigned int alloc; Rec64 *end; } Rec64Store;
 typedef struct Rec64AVec { Rec64 *first; Rec64 *last; Rec64Store store; } Rec64AVec;
 void ts4_if_call_seq_u32_lbl_88D45B38_88255AA0(unsigned int *alloc);
-void *fn_88613570(unsigned int alloc, unsigned int size, unsigned int align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(unsigned int alloc, unsigned int size, unsigned int align, void *owner);
 
 static __inline Rec64 *rec64_ucopy(const Rec64 *first, const Rec64 *last, Rec64 *dest)
 {
@@ -31,7 +31,7 @@ Rec64AVec *fn_882294A0(Rec64AVec *v, const Rec64AVec *src)
     v->last = 0;
     rec64_store_init(&v->store);
     p = 0;
-    if (n != 0) p = (Rec64 *)fn_88613570(v->store.alloc, n * sizeof(Rec64), 16, &v->store.alloc);
+    if (n != 0) p = (Rec64 *)ts4_node_alloc_for_owner_88613570(v->store.alloc, n * sizeof(Rec64), 16, &v->store.alloc);
     v->first = p;
     v->last = p;
     v->store.end = p + n;

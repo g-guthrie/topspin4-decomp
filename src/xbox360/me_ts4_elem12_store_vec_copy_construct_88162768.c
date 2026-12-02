@@ -4,7 +4,7 @@ typedef struct Elem12 { unsigned int a; unsigned int b; unsigned int c; } Elem12
 typedef struct Elem12Store { unsigned int alloc; Elem12 *end; } Elem12Store;
 typedef struct Elem12AVec { Elem12 *first; Elem12 *last; Elem12Store store; } Elem12AVec;
 void ts4_if_call_seq_u32_lbl_88D45B38_88255AA0(unsigned int *alloc);
-void *fn_88613570(unsigned int alloc, unsigned int size, unsigned int align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(unsigned int alloc, unsigned int size, unsigned int align, void *owner);
 
 static __inline Elem12 *elem12_ucopy(const Elem12 *first, const Elem12 *last, Elem12 *dest)
 {
@@ -31,7 +31,7 @@ Elem12AVec *fn_88162768(Elem12AVec *v, const Elem12AVec *src)
     v->last = 0;
     elem12_store_init(&v->store);
     p = 0;
-    if (n != 0) p = (Elem12 *)fn_88613570(v->store.alloc, n * sizeof(Elem12), 4, &v->store.alloc);
+    if (n != 0) p = (Elem12 *)ts4_node_alloc_for_owner_88613570(v->store.alloc, n * sizeof(Elem12), 4, &v->store.alloc);
     v->first = p;
     v->last = p;
     v->store.end = p + n;

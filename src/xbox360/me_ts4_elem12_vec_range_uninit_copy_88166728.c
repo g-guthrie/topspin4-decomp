@@ -1,14 +1,14 @@
-/* Swing_DLL.xex 0x88166728: uninitialized_copy of a range of vector<12-byte POD>: copy-construct each vector (heap allocator fn_88613570 inlined).
+/* Swing_DLL.xex 0x88166728: uninitialized_copy of a range of vector<12-byte POD>: copy-construct each vector (heap allocator ts4_node_alloc_for_owner_88613570 inlined).
  * /Oc. p starts at 0 and the allocation is an if (n != 0) assignment (the ternary schedules mr r3 later); end zero store through the end-slot pointer. */
 typedef struct Elem12 { unsigned int a; unsigned int b; unsigned int c; } Elem12;
 typedef struct Elem12Vec { Elem12 *first; Elem12 *last; Elem12 *end; } Elem12Vec;
 extern void *lbl_88D45B38;
 void *ts4_if_call_seq_fn_88883CD0_8860D250(void *heap);
-void *fn_88613570(void *alloc, unsigned int size, unsigned int align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(void *alloc, unsigned int size, unsigned int align, void *owner);
 
 static __inline Elem12 *elem12_allocate(Elem12 **owner, unsigned int n)
 {
-    return (Elem12 *)fn_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0, n * sizeof(Elem12), 4, owner);
+    return (Elem12 *)ts4_node_alloc_for_owner_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0, n * sizeof(Elem12), 4, owner);
 }
 
 static __inline Elem12 *elem12_ucopy(const Elem12 *first, const Elem12 *last, Elem12 *dest)

@@ -58754,3 +58754,47 @@ src/xbox360/q5s_nmo12_nm_session_key_post.c:
 	.text       start:0x88998278 end:0x889982B4
 	.text       start:0x889982B8 end:0x8899831C
 	.text       start:0x88998430 end:0x8899845C
+
+src/xbox360/q5s_nmo13_nm_db_stat_update.c:
+	.pdata      start:0x8812C390 end:0x8812C398
+	.text       start:0x88840308 end:0x88840430
+
+src/xbox360/q5s_nmo13_nm_handle_misc.c:
+	.pdata      start:0x88121948 end:0x88121950
+	.pdata      start:0x88121960 end:0x88121968
+	.pdata      start:0x88121A28 end:0x88121A30
+	.text       start:0x88615080 end:0x886150A4
+	.text       start:0x8861CB90 end:0x8861CC04
+	.text       start:0x8861CD70 end:0x8861CDC0
+	.text       start:0x8861DF38 end:0x8861DFB8
+
+src/xbox360/q5s_nmo13_nm_link_iter_mid.c:
+	.text       start:0x8860B540 end:0x8860B594
+
+src/xbox360/q5s_nmo13_nm_link_kind.c:
+	.text       start:0x88611440 end:0x88611490
+
+src/xbox360/q5s_nmo13_nm_link_last_child.c:
+	.text       start:0x8860A308 end:0x8860A36C
+
+src/xbox360/q5s_nmo13_nm_link_table_walk.c:
+	.text       start:0x8860A168 end:0x8860A1F4
+	.text       start:0x8860A1F8 end:0x8860A234
+	.text       start:0x8860A238 end:0x8860A2A4
+	.text       start:0x8860A370 end:0x8860A3B4
+	.text       start:0x8860A6C8 end:0x8860A704
+	.text       start:0x8860A708 end:0x8860A748
+	.text       start:0x8860A7E0 end:0x8860A808
+	.text       start:0x8861CC88 end:0x8861CCFC
+
+src/xbox360/q5s_nmo13_nm_name_hash_eq.c:
+	.pdata      start:0x88121308 end:0x88121310
+	.text       start:0x886113E8 end:0x88611440
+
+src/xbox360/q5s_nmo13_nm_node_alloc.c:
+	.pdata      start:0x88121430 end:0x88121438
+	.text       start:0x88613570 end:0x886135E8
+
+src/xbox360/q5s_nmo13_nm_record_ctor.c:
+	.text       start:0x8860B180 end:0x8860B1DC
+	.text       start:0x8860B1E0 end:0x8860B22C

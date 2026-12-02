@@ -1,10 +1,10 @@
-/* 0x8817F248: std::vector<12-byte POD> grow path for a single insert at the end; lbl_88D45B38 allocator path (fn_88613570, align 4). */
+/* 0x8817F248: std::vector<12-byte POD> grow path for a single insert at the end; lbl_88D45B38 allocator path (ts4_node_alloc_for_owner_88613570, align 4). */
 /* Matched on /Oc plain and LTCG (work/army/ME/v.py chk); _Insert_n with n = 1 and at_end = 1 inlined (model 0x882116A0). */
 typedef struct Item { int w[3]; } Item;
 typedef struct Vec { Item *begin; Item *end; Item *cap; } Vec;
 extern void *lbl_88D45B38;
 void *ts4_if_call_seq_fn_88883CD0_8860D250(void *g);
-void *fn_88613570(void *alloc, unsigned size, unsigned align, void *owner);
+void *ts4_node_alloc_for_owner_88613570(void *alloc, unsigned size, unsigned align, void *owner);
 void ts4_destroy_owned_object(void *p);
 static __inline Item *ucopy(Item *first, Item *last, Item *dest)
 {
@@ -21,7 +21,7 @@ void ts4_vector_grow_append_8817F248(Vec *v, Item *where, const Item *val)
     Item *nb = 0;
     Item *d;
     if (newcap)
-        nb = (Item *)fn_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0, newcap * 12, 4, &v->cap);
+        nb = (Item *)ts4_node_alloc_for_owner_88613570(lbl_88D45B38 ? ts4_if_call_seq_fn_88883CD0_8860D250(lbl_88D45B38) : 0, newcap * 12, 4, &v->cap);
     d = ucopy(v->begin, where, nb);
     if (n == 1) {
         if (d) *d = *val;
