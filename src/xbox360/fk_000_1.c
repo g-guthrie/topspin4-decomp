@@ -80,7 +80,7 @@ ts4_word ts4_vector_realloc_insert_881617C8();
 ts4_word ts4_vector_grow_append_88161B30();
 ts4_word fn_88165F68();
 ts4_word ts4_dc30_copy_88165FC8();
-ts4_word fn_8816C6B0();
+ts4_word ts4_vec_quad_init_8816C6B0();
 ts4_word fn_8816D1A8();
 ts4_word fn_8816DFB8();
 ts4_word ts4_object_ctor_88173C00();

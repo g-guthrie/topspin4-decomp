@@ -166,7 +166,7 @@ ts4_word fn_887D73C0();
 ts4_word fn_887D8170();
 ts4_word fn_887D87C0();
 ts4_word fn_887D9C90();
-ts4_word fn_887DA038();
+ts4_word ts4_item_slots_reset_887DA038();
 ts4_word fn_887DAC00();
 ts4_word ts4_lookup_with_scratch_887DACE0();
 ts4_word fn_887DC1F0();

@@ -7,7 +7,7 @@ extern void fn_888860A0(void *);
 extern void fn_88934458(void *);
 extern void ts4_session_context_dtor_88935DF8(void *);
 extern void fn_88937648(void *);
-extern void fn_8893B3E0(void *);
+extern void ts4_session_key_list_dtor_8893B3E0(void *);
 extern void fn_8893D2A0(void *);
 extern void fn_8893EFD8(void *);
 extern void fn_8898FE30(void *);

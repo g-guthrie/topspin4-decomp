@@ -9,7 +9,7 @@ typedef struct Mgr { char pad[0x24]; char *res; char pad2[0x78]; Pool *pool; } M
 extern Mgr *lbl_88D45AD4;
 extern void ts4_material_release_88719D50(void *r);
 extern void ts4_ptrvec_add_fin_88222B50(void *r, int id);
-extern void fn_8825FC78(void *e);
+extern void ts4_rec_owner_reset_8825FC78(void *e);
 extern void ts4_pool_rel_b0_88223890(void *p, int id);
 extern void *ts4_teardown_886F1900(Obj *o);
 
@@ -26,7 +26,7 @@ void *ts4_release_ids_8874B9B8(Obj *o)
     if (o->id1 != -1) {
         void *e = lbl_88D45AD4->pool->entries[o->id1].body;
         if (e) {
-            fn_8825FC78(e);
+            ts4_rec_owner_reset_8825FC78(e);
             ts4_pool_rel_b0_88223890(lbl_88D45AD4->pool, o->id1);
         }
         o->id1 = -1;

@@ -129,7 +129,7 @@ ts4_word fn_889395D8();
 ts4_word fn_889396A8();
 ts4_word fn_8893AFB0();
 ts4_word ts4_loop_get_u32_off14_8893B080();
-ts4_word fn_8893B3E0();
+ts4_word ts4_session_key_list_dtor_8893B3E0();
 ts4_word fn_8893C990();
 ts4_word fn_8893CCE8();
 ts4_word fn_8893EA28();

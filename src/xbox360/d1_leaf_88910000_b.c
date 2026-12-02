@@ -6,7 +6,7 @@ extern void fn_881B9148(void *);
 extern void fn_8860BBD8(void *);
 extern void fn_88617D28(void *);
 extern void fn_88918EA8(void *);
-extern void fn_8893B3E0(void *);
+extern void ts4_session_key_list_dtor_8893B3E0(void *);
 extern char lbl_880CF0C7[];
 extern char lbl_880CFC4E[];
 extern char lbl_880D2CF8[];

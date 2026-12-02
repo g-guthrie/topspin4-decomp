@@ -135,7 +135,7 @@ ts4_word fn_889396A8();
 ts4_word fn_889397D8();
 ts4_word fn_8893A258();
 ts4_word fn_8893AD90();
-ts4_word fn_8893B3E0();
+ts4_word ts4_session_key_list_dtor_8893B3E0();
 ts4_word fn_8893B578();
 ts4_word ts4_call_seq_fn_889365A8_8893BE60();
 ts4_word fn_8893C210();

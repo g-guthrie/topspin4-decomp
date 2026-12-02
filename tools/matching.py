@@ -52942,6 +52942,12 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"ts4_script_tcr_require_sign_in_887AED08": 296},
     },
+    {
+        "source": "src/xbox360/q5s_nmo10_nm_mixer_reset_channels.c",
+        "object": "q5s_nmo10_nm_mixer_reset_channels.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_mixer_reset_channels_88345478": 72},
+    },
 )
 
 

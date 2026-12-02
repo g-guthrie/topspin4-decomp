@@ -58588,3 +58588,76 @@ src/xbox360/q5s_nmo9_nm_vec_shell_service_dtor.cpp:
 
 src/xbox360/q5s_nmo9_nm_vt_pair_uninit_fill_n.cpp:
 	.text       start:0x8823F898 end:0x8823F928
+
+src/xbox360/q5s_nmo10_nm_grid_quad_apply.cpp:
+	.pdata      start:0x88132088 end:0x88132090
+	.text       start:0x88957148 end:0x889572AC
+
+src/xbox360/q5s_nmo10_nm_heapvec_range_destroy.c:
+	.pdata      start:0x8810DEE8 end:0x8810DEF0
+	.text       start:0x88233678 end:0x88233704
+
+src/xbox360/q5s_nmo10_nm_item_list_clear.cpp:
+	.pdata      start:0x88129820 end:0x88129828
+	.text       start:0x887D96E0 end:0x887D97B8
+
+src/xbox360/q5s_nmo10_nm_item_pool_init.c:
+	.pdata      start:0x8810ED38 end:0x8810ED40
+	.pdata      start:0x8810ED50 end:0x8810ED58
+	.text       start:0x8826AE38 end:0x8826AF44
+	.text       start:0x8826B188 end:0x8826B294
+
+src/xbox360/q5s_nmo10_nm_item_pool_setup.cpp:
+	.pdata      start:0x88124928 end:0x88124930
+	.text       start:0x886BEBC8 end:0x886BECC4
+
+src/xbox360/q5s_nmo10_nm_item_slots_reset.cpp:
+	.pdata      start:0x88129858 end:0x88129860
+	.text       start:0x887DA038 end:0x887DA124
+
+src/xbox360/q5s_nmo10_nm_mixer_reset_channels.c:
+	.text       start:0x88345478 end:0x883454C0
+
+src/xbox360/q5s_nmo10_nm_owned_list_reset.cpp:
+	.pdata      start:0x88130AA0 end:0x88130AA8
+	.text       start:0x88927D10 end:0x88927E78
+
+src/xbox360/q5s_nmo10_nm_rec_item_owner_reset.cpp:
+	.pdata      start:0x88131658 end:0x88131660
+	.text       start:0x8893E550 end:0x8893E6D0
+
+src/xbox360/q5s_nmo10_nm_rec_list_reset.cpp:
+	.pdata      start:0x88121E90 end:0x88121E98
+	.text       start:0x886262D8 end:0x886263E8
+
+src/xbox360/q5s_nmo10_nm_rec_owner_reset.cpp:
+	.pdata      start:0x8810E780 end:0x8810E788
+	.text       start:0x8825FC78 end:0x8825FD78
+
+src/xbox360/q5s_nmo10_nm_session_key_list_dtor.c:
+	.pdata      start:0x88131440 end:0x88131448
+	.text       start:0x8893B3E0 end:0x8893B4E0
+
+src/xbox360/q5s_nmo10_nm_text_key_unregister_dtor.cpp:
+	.pdata      start:0x88128890 end:0x88128898
+	.text       start:0x8879D048 end:0x8879D148
+
+src/xbox360/q5s_nmo10_nm_vec_member_dtor.c:
+	.pdata      start:0x8810F9E8 end:0x8810F9F0
+	.text       start:0x88280570 end:0x882805D4
+
+src/xbox360/q5s_nmo10_nm_vec_owner_dtor.c:
+	.pdata      start:0x8810CCA0 end:0x8810CCA8
+	.text       start:0x88210450 end:0x882104BC
+
+src/xbox360/q5s_nmo10_nm_vec_pair_init.c:
+	.pdata      start:0x88107E70 end:0x88107E78
+	.text       start:0x8816C030 end:0x8816C098
+
+src/xbox360/q5s_nmo10_nm_vec_quad_init.c:
+	.pdata      start:0x88107EC0 end:0x88107EC8
+	.text       start:0x8816C6B0 end:0x8816C788
+
+src/xbox360/q5s_nmo10_nm_vec_table_init.c:
+	.pdata      start:0x88107E78 end:0x88107E80
+	.text       start:0x8816C098 end:0x8816C194

@@ -117,7 +117,7 @@ void fn_887F4E30(void *);
 void fn_88804AB8(void *);
 void fn_889017B8(void *);
 void fn_889293A0(void *);
-void fn_8893B3E0(void *);
+void ts4_session_key_list_dtor_8893B3E0(void *);
 
 /* Stores the address of a read-only table (vtable-like) into *self, then tail-calls base_init(self). */
 #define SET_VTABLE_THEN_CALL(name, table, base_init) \
@@ -548,7 +548,7 @@ SET_VTABLE_THEN_CALL(ts4_set_vtable_then_call_88912F98, lbl_880D7030, fn_88617D2
 SET_VTABLE_THEN_CALL(ts4_set_vtable_then_call_88918418, lbl_880D6BC0, fn_88617D28)
 
 /* Swing_DLL.xex 0x8891B0F0 */
-SET_VTABLE_THEN_CALL(ts4_set_vtable_then_call_8891B0F0, lbl_880D2CF8, fn_8893B3E0)
+SET_VTABLE_THEN_CALL(ts4_set_vtable_then_call_8891B0F0, lbl_880D2CF8, ts4_session_key_list_dtor_8893B3E0)
 
 /* Swing_DLL.xex 0x889270B0 */
 SET_VTABLE_THEN_CALL(ts4_set_vtable_then_call_889270B0, lbl_880D6AF4, fn_88617D28)

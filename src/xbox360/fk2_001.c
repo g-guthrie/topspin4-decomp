@@ -125,7 +125,7 @@ ts4_word fn_88229E78();
 ts4_word fn_8822DC58();
 ts4_word ts4_loop_call_seq_u32_offc_88233530();
 ts4_word ts4_loop_call_seq_u32_off20_88233618();
-ts4_word fn_88233678();
+ts4_word ts4_heapvec_range_destroy_88233678();
 ts4_word ts4_page_pool_init_88233820();
 ts4_word ts4_loop_get_u32_off0_88233C08();
 ts4_word ts4_loop_get_u32_off0_88233CC0();
@@ -1558,7 +1558,7 @@ ts4_word ts4_if_call_seq_u32_off0_882240E8(ts4_word a0)
     return t3;
 }
 
-/* Swing_DLL.xex 0x88224160: if_call_seq u32@0x0, u32@0x4, fn_88233678, u32@0x0, u32@lbl_88D45B38, u32@lbl_88D45B38 */
+/* Swing_DLL.xex 0x88224160: if_call_seq u32@0x0, u32@0x4, ts4_heapvec_range_destroy_88233678, u32@0x0, u32@lbl_88D45B38, u32@lbl_88D45B38 */
 ts4_word ts4_if_call_seq_u32_off0_88224160(ts4_word a0)
 {
     ts4_word t1;
@@ -1569,7 +1569,7 @@ ts4_word ts4_if_call_seq_u32_off0_88224160(ts4_word a0)
     ts4_word t7;
 
     t1 = *(ts4_word *)((char *)(ts4_word)(a0) + 0);
-    t3 = fn_88233678((ts4_word)t1, (ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 4)));
+    t3 = ts4_heapvec_range_destroy_88233678((ts4_word)t1, (ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 4)));
     t4 = *(ts4_word *)((char *)(ts4_word)(a0) + 0);
     if ((ts4_word)t4 != 0) {
         t6 = *(ts4_word *)lbl_88D45B38;
@@ -1767,7 +1767,7 @@ ts4_word ts4_loop_call_seq_u32_off4_88228578(ts4_word a0, ts4_word a1, ts4_word 
     return p7;
 }
 
-/* Swing_DLL.xex 0x882287D8: if_call_seq u32@0x4, u32@0x0, fn_88233678, u32@0x0, u32@lbl_88D45B38, u32@lbl_88D45B38 */
+/* Swing_DLL.xex 0x882287D8: if_call_seq u32@0x4, u32@0x0, ts4_heapvec_range_destroy_88233678, u32@0x0, u32@lbl_88D45B38, u32@lbl_88D45B38 */
 ts4_word ts4_if_call_seq_u32_off4_882287D8(ts4_word a0)
 {
     ts4_word t1;
@@ -1778,7 +1778,7 @@ ts4_word ts4_if_call_seq_u32_off4_882287D8(ts4_word a0)
     ts4_word t7;
 
     t1 = *(ts4_word *)((char *)(ts4_word)(a0) + 4);
-    t3 = fn_88233678((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 0)), (ts4_word)t1);
+    t3 = ts4_heapvec_range_destroy_88233678((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 0)), (ts4_word)t1);
     t4 = *(ts4_word *)((char *)(ts4_word)(a0) + 0);
     if ((ts4_word)t4 != 0) {
         t6 = *(ts4_word *)lbl_88D45B38;

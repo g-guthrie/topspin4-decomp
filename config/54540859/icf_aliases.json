@@ -496,6 +496,69 @@
    "address": "0x88639130",
    "kind": "cxx",
    "evidence": "0x88639130 matches byte for byte (LTCG /Oc) as the C++ destructor ??1Q5sNmo9SvObj@@QAA@XZ with its members as subobjects; the same sequence as a C function is 5 off (instance-pointer lis scheduled early). C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_grid_quad_apply_88957148",
+   "canonical": "?apply@Q5sNmo10MgObj@@QAAXM@Z",
+   "address": "0x88957148",
+   "kind": "cxx",
+   "evidence": "LTCG /Oc byte-exact match (fn_check_ltcg MATCH size 0x164), member function apply(float) of a private owner struct"
+  },
+  {
+   "alias": "ts4_item_list_clear_887D96E0",
+   "canonical": "?clear_items@Q5sNmo10ItxObj@@QAAXXZ",
+   "address": "0x887D96E0",
+   "kind": "cxx",
+   "evidence": "0x887D96E0 matches byte for byte (LTCG /Oc) only as the C++ member ?clear_items@Q5sNmo10ItxObj@@QAAXXZ, whose delete-expression keeps the null test and whose inline item destructor reproduces the second clear; C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_item_pool_setup_886BEBC8",
+   "canonical": "?setup@Q5sNmo10RbObj@@QAAXXZ",
+   "address": "0x886BEBC8",
+   "kind": "cxx",
+   "evidence": "0x886BEBC8 matches byte for byte (LTCG /Oc) only as the C++ member ?setup@Q5sNmo10RbObj@@QAAXXZ with an inline pool-init member and vector resize"
+  },
+  {
+   "alias": "ts4_item_slots_reset_887DA038",
+   "canonical": "?reset_all@Q5sNmo10IsrObj@@QAAXXZ",
+   "address": "0x887DA038",
+   "kind": "cxx",
+   "evidence": "cxx member Q5sNmo10IsrObj::reset_all matched 887DA038 via fn_check_ltcg"
+  },
+  {
+   "alias": "ts4_owned_list_reset_88927D10",
+   "canonical": "?reset@Q5sNmo10BvObj@@QAAXXZ",
+   "address": "0x88927D10",
+   "kind": "cxx",
+   "evidence": "LTCG /Oc byte-exact match (fn_check_ltcg MATCH size 0x168), member function reset() of a private owner struct"
+  },
+  {
+   "alias": "ts4_rec_item_owner_reset_8893E550",
+   "canonical": "?reset@Q5sNmo10OwObj@@QAAXXZ",
+   "address": "0x8893E550",
+   "kind": "cxx",
+   "evidence": "LTCG /Oc byte-exact match (fn_check_ltcg MATCH size 0x180), member function reset() of a private owner struct"
+  },
+  {
+   "alias": "ts4_rec_list_reset_886262D8",
+   "canonical": "?reset@Q5sNmo10RrObj@@QAAXXZ",
+   "address": "0x886262D8",
+   "kind": "cxx",
+   "evidence": "0x886262D8 matches byte for byte (LTCG /Oc) only as the C++ member ?reset@Q5sNmo10RrObj@@QAAXXZ with inline vector clear() members and field-wise operator="
+  },
+  {
+   "alias": "ts4_rec_owner_reset_8825FC78",
+   "canonical": "?reset@Q5sNmo10RcObj@@QAAXXZ",
+   "address": "0x8825FC78",
+   "kind": "cxx",
+   "evidence": "0x8825FC78 matches byte for byte (LTCG /Oc) only as the C++ member ?reset@Q5sNmo10RcObj@@QAAXXZ with inline vector clear() members"
+  },
+  {
+   "alias": "ts4_text_key_unregister_dtor_8879D048",
+   "canonical": "??1Q5sNmo10UqObj@@QAA@XZ",
+   "address": "0x8879D048",
+   "kind": "cxx",
+   "evidence": "0x8879D048 matches byte for byte (LTCG /Oc) only as the C++ destructor ??1Q5sNmo10UqObj@@QAA@XZ with its vector and shell members as subobjects whose inline destructors run after the body; C callers cannot spell the decorated name."
   }
  ]
 }

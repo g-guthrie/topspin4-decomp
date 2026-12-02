@@ -10,7 +10,7 @@ typedef unsigned char u8;
 
 typedef struct Cx46Vec { char *first; char *last; } Cx46Vec;
 extern void fn_8825EFC8(char *dst, char *src);
-extern void fn_88233678(char *a, char *b);
+extern void ts4_heapvec_range_destroy_88233678(char *a, char *b);
 extern void ts4_if_call_seq_u32_off0_88224160(void *p);
 
 /* 0x8872E1D8: clear a vector of 0x14-byte records from its own end, then release the allocator */
@@ -26,7 +26,7 @@ void ts4_rec14_vec_clear_8872E1D8(Cx46Vec *v)
         p += 0x14;
         s += 0x14;
     }
-    fn_88233678(p, v->last);
+    ts4_heapvec_range_destroy_88233678(p, v->last);
     v->last = p;
     ts4_if_call_seq_u32_off0_88224160(v);
 }
