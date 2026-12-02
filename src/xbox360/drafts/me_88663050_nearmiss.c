@@ -1,3 +1,4 @@
+/* nmo6 2026-12-02: 7 C address forms for at() (array index on t+offset, offset+i*320, unsigned/pointer-int sums, named o) all 4 off; C++ Rel::operator[]/at() member (arg evaluated first) gives 5 off - match is still loaded before active. */
 /* nearmiss: C draft best; C++ virtual Bind() (vtable lbl_880F4DC8+0x28) 4-5 off; target loads active before match then ((i*320+t)+off); Ctx::Active() inline 4 off */
 /* agentA2 (2026-11-18 tips pass): named active index, named rel offset, volatile active, match local, operand swap: still 4 off; MSVC reassociates (i*320+off)+t to (i*320+t)+off. */
 /* NEAR MISS (4 off: ctx->active / ctx->match load order and the offset add placement).

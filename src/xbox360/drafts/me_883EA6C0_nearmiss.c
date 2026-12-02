@@ -1,3 +1,4 @@
+/* nmo6 2026-12-02: 6 -> 2 off (plain /O1) with p = ts4_if_addr_lbl_880398A0_883E7498(&ref, e->vt->target(e))->p (returned Ref* load); left: target reloads p from r1+0x58 (ours r3+8 via returned pointer) and tabs loop add r11,r30,r11 operand order; tried tab index forms, separate j index, named Ref* or Obj** locals (6 off), function-scope p with ->p (still 2), ref.p after call (6) */
 /* NEAR MISS (agAD, b167): /O1, 6 off: ref.p is loaded into r3 and copied to r30; the target loads it straight into r30. */
 /* Swing_DLL.xex 0x883EA6C0: reports the memory used by a loaded set to the accounting sink (fn_8832EDB0(sink, 1, 2, bytes)):
  * the 0x28-byte header, the 0x1C-byte entries (each resolved through slot 2 into a reference whose object reports itself through

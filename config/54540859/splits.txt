@@ -58429,3 +58429,16 @@ src/xbox360/q5s_nmo5_nm_pool_ctor.cpp:
 src/xbox360/q5s_nmo5_nm_tex_sets_release.c:
 	.pdata      start:0x88130188 end:0x88130190
 	.text       start:0x8890C930 end:0x8890CA90
+
+src/xbox360/q5s_nmo6_nm_bitvec_erase_range.cpp:
+	.pdata      start:0x88108188 end:0x88108190
+	.text       start:0x88170328 end:0x88170394
+
+src/xbox360/q5s_nmo6_nm_player_list_flag.cpp:
+	.pdata      start:0x8812C838 end:0x8812C840
+	.text       start:0x8884C028 end:0x8884C160
+
+src/xbox360/q5s_nmo6_nm_world_bits.cpp:
+	.pdata      start:0x8812E9D0 end:0x8812E9D8
+	.pdata      start:0x8812E9D8 end:0x8812E9E0
+	.text       start:0x888C1400 end:0x888C15A0

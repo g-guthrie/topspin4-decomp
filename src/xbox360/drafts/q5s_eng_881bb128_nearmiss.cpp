@@ -1,3 +1,4 @@
+/* nmo6 2026-12-02: name copy ctor as memcpy(this,&o,sizeof), via a char* local, as *this = o, memcpy(text,&o,0x80); flags /Ot, /Oc /Ob1, /Oc /Oy-: all still 3 off (li r5/mr r4/addi r3 order); /O1 and /Os give an out-of-line shape (102 off). */
 /* nearmiss: 3 off; the memcpy of the by-value temporary's name (push_heap argument) schedules its
    arguments li r5 / mr r4 / addi r3 where the target has addi r3 / li r5 / mr r4. Tried: user copy
    ctor on the record (memcpy + words, member-init list, size/source locals, *this = o), a name

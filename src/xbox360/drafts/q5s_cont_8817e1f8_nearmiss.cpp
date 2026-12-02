@@ -1,3 +1,4 @@
+/* nmo6 2026-12-02: lever W (cond in a block scope -> bool), t reused as the first copy arg, l/d declared at function scope in every order, a by-value iterator class with copy ctor (hidden-ref copy args, by-value or pointer add) - all stay 3 off: the cond add() output keeps its own slot 0x68 (target 0x60 shared with the first copy arg); by-value add returns are worse (28+). */
 /* nearmiss: 3 off; blocker: stack-slot packing only - target gives the condition's add() output t the slot of f (0x60), t2 0x68 and the discarded bit_copy result 0x70; ours allocate one extra slot (0x68/0x70/0x78). Scoping t in a block, an inline helper, reusing t for t2 and decl reorders did not change it.
  * check: TS4_MATCHING_DIR=work/matching-b215 python3 tools/fn_check_ltcg.py <this> ts4_bitvec_erase_8817E1F8=0x8817E1F8 --context src/xbox360/pp1_pool_primer.c --flags /Oc */
 /* vector<bool>::erase(pos): shift [pos+1, finish) down by one, then --finish; returns pos (cont, r8). */

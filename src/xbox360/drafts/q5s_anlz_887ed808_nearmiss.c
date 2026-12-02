@@ -1,3 +1,4 @@
+/* nmo6 2026-12-02: next=it+1 at loop top with it=next/it++ in else (42 off), a named &self->jobs pointer, continue + ++it form: still 4 off (same two swaps). */
 /* nearmiss: 4 off (two adjacent swaps): target copies the owner key (mr r27,r4) before forming &self->jobs (addi r28), and bumps the it+1 induction register before it; stable over key-copy position, inline loop helper, erase-returning-iterator, C++ and perm_auto --targeted (115 candidates, best 4). Plain route; LTCG auto-context is worse. */
 /* q5s anlz: submit and drop every queued job owned by `owner`, then remove
  * the owner from the owner list. */

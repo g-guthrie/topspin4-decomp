@@ -1,3 +1,4 @@
+/* nmo6 2026-12-02: still 6 (i/buckets r9/r10 swap). Index forms (i %= n; i += 1 / h - h/n*n + 1 / 1 + h%n / separate i++ / named n), early-return r, it->node re-read (0x70), cached buckets in loop (8), pointer cursor (0x68), while+break (0x68), C++ HTab::bucket() inline and HTab::first() member: all 6 or worse. */
 /* nearmiss: 6 off (LTCG, NO /Oc because the modulo keeps twllei; pp1_pool_primer.c).
  * Only i (target r10) and buckets (target r9) registers are swapped. The sister iterator-next functions
  * 881ED6E8/881ED760 match with the same loop (src/xbox360/q5s_eng_hashtab_iter.c); here the result is returned in r3

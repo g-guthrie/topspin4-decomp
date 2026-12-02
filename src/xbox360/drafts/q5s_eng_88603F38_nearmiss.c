@@ -1,3 +1,4 @@
+/* nmo6 2026-12-02: writer struct {start,cur} with inline put helpers, plain p += n cursor (both 10 off, r30 not kept), block-scoped dst+n pointer (25), pointer-returning helpers with a named size (22). */
 /* nearmiss: 4 off; target keeps a dead callee-saved r30 = dst+2 across the size() call (std/ld r30, frame 0x70)
  * while every store and the constant return 8 are folded off dst. Blocker: the live-but-dead pointer looks like a
  * cross-module LTCG inline artifact of an unmatched serializer helper (unknown body/signature); no in-TU form

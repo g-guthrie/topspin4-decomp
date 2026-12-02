@@ -17796,6 +17796,18 @@
       "src/xbox360/q5s_nmo5_nm_tex_sets_release.c": {
         "status": "Matching",
         "source": "xbox360/q5s_nmo5_nm_tex_sets_release.c"
+      },
+      "src/xbox360/q5s_nmo6_nm_bitvec_erase_range.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo6_nm_bitvec_erase_range.cpp"
+      },
+      "src/xbox360/q5s_nmo6_nm_player_list_flag.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo6_nm_player_list_flag.cpp"
+      },
+      "src/xbox360/q5s_nmo6_nm_world_bits.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo6_nm_world_bits.cpp"
       }
     }
   }

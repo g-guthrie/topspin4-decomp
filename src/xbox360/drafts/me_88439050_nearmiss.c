@@ -1,3 +1,4 @@
+/* nmo6 2026-12-02: still 3. C++ member Self::fn calling this->fn_88438FC0(&static_cast<Derived&>(*b), x, y), inline forwarders (sub inside/outside), y as direct call argument, s copy; /O1 /Os /Ot /Ox: 3 at best (r3 always last). */
 /* 0x88439050: converts ax and ay with slot 4 of the converters cx and cy and forwards (self, b - 0xC, x, y) to fn_88438FC0; sibling 0x884A5EB8 forwards to fn_884A5A40. */
 /* Near miss (agAF, /Oc): 3 off at +0x50, the target sets r3 before r5 and r4 for the final call. An inline base cast, void return and int/char arithmetic all keep r5, r4, r3; the b - 0xC is probably a C++ base-class cast. */
 typedef struct Conv Conv;

@@ -1,3 +1,4 @@
+/* nmo6 2026-12-02: rec() as (Rec*)base()+i, &[i], blk+(mul+rel), blk+mul+rel, int mul: 4 or 34 off; a separate else-branch accessor (all three orders) breaks the blk CSE (34); cached Blk *b with a Blk::at() member: 28. */
 /* nearmiss: 4 off at +0x7c; blocker: address association of the slot path (target mulli;lwz off;add mul+D;add +off, ours off+mul then +D), OP1 open class (index,base) order. Map: ?reset@Owner@@QAAXI_N@Z=0x888CB3F0 */
 typedef unsigned int u32;
 extern "C" void ts4_rec_copy_88187900(void *dst, void *src);

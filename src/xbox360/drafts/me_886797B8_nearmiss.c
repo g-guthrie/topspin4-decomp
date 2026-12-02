@@ -1,3 +1,4 @@
+/* nmo6 2026-12-02: still 2. Address-taken res (`u8 *pres=&res; *pres=0;`) still folds the 0 into li r11,0. */
 /* NEAR MISS 0x886797B8: 2 off (LTCG): target reuses the zero result in r3 (mr r11,r3) for the two selects; we emit li r11,0. 8 + 6 res-copy variants (if/else from res, ?: orientations, float temps) all stay at 2.  ME sweep (+4): inline near_parallel(d, res), >= cast, ==res, init-1-then-if: all worse (27). */
 #include "vx1_vector.h"
 extern double fabs(double);

@@ -1,3 +1,4 @@
+/* nmo6 2026-12-02: direct t.a/t.b args, pb copied before pa, the inline pointer wrapper, nested scopes (lever W): all 6 off; pointer copies *pa/*pb: 21. */
 /* nearmiss: 6 off (LTCG /Oc with contexts flags(/Ob1):q5_gameplay_vec3_forward.c, flags(/Ob1):q5s_nm_888d9420.c, pp1_pool_primer.c; plain /Oc with pool externs gives the same 6); blocker: register numbering of the two by-value vec3 tail words - target allocates a's word first (lwz r10,0x58; rldicr r5 before mr r3), every source form allocates b's first (r10 for 0x68). Tried: separate locals (a lands at 0x60: 14 off), pair struct (slots right), inline pointer/value wrappers, named copies in both orders, C++ ctor form, unprototyped callee, perm_auto 87 candidates. */
 /* 0x888DC320: world send of the camera-side view vectors. Hashes the pair (360, 94, 5) and
  * (0, 94, z) with ts4_vec3_pair_hash_5392b268_888D93B8, where z is -85 when the byte at +0x1E8 of

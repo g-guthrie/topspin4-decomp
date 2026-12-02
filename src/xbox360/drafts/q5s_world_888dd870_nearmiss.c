@@ -1,3 +1,4 @@
+/* nmo6 2026-12-02: still 2 (check: --flags /Oc /DV=1 as one --flags list; the quoted "/Oc /DV=1" gives 64 off). Grid of self->archive store via pointer/address-taken copy x W variants (0-9: file local, zero args via address-taken local or memset array) and /O1 /Os /Ot /Ob1: no gain. */
 /* nearmiss: 2 off with /Oc /DV=1 (LTCG; context pr3_file_io.c cx41_b.c pp1_pool_primer.c); blocker: scheduler places `li r6,0` before the sub.vt->reset slot load (target: lwz fn; li r6); C/C++ virtual/local-fnptr/arg-type variants and perm_auto (102 candidates) give the same */
 /* 0x888DD870: open a world package: remember path and file system, create the archive for the path,
  * mount it, and when its index file opens, reset the sub-object, notify the index owner and visit the table. */

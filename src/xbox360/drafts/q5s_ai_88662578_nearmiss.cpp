@@ -1,3 +1,4 @@
+/* nmo6 2026-12-02: __forceinline helper taking p, s->player as the call arg only, a second copy q of p, call moved before pos/bx (45-48 off) or between: none moves the first load into r4 (still 4 off at best). */
 /* nearmiss: 4 off; the target loads s->player into r4 and copies it to the saved r31 (`mr r31,r4`), using r4 for the
  * loads before the 8865EC70 call; ours loads straight into r31 and copies `mr r4,r31`. Tried: member-function form
  * (same 4), s->player re-read at every use (24), perm_auto --targeted 122 candidates (no gain). Concrete blocker: the
