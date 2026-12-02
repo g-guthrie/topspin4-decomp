@@ -330,7 +330,7 @@ struct HS3Obj1c { char pad[0x1c]; struct HS3RelHdr *tbl; };
 struct HS3GlobalsSvc { char pad[0x234]; void *p234; };
 extern struct HS3GlobalsSvc *lbl_88D45B1C_svc;
 
-struct HS3RelHdrN *fn_88841D10(void *self);
+struct HS3RelHdrN *ts4_glue_view_first_active_88841D10(void *self);
 struct HS3RelHdrN *ts4_hash_find_null_888E1D40(void *self);
 struct HS3RelHdrN *ts4_pad_record_find_88614938(void *svc, void *arg);
 void *ts4_find_service(unsigned id);

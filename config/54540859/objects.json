@@ -18040,6 +18040,26 @@
       "src/xbox360/q5s_nmo11_nm_slot_list_ctors.c": {
         "status": "Matching",
         "source": "xbox360/q5s_nmo11_nm_slot_list_ctors.c"
+      },
+      "src/xbox360/q5s_nmo12_nm_db_sub_lookup.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo12_nm_db_sub_lookup.c"
+      },
+      "src/xbox360/q5s_nmo12_nm_glue_view_items.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo12_nm_glue_view_items.c"
+      },
+      "src/xbox360/q5s_nmo12_nm_link_table_next.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo12_nm_link_table_next.c"
+      },
+      "src/xbox360/q5s_nmo12_nm_rel_table_select.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo12_nm_rel_table_select.c"
+      },
+      "src/xbox360/q5s_nmo12_nm_session_key_post.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo12_nm_session_key_post.c"
       }
     }
   }

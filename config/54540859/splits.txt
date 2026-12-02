@@ -58709,3 +58709,48 @@ src/xbox360/q5s_nmo11_nm_slot_list_ctors.c:
 	.text       start:0x8892A2A8 end:0x8892A37C
 	.text       start:0x8892A5C0 end:0x8892A694
 	.text       start:0x8892A810 end:0x8892A910
+
+src/xbox360/q5s_nmo12_nm_db_sub_lookup.c:
+	.pdata      start:0x8812C3B8 end:0x8812C3C0
+	.pdata      start:0x8812C3C0 end:0x8812C3C8
+	.pdata      start:0x8812C3C8 end:0x8812C3D0
+	.pdata      start:0x8812C3D0 end:0x8812C3D8
+	.pdata      start:0x8812C3D8 end:0x8812C3E0
+	.pdata      start:0x8812C3F8 end:0x8812C400
+	.pdata      start:0x8812C400 end:0x8812C408
+	.pdata      start:0x8812C408 end:0x8812C410
+	.text       start:0x888407A0 end:0x888407DC
+	.text       start:0x888407E0 end:0x8884083C
+	.text       start:0x88840840 end:0x8884089C
+	.text       start:0x888408A0 end:0x888408FC
+	.text       start:0x88840900 end:0x8884095C
+	.text       start:0x88840A38 end:0x88840AF8
+
+src/xbox360/q5s_nmo12_nm_glue_view_items.c:
+	.pdata      start:0x8812C498 end:0x8812C4A0
+	.pdata      start:0x8812C4A0 end:0x8812C4A8
+	.text       start:0x88841D10 end:0x88841DE0
+
+src/xbox360/q5s_nmo12_nm_link_table_next.c:
+	.text       start:0x8860A620 end:0x8860A67C
+	.text       start:0x8860A748 end:0x8860A7A4
+	.text       start:0x8860B500 end:0x8860B53C
+	.text       start:0x88610068 end:0x88610098
+	.text       start:0x88610BC8 end:0x88610C18
+
+src/xbox360/q5s_nmo12_nm_rel_table_select.c:
+	.pdata      start:0x881317E0 end:0x881317E8
+	.text       start:0x88941DC8 end:0x88941DFC
+
+src/xbox360/q5s_nmo12_nm_session_key_post.c:
+	.pdata      start:0x88132D60 end:0x88132D68
+	.pdata      start:0x88132D68 end:0x88132D70
+	.pdata      start:0x88132D70 end:0x88132D78
+	.text       start:0x88934D40 end:0x88934D6C
+	.text       start:0x88998128 end:0x88998164
+	.text       start:0x88998168 end:0x889981CC
+	.text       start:0x889981D0 end:0x8899820C
+	.text       start:0x88998210 end:0x88998274
+	.text       start:0x88998278 end:0x889982B4
+	.text       start:0x889982B8 end:0x8899831C
+	.text       start:0x88998430 end:0x8899845C

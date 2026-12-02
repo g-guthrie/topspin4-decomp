@@ -12981,5 +12981,97 @@
    "ts4_slot_list2_ctor_8892A5C0": 212,
    "ts4_slot_list3_ctor_8892A810": 256
   }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo12_nm_db_sub_lookup.c",
+  "object": "q5s_nmo12_nm_db_sub_lookup.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/d2a_find_record_by_key_881877A8.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_db_find_sub18_888407A0": 60,
+   "ts4_db_get_sub18_f4_888407E0": 92,
+   "ts4_db_get_sub18_f10_88840840": 92,
+   "ts4_db_get_sub18_fc_888408A0": 92,
+   "ts4_db_get_sub18_f8_88840900": 92,
+   "ts4_db_get_sub4c_f4_88840A38": 64,
+   "ts4_db_get_sub4c_f1c_88840A78": 64,
+   "ts4_db_get_sub4c_f10_88840AB8": 64
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo12_nm_glue_view_items.c",
+  "object": "q5s_nmo12_nm_glue_view_items.obj",
+  "context": [
+   "src/xbox360/q5s_glue3_group_view.c"
+  ],
+  "flags": [
+   "/Oc",
+   "/Ob1"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_glue_view_first_active_88841D10": 152,
+   "ts4_glue_view_last_ref_88841DA8": 56
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo12_nm_link_table_next.c",
+  "object": "q5s_nmo12_nm_link_table_next.obj",
+  "context": [],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_link_table_next_88610068": 48,
+   "ts4_link_table_next_iter_8860B500": 60,
+   "ts4_link_table_chain_len_88610BC8": 80,
+   "ts4_link_table_lo_chain_len_8860A620": 92,
+   "ts4_link_table_child_chain_len_8860A748": 92
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo12_nm_rel_table_select.c",
+  "object": "q5s_nmo12_nm_rel_table_select.obj",
+  "context": [
+   "src/xbox360/me_ts4_rel_table_find16_88941C68.c"
+  ],
+  "flags": [
+   "/Oc",
+   "/Ob1"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_rel_table_select16_88941DC8": 52
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo12_nm_session_key_post.c",
+  "object": "q5s_nmo12_nm_session_key_post.obj",
+  "context": [],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_session_key_post_88998128": 60,
+   "ts4_session_key_post_889981D0": 60,
+   "ts4_session_key_post_88998278": 60,
+   "ts4_session_key_post_88998168": 100,
+   "ts4_session_key_post_88998210": 100,
+   "ts4_session_key_post_889982B8": 100,
+   "ts4_session_event_post_mark_88998430": 44,
+   "ts4_session_event_post_mark_88934D40": 44
+  }
  }
 ]
