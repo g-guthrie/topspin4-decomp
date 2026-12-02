@@ -17612,6 +17612,58 @@
       "src/xbox360/q5s_world_r18_shot_publish.c": {
         "status": "Matching",
         "source": "xbox360/q5s_world_r18_shot_publish.c"
+      },
+      "src/xbox360/q5s_nmo_nm_binding_remove.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo_nm_binding_remove.c"
+      },
+      "src/xbox360/q5s_nmo_nm_board_reset_slots.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo_nm_board_reset_slots.c"
+      },
+      "src/xbox360/q5s_nmo_nm_comp_host_reset.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo_nm_comp_host_reset.c"
+      },
+      "src/xbox360/q5s_nmo_nm_entry_set_field.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo_nm_entry_set_field.c"
+      },
+      "src/xbox360/q5s_nmo_nm_intmap_rehash.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo_nm_intmap_rehash.c"
+      },
+      "src/xbox360/q5s_nmo_nm_key_find_span.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo_nm_key_find_span.cpp"
+      },
+      "src/xbox360/q5s_nmo_nm_node_find.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo_nm_node_find.cpp"
+      },
+      "src/xbox360/q5s_nmo_nm_player_post_cue.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo_nm_player_post_cue.c"
+      },
+      "src/xbox360/q5s_nmo_nm_rec_sync.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo_nm_rec_sync.cpp"
+      },
+      "src/xbox360/q5s_nmo_nm_srarr8_find.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo_nm_srarr8_find.c"
+      },
+      "src/xbox360/q5s_nmo_nm_tab_bind_slots.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo_nm_tab_bind_slots.c"
+      },
+      "src/xbox360/q5s_eng_r10_u32vec3_insert.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_eng_r10_u32vec3_insert.c"
+      },
+      "src/xbox360/q5s_nmo_nm_chan_set_bind.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo_nm_chan_set_bind.cpp"
       }
     }
   }

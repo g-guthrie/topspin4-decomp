@@ -1,3 +1,4 @@
+/* nmo 2026-12-02: address-taken local for the b5c rel (`int r; int *pr = &r; *pr = ...`, the lever that fixed 0x887FAA48): with &b->b5c.rel written at the use it un-hoists the address temps (23 off); with a named `int *a = &b->b5c.rel` first it stays 1 off (same add). */
 /* nearmiss: 1 off; only `add r8,r7,r10` (target: hoisted &b->b5c first, loaded rel second) vs ours
    `add r8,r10,r7` for the b5c fix-up. Blocker: operand order follows symbol numbering of the hoisted address
    temps (the same flip happened for b3c when `q` was declared before `p` and when the f4 copy got a block local);

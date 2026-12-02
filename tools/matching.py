@@ -52765,6 +52765,60 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"ts4_xvariant_copy_n_881C6808": 196},
     },
+    {
+        "source": "src/xbox360/q5s_nmo_nm_binding_remove.c",
+        "object": "q5s_nmo_nm_binding_remove.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_binding_remove_88912118": 168},
+    },
+    {
+        "source": "src/xbox360/q5s_nmo_nm_board_reset_slots.c",
+        "object": "q5s_nmo_nm_board_reset_slots.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_board_reset_slots_8868FAB8": 260},
+    },
+    {
+        "source": "src/xbox360/q5s_nmo_nm_entry_set_field.c",
+        "object": "q5s_nmo_nm_entry_set_field.obj",
+        "extra_flags": ["/Oc", "/Os"],
+        "symbols": {"ts4_entry_table_set_field_8859B308": 84},
+    },
+    {
+        "source": "src/xbox360/q5s_nmo_nm_intmap_rehash.c",
+        "object": "q5s_nmo_nm_intmap_rehash.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_intmap_rehash_88423E28": 224},
+    },
+    {
+        "source": "src/xbox360/q5s_nmo_nm_key_find_span.cpp",
+        "object": "q5s_nmo_nm_key_find_span.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_rend_key_track_find_span_8876DCB8": 132},
+    },
+    {
+        "source": "src/xbox360/q5s_nmo_nm_node_find.cpp",
+        "object": "q5s_nmo_nm_node_find.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"?find@Q5sNmoFind_Node@@UAAPAU1@PAUQ5sNmoFind_Key@@@Z": 148},
+    },
+    {
+        "source": "src/xbox360/q5s_nmo_nm_player_post_cue.c",
+        "object": "q5s_nmo_nm_player_post_cue.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_player_post_role_cue_886A5C88": 172},
+    },
+    {
+        "source": "src/xbox360/q5s_nmo_nm_rec_sync.cpp",
+        "object": "q5s_nmo_nm_rec_sync.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"?sync@Q5sNmoSync_Obj@@QAAXXZ": 264},
+    },
+    {
+        "source": "src/xbox360/q5s_eng_r10_u32vec3_insert.c",
+        "object": "q5s_eng_r10_u32vec3_insert.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_vector_u32vecvec_insert_n_881B4BB8": 512},
+    },
 )
 
 

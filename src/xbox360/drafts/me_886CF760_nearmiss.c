@@ -1,3 +1,4 @@
+/* nmo 2026-12-02: still 2. Copying &data->info through an address-taken local and reading the offset from data (`char *b; char **pb=&b; *pb=(char*)&d->info; return b + d->info.self_off;`) reproduces the target shape (addi hdr; lwz off,0x14(data); add) but numbers data r10/hdr r11 (target r11/r10): 4 off; offset also address-taken, either store order, o + b, (char*)d + 0x14, address-taken SkelData*, top pads 0-8: 4 or 7. Address-taken offset/base on the RelHdr helper: 3. */
 /* nearmiss (q5s 2026-11-24): 2 off; addi/lwz of self-relative header; RelHdr::Get / Pose::Init members stay 2, SkelData::Info() gives 7 */
 /* agK 2026-11-19: top pads 0-7: 0 pads 2, 1-7 pads 3. */
 /* agentA2 2026-11-18: skipped: 18+ helper/volatile spellings already swept, no new idea; still 2. */

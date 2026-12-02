@@ -419,6 +419,13 @@
    "address": "0x888DC088",
    "kind": "cxx",
    "evidence": "0x888DC088 matches byte for byte as the C++ member ?scan@Q5R5Slots@@QAAXXZ (LTCG, /Oc); it calls ?setup@Q5R5Slots@@QAAXH_N@Z on this."
+  },
+  {
+   "alias": "ts4_rend_chan_set_bind_8876FBD0",
+   "canonical": "?Bind@Q5sNmoChan_SetB@@QAAXPAUTs4RelArray@@PAUQ5sNmoChan_ItemVec@@@Z",
+   "address": "0x8876FBD0",
+   "kind": "cxx",
+   "evidence": "0x8876FBD0 matches byte for byte as the C++ member ?Bind@Q5sNmoChan_SetB@@QAAXPAUTs4RelArray@@PAUQ5sNmoChan_ItemVec@@@Z (LTCG, /Oc, context pp1_pool_primer.c)."
   }
  ]
 }

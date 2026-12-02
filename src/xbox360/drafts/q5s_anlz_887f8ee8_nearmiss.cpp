@@ -1,3 +1,4 @@
+/* nmo 2026-12-02: explicit byte-offset counter (`off += 4`, `*(Node**)((char*)first + off)`, both add orders, increment in for or at the end) keeps `lwzx r11,r11,r31` and moves the `li r31,0` init above the size test (6 off). */
 /* nearmiss: 1 off; lwzx operand order of the strength-reduced child index (target `lwzx r11,r31,r11`, index first;
    every source form gives `lwzx r11,r11,r31`). Blocker: the open lwzx-order class (matching-tips: agZ/agAB/agAH
    rules all tried). Tried C and C++ member forms, first[i] / *(first+i) / i[first] / byte-offset forms in both

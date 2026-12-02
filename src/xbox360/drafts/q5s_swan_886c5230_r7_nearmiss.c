@@ -1,3 +1,4 @@
+/* nmo 2026-12-02: an address-taken offset in rel_ptr (`int o; int *po = &o; *po = r->off;`) does give the target `add r10,base,off`, but the add is no longer CSEd above the bne (sunk into each branch, 0xc8). Hoisting it into a named p (plain, address-taken, or via an rpa() helper), or merging the two calls into one, breaks the shape (44 off). Mixed helper spellings, `(char*)r + r->off` at the first level and `r->off + (char*)r` nested (the target's else-branch shows off-first at 0x886C52C4), stay 1 off. */
 /* nearmiss: 1 off (LTCG /Oc and plain); concrete blocker: add operand order at 0x886C5260 (target add r10,base,off for the
  * rec+0x5C payload pointer CSEd across both branches; ours add r10,off,base). Insensitive to helper spelling (8 forms), C++ member,
  * branch swap; dead-local pads 0-12 (pad 5 flips the tail adds instead); a named base local or a payload helper with a local

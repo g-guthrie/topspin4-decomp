@@ -419,7 +419,7 @@ ts4_word fn_884210E8();
 ts4_word fn_88421338();
 ts4_word fn_884215B0();
 ts4_word fn_88422860();
-ts4_word fn_88423E28();
+ts4_word ts4_intmap_rehash_88423E28();
 ts4_word fn_88424900();
 ts4_word fn_88425490();
 ts4_word fn_88426178();

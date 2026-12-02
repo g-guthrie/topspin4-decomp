@@ -1,3 +1,4 @@
+/* nmo 2026-12-02: still 3 off (/O1; LTCG /O1 + pp1 context same). Tried: address-taken rest (and a copy), rest = path+(i+1)/(i+1)+path/&path[i]+1/rest+=/++i, address-taken strlen copy, while/--n/&&-condition loops, *(rest+n), q = rest+n, local declaration orders, inline last_slash helpers (param base), key as &rest[n+1]. None flip the lbzx/stbx/add order. */
 /* 0x883D4998: resolves "group/entry/key": finds the group by name, the entry inside it (883F8EC0), then the key via 883D7F20; returns the found value or 0. */
 /* Near miss /O1 (agV): 3 off, base/index operand order of lbzx/stbx/add on rest[n] (target rest,n; ours n,rest); n[rest], helper, &path[i+1] tried. */
 typedef struct Sys { char pad[0x809c]; void *ready; } Sys;

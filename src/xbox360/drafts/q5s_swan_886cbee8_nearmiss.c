@@ -1,3 +1,4 @@
+/* nmo2 2026-12-02: re-checked: LTCG /Oc + pp1_pool_primer.c gives 9 off (rec[1]/target load order and fsubs f12 operands, then register shifts, plus the final fadds); plain uses literal pool constants. Tried: rec[1] into a local first (no change); cur through a by-value one-field struct helper (rule A, 35 off, frame changes); *curp(me(self)) += s (9 off); cached cur local (35 off). */
 /* nearmiss: 1 off; blocker: fadds operand order of me(self)->cur += s (target fadds cur,s reversed); operand swaps and temporaries tried. */
 #include "include/ts4/ts4.h"
 

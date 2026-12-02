@@ -1,3 +1,4 @@
+/* nmo 2026-12-02: the outer loop wants index-first, the inner offset-first. Explicit inner byte-offset counter (with and without an `if (m <= 0) return;` guard, the lever that fixed 0x8863A238) lets MSVC fold base+offset as loop-invariant and use lwzx (17-18 off); an address-taken offset copy or address-taken j copy keeps the 1 off; an address-taken `o = j*0x18` also folds (18 off); 9x9 pad grids after `n` and after `m` (with and without (void) uses): 72 at 1 off, none 0. */
 /* nearmiss: 1 off; inner range search emits add r10,r9,r8 (j*0x18 + offset) where the target has
  * add r10,r8,r9 (offset + j*0x18); the outer group loop gets the target order. Tried: TS4_REL_AT,
  * inline accessor helpers taking the Ts4RelArray*, byte-offset forms (offset+i*size, i*size+offset),

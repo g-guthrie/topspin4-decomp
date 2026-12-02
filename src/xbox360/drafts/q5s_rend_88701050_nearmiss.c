@@ -1,3 +1,4 @@
+/* nmo 2026-12-02: f (0x88701050) down to 1 off (/Oc) by copying DATA through an address-taken local (`static __inline char *q5_dp_v(char *x){char *v; char **pv=&v; *pv=x; return v;}` then `memcpy(q5_dp_v((S)->DATA) + (S)->SIZE, ...)`): registers now match (lwz r11 data / lwz r10 size) but the add is still `add r3,r10,r11` (target r11,r10). Same 1 off for: size address-taken as well, either operand order, &d[size], at(d,o) inlines with o or d address-taken, d/z locals in either order, plus n address-taken in the grow test or the final +=. Size-only or n-only address-taken: 3 off. g (0x88700F88) gets worse (6-8) with all of these. */
 /* nearmiss: 0x88701050 3 off (f), 0x88700F88 5 off (g) (LTCG /Oc and plain /Oc give the same); byte-buffer
  * appends of a render stream (grow in 0x400 steps, copy, free). Blocker: commutative add operand order only.
  * f: target `add r3,data,size` (lower offset first), ours size,data. g: target `add r11,n,size` (parameter

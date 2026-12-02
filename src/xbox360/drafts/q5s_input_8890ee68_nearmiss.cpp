@@ -1,3 +1,4 @@
+/* nmo2 2026-12-02: still 1 off (li r7,0 hoist). Tried: int/unsigned zero local declared at entry, static const zero, a local for 0xfffff, cached end pointer (58 off), named default Val3 with pointer select (52 off). Constants are propagated; no source zero survives to the entry. */
 /* nearmiss: 1 off (shifts 51 bytes); 0x8890EE68 target hoists li r7,0 to the second instruction of the entry, ours materialises li r11,0 late in the not-found block; find_key as __forceinline (vs me_8890EE68 draft), int-local and if-return forms and perm_auto targeted (117 candidates) did not move it */
 #ifndef _MSC_VER
 #define __forceinline inline
