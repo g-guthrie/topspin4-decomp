@@ -259,7 +259,7 @@ extern int *fn_88848BB0(int key);
 extern const char lbl_880C1320[];
 extern void *ts4_find_record_by_key_881AD100(void *tbl, u32 *key);
 extern u32 *ts4_find_record_by_key_88187800(void *tbl, u32 *key);
-extern const char *fn_8883EA70(void *a, u32 b);
+extern const char *ts4_db_name_str_or_default_8883EA70(void *a, u32 b);
 typedef struct Cx23ObjVt { void *s[19]; void *(*slot19)(void *self, int a); } Cx23ObjVt;
 typedef struct Cx23VObj { const Cx23ObjVt *vt; } Cx23VObj;
 typedef struct Cx23Info { u8 pad0[0xc]; u32 name_a; u32 name_b; u32 name_c; u32 pad1c; u32 pad20; } Cx23Info;
@@ -285,7 +285,7 @@ void ts4_info_fill_8884A7B0(Cx23InfoOwn *o, Cx23InfoOut *out, u32 key)
         rec = (Cx23InfoRec *)ts4_find_record_by_key_881AD100(o->mid->o->vt->slot19(o->mid->o, 0), &key);
         if (rec) {
             out->f8 = rec->f5c;
-            out->f1c = ts4_build_name_from_literal_8883AFC8(&tmp1, fn_8883EA70(lbl_88D459E8->f30, rec->f60))->v;
+            out->f1c = ts4_build_name_from_literal_8883AFC8(&tmp1, ts4_db_name_str_or_default_8883EA70(lbl_88D459E8->f30, rec->f60))->v;
             tmp0.v = 0x1208D727;
             out->f20 = ts4_find_record_by_key_88187800(rec->sub, (u32 *)&tmp0)[4];
         } else {

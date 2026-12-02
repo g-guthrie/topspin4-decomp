@@ -104,7 +104,7 @@ ts4_word fn_881C88B0();
 ts4_word fn_881CCD90();
 ts4_word ts4_call_seq_u32_offc_881CCDF0();
 ts4_word fn_881CCEE0();
-ts4_word fn_881CE5B8();
+ts4_word ts4_obj_read_config_881CE5B8();
 ts4_word ts4_free_list_release_881E1D70();
 ts4_word fn_881E9010();
 ts4_word fn_881F08F0();
@@ -1295,10 +1295,10 @@ ts4_word ts4_addr_lbl_88C694A8_88211100(void)
     return (ts4_word)lbl_88C694A8;
 }
 
-/* Swing_DLL.xex 0x88211118: call_seq fn_881CE5B8 */
+/* Swing_DLL.xex 0x88211118: call_seq ts4_obj_read_config_881CE5B8 */
 ts4_word ts4_call_seq_fn_881CE5B8_88211118(ts4_word a0, ts4_word a1)
 {
-    fn_881CE5B8((ts4_word)a0, (ts4_word)a1);
+    ts4_obj_read_config_881CE5B8((ts4_word)a0, (ts4_word)a1);
     return 1;
 }
 

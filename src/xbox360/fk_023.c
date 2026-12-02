@@ -144,12 +144,12 @@ ts4_word lua3_wmatch_8882FEF8();
 ts4_word fn_888345F8();
 ts4_word fn_888350C8();
 ts4_word fn_88835240();
-ts4_word fn_888354D8();
+ts4_word ts4_lua_table_iter_reset_888354D8();
 ts4_word fn_88835D88();
 ts4_word cx49_luaobj_set_int_888364F8();
 ts4_word cx49_luaobj_set_named_888368B0();
 ts4_word fn_88836968();
-ts4_word fn_888374C8();
+ts4_word ts4_lua_push_tvalue_888374C8();
 ts4_word fn_88837880();
 ts4_word ts4_call_seq_u32_off18_88837CB0();
 ts4_word ts4_member_field_addr_8883B318();
@@ -1332,7 +1332,7 @@ ts4_word ts4_call_seq_u32_off18_88835540(ts4_word a0, ts4_word a1)
     *(ts4_word *)((char *)(ts4_word)(a0) + 80) = (ts4_word)0;
     ts4_lua_ref_attach_881B18E0((ts4_word)(a0 + 64), (ts4_word)(*(ts4_word *)((char *)(ts4_word)(a1) + 24)), (ts4_word)(a1 + 8), (ts4_word)t5, (ts4_word)t3, (ts4_word)t2, (ts4_word)(t4 + 4), (ts4_word)(a0 + 32));
     *(unsigned char *)((char *)(ts4_word)(a0) + 96) = (unsigned char)0;
-    fn_888354D8((ts4_word)a0);
+    ts4_lua_table_iter_reset_888354D8((ts4_word)a0);
     return a0;
 }
 

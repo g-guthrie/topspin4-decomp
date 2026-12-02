@@ -58798,3 +58798,70 @@ src/xbox360/q5s_nmo13_nm_node_alloc.c:
 src/xbox360/q5s_nmo13_nm_record_ctor.c:
 	.text       start:0x8860B180 end:0x8860B1DC
 	.text       start:0x8860B1E0 end:0x8860B22C
+
+src/xbox360/q5s_nmo14_nm_cfg_read_881C3EA8.c:
+	.pdata      start:0x8810B1C0 end:0x8810B1C8
+	.text       start:0x881C3EA8 end:0x881C3FB4
+
+src/xbox360/q5s_nmo14_nm_cfg_read_881CE5B8.c:
+	.pdata      start:0x8810B5A0 end:0x8810B5A8
+	.text       start:0x881CE5B8 end:0x881CE630
+
+src/xbox360/q5s_nmo14_nm_cfg_read_881DB868.c:
+	.pdata      start:0x8810BA78 end:0x8810BA80
+	.text       start:0x881DB868 end:0x881DB8F8
+
+src/xbox360/q5s_nmo14_nm_cfg_read_881DE088.cpp:
+	.pdata      start:0x8810BB60 end:0x8810BB68
+	.text       start:0x881DE088 end:0x881DE15C
+
+src/xbox360/q5s_nmo14_nm_cfg_read_88206898.cpp:
+	.pdata      start:0x8810C848 end:0x8810C850
+	.pdata      start:0x8810C850 end:0x8810C858
+	.text       start:0x88206898 end:0x88206A74
+
+src/xbox360/q5s_nmo14_nm_cfg_read_8820D6C8.cpp:
+	.text       start:0x8820D6C8 end:0x8820D7B4
+
+src/xbox360/q5s_nmo14_nm_db_name_str.c:
+	.pdata      start:0x8812C2D8 end:0x8812C2E0
+	.text       start:0x8883EA70 end:0x8883EAF8
+
+src/xbox360/q5s_nmo14_nm_db_rec_name.c:
+	.pdata      start:0x8812C5C8 end:0x8812C5D0
+	.text       start:0x88844688 end:0x8884470C
+
+src/xbox360/q5s_nmo14_nm_entry_cursor_seek.cpp:
+	.pdata      start:0x8810BC10 end:0x8810BC18
+	.text       start:0x881E1520 end:0x881E15FC
+
+src/xbox360/q5s_nmo14_nm_glue_front_apply.cpp:
+	.pdata      start:0x8812C618 end:0x8812C620
+	.text       start:0x88845570 end:0x888455A4
+
+src/xbox360/q5s_nmo14_nm_link_last_child_it.c:
+	.pdata      start:0x88121250 end:0x88121258
+	.text       start:0x88610340 end:0x88610370
+
+src/xbox360/q5s_nmo14_nm_lua_field_point.cpp:
+	.text       start:0x881CE758 end:0x881CE870
+
+src/xbox360/q5s_nmo14_nm_lua_get_field.cpp:
+	.pdata      start:0x8812BEF0 end:0x8812BEF8
+	.text       start:0x88837D48 end:0x88837E58
+
+src/xbox360/q5s_nmo14_nm_lua_globals_walk.cpp:
+	.pdata      start:0x8812BC30 end:0x8812BC38
+	.text       start:0x88833E80 end:0x88833F80
+
+src/xbox360/q5s_nmo14_nm_lua_push_tvalue.c:
+	.pdata      start:0x8812BE68 end:0x8812BE70
+	.text       start:0x888374C8 end:0x88837578
+
+src/xbox360/q5s_nmo14_nm_lua_table_count.cpp:
+	.pdata      start:0x8812BF28 end:0x8812BF30
+	.text       start:0x88838010 end:0x888380A4
+
+src/xbox360/q5s_nmo14_nm_lua_table_iter_reset.cpp:
+	.pdata      start:0x8812BD20 end:0x8812BD28
+	.text       start:0x888354D8 end:0x88835540
