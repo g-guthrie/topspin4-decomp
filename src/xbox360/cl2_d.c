@@ -125,12 +125,12 @@ int ts4_total_size4_885FB858(struct W4 *w)
 
 /* ---- 0x881A25E8: set a function-pointer field, then call it through the field (clrrwi before mtctr) ---- */
 struct Cl2S1 { void (*fn)(struct Cl2S1 *); u32 f4; u32 f8; u8 pad[0x18 - 0xc]; u8 f18; };
-void fn_881A2658(struct Cl2S1 *self, void *a);
+void ts4_reader_close_881A2658(struct Cl2S1 *self, void *a);
 void fn_8818EB10(u32 *p, void *a);
 void ts4_if_get_u32_off4_881A26D8(struct Cl2S1 *self);
 void ts4_s1_ctor_881A25E8(struct Cl2S1 *self, void *a)
 {
-    fn_881A2658(self, a);
+    ts4_reader_close_881A2658(self, a);
     if (&self->f4) fn_8818EB10(&self->f4, a);
     self->f8 = 0;
     self->fn = ts4_if_get_u32_off4_881A26D8;

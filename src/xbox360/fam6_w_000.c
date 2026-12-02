@@ -95,7 +95,7 @@ float ts4_if_get_u32_off0_8816CCE0();
 ts4_word ts4_pool_str8_ctor_8816D1A8();
 ts4_word ts4_find_by_key_or_default_8816D220();
 ts4_word ts4_script_table_publish3_881ABB20();
-ts4_word fn_881AD260();
+ts4_word ts4_state_reset_881AD260();
 ts4_word ts4_lua_ref_reset_881B19A0();
 ts4_word fn_881B91A0();
 ts4_word fn_882160A8();
@@ -2355,7 +2355,7 @@ ts4_word ts4_loop_get_u32_off4_8884CD98(ts4_word a0, int a1)
         do {
             t18 = *(volatile ts4_word *)(16 + (char *)(ts4_word)(lv17));
             if ((int)t18 == (int)a1) {
-                fn_881AD260((ts4_word)(lv17 + -632));
+                ts4_state_reset_881AD260((ts4_word)(lv17 + -632));
                 *(volatile ts4_word *)((char *)(ts4_word)(lv17) + -8) = (ts4_word)((3751936000) | 45041);
                 *(volatile ts4_word *)((char *)(ts4_word)(lv17) + 0) = (ts4_word)(45041 | (3751936000));
                 *(volatile ts4_word *)((char *)(ts4_word)(lv17) + 4) = (ts4_word)((3751936000) | 45041);

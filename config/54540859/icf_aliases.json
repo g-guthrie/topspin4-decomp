@@ -559,6 +559,13 @@
    "address": "0x8879D048",
    "kind": "cxx",
    "evidence": "0x8879D048 matches byte for byte (LTCG /Oc) only as the C++ destructor ??1Q5sNmo10UqObj@@QAA@XZ with its vector and shell members as subobjects whose inline destructors run after the body; C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_refslot_ctor_881C2C38",
+   "canonical": "??0Q5sNmo17RefSlot@@QAA@XZ",
+   "address": "0x881C2C38",
+   "kind": "cxx",
+   "evidence": "0x881C2C38 matches byte for byte as the C++ constructor ??0Q5sNmo17RefSlot@@QAA@XZ (LTCG, /Oc); C callers cannot spell the decorated name."
   }
  ]
 }

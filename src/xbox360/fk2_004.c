@@ -94,7 +94,7 @@ ts4_word ts4_pool_str8_ctor_8816D1A8();
 ts4_word ts4_find_by_key_or_default_8816D220();
 ts4_word ts4_node_list_run_8818A530();
 ts4_word ts4_handler_run_node_881992A8();
-ts4_word fn_881AD708();
+ts4_word ts4_str_find_last_of_881AD708();
 ts4_word fn_881B9148();
 ts4_word fn_8822BF98();
 ts4_word ts4_msg_list_pop_882784F0();
@@ -2880,7 +2880,7 @@ ts4_word ts4_if_call_seq_u32_off0_8862FA88(ts4_word a0, ts4_word a1)
     ts4_assign_formatted_text((ts4_word)a0, (ts4_word)t2);
     t4 = fn_8822BF98((ts4_word)(ts4_word)lbl_880C1320, (ts4_word)a0);
     if ((ts4_word)(t4 & 0xff) == 0) {
-        t5 = fn_881AD708((ts4_word)a0, (ts4_word)(ts4_word)lbl_880D2F08);
+        t5 = ts4_str_find_last_of_881AD708((ts4_word)a0, (ts4_word)(ts4_word)lbl_880D2F08);
         if ((int)t5 != -1) {
             t6 = ts4_text_construct_substr_881608E8((ts4_word)(ts4_word)&loc60[0], (ts4_word)a0, (ts4_word)0, (ts4_word)t5);
             ts4_if_call_seq_u32_off0_8816D140((ts4_word)(ts4_word)&loc50[0], (ts4_word)t6);

@@ -96,7 +96,7 @@ ts4_word ts4_call_seq_u32_off0_8819AD80();
 ts4_word ts4_small_string256_from_cstr_881A5020();
 ts4_word ts4_small_string512_ctor_881A50F0();
 ts4_word ts4_byte_string_assign_881A52D8();
-ts4_word fn_881AA7A0();
+ts4_word ts4_mgr_get_ref_881AA7A0();
 ts4_word ts4_wstring_assign_881AAE70();
 ts4_word ts4_wstr_ctor_cstr_881AB4F0();
 ts4_word ts4_find_record_by_key_881AC778();
