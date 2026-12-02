@@ -1,11 +1,4 @@
-/* nearmiss: 10 off (0x881CD990 config reader: color + name).
- * nmo15 2026-12-02: check: tools/fn_check_ltcg.py <this> ts4_obj_read_config_881CD990=0x881CD990 --flags /Oc
- * Residue: self/cfg register swap (target self=r30, cfg=r31, then s and &self->name reuse r31) and the
- * length check reads 0x28(self) while the candidate reads 0(pn). Matched parts: color block in its own
- * scope (stack reuse), scale k as an address-taken local (fmuls operand order), per-branch name calls
- * (tail-merged like the target). Tried without success: pn local (fixes self=r30 but s phi goes to r29,
- * 9 off), inline name helper, inline length accessor, Str wrapper struct, address-taken self/cfg copies,
- * /O1 /Os /Ox /O2. */
+/* 0x881CD990: config reader: base 0x881F4D38; colour lbl_880E7AF4 (4 floats via 0x881CDFE0) scaled by script constant 28 and packed to bytes a,r,g,b at +0x24; name lbl_880E7AFC (string, default lbl_880C1320) assigned to +0x28; when the name is non-empty it is registered with fn_881ECE28. Levers: colour block in its own scope, address-taken scale, and the string value read through an inline helper that resets the temporary in each branch and returns the pointer (fixes the self/cfg register swap). Route: LTCG, /Oc. */
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef struct Q5sNmo15CdTmp {
@@ -39,10 +32,21 @@ extern const char lbl_880E7AFC[];
 extern const char lbl_880C1320[];
 extern const float g_ts4_script_constants[];
 
+static __inline const char *q5s_nmo15_cd_str(Q5sNmo15CdTmp *t, const char *def)
+{
+    if (t->kind != 4) {
+        ts4_lua_ref_reset_881B19A0(t);
+        return def;
+    } else {
+        const char *s = t->v.data + 0x18;
+        ts4_lua_ref_reset_881B19A0(t);
+        return s;
+    }
+}
+
 int ts4_obj_read_config_881CD990(Q5sNmo15CdObj *self, void *cfg)
 {
     Q5sNmo15CdTmp t;
-    const char *s;
     fn_881F4D38(self, cfg);
     {
     Q5sNmo15CdCol col;
@@ -58,14 +62,7 @@ int ts4_obj_read_config_881CD990(Q5sNmo15CdObj *self, void *cfg)
     self->argb = c.w;
     }
     fn_88837880(&t, cfg, lbl_880E7AFC);
-    if (t.kind != 4) {
-        ts4_lua_ref_reset_881B19A0(&t);
-        ts4_loop_call_seq_u8_off0_8819B148(&self->name, lbl_880C1320);
-    } else {
-        s = t.v.data + 0x18;
-        ts4_lua_ref_reset_881B19A0(&t);
-        ts4_loop_call_seq_u8_off0_8819B148(&self->name, s);
-    }
+    ts4_loop_call_seq_u8_off0_8819B148(&self->name, q5s_nmo15_cd_str(&t, lbl_880C1320));
     if (((int *)self->name)[-3] > 0)
         fn_881ECE28(lbl_88D41FC4, &self->name, &self->argb);
     return 1;

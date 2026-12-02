@@ -14,7 +14,7 @@ extern int ts4_tailcall_fn_88582F30_8857A128(void *p);
 extern void fn_881E19C0(void);
 extern void fn_881DFE70(void);
 extern void fn_881E0258(void);
-extern u32 fn_881CCEE0(void);
+extern u32 ts4_obj_read_config_881CCEE0(void);
 
 typedef struct Ts4Forwarder34 {
     u8 pad[0x34];
