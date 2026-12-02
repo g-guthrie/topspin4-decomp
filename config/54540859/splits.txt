@@ -58263,3 +58263,49 @@ src/xbox360/q5s_eng_r10_u32vec3_insert.c:
 src/xbox360/q5s_nmo_nm_chan_set_bind.cpp:
 	.pdata      start:0x881274B8 end:0x881274C0
 	.text       start:0x8876FBD0 end:0x8876FC84
+
+src/xbox360/q5s_nmo2_nm_cell_grid.cpp:
+	.text       start:0x885E3968 end:0x885E39B0
+	.text       start:0x885E39F8 end:0x885E3A0C
+
+src/xbox360/q5s_nmo2_nm_has_ptr.c:
+	.text       start:0x88925410 end:0x88925428
+
+src/xbox360/q5s_nmo2_nm_msgbuf_put8.c:
+	.pdata      start:0x88120360 end:0x88120368
+	.text       start:0x885F88B0 end:0x885F8940
+
+src/xbox360/q5s_nmo2_nm_u64_list_append.c:
+	.pdata      start:0x881208A8 end:0x881208B0
+	.text       start:0x885FF748 end:0x885FF7C0
+
+src/xbox360/q5s_nmo2_nm_xdata_blob.c:
+	.pdata      start:0x88120338 end:0x88120340
+	.pdata      start:0x88120340 end:0x88120348
+	.pdata      start:0x88120358 end:0x88120360
+	.pdata      start:0x88120368 end:0x88120370
+	.pdata      start:0x88120378 end:0x88120380
+	.pdata      start:0x88120380 end:0x88120388
+	.pdata      start:0x88120388 end:0x88120390
+	.pdata      start:0x88120390 end:0x88120398
+	.pdata      start:0x88120398 end:0x881203A0
+	.pdata      start:0x881203A0 end:0x881203A8
+	.pdata      start:0x881203A8 end:0x881203B0
+	.pdata      start:0x881203B0 end:0x881203B8
+	.pdata      start:0x881203B8 end:0x881203C0
+	.pdata      start:0x881203C0 end:0x881203C8
+	.pdata      start:0x881203C8 end:0x881203D0
+	.text       start:0x885F8390 end:0x885F8540
+	.text       start:0x885F87B8 end:0x885F88AC
+	.text       start:0x885F8940 end:0x885F89D4
+	.text       start:0x885F8A58 end:0x885F8AEC
+	.text       start:0x885F8AF0 end:0x885F8B84
+	.text       start:0x885F8B88 end:0x885F8C1C
+	.text       start:0x885F8C20 end:0x885F8CCC
+	.text       start:0x885F8CD0 end:0x885F8D7C
+	.text       start:0x885F8D80 end:0x885F8E2C
+	.text       start:0x885F8E30 end:0x885F8EDC
+	.text       start:0x885F8EE0 end:0x885F8F8C
+	.text       start:0x885F8F90 end:0x885F9024
+	.text       start:0x885F9028 end:0x885F91DC
+	.text       start:0x885F91E0 end:0x885F92A4

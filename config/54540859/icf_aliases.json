@@ -426,6 +426,20 @@
    "address": "0x8876FBD0",
    "kind": "cxx",
    "evidence": "0x8876FBD0 matches byte for byte as the C++ member ?Bind@Q5sNmoChan_SetB@@QAAXPAUTs4RelArray@@PAUQ5sNmoChan_ItemVec@@@Z (LTCG, /Oc, context pp1_pool_primer.c)."
+  },
+  {
+   "alias": "ts4_cell_grid_set_cell_885E3968",
+   "canonical": "?SetCell@Ts4Nmo2CellGrid@@QAAXHHH@Z",
+   "address": "0x885E3968",
+   "kind": "cxx",
+   "evidence": "0x885E3968 matches byte for byte only on /O1 as the C++ member ?SetCell@Ts4Nmo2CellGrid@@QAAXHHH@Z (twin of 0x885E39B0); as a C function or on /Oc the add/stbx registers differ (regalloc.md C1 member rule). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_cell_grid_get_cell_885E39F8",
+   "canonical": "?GetCell@Ts4Nmo2CellGrid@@QAAEHH@Z",
+   "address": "0x885E39F8",
+   "kind": "cxx",
+   "evidence": "0x885E39F8 matches byte for byte only on /O1 as the C++ member ?GetCell@Ts4Nmo2CellGrid@@QAAEHH@Z; as a C function or on /Oc the row+j sum lands in r10 instead of reusing r11. The alias is the name for C callers."
   }
  ]
 }

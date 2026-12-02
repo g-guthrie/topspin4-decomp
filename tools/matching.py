@@ -52819,6 +52819,21 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"ts4_vector_u32vecvec_insert_n_881B4BB8": 512},
     },
+    {
+        "source": "src/xbox360/q5s_nmo2_nm_cell_grid.cpp",
+        "object": "q5s_nmo2_nm_cell_grid.obj",
+        "extra_flags": ["/O1"],
+        "symbols": {
+            "?SetCell@Ts4Nmo2CellGrid@@QAAXHHH@Z": 72,
+            "?GetCell@Ts4Nmo2CellGrid@@QAAEHH@Z": 20,
+        },
+    },
+    {
+        "source": "src/xbox360/q5s_nmo2_nm_has_ptr.c",
+        "object": "q5s_nmo2_nm_has_ptr.obj",
+        "extra_flags": ["/O1"],
+        "symbols": {"ts4_hk_has_ptr_88925410": 24},
+    },
 )
 
 

@@ -1,3 +1,4 @@
+/* nmo3 2026-12-02: still 2 off (stw r4 home spill before the lock load). Tried LTCG /Oc,/O1,/Os and plain /O1,/Os,/Oc /O1; C++ RAII AutoLock guard (free function and member Obj2::Queue); Obj *__restrict o; one-word struct param (C struct and C++ with ctor); &value via pointer local; const param + const lock; forceinline/inline push(List*, u32 v) helper taking &v (21 off: v gets a local slot and r29). */
 /* agP 2026-11-19: pointer-local lock load, value pointer, int result=0: still 2 off both routes. */
 /* agentA2 2026-11-18: still 2: value pointer local (2), copy of value (3), volatile lock load (2), o->lock re-read (16). */
 /* NEAR MISS 0x8864BAE8: 2 off, the parameter spill (stw r4,0x8c(r1)) is scheduled before the lock load;
