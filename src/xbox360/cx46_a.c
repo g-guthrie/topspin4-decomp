@@ -94,7 +94,7 @@ char *ts4_ctor_avec_88724548(char *self)
 
 extern char lbl_880F2348[], lbl_880F23B8[], lbl_880F21E8[];
 extern u32 lbl_88D45AB8;
-extern void fn_8816D1A8(void *p);
+extern void ts4_pool_str8_ctor_8816D1A8(void *p);
 extern void ts4_call_seq_fn_88255AA0_8825C7E8(void *p);
 extern void fn_88226AC0(void *p);
 
@@ -119,7 +119,7 @@ char *ts4_ctor_cleared_88723AD0(char *self)
 {
     ts4_rmod_base_ctor_88721F10(self);
     *(char **)self = lbl_880F21E8;
-    fn_8816D1A8(self + 0x38);
+    ts4_pool_str8_ctor_8816D1A8(self + 0x38);
     W(self, 0x54) = 0;
     W(self, 0x5c) = 0;
     W(self, 0x60) = 0;

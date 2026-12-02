@@ -134,7 +134,7 @@ ts4_word ts4_cw2_alloc_8815C980();
 ts4_word fn_8815EF18();
 ts4_word fn_881636A0();
 ts4_word fn_88166BC0();
-ts4_word fn_8816D1A8();
+ts4_word ts4_pool_str8_ctor_8816D1A8();
 ts4_word fn_88177EC8();
 ts4_word fn_8817C0D0();
 ts4_word ts4_if_call_seq_u32_off4_8817E430();
@@ -1191,7 +1191,7 @@ ts4_word ts4_if_call_seq_lbl_880D6DFC_881738D8(ts4_word a0, ts4_word a1)
     return a0;
 }
 
-/* Swing_DLL.xex 0x88173B28: if_call_seq u32@lbl_88D45B38, ts4_node_dispatch_with_target_88613268, lbl_880D6DFC, u32@0x4, u32@0x0, fn_8816D1A8 */
+/* Swing_DLL.xex 0x88173B28: if_call_seq u32@lbl_88D45B38, ts4_node_dispatch_with_target_88613268, lbl_880D6DFC, u32@0x4, u32@0x0, ts4_pool_str8_ctor_8816D1A8 */
 ts4_word ts4_if_call_seq_u32_lbl_88D45B38_88173B28(void)
 {
     ts4_word p6;
@@ -1201,9 +1201,9 @@ ts4_word ts4_if_call_seq_u32_lbl_88D45B38_88173B28(void)
     if ((ts4_word)t2 != 0) {
         *(volatile ts4_word *)((char *)(ts4_word)(t2) + 4) = (ts4_word)0;
         *(volatile ts4_word *)((char *)(ts4_word)(t2) + 0) = (ts4_word)(ts4_word)lbl_880D6DFC;
-        fn_8816D1A8((ts4_word)(t2 + 8));
-        fn_8816D1A8((ts4_word)(t2 + 36));
-        fn_8816D1A8((ts4_word)(t2 + 48));
+        ts4_pool_str8_ctor_8816D1A8((ts4_word)(t2 + 8));
+        ts4_pool_str8_ctor_8816D1A8((ts4_word)(t2 + 36));
+        ts4_pool_str8_ctor_8816D1A8((ts4_word)(t2 + 48));
         *(volatile ts4_word *)((char *)(ts4_word)(t2) + 60) = (ts4_word)0;
         *(volatile ts4_word *)((char *)(ts4_word)(t2) + 68) = (ts4_word)0;
         *(volatile ts4_word *)((char *)(ts4_word)(t2) + 64) = (ts4_word)((983040) | 65535);
@@ -1444,7 +1444,7 @@ ts4_word ts4_if_call_seq_lbl_880D754C_881779F8(ts4_word a0, ts4_word a1, ts4_wor
     return a0;
 }
 
-/* Swing_DLL.xex 0x88177E30: if_call_seq fn_8816D1A8, u32@0x0, u32@0x4, u32@0x4, fn_88177EC8, fn_88150310 */
+/* Swing_DLL.xex 0x88177E30: if_call_seq ts4_pool_str8_ctor_8816D1A8, u32@0x0, u32@0x4, u32@0x4, fn_88177EC8, fn_88150310 */
 ts4_word ts4_if_call_seq_fn_8816D1A8_88177E30(ts4_word a0, ts4_word a1)
 {
     ts4_word loc50[6];
@@ -1455,7 +1455,7 @@ ts4_word ts4_if_call_seq_fn_8816D1A8_88177E30(ts4_word a0, ts4_word a1)
     ts4_word t8;
     ts4_word t9;
 
-    t1 = fn_8816D1A8((ts4_word)(ts4_word)&loc50[0]);
+    t1 = ts4_pool_str8_ctor_8816D1A8((ts4_word)(ts4_word)&loc50[0]);
     t2 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 0);
     t3 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 4);
     if ((ts4_word)a1 < (ts4_word)((int)(t3 - t2) / (int)12)) {

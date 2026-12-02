@@ -17,7 +17,7 @@ typedef struct SlotRec {
     u8 flag;            /* +0x38 */
 } SlotRec;
 
-extern void fn_8816D1A8(SlotRec_Str *s); /* string init, not matched yet */
+extern void ts4_pool_str8_ctor_8816D1A8(SlotRec_Str *s); /* string init, not matched yet */
 
 static __inline void slot_rec_tri_init(SlotRec_Tri *s) { s->a = 0; s->b = 0; s->c = 0; }
 static __inline void slot_rec_id_init(SlotRec_Id *s)
@@ -32,7 +32,7 @@ static __inline void slot_rec_id_init(SlotRec_Id *s)
 SlotRec *ts4_slot_rec_ctor_888FA078(SlotRec *t)
 {
     t->f0 = 0; t->f4 = 0; t->f8 = 0;
-    fn_8816D1A8(&t->name);
+    ts4_pool_str8_ctor_8816D1A8(&t->name);
     slot_rec_tri_init(&t->tri);
     slot_rec_id_init(&t->slot);
     t->index0 = -1;

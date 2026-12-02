@@ -12879,5 +12879,107 @@
   "symbols": {
    "ts4_vec_table_init_8816C098": 252
   }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo11_nm_map_buynode.c",
+  "object": "q5s_nmo11_nm_map_buynode.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_map_buynode_88261610": 108,
+   "ts4_map_buynode_882401D0": 140
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo11_nm_pool_list_ctors.c",
+  "object": "q5s_nmo11_nm_pool_list_ctors.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_pool_list_ctor_8816D788": 172,
+   "ts4_pool_list_obj_ctor_889377F8": 220,
+   "ts4_pool_list_online_ctor_88999F38": 188
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo11_nm_pool_str_ctors.c",
+  "object": "q5s_nmo11_nm_pool_str_ctors.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_pool_str8_ctor_8816D1A8": 116,
+   "ts4_pool_str16_ctor_88152DF8": 116
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo11_nm_pool_vec_ctors.c",
+  "object": "q5s_nmo11_nm_pool_vec_ctors.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_pool_vec_obj_ctor_889375D8": 112,
+   "ts4_pool_vec_obj_ctor_88938660": 160,
+   "ts4_pool_vec_cb_ctor_8893A258": 204,
+   "ts4_session_ctx_ctor_88938740": 172
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo11_nm_slot_list_bind.cpp",
+  "object": "q5s_nmo11_nm_slot_list_bind.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_slot_list2_bind_8892A200": 168,
+   "ts4_slot_list2_bind_8892A518": 168,
+   "ts4_slot_list3_bind_8892A728": 232
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo11_nm_slot_list_ctors.c",
+  "object": "q5s_nmo11_nm_slot_list_ctors.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_slot_list2_ctor_88929B08": 192,
+   "ts4_slot_list2_ctor_8892A2A8": 212,
+   "ts4_slot_list2_ctor_8892A5C0": 212,
+   "ts4_slot_list3_ctor_8892A810": 256
+  }
  }
 ]

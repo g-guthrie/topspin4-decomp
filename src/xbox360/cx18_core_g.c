@@ -55,7 +55,7 @@ u32 ts4_offer_to_pairs_8886B0C8(Cx18KeyOwn *o, u32 a, u32 b, u32 key)
 /* ---- wide-string copy into fixed buffers of three object layouts ---- */
 typedef unsigned short u16;
 typedef struct Cx18WStr { u16 *begin; u16 *end; u16 *cap; u32 pad; } Cx18WStr;
-extern void fn_88152DF8(Cx18WStr *t);
+extern void ts4_pool_str16_ctor_88152DF8(Cx18WStr *t);
 extern void fn_88859EB0(Cx18WStr *t, void *src, u32 a);
 extern void *ts4_memset(void *dst, int c, u32 n);
 extern void ts4_destroy_owned_object(void *p);
@@ -71,7 +71,7 @@ void NAME(char *self, char *dst) \
     Cx18WStr t; \
     char *buf; \
     u32 n; \
-    fn_88152DF8(&t); \
+    ts4_pool_str16_ctor_88152DF8(&t); \
     fn_88859EB0(&t, self + SUBOFF, *(u32 *)(self + SRCWORD)); \
     buf = dst + DSTOFF; \
     ts4_memset(buf, 0, BYTES); \
@@ -92,7 +92,7 @@ void ts4_wstr_build_copy_8885E178(void *self, char *dst, u32 a, u32 b)
     Cx18WStr t;
     char *buf;
     u32 n;
-    fn_88152DF8(&t);
+    ts4_pool_str16_ctor_88152DF8(&t);
     fn_8885A5A0(self, &t, b, a);
     buf = dst + 0x94;
     ts4_memset(buf, 0, 0x800);
@@ -206,7 +206,7 @@ void ts4_wstr_build_named_copy_8885DAB8(void *self, char *rec, char *dst)
     u32 n;
     int *own;
     const char *name;
-    fn_88152DF8(&t);
+    ts4_pool_str16_ctor_88152DF8(&t);
     own = (int *)(rec + 0xa8);
     name = *own != -1 ? (char *)own + *own : lbl_880C1320;
     fn_8885A1B0(self, &t, rec + 0x10, *(u32 *)(rec + 0xb0), name);
@@ -244,7 +244,7 @@ void ts4_wstr_build_named_copy_8885DB58(void *self, char *rec, char *dst)
     u32 n;
     int *own;
     const char *name;
-    fn_88152DF8(&t);
+    ts4_pool_str16_ctor_88152DF8(&t);
     own = (int *)(rec + 0xa8);
     name = *own != -1 ? (char *)own + *own : lbl_880C1320;
     fn_8885A1B0(self, &t, rec + 4, *(u32 *)(rec + 0xa4), name);

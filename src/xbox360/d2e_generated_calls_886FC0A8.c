@@ -87,7 +87,7 @@ ts4_word fn_881643D0();
 ts4_word ts4_transform_chars_88165E80();
 ts4_word ts4_fixed_string_append_8816CF48();
 ts4_word ts4_byte_string_assign_8816D090();
-ts4_word fn_8816D1A8();
+ts4_word ts4_pool_str8_ctor_8816D1A8();
 ts4_word fn_8817EA90();
 ts4_word ts4_small_string512_from_cstr_88180070();
 ts4_word ts4_if_atomic_interlocked_dec_881876D0();

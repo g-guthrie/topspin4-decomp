@@ -92,7 +92,7 @@ ts4_word fn_881643D0();
 ts4_word ts4_xdata_get_u32_88169350();
 ts4_word fn_8816CAA0();
 float ts4_if_get_u32_off0_8816CCE0();
-ts4_word fn_8816D1A8();
+ts4_word ts4_pool_str8_ctor_8816D1A8();
 ts4_word ts4_find_by_key_or_default_8816D220();
 ts4_word ts4_script_table_publish3_881ABB20();
 ts4_word fn_881AD260();
@@ -1846,7 +1846,7 @@ void ts4_if_call_seq_ts4_handle_forward_88150770_88734000(ts4_args3 sp0)
     return;
 }
 
-/* Swing_DLL.xex 0x88757C58: if_call_seq fn_8816D1A8, ts4_if_addr_ts4_handle_forward_88150770_88731540, ts4_handle_forward_88150770, lbl_880C1320, fn_881643D0, ts4_if_get_u32_off4_8822C018 */
+/* Swing_DLL.xex 0x88757C58: if_call_seq ts4_pool_str8_ctor_8816D1A8, ts4_if_addr_ts4_handle_forward_88150770_88731540, ts4_handle_forward_88150770, lbl_880C1320, fn_881643D0, ts4_if_get_u32_off4_8822C018 */
 void ts4_if_call_seq_fn_8816D1A8_88757C58(ts4_args3 sp0)
 {
     unsigned char b80;
@@ -1861,7 +1861,7 @@ void ts4_if_call_seq_fn_8816D1A8_88757C58(ts4_args3 sp0)
     ts4_word t10;
     ts4_word t15;
 
-    fn_8816D1A8((ts4_word)(ts4_word)&loc60[0]);
+    ts4_pool_str8_ctor_8816D1A8((ts4_word)(ts4_word)&loc60[0]);
     loc50[0] = (ts4_word)((2171731968) | 35718);
     ts4_if_addr_ts4_handle_forward_88150770_88731540((ts4_word)(ts4_word)&sp0, (ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)&loc60[0]);
     loc54[0] = (ts4_word)((1878130688) | 24076);

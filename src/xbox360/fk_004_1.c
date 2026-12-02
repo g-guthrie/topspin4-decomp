@@ -83,7 +83,7 @@ extern char lbl_88D45B1C[];
 extern char lbl_88D45B38[];
 extern char lbl_88D45B40[];
 ts4_word KeTlsGetValue();
-ts4_word fn_8816D1A8();
+ts4_word ts4_pool_str8_ctor_8816D1A8();
 ts4_word fn_881AC6A0();
 ts4_word fn_88255AA0();
 ts4_word fn_8825B3A8();

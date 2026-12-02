@@ -1,3 +1,4 @@
+/* nmo11 2026-12-02: still 1 off (add operand order). Also tried: lever A (address-taken local copy) on the index and the base, lever J (inline accessor), a pointer to the field (lever N), int/u32 casts on the offset, and a volatile offset local. None moved it. */
 /* nearmiss (nmo8 2026-12-02): 1 off on plain /Oc, also LTCG /Oc and /Ob0 /Oc (/O1, /Os, /O2 give size 0x2a4).
  * Swing_DLL.xex 0x889C4B20 (0x27C): tick over the entry list at +0x14..+0x18 and switch on the entry id:
  *   - 0xC21188CD: every e->period ticks, build a message (0x889C6600) and fill it from e+0x18 (0x889C45B8);

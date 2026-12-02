@@ -44,7 +44,7 @@ extern char lbl_88D4BD54[];
 extern char lbl_88D4BFE4[];
 extern char ts4_get_u32_lbl_88D4BD54_88AFF040[];
 ts4_word KeTlsSetValue();
-ts4_word fn_8816D1A8();
+ts4_word ts4_pool_str8_ctor_8816D1A8();
 ts4_word ts4_u32_vec_push_back_881898E8();
 ts4_word fn_88198D48();
 ts4_word fn_8822BF98();
@@ -763,7 +763,7 @@ ts4_word ts4_call_seq_fn_88617D88_8871FFB0(ts4_word a0)
     *(volatile ts4_word *)(28 + (char *)(ts4_word)(a0)) = (ts4_word)0;
     *(ts4_word *)(32 + (char *)(ts4_word)(a0)) = (ts4_word)((983040) | 65535);
     *(volatile ts4_word *)((char *)(ts4_word)(a0) + 36) = (ts4_word)0;
-    fn_8816D1A8((ts4_word)(a0 + 40));
+    ts4_pool_str8_ctor_8816D1A8((ts4_word)(a0 + 40));
     *(volatile ts4_word *)lbl_88D45AE0 = (ts4_word)a0;
     return a0;
 }

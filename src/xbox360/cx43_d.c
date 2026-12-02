@@ -25,13 +25,13 @@ void ts4_apply_name_889BD188(void *self, const char *s, u8 flag)
 }
 
 /* 0x889B11B0 */
-extern void fn_88938660(void *o);
+extern void ts4_pool_vec_obj_ctor_88938660(void *o);
 extern char lbl_880D1FB4[];
 typedef struct Cx43Rec { void *vt; u8 pad[0x30]; u8 b34; u8 pad1[3]; u8 b38; u8 pad2[3]; u32 w3c, w40; u8 b44; u8 pad3[3]; u32 w48, w4c, w50, w54, w58, w5c, w60, w64; } Cx43Rec;
 #if 0 /* near miss, not byte-identical */
 Cx43Rec *ts4_ctor_889B11B0(Cx43Rec *o)
 {
-    fn_88938660(o);
+    ts4_pool_vec_obj_ctor_88938660(o);
     o->b34 = 0;
     o->b38 = 0;
     o->vt = lbl_880D1FB4;

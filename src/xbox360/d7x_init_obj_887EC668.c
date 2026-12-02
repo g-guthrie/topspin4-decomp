@@ -8,7 +8,7 @@ typedef struct Obj {
 extern char lbl_880E4C20[];
 extern Obj *lbl_88D45A04;
 extern void fn_88617D88(Obj *o);
-extern void fn_88152DF8(void *o);
+extern void ts4_pool_str16_ctor_88152DF8(void *o);
 
 Obj *ts4_init_obj_887EC668(Obj *o)
 {
@@ -18,7 +18,7 @@ Obj *ts4_init_obj_887EC668(Obj *o)
     o->vt = lbl_880E4C20;
     o->f28 = 0;
     o->f29 = 0;
-    fn_88152DF8(&o->sub2c);
+    ts4_pool_str16_ctor_88152DF8(&o->sub2c);
     vt = &tmp;
     *vt = 0;
     o->f1c = 0; o->f24 = 0; o->f38 = 0; o->f40 = 0; o->f3c = 0; o->f44 = 0;

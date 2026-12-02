@@ -52,7 +52,7 @@ extern char lbl_88D45B38[];
 ts4_word RtlInitializeCriticalSection();
 ts4_word fn_88150310();
 ts4_word ts4_handle_release_881506A0();
-ts4_word fn_88152DF8();
+ts4_word ts4_pool_str16_ctor_88152DF8();
 ts4_word ts4_if_call_seq_u32_off8_88160D30();
 ts4_word fn_881705B0();
 ts4_word ts4_if_atomic_interlocked_dec_881876D0();
@@ -912,18 +912,18 @@ ts4_word ts4_call_seq_u8_off8_8861DB40(ts4_word a0)
     return t3;
 }
 
-/* Swing_DLL.xex 0x8861DBF0: call_seq fn_88617D88, lbl_880F8D28, u32@0x0, fn_88152DF8, fn_88152DF8, fn_88152DF8 */
+/* Swing_DLL.xex 0x8861DBF0: call_seq fn_88617D88, lbl_880F8D28, u32@0x0, ts4_pool_str16_ctor_88152DF8, ts4_pool_str16_ctor_88152DF8, ts4_pool_str16_ctor_88152DF8 */
 ts4_word ts4_call_seq_fn_88617D88_8861DBF0(ts4_word a0)
 {
     fn_88617D88((ts4_word)a0);
     *(ts4_word *)((char *)(ts4_word)(a0) + 0) = (ts4_word)(ts4_word)lbl_880F8D28;
-    fn_88152DF8((ts4_word)(a0 + 28));
-    fn_88152DF8((ts4_word)(a0 + 40));
-    fn_88152DF8((ts4_word)(a0 + 52));
+    ts4_pool_str16_ctor_88152DF8((ts4_word)(a0 + 28));
+    ts4_pool_str16_ctor_88152DF8((ts4_word)(a0 + 40));
+    ts4_pool_str16_ctor_88152DF8((ts4_word)(a0 + 52));
     return a0;
 }
 
-/* Swing_DLL.xex 0x8861F270: call_seq u32@0x0, u32@0x4, u32@0x8, u32@0x38, u8@0x3c, fn_88152DF8 */
+/* Swing_DLL.xex 0x8861F270: call_seq u32@0x0, u32@0x4, u32@0x8, u32@0x38, u8@0x3c, ts4_pool_str16_ctor_88152DF8 */
 ts4_word ts4_call_seq_u32_off0_8861F270(ts4_word a0)
 {
     *(ts4_word *)((char *)(ts4_word)(a0) + 0) = (ts4_word)0;
@@ -931,8 +931,8 @@ ts4_word ts4_call_seq_u32_off0_8861F270(ts4_word a0)
     *(ts4_word *)((char *)(ts4_word)(a0) + 8) = (ts4_word)0;
     *(ts4_word *)((char *)(ts4_word)(a0) + 56) = (ts4_word)0;
     *(unsigned char *)((char *)(ts4_word)(a0) + 60) = (unsigned char)0;
-    fn_88152DF8((ts4_word)(a0 + 80));
-    fn_88152DF8((ts4_word)(a0 + 92));
+    ts4_pool_str16_ctor_88152DF8((ts4_word)(a0 + 80));
+    ts4_pool_str16_ctor_88152DF8((ts4_word)(a0 + 92));
     *(ts4_word *)((char *)(ts4_word)(a0) + 104) = (ts4_word)0;
     return a0;
 }

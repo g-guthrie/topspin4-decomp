@@ -372,7 +372,7 @@ extern void ts4_destroy_owned_object(void *);
 extern void ts4_if_call_seq_lbl_880F7EE4_88617D28(void *self);
 extern void ts4_vec204_move_tail_881B9148(void *p);
 extern void *fn_88617D88(void *self);
-extern void fn_8816D1A8(void *p);
+extern void ts4_pool_str8_ctor_8816D1A8(void *p);
 extern void *ts4_cam_tracker_set_points_scalar_888B1AE0(void *self);
 extern void fn_888B0E38(void *self);
 extern char lbl_880DC64C[];

@@ -18016,6 +18016,30 @@
       "src/xbox360/q5s_nmo10_nm_vec_table_init.c": {
         "status": "Matching",
         "source": "xbox360/q5s_nmo10_nm_vec_table_init.c"
+      },
+      "src/xbox360/q5s_nmo11_nm_map_buynode.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo11_nm_map_buynode.c"
+      },
+      "src/xbox360/q5s_nmo11_nm_pool_list_ctors.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo11_nm_pool_list_ctors.c"
+      },
+      "src/xbox360/q5s_nmo11_nm_pool_str_ctors.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo11_nm_pool_str_ctors.c"
+      },
+      "src/xbox360/q5s_nmo11_nm_pool_vec_ctors.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo11_nm_pool_vec_ctors.c"
+      },
+      "src/xbox360/q5s_nmo11_nm_slot_list_bind.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo11_nm_slot_list_bind.cpp"
+      },
+      "src/xbox360/q5s_nmo11_nm_slot_list_ctors.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo11_nm_slot_list_ctors.c"
       }
     }
   }

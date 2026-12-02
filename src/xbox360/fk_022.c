@@ -76,7 +76,7 @@ extern char lbl_88D45B34[];
 extern char lbl_88D45B38[];
 ts4_word XNotifyPositionUI();
 ts4_word ts4_string_assign_string_88150600();
-ts4_word fn_8816D1A8();
+ts4_word ts4_pool_str8_ctor_8816D1A8();
 ts4_word fn_881705B0();
 ts4_word ts4_if_atomic_interlocked_dec_881876D0();
 ts4_word fn_881878A0();
@@ -774,8 +774,8 @@ ts4_word ts4_call_seq_fn_881F1060_887B5CF8(ts4_word a0)
     *(ts4_word *)((char *)(ts4_word)(a0) + 76) = (ts4_word)0;
     *(ts4_word *)((char *)(ts4_word)(a0) + 84) = (ts4_word)0;
     *(ts4_word *)((char *)(ts4_word)(a0) + 80) = (ts4_word)((983040) | 65535);
-    fn_8816D1A8((ts4_word)(a0 + 88));
-    fn_8816D1A8((ts4_word)(a0 + 100));
+    ts4_pool_str8_ctor_8816D1A8((ts4_word)(a0 + 88));
+    ts4_pool_str8_ctor_8816D1A8((ts4_word)(a0 + 100));
     t4 = *(ts4_word *)lbl_88C6CBE8;
     *(unsigned char *)((char *)(ts4_word)(a0) + 116) = (unsigned char)0;
     *(unsigned char *)((char *)(ts4_word)(a0) + 117) = (unsigned char)0;
@@ -788,7 +788,7 @@ ts4_word ts4_call_seq_fn_881F1060_887B5CF8(ts4_word a0)
     *(unsigned char *)((char *)(ts4_word)(a0) + 131) = (unsigned char)0;
     *(unsigned char *)((char *)(ts4_word)(a0) + 132) = (unsigned char)0;
     *(unsigned char *)((char *)(ts4_word)(a0) + 133) = (unsigned char)0;
-    fn_8816D1A8((ts4_word)(a0 + 136));
+    ts4_pool_str8_ctor_8816D1A8((ts4_word)(a0 + 136));
     *(unsigned char *)((char *)(ts4_word)(a0) + 148) = (unsigned char)1;
     return a0;
 }

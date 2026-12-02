@@ -1,3 +1,4 @@
+/* nmo11 2026-12-02: still 6 off (vt late, after mr r4,r30). Also tried: LTCG with the event ctor/dtor as inline C++ members, a polymorphic event class (vptr from a virtual dtor), and the hash/vt stores moved to the call site. All gave 6. This looks like the same family as 8878DC68 and 8886AD70. */
 /* nearmiss: 6 off; blocker: scheduling. After the event ctor (fn_88617D88), the target materializes the hash
  * 0x23000513 (lis r10/ori r30) before the vt lbl_880F8188 (lis r11/subi r28), and stores the vt after `mr r4,r30`.
  * Mine emits the vt lis/addi and its stw first (the ctor's vt store is in source order).

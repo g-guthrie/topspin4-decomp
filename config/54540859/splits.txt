@@ -58661,3 +58661,51 @@ src/xbox360/q5s_nmo10_nm_vec_quad_init.c:
 src/xbox360/q5s_nmo10_nm_vec_table_init.c:
 	.pdata      start:0x88107E78 end:0x88107E80
 	.text       start:0x8816C098 end:0x8816C194
+
+src/xbox360/q5s_nmo11_nm_map_buynode.c:
+	.pdata      start:0x8810E2C8 end:0x8810E2D0
+	.pdata      start:0x8810E868 end:0x8810E870
+	.text       start:0x882401D0 end:0x8824025C
+	.text       start:0x88261610 end:0x8826167C
+
+src/xbox360/q5s_nmo11_nm_pool_list_ctors.c:
+	.pdata      start:0x88107FB8 end:0x88107FC0
+	.pdata      start:0x881311F0 end:0x881311F8
+	.pdata      start:0x88132E98 end:0x88132EA0
+	.text       start:0x8816D788 end:0x8816D834
+	.text       start:0x889377F8 end:0x889378D4
+	.text       start:0x88999F38 end:0x88999FF4
+
+src/xbox360/q5s_nmo11_nm_pool_str_ctors.c:
+	.pdata      start:0x88106E38 end:0x88106E40
+	.pdata      start:0x88107F40 end:0x88107F48
+	.text       start:0x88152DF8 end:0x88152E6C
+	.text       start:0x8816D1A8 end:0x8816D21C
+
+src/xbox360/q5s_nmo11_nm_pool_vec_ctors.c:
+	.pdata      start:0x881311E0 end:0x881311E8
+	.pdata      start:0x881312A0 end:0x881312A8
+	.pdata      start:0x881312A8 end:0x881312B0
+	.pdata      start:0x881313D8 end:0x881313E0
+	.text       start:0x889375D8 end:0x88937648
+	.text       start:0x88938660 end:0x88938700
+	.text       start:0x88938740 end:0x889387EC
+	.text       start:0x8893A258 end:0x8893A324
+
+src/xbox360/q5s_nmo11_nm_slot_list_bind.cpp:
+	.pdata      start:0x88130BF0 end:0x88130BF8
+	.pdata      start:0x88130C10 end:0x88130C18
+	.pdata      start:0x88130C28 end:0x88130C30
+	.text       start:0x8892A200 end:0x8892A2A8
+	.text       start:0x8892A518 end:0x8892A5C0
+	.text       start:0x8892A728 end:0x8892A810
+
+src/xbox360/q5s_nmo11_nm_slot_list_ctors.c:
+	.pdata      start:0x88130B90 end:0x88130B98
+	.pdata      start:0x88130BF8 end:0x88130C00
+	.pdata      start:0x88130C18 end:0x88130C20
+	.pdata      start:0x88130C30 end:0x88130C38
+	.text       start:0x88929B08 end:0x88929BC8
+	.text       start:0x8892A2A8 end:0x8892A37C
+	.text       start:0x8892A5C0 end:0x8892A694
+	.text       start:0x8892A810 end:0x8892A910

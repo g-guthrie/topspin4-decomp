@@ -107,7 +107,7 @@ void ts4_dtor_88756848(char *self)
 
 extern void ts4_if_call_seq_u32_lbl_88D45B38_88255AA0(u32 *p);
 extern void *fn_88753628(void *);
-extern void fn_8816D1A8(void *);
+extern void ts4_pool_str8_ctor_8816D1A8(void *);
 extern void fn_8825D390(void *, u32);
 extern void RtlInitializeCriticalSection(void *);
 
@@ -120,8 +120,8 @@ char *ts4_ctor_88753A58(char *self)
     u32 tmp;
     u32 *m;
     fn_88753628(self);
-    fn_8816D1A8(self + 0x15714);
-    fn_8816D1A8(self + 0x15720);
+    ts4_pool_str8_ctor_8816D1A8(self + 0x15714);
+    ts4_pool_str8_ctor_8816D1A8(self + 0x15720);
     *(char **)(self + 0x157b4) = lbl_880D1F0C;
     m = (u32 *)(self + 0x157d4);
     tmp = 0;

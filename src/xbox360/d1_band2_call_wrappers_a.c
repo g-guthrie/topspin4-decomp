@@ -18,7 +18,7 @@ ts4_uptr __restgprlr_29(ts4_uptr);
 ts4_uptr __savegprlr_27(void);
 ts4_uptr __savegprlr_28(void);
 ts4_uptr __savegprlr_29(void);
-ts4_uptr fn_88152DF8(ts4_uptr);
+ts4_uptr ts4_pool_str16_ctor_88152DF8(ts4_uptr);
 ts4_uptr fn_881705B0(ts4_uptr, ts4_uptr);
 ts4_uptr ts4_if_atomic_interlocked_dec_881876D0(ts4_uptr);
 ts4_uptr ts4_thread_slot_word_exchange_88198CE0(ts4_uptr);

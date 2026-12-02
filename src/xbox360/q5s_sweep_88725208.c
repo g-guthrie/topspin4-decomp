@@ -15,9 +15,9 @@ typedef struct Ts4RModC {
 extern const void *lbl_880F25A8[];
 extern Ts4RModC *lbl_88D45AAC;
 void ts4_rmod_base_ctor_88721F10(void *self);
-void fn_8816D1A8(void *handle);
+void ts4_pool_str8_ctor_8816D1A8(void *handle);
 static __inline void ts4_id_slot_init(Ts4IdSlot *s) { s->a = 0; s->b = 0; s->id = 0xFFFFF; }
-static __inline void ts4_res_binding_init(Ts4ResBinding *b) { fn_8816D1A8(b->handle); ts4_id_slot_init(&b->id); }
+static __inline void ts4_res_binding_init(Ts4ResBinding *b) { ts4_pool_str8_ctor_8816D1A8(b->handle); ts4_id_slot_init(&b->id); }
 Ts4RModC *ts4_rmod_c_ctor_88725208(Ts4RModC *m)
 {
     ts4_rmod_base_ctor_88721F10(m);

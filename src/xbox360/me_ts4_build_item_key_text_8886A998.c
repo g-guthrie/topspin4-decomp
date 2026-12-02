@@ -14,7 +14,7 @@ typedef struct NamedItem {
     RelStr name;     /* +0xE8 */
 } NamedItem;
 
-void fn_8816D1A8(Text *t);                                       /* default ctor */
+void ts4_pool_str8_ctor_8816D1A8(Text *t);                                       /* default ctor */
 void fn_8816CAA0(Text *t, const char *s);                        /* assign */
 void ts4_string_append_range_8816C930(Text *t, const char *first, const char *last);  /* append */
 void ts4_charvec_upcase_8860BA68(Text *t);
@@ -45,7 +45,7 @@ Text *fn_8886A998(Text *out, NamedItem *item)
     Text name;
     Text prefix;
     Text full;
-    fn_8816D1A8(&name);
+    ts4_pool_str8_ctor_8816D1A8(&name);
     if (item->kind == 0xF5BF4F97)
         fn_8816CAA0(&name, lbl_880DFCB8);
     else

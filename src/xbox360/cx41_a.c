@@ -67,7 +67,7 @@ void ts4_init_slot_888D8110(u32 idx, u8 flag)
 
 typedef struct Cx41PVec { char *begin; char *end; } Cx41PVec;
 extern void ts4_vec204_move_tail_881B9148(void *p);
-extern void fn_8816D1A8(void *p);
+extern void ts4_pool_str8_ctor_8816D1A8(void *p);
 extern char *fn_88185AE8(char *first, char *last, char *dst);
 extern void ts4_loop_call_seq_u32_off40_881815A8(char *first, char *last);
 extern char *ts4_copy_e5c_88185D08(char *first, char *last, char *dst);
@@ -147,7 +147,7 @@ char *ts4_init_table_obj_888DF4E0(char *self)
     short i;
     u32 z;
     CX41_U32(self, 0) = (u32)(unsigned long)lbl_880DBEB8;
-    fn_8816D1A8(self + 4);
+    ts4_pool_str8_ctor_8816D1A8(self + 4);
     z = 0;
     *(volatile u32 *)(self + 0x10) = z;
     *(volatile u32 *)(self + 0x18) = z;

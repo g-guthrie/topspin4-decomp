@@ -9,7 +9,7 @@ extern void fn_88617D88(void *o);
 extern char lbl_880EFD64[];
 extern char lbl_880EFD8C[];
 extern char lbl_880EFDE0[];
-extern void fn_8816D1A8(void *p);
+extern void ts4_pool_str8_ctor_8816D1A8(void *p);
 
 /* 0x88773B30 */
 static __inline void sc2_i88773B30_1(O *s) {
@@ -87,9 +87,9 @@ O *ts4_object_ctor_88772FD8(O *o)
     W(o, 24) = (u32)0;
     sc2_i88772FD8_5((O *)((char *)o + 28));
     W(o, 0) = (u32)(u32)(unsigned long)lbl_880EFDE0;
-    fn_8816D1A8((char *)o + 36);
-    fn_8816D1A8((char *)o + 48);
-    fn_8816D1A8((char *)o + 64);
+    ts4_pool_str8_ctor_8816D1A8((char *)o + 36);
+    ts4_pool_str8_ctor_8816D1A8((char *)o + 48);
+    ts4_pool_str8_ctor_8816D1A8((char *)o + 64);
     sc2_i88772FD8_10((O *)((char *)o + 76));
     W(o, 60) = (u32)0;
     return o;
@@ -146,7 +146,7 @@ O *ts4_object_ctor_88773218(O *o)
     W(o, 24) = (u32)0;
     sc2_i88773218_5((O *)((char *)o + 28));
     W(o, 0) = (u32)(u32)(unsigned long)lbl_880EFD8C;
-    fn_8816D1A8((char *)o + 36);
+    ts4_pool_str8_ctor_8816D1A8((char *)o + 36);
     sc2_i88773218_8((O *)((char *)o + 48));
     sc2_i88773218_9((O *)((char *)o + 52));
     sc2_i88773218_10((O *)((char *)o + 64));
@@ -192,9 +192,9 @@ O *ts4_object_ctor_887732E8(O *o)
     W(o, 24) = (u32)0;
     sc2_i887732E8_5((O *)((char *)o + 28));
     W(o, 0) = (u32)(u32)(unsigned long)lbl_880EFD64;
-    fn_8816D1A8((char *)o + 36);
-    fn_8816D1A8((char *)o + 48);
-    fn_8816D1A8((char *)o + 60);
+    ts4_pool_str8_ctor_8816D1A8((char *)o + 36);
+    ts4_pool_str8_ctor_8816D1A8((char *)o + 48);
+    ts4_pool_str8_ctor_8816D1A8((char *)o + 60);
     sc2_i887732E8_10((O *)((char *)o + 72));
     W(o, 76) = (u32)1048575;
     sc2_i887732E8_12((O *)((char *)o + 84));

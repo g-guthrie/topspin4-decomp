@@ -83,7 +83,7 @@ typedef struct Cx18EntOwner { u8 pad0[0x5c]; Cx18Ent *begin; Cx18Ent *end; } Cx1
 typedef struct Cx18Text { u32 s; u32 pad[3]; } Cx18Text;
 extern Cx18EntOwner *lbl_88D459DC;
 extern void *lbl_88D45A04;
-extern void fn_8816D1A8(Cx18Text *t);
+extern void ts4_pool_str8_ctor_8816D1A8(Cx18Text *t);
 extern u8 fn_887EF650(void *g, u32 a, u32 b, Cx18Text *t);
 extern void ts4_destroy_owned_object(u32 s);
 
@@ -115,7 +115,7 @@ u8 ts4_format_entry_text_8886A350(char *dst, u32 key, u32 arg)
     found = ent_get_val(lbl_88D459DC, key, &val);
     if (!found) return 0;
     g = lbl_88D45A04;
-    fn_8816D1A8(&t);
+    ts4_pool_str8_ctor_8816D1A8(&t);
     ok = fn_887EF650(g, val, arg, &t);
     if (ok) ts4_format_text(dst, 0x200, (const char *)(Cx18Up)t.s);
     ts4_destroy_owned_object(t.s);
