@@ -19224,6 +19224,86 @@
       "src/xbox360/q5s_nmo31_nm_xform_sync_blocks.cpp": {
         "status": "Matching",
         "source": "xbox360/q5s_nmo31_nm_xform_sync_blocks.cpp"
+      },
+      "src/xbox360/q5s_nmo32_nm_action_queue_add.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo32_nm_action_queue_add.c"
+      },
+      "src/xbox360/q5s_nmo32_nm_cursor_select.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo32_nm_cursor_select.c"
+      },
+      "src/xbox360/q5s_nmo32_nm_entry_activate.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo32_nm_entry_activate.c"
+      },
+      "src/xbox360/q5s_nmo32_nm_find_tagged_entry.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo32_nm_find_tagged_entry.c"
+      },
+      "src/xbox360/q5s_nmo32_nm_frame_tick.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo32_nm_frame_tick.c"
+      },
+      "src/xbox360/q5s_nmo32_nm_input_thread_ctor.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo32_nm_input_thread_ctor.c"
+      },
+      "src/xbox360/q5s_nmo32_nm_mtx_euler.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo32_nm_mtx_euler.c"
+      },
+      "src/xbox360/q5s_nmo32_nm_quad_str_node_ctor.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo32_nm_quad_str_node_ctor.c"
+      },
+      "src/xbox360/q5s_nmo32_nm_rec28_find_or_add.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo32_nm_rec28_find_or_add.c"
+      },
+      "src/xbox360/q5s_nmo32_nm_ref_list_add.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo32_nm_ref_list_add.cpp"
+      },
+      "src/xbox360/q5s_nmo32_nm_refresh_slots.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo32_nm_refresh_slots.c"
+      },
+      "src/xbox360/q5s_nmo32_nm_rel_chain_valid.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo32_nm_rel_chain_valid.c"
+      },
+      "src/xbox360/q5s_nmo32_nm_send_named_ids.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo32_nm_send_named_ids.c"
+      },
+      "src/xbox360/q5s_nmo32_nm_set_res_ready.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo32_nm_set_res_ready.c"
+      },
+      "src/xbox360/q5s_nmo32_nm_slot_mark_ids.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo32_nm_slot_mark_ids.c"
+      },
+      "src/xbox360/q5s_nmo32_nm_slot_pair_bind.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo32_nm_slot_pair_bind.c"
+      },
+      "src/xbox360/q5s_nmo32_nm_slot_vec_broadcast.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo32_nm_slot_vec_broadcast.cpp"
+      },
+      "src/xbox360/q5s_nmo32_nm_step_seq_run.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo32_nm_step_seq_run.c"
+      },
+      "src/xbox360/q5s_nmo32_nm_take_pending_key.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo32_nm_take_pending_key.c"
+      },
+      "src/xbox360/q5s_nmo32_nm_attach_first_usable.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo32_nm_attach_first_usable.c"
       }
     }
   }

@@ -59958,3 +59958,83 @@ src/xbox360/q5s_nmo31_nm_slot_retry.c:
 src/xbox360/q5s_nmo31_nm_xform_sync_blocks.cpp:
 	.pdata      start:0x881297C8 end:0x881297D0
 	.text       start:0x887D7FB0 end:0x887D8040
+
+src/xbox360/q5s_nmo32_nm_action_queue_add.c:
+	.pdata      start:0x88129D50 end:0x88129D58
+	.text       start:0x887EA280 end:0x887EA320
+
+src/xbox360/q5s_nmo32_nm_cursor_select.c:
+	.pdata      start:0x88129BE8 end:0x88129BF0
+	.text       start:0x887E62A8 end:0x887E637C
+
+src/xbox360/q5s_nmo32_nm_entry_activate.c:
+	.pdata      start:0x88129C28 end:0x88129C30
+	.text       start:0x887E6900 end:0x887E69C8
+
+src/xbox360/q5s_nmo32_nm_find_tagged_entry.c:
+	.pdata      start:0x88129B40 end:0x88129B48
+	.text       start:0x887E2FE8 end:0x887E3080
+
+src/xbox360/q5s_nmo32_nm_frame_tick.c:
+	.pdata      start:0x88129CD8 end:0x88129CE0
+	.text       start:0x887E91D0 end:0x887E9290
+
+src/xbox360/q5s_nmo32_nm_input_thread_ctor.c:
+	.pdata      start:0x88129F40 end:0x88129F48
+	.text       start:0x887ED3F0 end:0x887ED48C
+
+src/xbox360/q5s_nmo32_nm_mtx_euler.c:
+	.pdata      start:0x88129530 end:0x88129538
+	.text       start:0x887D0378 end:0x887D0450
+
+src/xbox360/q5s_nmo32_nm_quad_str_node_ctor.c:
+	.pdata      start:0x88128FA8 end:0x88128FB0
+	.text       start:0x887B6808 end:0x887B68E0
+
+src/xbox360/q5s_nmo32_nm_rec28_find_or_add.c:
+	.pdata      start:0x88129800 end:0x88129808
+	.text       start:0x887D93F0 end:0x887D94CC
+
+src/xbox360/q5s_nmo32_nm_ref_list_add.cpp:
+	.pdata      start:0x88129B20 end:0x88129B28
+	.text       start:0x887E2B18 end:0x887E2BDC
+
+src/xbox360/q5s_nmo32_nm_refresh_slots.c:
+	.pdata      start:0x88129B98 end:0x88129BA0
+	.text       start:0x887E4120 end:0x887E41E8
+
+src/xbox360/q5s_nmo32_nm_rel_chain_valid.c:
+	.pdata      start:0x88129AB0 end:0x88129AB8
+	.text       start:0x887E1748 end:0x887E17A4
+
+src/xbox360/q5s_nmo32_nm_send_named_ids.c:
+	.pdata      start:0x88129DC0 end:0x88129DC8
+	.text       start:0x887EAC80 end:0x887EAD58
+
+src/xbox360/q5s_nmo32_nm_set_res_ready.c:
+	.pdata      start:0x88129CC0 end:0x88129CC8
+	.text       start:0x887E8F28 end:0x887E8FB0
+
+src/xbox360/q5s_nmo32_nm_slot_mark_ids.c:
+	.pdata      start:0x88129518 end:0x88129520
+	.text       start:0x887D00B0 end:0x887D017C
+
+src/xbox360/q5s_nmo32_nm_slot_pair_bind.c:
+	.pdata      start:0x88129AC8 end:0x88129AD0
+	.text       start:0x887E1AB8 end:0x887E1B80
+
+src/xbox360/q5s_nmo32_nm_slot_vec_broadcast.cpp:
+	.pdata      start:0x88129BF0 end:0x88129BF8
+	.text       start:0x887E6380 end:0x887E6434
+
+src/xbox360/q5s_nmo32_nm_step_seq_run.c:
+	.pdata      start:0x88129E68 end:0x88129E70
+	.text       start:0x887EBEB8 end:0x887EBF5C
+
+src/xbox360/q5s_nmo32_nm_take_pending_key.c:
+	.pdata      start:0x88129C40 end:0x88129C48
+	.text       start:0x887E6F68 end:0x887E6FE8
+
+src/xbox360/q5s_nmo32_nm_attach_first_usable.c:
+	.pdata      start:0x88129C48 end:0x88129C50
+	.text       start:0x887E6FE8 end:0x887E70C0

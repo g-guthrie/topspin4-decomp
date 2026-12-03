@@ -580,6 +580,13 @@
    "address": "0x887CB8B8",
    "kind": "cxx",
    "evidence": "0x887CB8B8 matches byte for byte on the LTCG route only as the C++ member ?Read@Q5sNmo31XsTbl@@QAAHHPBIPAUQ5sNmo31XsOut@@@Z. The C function form (same body, memset zeroing) loads the table before moving user into r3 (26 off). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_slot_vec_broadcast_887E6380",
+   "canonical": "?Broadcast@Q5sNmo32Sb_Vec@@QAAXPAUQ5sNmo32Sb_Own@@@Z",
+   "address": "0x887E6380",
+   "kind": "cxx",
+   "evidence": "0x887E6380 matches byte for byte on the LTCG route (/Oc) only as the C++ member ?Broadcast@Q5sNmo32Sb_Vec@@QAAXPAUQ5sNmo32Sb_Own@@@Z; as a C function the add/lbzx operands are base-first (2 off, lever K). The alias is the name for C callers (fk_022.c, fk_022_1.c, fk2_006.c)."
   }
  ]
 }

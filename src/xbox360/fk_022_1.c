@@ -177,7 +177,7 @@ ts4_word fn_887DE6C0();
 ts4_word fn_887E0540();
 ts4_word fn_887E5700();
 ts4_word fn_887E5D98();
-ts4_word fn_887E6380();
+ts4_word ts4_slot_vec_broadcast_887E6380();
 ts4_word fn_887E6A50();
 ts4_word fn_887E72E0();
 ts4_word ts4_if_call_seq_u32_offa8_887E7EF0();
