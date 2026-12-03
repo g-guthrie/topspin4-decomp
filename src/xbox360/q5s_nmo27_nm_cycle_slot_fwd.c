@@ -20,7 +20,7 @@ extern char **ts4_if_call_seq_lbl_880E7494_881E0B80(char **out, Q5sNmo27CfObj *s
 extern void *ts4_refslot_get_or_create_881CECD0(void *key);
 extern void fn_881C2CB8(void **out, void *slot, char **name);
 extern void fn_881C3428(void *slot, u32 a);
-extern void fn_881E1E50(void *list, Q5sNmo27CfObj *self, void *fn);
+extern void ts4_bind_callback_u32_881E1E50(void *list, Q5sNmo27CfObj *self, void *fn);
 extern void ts4_if_get_u32_off0_881E0C00(void);
 extern void ts4_chain_push_slot_values_881E0CA0(void);
 extern void fn_881C3268(void *slot, void **h, u32 a);
@@ -46,8 +46,8 @@ void ts4_obj_cycle_slot_fwd_881E07A8(Q5sNmo27CfObj *self, u32 a1)
     ts4_str_release(tmp);
     ts4_str_release(name);
     t = *(Q5sNmo27CfH *volatile *)&h;
-    fn_881E1E50(&t->l0, self, (void *)ts4_if_get_u32_off0_881E0C00);
-    fn_881E1E50(&t->l1, self, (void *)ts4_chain_push_slot_values_881E0CA0);
+    ts4_bind_callback_u32_881E1E50(&t->l0, self, (void *)ts4_if_get_u32_off0_881E0C00);
+    ts4_bind_callback_u32_881E1E50(&t->l1, self, (void *)ts4_chain_push_slot_values_881E0CA0);
     fn_881C3268(ts4_refslot_get_or_create_881CECD0(self->slots), &h, a1);
     if (t != 0) ts4_if_atomic_interlocked_dec_881876D0(t);
 }

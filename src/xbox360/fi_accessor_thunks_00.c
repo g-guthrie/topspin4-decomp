@@ -54,7 +54,7 @@ ts4_word ts4_string_assign_concat_8819B4C8(ts4_word, ts4_word, ts4_word, ts4_wor
 ts4_word fn_8819C3F0(ts4_word, ts4_word, ts4_word, ts4_word, ts4_word, ts4_word);
 ts4_word fn_881DFE70(ts4_word);
 ts4_word fn_881E0258(ts4_word);
-ts4_word fn_881E19C0(ts4_word);
+ts4_word ts4_script_find_scene_obj_881E19C0(ts4_word);
 ts4_word fn_881EF198();
 ts4_word fn_881EF750();
 ts4_word fn_881EFA60();
@@ -792,22 +792,22 @@ ts4_word ts4_fn_881DB940(ts4_word a0)
     return (a0 + 24);
 }
 
-/* Swing_DLL.xex 0x881E1B18: call_seq fn_881E19C0, fn_881DFE70 */
+/* Swing_DLL.xex 0x881E1B18: call_seq ts4_script_find_scene_obj_881E19C0, fn_881DFE70 */
 ts4_word ts4_call_seq_fn_881E19C0_881E1B18(ts4_word a0)
 {
     ts4_word t1;
 
-    t1 = fn_881E19C0((ts4_word)a0);
+    t1 = ts4_script_find_scene_obj_881E19C0((ts4_word)a0);
     fn_881DFE70((ts4_word)t1);
     return 0;
 }
 
-/* Swing_DLL.xex 0x881E1B40: call_seq fn_881E19C0, fn_881E0258 */
+/* Swing_DLL.xex 0x881E1B40: call_seq ts4_script_find_scene_obj_881E19C0, fn_881E0258 */
 ts4_word ts4_call_seq_fn_881E19C0_881E1B40(ts4_word a0)
 {
     ts4_word t1;
 
-    t1 = fn_881E19C0((ts4_word)a0);
+    t1 = ts4_script_find_scene_obj_881E19C0((ts4_word)a0);
     fn_881E0258((ts4_word)t1);
     return 0;
 }

@@ -11,7 +11,7 @@ extern float g_ts4_event_value;
 extern float *ts4_flagsec_tail_881F5DE0(void *key);
 extern void fn_8820F390(void *key, float *out);
 extern u8 ts4_obj_read_config_881CCEE0(void);
-extern void fn_881E19C0(void);
+extern void ts4_script_find_scene_obj_881E19C0(void);
 extern void fn_881DFE70(void);
 extern void fn_881E0258(void);
 

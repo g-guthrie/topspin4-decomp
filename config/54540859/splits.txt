@@ -59703,3 +59703,65 @@ src/xbox360/q5s_nmo27_nm_script_set_typed_node_value.c:
 src/xbox360/q5s_nmo27_nm_table_sort_rows.c:
 	.pdata      start:0x8810C9B8 end:0x8810C9C0
 	.text       start:0x88209C78 end:0x88209E7C
+
+src/xbox360/q5s_nmo28_nm_bind_callback.c:
+	.pdata      start:0x88108CD8 end:0x88108CE0
+	.pdata      start:0x8810BC50 end:0x8810BC58
+	.pdata      start:0x8810D060 end:0x8810D068
+	.text       start:0x88181018 end:0x881810CC
+	.text       start:0x881E1E50 end:0x881E1EFC
+	.text       start:0x88214CE0 end:0x88214D94
+
+src/xbox360/q5s_nmo28_nm_comp_group_nav.c:
+	.pdata      start:0x8810B8E0 end:0x8810B8E8
+	.pdata      start:0x8810B8E8 end:0x8810B8F0
+	.text       start:0x881D8848 end:0x881D895C
+	.text       start:0x881D8960 end:0x881D8A78
+
+src/xbox360/q5s_nmo28_nm_comp_timeline.c:
+	.pdata      start:0x8810B8B0 end:0x8810B8B8
+	.pdata      start:0x8810B8D8 end:0x8810B8E0
+	.pdata      start:0x8810B8F0 end:0x8810B8F8
+	.pdata      start:0x8810B8F8 end:0x8810B900
+	.text       start:0x881D80B8 end:0x881D82AC
+	.text       start:0x881D8760 end:0x881D8844
+	.text       start:0x881D8A78 end:0x881D8BF4
+	.text       start:0x881D8BF8 end:0x881D8D74
+
+src/xbox360/q5s_nmo28_nm_list_remove_at.c:
+	.pdata      start:0x8810B940 end:0x8810B948
+	.text       start:0x881D92F8 end:0x881D93B0
+
+src/xbox360/q5s_nmo28_nm_name_key_add.c:
+	.pdata      start:0x88128A28 end:0x88128A30
+	.text       start:0x887A1238 end:0x887A1388
+
+src/xbox360/q5s_nmo28_nm_node_set_name.c:
+	.pdata      start:0x8810B2D0 end:0x8810B2D8
+	.text       start:0x881C6AF8 end:0x881C6C10
+
+src/xbox360/q5s_nmo28_nm_percent_label.c:
+	.pdata      start:0x881300C0 end:0x881300C8
+	.text       start:0x88908A18 end:0x88908B38
+
+src/xbox360/q5s_nmo28_nm_script_find_scene_obj.c:
+	.pdata      start:0x8810BC20 end:0x8810BC28
+	.text       start:0x881E19C0 end:0x881E1B14
+
+src/xbox360/q5s_nmo28_nm_script_obj_apply.cpp:
+	.pdata      start:0x8810B6F0 end:0x8810B6F8
+	.pdata      start:0x8810B6F8 end:0x8810B700
+	.text       start:0x881D2000 end:0x881D211C
+	.text       start:0x881D2120 end:0x881D223C
+
+src/xbox360/q5s_nmo28_nm_script_print_flag.c:
+	.pdata      start:0x88128978 end:0x88128980
+	.text       start:0x8879FBD8 end:0x8879FD18
+
+src/xbox360/q5s_nmo28_nm_scroll_indicator.c:
+	.pdata      start:0x8810BBB8 end:0x8810BBC0
+	.text       start:0x881E0970 end:0x881E0A88
+
+src/xbox360/q5s_nmo28_nm_view_shown_item.c:
+	.pdata      start:0x88129068 end:0x88129070
+	.text       start:0x887BCC40 end:0x887BCD80

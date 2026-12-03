@@ -230,7 +230,7 @@ ts4_word fn_881A4C18(ts4_word, float);
 ts4_word ts4_mgr_get_ref_881AA7A0();
 ts4_word ts4_lua_ref_reset_881B19A0();
 ts4_word fn_881C60C8();
-ts4_word fn_881E0970();
+ts4_word ts4_list_update_scroll_indicator_881E0970();
 ts4_word fn_881EC8C8();
 ts4_word fn_881F7958();
 ts4_word ts4_vector_realloc_insert_88213F70();
@@ -1153,7 +1153,7 @@ ts4_word ts4_if_get_u32_off0_881E0C00(ts4_word a0)
         t7 = ts4_if_call_seq_u8_off7d_881E1480((ts4_word)a0);
         *(ts4_word *)((char *)(ts4_word)(a0) + 40) = (ts4_word)(((*(ts4_word *)((char *)(ts4_word)(a0) + 40)) + 1) % t7);
     }
-    t11 = fn_881E0970((ts4_word)a0);
+    t11 = ts4_list_update_scroll_indicator_881E0970((ts4_word)a0);
     *(ts4_word *)((char *)(ts4_word)(a0) + 40) = (ts4_word)t5;
     return t11;
 }
