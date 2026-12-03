@@ -59765,3 +59765,70 @@ src/xbox360/q5s_nmo28_nm_scroll_indicator.c:
 src/xbox360/q5s_nmo28_nm_view_shown_item.c:
 	.pdata      start:0x88129068 end:0x88129070
 	.text       start:0x887BCC40 end:0x887BCD80
+
+src/xbox360/q5s_nmo29_nm_comp_entry_extent.c:
+	.pdata      start:0x8810B908 end:0x8810B910
+	.text       start:0x881D8ED8 end:0x881D8FA4
+
+src/xbox360/q5s_nmo29_nm_device_setup.c:
+	.pdata      start:0x88129490 end:0x88129498
+	.text       start:0x887CD828 end:0x887CD8A8
+
+src/xbox360/q5s_nmo29_nm_list_current_flag.c:
+	.text       start:0x887CFBB8 end:0x887CFC44
+
+src/xbox360/q5s_nmo29_nm_marketplace_offer.c:
+	.pdata      start:0x88129378 end:0x88129380
+	.text       start:0x887CB830 end:0x887CB8B4
+
+src/xbox360/q5s_nmo29_nm_owner_add_child.c:
+	.pdata      start:0x8810BB70 end:0x8810BB78
+	.text       start:0x881DF058 end:0x881DF118
+
+src/xbox360/q5s_nmo29_nm_path_root_ctor.c:
+	.pdata      start:0x88129410 end:0x88129418
+	.text       start:0x887CC248 end:0x887CC2D8
+
+src/xbox360/q5s_nmo29_nm_path_under_root.c:
+	.pdata      start:0x88129388 end:0x88129390
+	.text       start:0x887CB978 end:0x887CBA00
+
+src/xbox360/q5s_nmo29_nm_pool_entry_release.c:
+	.pdata      start:0x8810B9D8 end:0x8810B9E0
+	.text       start:0x881DA880 end:0x881DA97C
+
+src/xbox360/q5s_nmo29_nm_record_mark_dirty.c:
+	.text       start:0x887B6240 end:0x887B62B8
+
+src/xbox360/q5s_nmo29_nm_record_refresh.c:
+	.pdata      start:0x88128F90 end:0x88128F98
+	.text       start:0x887B62B8 end:0x887B6394
+
+src/xbox360/q5s_nmo29_nm_request_issue.c:
+	.pdata      start:0x88129340 end:0x88129348
+	.text       start:0x887CB538 end:0x887CB5D8
+
+src/xbox360/q5s_nmo29_nm_state_reset.c:
+	.pdata      start:0x881292B0 end:0x881292B8
+	.text       start:0x887C7EE0 end:0x887C7F48
+	.text       start:0x887C85E0 end:0x887C8680
+
+src/xbox360/q5s_nmo29_nm_text_holder_ctor.c:
+	.pdata      start:0x8810BB00 end:0x8810BB08
+	.text       start:0x881DD5E0 end:0x881DD6A0
+
+src/xbox360/q5s_nmo29_nm_vec12_reserve.c:
+	.pdata      start:0x8810B998 end:0x8810B9A0
+	.text       start:0x881DA1D8 end:0x881DA2C0
+
+src/xbox360/q5s_nmo29_nm_vec40_owner_dtor.c:
+	.pdata      start:0x88129178 end:0x88129180
+	.text       start:0x887C44E8 end:0x887C4554
+
+src/xbox360/q5s_nmo29_nm_vec40_record_dtor.c:
+	.pdata      start:0x88128FF8 end:0x88129000
+	.text       start:0x887BA228 end:0x887BA2C8
+
+src/xbox360/q5s_nmo29_nm_xform_node_ctor.c:
+	.pdata      start:0x88128F58 end:0x88128F60
+	.text       start:0x887B5E20 end:0x887B5EAC
