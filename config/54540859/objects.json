@@ -18716,6 +18716,58 @@
       "src/xbox360/q5s_nmo22_nm_xval_assign.c": {
         "status": "Matching",
         "source": "xbox360/q5s_nmo22_nm_xval_assign.c"
+      },
+      "src/xbox360/q5s_nmo23_nm_entry_find_name.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo23_nm_entry_find_name.c"
+      },
+      "src/xbox360/q5s_nmo23_nm_flagsec_vec.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo23_nm_flagsec_vec.cpp"
+      },
+      "src/xbox360/q5s_nmo23_nm_hash_lookup_id.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo23_nm_hash_lookup_id.c"
+      },
+      "src/xbox360/q5s_nmo23_nm_key_obj_new.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo23_nm_key_obj_new.c"
+      },
+      "src/xbox360/q5s_nmo23_nm_lua_point_get.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo23_nm_lua_point_get.c"
+      },
+      "src/xbox360/q5s_nmo23_nm_mtx_from_m3.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo23_nm_mtx_from_m3.c"
+      },
+      "src/xbox360/q5s_nmo23_nm_pool_reset.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo23_nm_pool_reset.c"
+      },
+      "src/xbox360/q5s_nmo23_nm_rec_assign.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo23_nm_rec_assign.c"
+      },
+      "src/xbox360/q5s_nmo23_nm_refptr_obj_assign.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo23_nm_refptr_obj_assign.c"
+      },
+      "src/xbox360/q5s_nmo23_nm_strtab_erase2.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo23_nm_strtab_erase2.c"
+      },
+      "src/xbox360/q5s_nmo23_nm_val_drain.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo23_nm_val_drain.c"
+      },
+      "src/xbox360/q5s_nmo23_nm_xvariant_ctor.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo23_nm_xvariant_ctor.c"
+      },
+      "src/xbox360/q5s_nmo23_nm_xvariant_fill.c": {
+        "status": "Matching",
+        "source": "xbox360/q5s_nmo23_nm_xvariant_fill.c"
       }
     }
   }

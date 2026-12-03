@@ -59409,3 +59409,64 @@ src/xbox360/q5s_nmo22_nm_wstr_clone.cpp:
 src/xbox360/q5s_nmo22_nm_xval_assign.c:
 	.pdata      start:0x8810B368 end:0x8810B370
 	.text       start:0x881C8568 end:0x881C85FC
+
+src/xbox360/q5s_nmo23_nm_entry_find_name.c:
+	.pdata      start:0x8810C188 end:0x8810C190
+	.text       start:0x881F23F0 end:0x881F2494
+
+src/xbox360/q5s_nmo23_nm_flagsec_vec.cpp:
+	.pdata      start:0x8810C3B8 end:0x8810C3C0
+	.pdata      start:0x8810C3C0 end:0x8810C3C8
+	.pdata      start:0x8810C3C8 end:0x8810C3D0
+	.text       start:0x881F5BF0 end:0x881F5CEC
+	.text       start:0x881F5CF0 end:0x881F5D5C
+
+src/xbox360/q5s_nmo23_nm_hash_lookup_id.c:
+	.pdata      start:0x88109678 end:0x88109680
+	.text       start:0x8818EA28 end:0x8818EAB4
+
+src/xbox360/q5s_nmo23_nm_key_obj_new.c:
+	.pdata      start:0x88109330 end:0x88109338
+	.pdata      start:0x88109338 end:0x88109340
+	.text       start:0x88189330 end:0x8818939C
+	.text       start:0x881893A0 end:0x8818940C
+
+src/xbox360/q5s_nmo23_nm_lua_point_get.c:
+	.pdata      start:0x8810B728 end:0x8810B730
+	.pdata      start:0x8810B730 end:0x8810B738
+	.pdata      start:0x8810B738 end:0x8810B740
+	.text       start:0x881D2B48 end:0x881D2BE4
+	.text       start:0x881D2BE8 end:0x881D2D28
+
+src/xbox360/q5s_nmo23_nm_mtx_from_m3.c:
+	.text       start:0x881A43C8 end:0x881A4454
+
+src/xbox360/q5s_nmo23_nm_pool_reset.c:
+	.pdata      start:0x8810BF58 end:0x8810BF60
+	.text       start:0x881EDB60 end:0x881EDBF0
+
+src/xbox360/q5s_nmo23_nm_rec_assign.c:
+	.pdata      start:0x8810BBF8 end:0x8810BC00
+	.text       start:0x881E1368 end:0x881E13E8
+
+src/xbox360/q5s_nmo23_nm_refptr_obj_assign.c:
+	.pdata      start:0x8810B838 end:0x8810B840
+	.text       start:0x881D5A38 end:0x881D5AD4
+
+src/xbox360/q5s_nmo23_nm_strtab_erase2.c:
+	.pdata      start:0x8810BF78 end:0x8810BF80
+	.text       start:0x881EDD88 end:0x881EDE34
+
+src/xbox360/q5s_nmo23_nm_val_drain.c:
+	.pdata      start:0x8810B0C8 end:0x8810B0D0
+	.text       start:0x881C1FF0 end:0x881C2090
+
+src/xbox360/q5s_nmo23_nm_xvariant_ctor.c:
+	.pdata      start:0x8810B260 end:0x8810B268
+	.pdata      start:0x8810B270 end:0x8810B278
+	.text       start:0x881C5F68 end:0x881C6008
+	.text       start:0x881C60C8 end:0x881C6168
+
+src/xbox360/q5s_nmo23_nm_xvariant_fill.c:
+	.pdata      start:0x8810B2C8 end:0x8810B2D0
+	.text       start:0x881C6A30 end:0x881C6AF4
