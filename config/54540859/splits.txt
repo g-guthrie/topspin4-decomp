@@ -60257,3 +60257,53 @@ src/xbox360/q5s_nmo35_nm_uset_insert.cpp:
 	.pdata      start:0x8812A840 end:0x8812A848
 	.text       start:0x88803340 end:0x888033D8
 	.text       start:0x88803598 end:0x8880360C
+
+src/xbox360/q5s_nmo36_nm_script_field.c:
+	.pdata      start:0x8812A990 end:0x8812A998
+	.pdata      start:0x8812AB60 end:0x8812AB68
+	.pdata      start:0x8812AB68 end:0x8812AB70
+	.text       start:0x888058B0 end:0x88805970
+	.text       start:0x88808C68 end:0x88808DC8
+
+src/xbox360/q5s_nmo36_nm_script_handle_wrap.c:
+	.pdata      start:0x8812AC18 end:0x8812AC20
+	.pdata      start:0x8812AC38 end:0x8812AC40
+	.pdata      start:0x8812AC58 end:0x8812AC60
+	.pdata      start:0x8812AC68 end:0x8812AC70
+	.text       start:0x8880A3A8 end:0x8880A474
+	.text       start:0x8880A748 end:0x8880A814
+	.text       start:0x8880AF48 end:0x8880B014
+	.text       start:0x8880B0F0 end:0x8880B1BC
+
+src/xbox360/q5s_nmo36_nm_script_key_push.c:
+	.pdata      start:0x8812AA48 end:0x8812AA50
+	.pdata      start:0x8812AAD0 end:0x8812AAD8
+	.pdata      start:0x8812AAE8 end:0x8812AAF0
+	.pdata      start:0x8812AAF0 end:0x8812AAF8
+	.pdata      start:0x8812AAF8 end:0x8812AB00
+	.pdata      start:0x8812AB00 end:0x8812AB08
+	.text       start:0x88806898 end:0x88806960
+	.text       start:0x88807970 end:0x88807A24
+	.text       start:0x88807BE0 end:0x88807E24
+	.text       start:0x88807E28 end:0x88807EFC
+
+src/xbox360/q5s_nmo36_nm_script_key_set.c:
+	.pdata      start:0x8812AA80 end:0x8812AA88
+	.pdata      start:0x8812AA88 end:0x8812AA90
+	.pdata      start:0x8812AAA0 end:0x8812AAA8
+	.pdata      start:0x8812AAA8 end:0x8812AAB0
+	.pdata      start:0x8812AAB0 end:0x8812AAB8
+	.pdata      start:0x8812AAB8 end:0x8812AAC0
+	.pdata      start:0x8812AAC0 end:0x8812AAC8
+	.pdata      start:0x8812AAC8 end:0x8812AAD0
+	.pdata      start:0x8812AB10 end:0x8812AB18
+	.pdata      start:0x8812AB20 end:0x8812AB28
+	.text       start:0x88807138 end:0x888071FC
+	.text       start:0x88807200 end:0x888072DC
+	.text       start:0x88807488 end:0x88807634
+	.text       start:0x88807638 end:0x888076FC
+	.text       start:0x88807700 end:0x888077C4
+	.text       start:0x888077C8 end:0x888078A4
+	.text       start:0x888078A8 end:0x8880796C
+	.text       start:0x88807F90 end:0x88808054
+	.text       start:0x888080E8 end:0x888081AC

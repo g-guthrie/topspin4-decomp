@@ -17980,5 +17980,76 @@
    "ts4_uset_insert_88803340": 152,
    "ts4_notify_once_88803598": 116
   }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo36_nm_script_field.c",
+  "object": "q5s_nmo36_nm_script_field.obj",
+  "context": [],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_script_set_field_888058B0": 192,
+   "ts4_script_field_count_3644_88808C68": 176,
+   "ts4_script_field_count_3638_88808D18": 176
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo36_nm_script_handle_wrap.c",
+  "object": "q5s_nmo36_nm_script_handle_wrap.obj",
+  "context": [],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_script_handle_wrap_id_8880A3A8": 204,
+   "ts4_script_handle_wrap_948_8880A748": 204,
+   "ts4_script_handle_wrap_ac8_8880AF48": 204,
+   "ts4_script_handle_wrap_7f8_8880B0F0": 204
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo36_nm_script_key_push.c",
+  "object": "q5s_nmo36_nm_script_key_push.obj",
+  "context": [],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_script_key_push_float_88807C98": 176,
+   "ts4_script_key_push_bool_88807970": 180,
+   "ts4_script_key_push_hash_88807BE0": 184,
+   "fn_88807D48": 220,
+   "ts4_script_key_push_hash3_88806898": 200,
+   "ts4_script_handle_push_1c_88807E28": 212
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo36_nm_script_key_set.c",
+  "object": "q5s_nmo36_nm_script_key_set.obj",
+  "context": [],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_script_key_set_bool_88807138": 196,
+   "ts4_script_key_set_u8_88807570": 196,
+   "ts4_script_key_set_s16_88807700": 196,
+   "ts4_script_key_set_u32_88807638": 196,
+   "ts4_script_key_set_s32_888078A8": 196,
+   "ts4_script_key_set_u32chk_88807200": 220,
+   "ts4_script_key_set_s8_888077C8": 220,
+   "ts4_script_key_set_u16_88807488": 232,
+   "ts4_script_handle_set_6c_88807F90": 196,
+   "ts4_script_handle_set_64_888080E8": 196
+  }
  }
 ]
