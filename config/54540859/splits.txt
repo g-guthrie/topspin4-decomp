@@ -60307,3 +60307,31 @@ src/xbox360/q5s_nmo36_nm_script_key_set.c:
 	.text       start:0x888078A8 end:0x8880796C
 	.text       start:0x88807F90 end:0x88808054
 	.text       start:0x888080E8 end:0x888081AC
+
+src/xbox360/q5s_nmo37_nm_ldblib_upvalue.c:
+	.pdata      start:0x8812B5D8 end:0x8812B5E0
+	.pdata      start:0x8812B5E0 end:0x8812B5E8
+	.text       start:0x88822AC8 end:0x88822BB4
+	.text       start:0x88822BB8 end:0x88822CA0
+
+src/xbox360/q5s_nmo37_nm_ldump.c:
+	.pdata      start:0x8812B350 end:0x8812B358
+	.text       start:0x8881CCE8 end:0x8881CDF0
+
+src/xbox360/q5s_nmo37_nm_lstate.c:
+	.pdata      start:0x8812AF38 end:0x8812AF40
+	.text       start:0x88813970 end:0x88813A64
+
+src/xbox360/q5s_nmo37_nm_ltable.c:
+	.pdata      start:0x8812AE68 end:0x8812AE70
+	.text       start:0x888118D8 end:0x88811A04
+	.text       start:0x88811A08 end:0x88811ABC
+	.text       start:0x88811B98 end:0x88811E80
+
+src/xbox360/q5s_nmo37_nm_lua_reg_object.c:
+	.pdata      start:0x8812ACA0 end:0x8812ACA8
+	.text       start:0x8880B9B0 end:0x8880BAAC
+
+src/xbox360/q5s_nmo37_nm_script_handle_num.c:
+	.pdata      start:0x8812AC78 end:0x8812AC80
+	.text       start:0x8880B388 end:0x8880B488

@@ -79,8 +79,8 @@ ts4_word lua2_LoadHeader_88810408();
 ts4_word lua2_LoadFunction_88810F00();
 ts4_word lua2_setnodevector_88811688();
 ts4_word lua2_setarrayvector_88811768();
-ts4_word fn_88811930();
-ts4_word fn_88811B98();
+ts4_word lua2_luaH_getnum_88811930();
+ts4_word lua2_numuse_88811B98();
 ts4_word ts4_if_call_seq_u32_off0_88812188();
 ts4_word lua2_resize_88812378();
 ts4_word lua2_freestack_88813598();
@@ -451,7 +451,7 @@ ts4_word ts4_if_call_seq_fn_889CE718_88811AC0(ts4_word a0, ts4_word a1, ts4_word
     return t1;
 }
 
-/* Swing_DLL.xex 0x88812730: call_seq fn_88811B98, fn_888182A8, lua2_resize_88812378 */
+/* Swing_DLL.xex 0x88812730: call_seq lua2_numuse_88811B98, fn_888182A8, lua2_resize_88812378 */
 ts4_word ts4_call_seq_fn_88811B98_88812730(ts4_word a0, ts4_word a1)
 {
     ts4_word loc50[1];
@@ -461,7 +461,7 @@ ts4_word ts4_call_seq_fn_88811B98_88812730(ts4_word a0, ts4_word a1)
     ts4_word t4;
     ts4_word t5;
 
-    fn_88811B98((ts4_word)a1, (ts4_word)(ts4_word)&loc54[0], (ts4_word)(ts4_word)&loc50[0]);
+    lua2_numuse_88811B98((ts4_word)a1, (ts4_word)(ts4_word)&loc54[0], (ts4_word)(ts4_word)&loc50[0]);
     t2 = loc50[0];
     t3 = fn_888182A8((ts4_word)t2);
     t4 = loc54[0];
@@ -1628,13 +1628,13 @@ ts4_word ts4_call_seq_u32_off10_888377C0(ts4_word a0, ts4_word a1, ts4_word a2)
     return a0;
 }
 
-/* Swing_DLL.xex 0x88837820: call_seq u32@0x10, fn_88811930, u32@0x18, u32@0x8, u32@0x10, ts4_lua_ref_attach_881B18E0 */
+/* Swing_DLL.xex 0x88837820: call_seq u32@0x10, lua2_luaH_getnum_88811930, u32@0x18, u32@0x8, u32@0x10, ts4_lua_ref_attach_881B18E0 */
 ts4_word ts4_call_seq_u32_off10_88837820(ts4_word a0, ts4_word a1, ts4_word a2)
 {
     ts4_word t2;
     ts4_word t3;
 
-    t2 = fn_88811930((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a1) + 16)), (ts4_word)a2);
+    t2 = lua2_luaH_getnum_88811930((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a1) + 16)), (ts4_word)a2);
     t3 = *(ts4_word *)((char *)(ts4_word)(a1) + 24);
     *(ts4_word *)((char *)(ts4_word)(a0) + 8) = (ts4_word)0;
     *(ts4_word *)((char *)(ts4_word)(a0) + 16) = (ts4_word)0;

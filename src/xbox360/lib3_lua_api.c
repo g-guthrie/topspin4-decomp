@@ -411,7 +411,7 @@ int lib3_lua_load_buffer_88824CF8(lua_State *L, void *data, const char *chunknam
     return lua3_luaD_protectedparser_8881EAF8(L, &z, (c == 0x1b));
 }
 
-extern TValue *fn_88811930(void *t, int key);
+extern TValue *lua2_luaH_getnum_88811930(void *t, int key);
 
 /* C closure upvalue count at +0xD, upvalues at +0x18. */
 typedef struct Lib3CClosureHdr {
@@ -428,7 +428,7 @@ LIB3_NOINLINE TValue *lib3_lua_negindex_88821F98(lua_State *L, int idx)
     if (idx > -10000)
         return L->top + idx;
     else if (idx < -40000)
-        return fn_88811930(*(void **)((char *)L->l_G + 0x40), -40000 - idx);
+        return lua2_luaH_getnum_88811930(*(void **)((char *)L->l_G + 0x40), -40000 - idx);
     else switch (idx) {
         case -10000: return (TValue *)((char *)L->l_G + 0x38);
         case -10001: return (TValue *)((char *)L + 0x48);

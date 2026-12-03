@@ -16,8 +16,8 @@ extern void lua3_luaG_runerror_8881FB60(lua_State *L, const char *fmt, ...); /* 
 extern const double g_ts4_script_constants[]; /* [15] = 1.0 */
 extern char lbl_880E2C2C[];                   /* "table overflow" */
 extern const lu_byte lbl_880C9758[]; /* log_8 */
-extern Node *fn_88811D48(const Table *t, const TValue *key); /* luaH_mainposition */
-extern const TValue *fn_88811930(Table *t, int key);       /* luaH_getnum */
+extern Node *lua2_luaH_mainposition_88811D48(const Table *t, const TValue *key); /* luaH_mainposition */
+extern const TValue *lua2_luaH_getnum_88811930(Table *t, int key);       /* luaH_getnum */
 
 /* luaO_log2 (lobject.c) */
 LUA2_LOCAL int ts4_if_addr_lbl_880C9758_888182A8(unsigned int x)
@@ -120,7 +120,7 @@ const TValue *lua2_luaH_getany_88811E80(Table *t, const TValue *key)
 {
     if (ttype(key) == LUA2_TNIL) return &lbl_880C9748;
     else {
-        Node *n = fn_88811D48(t, key);
+        Node *n = lua2_luaH_mainposition_88811D48(t, key);
         do {
             if (rawequal_inl(gkey(n), key)) return gval(n);
             else n = n->next;
@@ -134,7 +134,7 @@ Node *lua2_luaH_getanynode_88811F40(Table *t, const TValue *key)
 {
     if (ttype(key) == LUA2_TNIL) return 0;
     else {
-        Node *n = fn_88811D48(t, key);
+        Node *n = lua2_luaH_mainposition_88811D48(t, key);
         do {
             if (rawequal_inl(gkey(n), key)) return n;
             else n = n->next;
@@ -158,7 +158,7 @@ extern char lbl_880E2C50[]; /* "table index is NaN" */
     }
 void lua2_removenode_88811FE8(lua_State *L, Table *t, Node *n)
 {
-    Node *mp = fn_88811D48(t, gkey(n));
+    Node *mp = lua2_luaH_mainposition_88811D48(t, gkey(n));
     if (n != mp) {
         Node **pp = &mp->next;
         while (*pp != n) pp = &(*pp)->next;
@@ -250,9 +250,9 @@ void lua2_resize_88812378(lua_State *L, Table *t, int nasize, int nhsize)
 /* newkey */
 TValue *lua2_newkey_88812790(lua_State *L, Table *t, const TValue *key)
 {
-    Node *mp = fn_88811D48(t, key);
+    Node *mp = lua2_luaH_mainposition_88811D48(t, key);
     if (ttype(gval(mp)) != LUA2_TNIL) {
-        Node *othern = fn_88811D48(t, gkey(mp));
+        Node *othern = lua2_luaH_mainposition_88811D48(t, gkey(mp));
         Node *n = t->firstfree;
         if (othern != mp) {
             Node **pp = &othern->next;
@@ -291,7 +291,7 @@ TValue *lua2_newkey_88812790(lua_State *L, Table *t, const TValue *key)
 /* luaH_setnum */
 LUA2_NOINLINE TValue *lua2_luaH_setnum_88812968(lua_State *L, Table *t, int key)
 {
-    const TValue *p = fn_88811930(t, key);
+    const TValue *p = lua2_luaH_getnum_88811930(t, key);
     if (p != &lbl_880C9748) return (TValue *)p;
     else {
         TValue k;

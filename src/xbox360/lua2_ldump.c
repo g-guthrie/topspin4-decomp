@@ -140,7 +140,7 @@ LUA2_NOINLINE void lua2_DumpString_8881CC68(TString *s, DumpState *D)
 }
 
 /* DumpConstants (0x8881CCE8) is not reconstructed yet: its draft differs in three operand orders. */
-extern void fn_8881CCE8(const Proto *f, DumpState *D);
+extern void lua2_DumpConstants_8881CCE8(const Proto *f, DumpState *D);
 
 /* DumpUpvalues */
 LUA2_NOINLINE void lua2_DumpUpvalues_8881CDF0(const Proto *f, DumpState *D)
@@ -173,7 +173,7 @@ LUA2_NOINLINE void lua2_DumpFunction_8881CFA8(const Proto *f, const TString *p, 
     DumpByte(f->maxstacksize, D);
     lua2_DumpLocals_8881CEB0(f, D);
     lua2_DumpUpvalues_8881CDF0(f, D);
-    fn_8881CCE8(f, D);
+    lua2_DumpConstants_8881CCE8(f, D);
     ts4_call_seq_u32_off30_8881CB90(f, D);
 }
 

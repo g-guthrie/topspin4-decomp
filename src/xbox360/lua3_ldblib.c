@@ -20,8 +20,8 @@ extern LUA3_NORETURN int lib3_luaL_typerror_8882E950(lua_State *L, int narg, con
 extern LUA3_NORETURN int lib3_luaL_argerror_8882E6B8(lua_State *L, int narg, const char *extramsg);
 extern void ts4_lua_pushlstring_88823FC0(lua_State *L, const char *s, u32 len);
 extern void ts4_lua_insert_88824438(lua_State *L, int idx);
-extern const char *fn_88822BB8(lua_State *L, int n); /* lua_getupvalue(L, 1, n) */
-extern const char *fn_88822AC8(lua_State *L, int n); /* lua_setupvalue(L, 1, n) */
+extern const char *lua2_lua_getupvalue_88822BB8(lua_State *L, int n); /* lua_getupvalue(L, 1, n) */
+extern const char *lua2_lua_setupvalue_88822AC8(lua_State *L, int n); /* lua_setupvalue(L, 1, n) */
 extern const char *lbl_880C9684[]; /* luaT_typenames */
 extern void ts4_lua_pushlightuserdata_88823C98(lua_State *L, void *p);
 extern void ts4_lua_rawget_88823AE8(lua_State *L, int idx);
@@ -97,7 +97,7 @@ int lua3_auxupvalue_8882AA90(lua_State *L, int get)
     int n = (int)ts4_lua_opt_number_default_8882EA98(L, 2);
     if (lua_type_(L, 1) != LUA2_TFUNCTION) lib3_luaL_typerror_8882E950(L, 1, lbl_880C9684[LUA2_TFUNCTION]);
     if (lua_iscfunction_(L, 1)) return 0; /* cannot touch C upvalues from Lua */
-    name = get ? fn_88822BB8(L, n) : fn_88822AC8(L, n);
+    name = get ? lua2_lua_getupvalue_88822BB8(L, n) : lua2_lua_setupvalue_88822AC8(L, n);
     if (name == 0) return 0;
     ts4_lua_pushlstring_88823FC0(L, name, strlen(name));
     ts4_lua_insert_88824438(L, -(get + 1));

@@ -210,8 +210,8 @@ ts4_word ts4_pv_post_value_887EC298();
 ts4_word ts4_post_request_887EC4A8();
 ts4_word fn_887F4BA0();
 ts4_word ts4_call_seq_lbl_880E2FE4_888085E0();
-ts4_word fn_88811930();
-ts4_word fn_88811A08();
+ts4_word lua2_luaH_getnum_88811930();
+ts4_word lua2_luaH_getnumnode_88811A08();
 ts4_word lua2_luaH_getany_88811E80();
 ts4_word lua2_luaH_getanynode_88811F40();
 ts4_word lua2_searchvar_88814418();
@@ -5008,7 +5008,7 @@ ts4_word ts4_if_get_u32_off0_88811880(ts4_word a0)
     return -1;
 }
 
-/* Swing_DLL.xex 0x88812188: if_call_seq u32@0x0, lua2_luaH_getany_88811E80, fn_88811930, u32@0x8, ts4_loop_get_u8_offd_888114E0, lua2_luaH_getany_88811E80 */
+/* Swing_DLL.xex 0x88812188: if_call_seq u32@0x0, lua2_luaH_getany_88811E80, lua2_luaH_getnum_88811930, u32@0x8, ts4_loop_get_u8_offd_888114E0, lua2_luaH_getany_88811E80 */
 ts4_word ts4_if_call_seq_u32_off0_88812188(ts4_word a0, ts4_word a1)
 {
     int t1;
@@ -5034,14 +5034,14 @@ ts4_word ts4_if_call_seq_u32_off0_88812188(ts4_word a0, ts4_word a1)
     }
     t2 = *(double *)((char *)(ts4_word)(a1) + 8);
     if (((double)((ts4_s64)(int)(int)(t2))) == t2) {
-        t4 = fn_88811930((ts4_word)a0, (ts4_word)(int)(t2));
+        t4 = lua2_luaH_getnum_88811930((ts4_word)a0, (ts4_word)(int)(t2));
         return t4;
     }
     t3 = lua2_luaH_getany_88811E80((ts4_word)a0, (ts4_word)a1);
     return t3;
 }
 
-/* Swing_DLL.xex 0x88812238: if_call_seq u32@0x0, lua2_luaH_getanynode_88811F40, fn_88811A08, u32@0x8, ts4_loop_get_u8_offd_888115A0, lua2_luaH_getanynode_88811F40 */
+/* Swing_DLL.xex 0x88812238: if_call_seq u32@0x0, lua2_luaH_getanynode_88811F40, lua2_luaH_getnumnode_88811A08, u32@0x8, ts4_loop_get_u8_offd_888115A0, lua2_luaH_getanynode_88811F40 */
 ts4_word ts4_if_call_seq_u32_off0_88812238(ts4_word a0, ts4_word a1)
 {
     int t1;
@@ -5067,7 +5067,7 @@ ts4_word ts4_if_call_seq_u32_off0_88812238(ts4_word a0, ts4_word a1)
     }
     t2 = *(double *)((char *)(ts4_word)(a1) + 8);
     if (((double)((ts4_s64)(int)(int)(t2))) == t2) {
-        t4 = fn_88811A08((ts4_word)a0, (ts4_word)(int)(t2));
+        t4 = lua2_luaH_getnumnode_88811A08((ts4_word)a0, (ts4_word)(int)(t2));
         return t4;
     }
     t3 = lua2_luaH_getanynode_88811F40((ts4_word)a0, (ts4_word)a1);

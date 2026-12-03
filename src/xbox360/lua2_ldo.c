@@ -23,7 +23,7 @@ extern char lbl_880E21DC[];                                              /* "cal
 extern void lua3_luaG_typeerror_8881F6D8(lua_State *L, const TValue *o, const char *opname); /* luaG_typeerror */
 extern void lua3_luaG_runerror_8881FB60(lua_State *L, const char *fmt, ...); /* luaG_runerror */
 
-extern const TValue *fn_88811930(Table *t, int key);                       /* luaH_getnum */
+extern const TValue *lua2_luaH_getnum_88811930(Table *t, int key);                       /* luaH_getnum */
 extern TValue *lua2_newkey_88812790(lua_State *L, Table *t, const TValue *key);     /* newkey */
 extern TValue *lua2_luaH_set_888122E8(lua_State *L, Table *t, const TValue *key);     /* luaH_set */
 extern Table *ts4_if_call_seq_fn_889CE718_88811AC0(lua_State *L, int narray, int lnhash); /* luaH_new */
@@ -267,7 +267,7 @@ void lua2_luaD_poscall_8881D9A0(lua_State *L, int wanted, StkId firstResult)
 /* luaH_setnum (ltable.c), expanded by LTCG */
 LUA2_FORCEINLINE TValue *luaH_setnum_inl(lua_State *L, Table *t, int key)
 {
-    const TValue *p = fn_88811930(t, key);
+    const TValue *p = lua2_luaH_getnum_88811930(t, key);
     if (p != &lbl_880C9748) return (TValue *)p;
     else {
         TValue k;

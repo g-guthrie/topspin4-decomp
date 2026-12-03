@@ -14,8 +14,8 @@ extern TValue *ts4_lua_v_tonumber_8880CAF0(lua_State *L, TValue *obj, TValue *n)
 extern void fn_8880FA80(lua_State *L, int total, int last);
 extern void lua2_luaV_settable_8880D278(lua_State *L, TValue *t, TValue *key, TValue *val);
 extern void *ts4_if_call_seq_fn_889CE718_88811AC0(lua_State *L, int narray, int nhash);
-extern TValue *fn_88811930(void *t, int n);
-extern lua_State *fn_88813970(lua_State *L);
+extern TValue *lua2_luaH_getnum_88811930(void *t, int n);
+extern lua_State *lua2_luaE_newthread_88813970(lua_State *L);
 extern int lua2_luaH_next_88812A88(lua_State *L, void *t, TValue *key);
 extern TValue *lua2_luaH_setnum_88812968(lua_State *L, void *t, int n);
 
@@ -307,7 +307,7 @@ void ts4_lua_rawgeti_888239E0(lua_State *L, int idx, int n)
     TValue *o;
     TValue *r;
     o = (idx > 0) ? L->base + (idx - 1) : lib3_lua_negindex_88821F98(L, idx);
-    r = fn_88811930(o->u.p, n);
+    r = lua2_luaH_getnum_88811930(o->u.p, n);
     TS4_SETOBJ(L, L->top, r);
     TS4_INCR_TOP(L);
 }
@@ -340,7 +340,7 @@ lua_State *ts4_lua_newthread_88824850(lua_State *L)
     TValue *top;
     if (((Ts4LuaGlobal *)L->l_G)->nblocks >= ((Ts4LuaGlobal *)L->l_G)->GCthreshold)
         ts4_call_seq_fn_8881C130_8881C200(L);
-    L1 = fn_88813970(L);
+    L1 = lua2_luaE_newthread_88813970(L);
     top = L->top;
     old = *top;
     top->u.p = L1;
