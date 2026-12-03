@@ -22,7 +22,7 @@ extern TS4_NORETURN int ts4_luaL_typerror_8882E950(lua_State *L, int narg, const
 extern char lbl_880E24B8[];
 extern char lbl_880C9A48[];
 extern int fn_8882E0D8(void *, char *, char *);
-extern void *fn_887FFFB8(void *a, int b, int c);
+extern void *ts4_reltbl_find_e94_by_handle_887FFFB8(void *a, int b, int c);
 extern void cx19_lua_pushlwstring_88834B28(lua_State *L, const unsigned short *s, unsigned len);
 extern void *fn_881AC7D0(void *tbl, int *key);
 extern void *ts4_find_record_by_key_881AC778(void *tbl, int *key);
@@ -124,7 +124,7 @@ int ts4_slot_value_if_ready_88838860(void *o)
 /* Address of the payload that follows an offset-linked record header. */
 void *ts4_record_payload_ptr_88800B88(void *a, int b)
 {
-    char *p = (char *)fn_887FFFB8(a, b, 0) + 0x28;
+    char *p = (char *)ts4_reltbl_find_e94_by_handle_887FFFB8(a, b, 0) + 0x28;
     return p + TS5_AT(int, p, 0) + 0x40;
 }
 

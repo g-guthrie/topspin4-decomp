@@ -136,7 +136,7 @@ ts4_word ts4_flush_release_path_887EDDE8();
 ts4_word fn_887EEFF0();
 ts4_word fn_887F0CA0();
 ts4_word fn_88804240();
-ts4_word fn_888052F0();
+ts4_word ts4_lua_register_global_fn_888052F0();
 ts4_word ts4_lua_register_methods_88805B48();
 ts4_word ts4_lua_register_methods_88805D68();
 ts4_word ts4_lua_register_methods_88805E58();
@@ -1098,7 +1098,7 @@ void ts4_if_get_u32_off0_8880BD50(ts4_word a0, ts4_args3 sp1)
         t9 = ts4_if_addr_lbl_880E17D8_88836040((ts4_word)((p8 & 0xff) == 0));
         *(ts4_word *)((char *)(ts4_word)(a0) + 60) = (ts4_word)t9;
     }
-    fn_888052F0((ts4_word)a0);
+    ts4_lua_register_global_fn_888052F0((ts4_word)a0);
     ts4_lua_register_methods_88805E58((ts4_word)a0);
     ts4_lua_register_methods_88805F80((ts4_word)a0);
     ts4_lua_register_methods_88806210((ts4_word)a0);

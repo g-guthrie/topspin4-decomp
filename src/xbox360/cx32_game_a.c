@@ -14,7 +14,7 @@ extern int lbl_880C9DCC[];
 extern int lbl_88C6BDF8[];
 
 void *ts4_find_service(u32 id);
-void fn_88800D40(void);
+void ts4_reltbl_trim_e10_88800D40(void);
 void *fn_88562DC0(void *dst, void *src, int n);
 u32 ts4_crc32_cstr_seed_88608590(int a, u32 b);
 void fn_8887CB88(void *p);

@@ -50,7 +50,7 @@ void ts4_lua_register_methods_##ADDR(struct ts4_lobj *self) \
 extern char lbl_880E3658[];
 extern char lbl_880E3674[];
 extern char lbl_880E367C[];
-int fn_88804DF0();
+int ts4_script_random_88804DF0();
 int fn_88804CD0();
 extern char lbl_880E365C[];
 extern char lbl_880E3664[];
@@ -58,14 +58,14 @@ extern char lbl_880E366C[];
 extern char lbl_880E3688[];
 extern char lbl_880E369C[];
 int fn_88803B58();
-int fn_88804C38();
+int ts4_script_push_name_hash_88804C38();
 int ts4_call_seq_u32_off8_88803C50();
 int ts4_fn_88802EF0();
 int ts4_lua_push_scaled_timestamp_88804D90();
 
-TS4_LUA_REGISTER_METHODS(88805B48, lbl_880E3658, TS4_LUA_METHOD(lbl_880E369C, fn_88804C38))
+TS4_LUA_REGISTER_METHODS(88805B48, lbl_880E3658, TS4_LUA_METHOD(lbl_880E369C, ts4_script_push_name_hash_88804C38))
 TS4_LUA_REGISTER_METHODS(88805D68, lbl_880E3658, TS4_LUA_METHOD(lbl_880E3688, fn_88803B58))
 TS4_LUA_REGISTER_METHODS(88805F80, lbl_880E3658, TS4_LUA_METHOD(lbl_880E366C, ts4_lua_push_scaled_timestamp_88804D90))
 TS4_LUA_REGISTER_METHODS(888060C8, lbl_880E3658, TS4_LUA_METHOD(lbl_880E3664, ts4_fn_88802EF0))
 TS4_LUA_REGISTER_METHODS(88806210, lbl_880E3658, TS4_LUA_METHOD(lbl_880E365C, ts4_call_seq_u32_off8_88803C50))
-TS4_LUA_REGISTER_METHODS(88805E58, lbl_880E3658, TS4_LUA_METHOD(lbl_880E3674, fn_88804DF0) TS4_LUA_METHOD(lbl_880E367C, fn_88804CD0))
+TS4_LUA_REGISTER_METHODS(88805E58, lbl_880E3658, TS4_LUA_METHOD(lbl_880E3674, ts4_script_random_88804DF0) TS4_LUA_METHOD(lbl_880E367C, fn_88804CD0))

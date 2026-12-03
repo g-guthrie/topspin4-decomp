@@ -43,7 +43,7 @@ extern void *lbl_880F31D8[];
 extern void *lbl_880D19F0[];
 extern int lib3_lua_type_88822738(lua_State *L, int idx);
 extern Q5sNmo19LbObj *ts4_if_call_seq_u32_off8_88837608(Q5sNmo19LbObj *out, Q5sNmo19LbHead *r);
-extern u8 fn_888063B0(Q5sNmo19LbObj *o, Q5sNmo19LbStream **p);
+extern u8 ts4_lua_key3_valid_888063B0(Q5sNmo19LbObj *o, Q5sNmo19LbStream **p);
 extern Q5sNmo19LbStk *ts4_call_seq_u32_off0_881B1B08(Q5sNmo19LbStk *out, Q5sNmo19LbArgs *a, double v);
 
 int ts4_lua_blob_read_s8_881B26C8(Q5sNmo19LbArgs *a)
@@ -57,7 +57,7 @@ int ts4_lua_blob_read_s8_881B26C8(Q5sNmo19LbArgs *a)
             Q5sNmo19LbObj o;
             struct { signed char c; void *volatile tag; } t;
             h.f = fr; r.stream = 0; r.q = 0; r.pos = 0xFFFFF; h.idx = 1;
-            if (!fn_888063B0(ts4_if_call_seq_u32_off8_88837608(&o, &h), &r.stream))
+            if (!ts4_lua_key3_valid_888063B0(ts4_if_call_seq_u32_off8_88837608(&o, &h), &r.stream))
                 goto fail;
             if (r.stream->vt->can_map(r.stream, r.pos, 0x14) == 0) {
                 t.tag = lbl_880F31D8;

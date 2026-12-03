@@ -169,8 +169,8 @@ ts4_word fn_887F0CA0();
 ts4_word fn_887F4698();
 ts4_word fn_887FC678();
 ts4_word ts4_rebuild_instance_887FEE60();
-ts4_word fn_888063B0();
-ts4_word fn_88806428();
+ts4_word ts4_lua_key3_valid_888063B0();
+ts4_word ts4_lua_key3_valid_alt_88806428();
 ts4_word fn_88807D48();
 ts4_word lua2_LoadHeader_88810408();
 ts4_word lua2_LoadFunction_88810F00();
@@ -3082,7 +3082,7 @@ ts4_word ts4_if_call_seq_u32_off0_888082F8(ts4_word a0, ts4_word a1)
             loc60[1] = (ts4_word)((983040) | 65535);
             loc50[1] = (ts4_word)1;
             t6 = ts4_if_call_seq_u32_off8_88837608((ts4_word)(ts4_word)&loc70[0], (ts4_word)(ts4_word)&loc50[0]);
-            t7 = fn_88806428((ts4_word)t6, (ts4_word)(ts4_word)&loc60[0]);
+            t7 = ts4_lua_key3_valid_alt_88806428((ts4_word)t6, (ts4_word)(ts4_word)&loc60[0]);
             if ((ts4_word)(t7 & 0xff) != 0) {
                 t9 = lib3_lua_tostring_88822888((ts4_word)(*(ts4_word *)((char *)(ts4_word)(t2) + 0)), (ts4_word)2);
                 fn_88610620((ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)&loc60[0], (ts4_word)t9);
@@ -3113,7 +3113,7 @@ ts4_word ts4_tailcall_fn_881B26C8_88809178(ts4_word a0, ts4_word a1)
     return ts4_lua_blob_read_s8_881B26C8((ts4_word)a1);
 }
 
-/* Swing_DLL.xex 0x8880A478: if_call_seq u32@0x0, u32@0x6c, u32@0x0, lib3_lua_type_88822738, ts4_if_call_seq_u32_off8_88837608, fn_888063B0 */
+/* Swing_DLL.xex 0x8880A478: if_call_seq u32@0x0, u32@0x6c, u32@0x0, lib3_lua_type_88822738, ts4_if_call_seq_u32_off8_88837608, ts4_lua_key3_valid_888063B0 */
 ts4_word ts4_if_call_seq_u32_off0_8880A478(ts4_word a0, ts4_word a1)
 {
     ts4_word loc50[4];
@@ -3136,7 +3136,7 @@ ts4_word ts4_if_call_seq_u32_off0_8880A478(ts4_word a0, ts4_word a1)
     loc60[1] = (ts4_word)((983040) | 65535);
     loc50[1] = (ts4_word)1;
     t5 = ts4_if_call_seq_u32_off8_88837608((ts4_word)(ts4_word)&loc90[0], (ts4_word)(ts4_word)&loc50[0]);
-    t6 = fn_888063B0((ts4_word)t5, (ts4_word)(ts4_word)&loc60[0]);
+    t6 = ts4_lua_key3_valid_888063B0((ts4_word)t5, (ts4_word)(ts4_word)&loc60[0]);
     if ((ts4_word)(t6 & 0xff) == 0) {
         return 0;
     }

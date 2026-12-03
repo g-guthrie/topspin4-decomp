@@ -24,7 +24,7 @@ extern void *lbl_880E3748[];
 extern void *fn_88803D00(void *self);
 extern void *lbl_880E3828[];
 extern void *lbl_880E3838[];
-extern void *fn_888041C0(void *self);
+extern void *ts4_mgr_ctor_888041C0(void *self);
 extern void *ts4_call_seq_fn_88804B18_88804B88(void *self);
 
 void *ts4_create_object_881ABF28(void)

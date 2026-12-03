@@ -60192,3 +60192,68 @@ src/xbox360/q5s_nmo34_nm_seek_next.c:
 src/xbox360/q5s_nmo34_nm_slots_begin.c:
 	.pdata      start:0x88129C50 end:0x88129C58
 	.text       start:0x887E70C0 end:0x887E72E0
+
+src/xbox360/q5s_nmo35_nm_copy_rows.c:
+	.pdata      start:0x8812A6C8 end:0x8812A6D0
+	.text       start:0x88800600 end:0x88800694
+
+src/xbox360/q5s_nmo35_nm_lua_get_int.cpp:
+	.pdata      start:0x8812A958 end:0x8812A960
+	.text       start:0x88805368 end:0x88805400
+
+src/xbox360/q5s_nmo35_nm_lua_key3_read.cpp:
+	.pdata      start:0x8812A960 end:0x8812A968
+	.pdata      start:0x8812A968 end:0x8812A970
+	.text       start:0x88805400 end:0x888055E0
+
+src/xbox360/q5s_nmo35_nm_lua_key3_valid.cpp:
+	.pdata      start:0x8812AA10 end:0x8812AA18
+	.pdata      start:0x8812AA18 end:0x8812AA20
+	.text       start:0x888063B0 end:0x888064A0
+
+src/xbox360/q5s_nmo35_nm_lua_reg_global.c:
+	.pdata      start:0x8812A950 end:0x8812A958
+	.text       start:0x888052F0 end:0x88805368
+
+src/xbox360/q5s_nmo35_nm_lua_unregister.c:
+	.pdata      start:0x8812AA08 end:0x8812AA10
+	.text       start:0x88806300 end:0x888063AC
+
+src/xbox360/q5s_nmo35_nm_mgr_ctor.c:
+	.pdata      start:0x8812A8D8 end:0x8812A8E0
+	.text       start:0x888041C0 end:0x88804240
+
+src/xbox360/q5s_nmo35_nm_name_hash.c:
+	.pdata      start:0x8812A910 end:0x8812A918
+	.text       start:0x88804C38 end:0x88804CCC
+
+src/xbox360/q5s_nmo35_nm_quad_ctor.c:
+	.text       start:0x88805138 end:0x888051B0
+
+src/xbox360/q5s_nmo35_nm_reltbl_e94.c:
+	.pdata      start:0x8812A6B0 end:0x8812A6B8
+	.pdata      start:0x8812A6F8 end:0x8812A700
+	.pdata      start:0x8812A710 end:0x8812A718
+	.pdata      start:0x8812A720 end:0x8812A728
+	.text       start:0x887FFFB8 end:0x88800080
+	.text       start:0x888008B0 end:0x88800924
+	.text       start:0x88800A28 end:0x88800A9C
+	.text       start:0x88800B10 end:0x88800B84
+
+src/xbox360/q5s_nmo35_nm_reltbl_push.c:
+	.pdata      start:0x8812A7A0 end:0x8812A7A8
+	.text       start:0x88801A00 end:0x88801AAC
+
+src/xbox360/q5s_nmo35_nm_reltbl_reset.c:
+	.text       start:0x88800D40 end:0x88800DCC
+	.text       start:0x88800DD0 end:0x88800E3C
+
+src/xbox360/q5s_nmo35_nm_script_random.c:
+	.pdata      start:0x8812A928 end:0x8812A930
+	.text       start:0x88804DF0 end:0x88804E94
+
+src/xbox360/q5s_nmo35_nm_uset_insert.cpp:
+	.pdata      start:0x8812A820 end:0x8812A828
+	.pdata      start:0x8812A840 end:0x8812A848
+	.text       start:0x88803340 end:0x888033D8
+	.text       start:0x88803598 end:0x8880360C

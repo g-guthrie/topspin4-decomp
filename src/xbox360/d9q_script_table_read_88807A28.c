@@ -38,7 +38,7 @@ typedef int (*Ts9ReadFn)(Ts9Sink *self, Ts9Sink **p, int limit, int mode);
 
 extern int lib3_lua_type_88822738(lua_State *L, int idx);
 extern Ts9Obj *ts4_if_call_seq_u32_off8_88837608(Ts9Obj *out, Ts9Reader *r);
-extern unsigned char fn_888063B0(Ts9Obj *o, Ts9Sink **p);
+extern unsigned char ts4_lua_key3_valid_888063B0(Ts9Obj *o, Ts9Sink **p);
 extern void ts4_lua_push_wstring_881B1BF8(Ts9Reader *r, Ts9Args *a, int v);
 extern void ts4_loop_call_seq_u32_off0_881B1B68(Ts9Reader *r, Ts9Args *a, int v);
 
@@ -53,7 +53,7 @@ int ts4_script_table_read_88807A28(void *self, Ts9Args *a)
     if (lib3_lua_type_88822738(fr->L, 1) != 5) return 0;
     r.f = fr; r.p = 0; r.q = 0; r.limit = 0xFFFFF; r.idx = 1;
     t = ts4_if_call_seq_u32_off8_88837608(&o, &r);
-    if (!fn_888063B0(t, &r.p)) return 0;
+    if (!ts4_lua_key3_valid_888063B0(t, &r.p)) return 0;
     ts4_lua_push_wstring_881B1BF8(&r, a, ((Ts9ReadFn)r.p->vt[10])(r.p, &r.p, r.limit, 2));
     return 1;
 }
@@ -69,7 +69,7 @@ int ts4_script_table_read_88807AF8(void *self, Ts9Args *a)
     if (lib3_lua_type_88822738(fr->L, 1) != 5) return 0;
     r.f = fr; r.p = 0; r.q = 0; r.limit = 0xFFFFF; r.idx = 1;
     t = ts4_if_call_seq_u32_off8_88837608(&o, &r);
-    if (!fn_888063B0(t, &r.p)) return 0;
+    if (!ts4_lua_key3_valid_888063B0(t, &r.p)) return 0;
     ts4_loop_call_seq_u32_off0_881B1B68(&r, a, ((Ts9ReadFn)r.p->vt[20])(r.p, &r.p, r.limit, 1));
     return 1;
 }
