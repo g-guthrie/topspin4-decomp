@@ -59271,3 +59271,65 @@ src/xbox360/q5s_nmo20_nm_wstr_make_upper.c:
 src/xbox360/q5s_nmo20_nm_wstr_mid.c:
 	.pdata      start:0x88109E48 end:0x88109E50
 	.text       start:0x8819C828 end:0x8819C8D0
+
+src/xbox360/q5s_nmo21_nm_event_ctor.c:
+	.pdata      start:0x88109A78 end:0x88109A80
+	.text       start:0x881976E0 end:0x88197750
+
+src/xbox360/q5s_nmo21_nm_handler_slots_release.c:
+	.pdata      start:0x88109748 end:0x88109750
+	.text       start:0x88190040 end:0x88190124
+
+src/xbox360/q5s_nmo21_nm_join_status.c:
+	.pdata      start:0x8810A3C8 end:0x8810A3D0
+	.text       start:0x881AAAD8 end:0x881AABDC
+
+src/xbox360/q5s_nmo21_nm_mat_rotate_xy.c:
+	.pdata      start:0x8810A000 end:0x8810A008
+	.pdata      start:0x8810A008 end:0x8810A010
+	.text       start:0x881A4B80 end:0x881A4CB0
+
+src/xbox360/q5s_nmo21_nm_node_pool_clear.c:
+	.pdata      start:0x88109A48 end:0x88109A50
+	.pdata      start:0x88109A50 end:0x88109A58
+	.text       start:0x88197408 end:0x88197550
+
+src/xbox360/q5s_nmo21_nm_offer_status.c:
+	.pdata      start:0x8810A3C0 end:0x8810A3C8
+	.text       start:0x881AAA40 end:0x881AAAD4
+
+src/xbox360/q5s_nmo21_nm_rec84_copy.c:
+	.pdata      start:0x8810A360 end:0x8810A368
+	.text       start:0x881A9AE0 end:0x881A9BE8
+
+src/xbox360/q5s_nmo21_nm_rec84_copy_backward.c:
+	.pdata      start:0x8810A368 end:0x8810A370
+	.text       start:0x881AA0A0 end:0x881AA1A8
+
+src/xbox360/q5s_nmo21_nm_rec84_fill.c:
+	.pdata      start:0x8810A358 end:0x8810A360
+	.text       start:0x881A99D0 end:0x881A9ADC
+
+src/xbox360/q5s_nmo21_nm_region_heap_init.c:
+	.pdata      start:0x88109AB8 end:0x88109AC0
+	.text       start:0x88197AA0 end:0x88197B80
+
+src/xbox360/q5s_nmo21_nm_runner_flags_init.c:
+	.pdata      start:0x88109950 end:0x88109958
+	.text       start:0x881954A8 end:0x88195574
+
+src/xbox360/q5s_nmo21_nm_runner_sys_create.c:
+	.pdata      start:0x88109940 end:0x88109948
+	.text       start:0x88195368 end:0x88195444
+
+src/xbox360/q5s_nmo21_nm_slot_owner_dtor.c:
+	.pdata      start:0x88109758 end:0x88109760
+	.text       start:0x88190200 end:0x881902D0
+
+src/xbox360/q5s_nmo21_nm_svc_block_ctor.c:
+	.pdata      start:0x88109838 end:0x88109840
+	.text       start:0x881928F8 end:0x8819299C
+
+src/xbox360/q5s_nmo21_nm_vec48_erase.c:
+	.pdata      start:0x8810A1D8 end:0x8810A1E0
+	.text       start:0x881A6788 end:0x881A6854

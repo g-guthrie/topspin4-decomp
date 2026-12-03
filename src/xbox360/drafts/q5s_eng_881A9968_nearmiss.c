@@ -1,3 +1,8 @@
+/* nmo21 (LTCG /Oc, same check command): split force-inline helpers ({x,y,z}+items, {x,y}+{z,items},
+ * x+{y,z,items}, whole-element helper, z-only helper, z+items helper taking field pointers, struct-assign of
+ * {x,y,z}, two helpers on the whole element) all give 20 off with cursor first+4 or first+0xC; indexed loop
+ * (dest[i] = first[i], return dest+n) 22 off; explicit (dest-first) byte offset for z 22 off. The target's
+ * cursor is &first->z (+8) with z stored via stfsx (dest-first)+cursor; no tried form produces it. */
 /* nearmiss: 20 off (LTCG /Oc, --include fn_881AA1A8 --context src/xbox360/me_ts4_vector40_assign_881AA1A8.c).
  * Copy loop of 0x18-byte {float x,y,z; Vec40 items} calling the matched vector40 operator= per element. Target keeps
  * dest-first in a 4th saved register (r28) for `stfsx` of z; struct copy, helper and C++ operator= forms all fail.
