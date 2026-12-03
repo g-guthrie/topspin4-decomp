@@ -5,6 +5,9 @@
  * and returns it. Needs a do-while (for loops unroll fully to 0xb8). Returning the global matters (f1).
  * Tried: walking src pointer, union/array dst, explicit dst pointer, inline helper with dst/ord/src/n,
  * struct-typed table, unsigned i, reverse i (11-15 off).
+ * nmo21 2026-12-03: this is trio_pinf (F650 trio_ninf, F6A0 trio_nan; lib4_trio.c holds the same
+ *   unmatched form). Tried original trionan.c shape (volatile result, TRIO_DOUBLE_INDEX(7-i) off a double
+ *   magic), dst pointer, src pointer, const table, C++, /O1 /Os /O2 /Ox: all 10 off (14 for /O1,/Os).
  * check: run.sh <this> fn_8819F5F0=0x8819F5F0 --flags /Oc */
 typedef unsigned char u8;
 typedef struct Q5sNmo19NcConst { char pad[0x58]; double d58; } Q5sNmo19NcConst;

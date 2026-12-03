@@ -59193,3 +59193,81 @@ src/xbox360/q5s_nmo19_nm_vec_lane_x.c:
 src/xbox360/q5s_nmo19_nm_wstr_append_char.c:
 	.pdata      start:0x88109E00 end:0x88109E08
 	.text       start:0x8819C288 end:0x8819C2D8
+
+src/xbox360/q5s_nmo20_nm_heap_realloc.c:
+	.pdata      start:0x88109BC0 end:0x88109BC8
+	.text       start:0x881995E8 end:0x881996AC
+
+src/xbox360/q5s_nmo20_nm_io_worker_ctor.c:
+	.pdata      start:0x881098F0 end:0x881098F8
+	.text       start:0x88193D68 end:0x88193EDC
+
+src/xbox360/q5s_nmo20_nm_locked_heap_alloc.c:
+	.pdata      start:0x88109BB8 end:0x88109BC0
+	.text       start:0x88199548 end:0x881995DC
+
+src/xbox360/q5s_nmo20_nm_lua_blob_read_s64.c:
+	.pdata      start:0x8810A818 end:0x8810A820
+	.text       start:0x881B2808 end:0x881B2948
+
+src/xbox360/q5s_nmo20_nm_str_append_format.c:
+	.pdata      start:0x88109DD0 end:0x88109DD8
+	.text       start:0x8819BF38 end:0x8819BFFC
+
+src/xbox360/q5s_nmo20_nm_str_delete_char.c:
+	.pdata      start:0x88109D60 end:0x88109D68
+	.text       start:0x8819B768 end:0x8819B814
+
+src/xbox360/q5s_nmo20_nm_str_format_v.c:
+	.pdata      start:0x88109DD8 end:0x88109DE0
+	.text       start:0x8819C000 end:0x8819C08C
+
+src/xbox360/q5s_nmo20_nm_str_replace_char.c:
+	.pdata      start:0x88109D68 end:0x88109D70
+	.text       start:0x8819B818 end:0x8819B8D0
+
+src/xbox360/q5s_nmo20_nm_str_trim_right.c:
+	.pdata      start:0x88109DA8 end:0x88109DB0
+	.text       start:0x8819BCC0 end:0x8819BD6C
+
+src/xbox360/q5s_nmo20_nm_trio_vsnprintf.c:
+	.text       start:0x8819C9A8 end:0x8819CA14
+
+src/xbox360/q5s_nmo20_nm_trio_wide_vsnprintf.c:
+	.pdata      start:0x88109CE8 end:0x88109CF0
+	.text       start:0x8819AF40 end:0x8819AFAC
+
+src/xbox360/q5s_nmo20_nm_wreader_next_char.c:
+	.text       start:0x881A2728 end:0x881A2778
+
+src/xbox360/q5s_nmo20_nm_wstr_append_n.c:
+	.pdata      start:0x88109DF8 end:0x88109E00
+	.text       start:0x8819C210 end:0x8819C288
+
+src/xbox360/q5s_nmo20_nm_wstr_concat2.c:
+	.pdata      start:0x88109E18 end:0x88109E20
+	.text       start:0x8819C3F0 end:0x8819C460
+
+src/xbox360/q5s_nmo20_nm_wstr_ctor_n.c:
+	.pdata      start:0x88109DE8 end:0x88109DF0
+	.text       start:0x8819C128 end:0x8819C190
+
+src/xbox360/q5s_nmo20_nm_wstr_delete_char.c:
+	.pdata      start:0x88109E38 end:0x88109E40
+	.text       start:0x8819C698 end:0x8819C754
+
+src/xbox360/q5s_nmo20_nm_wstr_format_v.c:
+	.pdata      start:0x88109E58 end:0x88109E60
+	.text       start:0x8819C918 end:0x8819C9A8
+
+src/xbox360/q5s_nmo20_nm_wstr_get_buffer.c:
+	.pdata      start:0x88109E28 end:0x88109E30
+	.text       start:0x8819C528 end:0x8819C5EC
+
+src/xbox360/q5s_nmo20_nm_wstr_make_upper.c:
+	.pdata      start:0x88109E40 end:0x88109E48
+	.text       start:0x8819C7B8 end:0x8819C824
+
+src/xbox360/q5s_nmo20_nm_wstr_mid.c:
+	.pdata      start:0x88109E48 end:0x88109E50
+	.text       start:0x8819C828 end:0x8819C8D0

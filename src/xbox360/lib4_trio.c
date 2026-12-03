@@ -1383,13 +1383,4 @@ int fn_8819F480(void *destination, int destinationSize, void (*OutStream)(trio_c
 
 void ts4_if_get_u32_off18_8819F5A8(trio_class_t *self, int output);
 
-/* 0x8819C9A8 trio_vsnprintf */
-int fn_8819C9A8(char *buffer, unsigned int max, const char *format, va_list args)
-{
-    int status;
-
-    status = fn_8819F480(&buffer, max > 0 ? (int)max - 1 : 0, ts4_if_get_u32_off18_8819F5A8, format, &args);
-    if (max > 0)
-        *buffer = NIL;
-    return status;
-}
+/* 0x8819C9A8 trio_vsnprintf: byte-exact in q5s_nmo20_nm_trio_vsnprintf.c */
