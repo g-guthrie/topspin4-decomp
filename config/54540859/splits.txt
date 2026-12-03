@@ -59470,3 +59470,43 @@ src/xbox360/q5s_nmo23_nm_xvariant_ctor.c:
 src/xbox360/q5s_nmo23_nm_xvariant_fill.c:
 	.pdata      start:0x8810B2C8 end:0x8810B2D0
 	.text       start:0x881C6A30 end:0x881C6AF4
+
+src/xbox360/q5s_nmo24_nm_fmt_slot.c:
+	.pdata      start:0x88130038 end:0x88130040
+	.pdata      start:0x88130040 end:0x88130048
+	.pdata      start:0x88130048 end:0x88130050
+	.text       start:0x889073D8 end:0x88907630
+
+src/xbox360/q5s_nmo24_nm_gstr_dtor.c:
+	.text       start:0x88AFF268 end:0x88AFF2B8
+
+src/xbox360/q5s_nmo24_nm_item_str.c:
+	.pdata      start:0x8810C588 end:0x8810C590
+	.text       start:0x881FD238 end:0x881FD2E0
+
+src/xbox360/q5s_nmo24_nm_refarr_release.c:
+	.pdata      start:0x8810C1A8 end:0x8810C1B0
+	.text       start:0x881F26C0 end:0x881F2744
+
+src/xbox360/q5s_nmo24_nm_rui_text.c:
+	.pdata      start:0x881288C8 end:0x881288D0
+	.pdata      start:0x881288D0 end:0x881288D8
+	.text       start:0x8879DC60 end:0x8879DDBC
+
+src/xbox360/q5s_nmo24_nm_script_obj.c:
+	.pdata      start:0x88128CB8 end:0x88128CC0
+	.pdata      start:0x88128CC8 end:0x88128CD0
+	.pdata      start:0x88128CF0 end:0x88128CF8
+	.text       start:0x887A89C8 end:0x887A8AB0
+	.text       start:0x887A8BD8 end:0x887A8CC8
+	.text       start:0x887A9108 end:0x887A91F4
+
+src/xbox360/q5s_nmo24_nm_text_set.c:
+	.pdata      start:0x8810B5C8 end:0x8810B5D0
+	.pdata      start:0x8810C598 end:0x8810C5A0
+	.pdata      start:0x8810C5A0 end:0x8810C5A8
+	.pdata      start:0x8810CB40 end:0x8810CB48
+	.text       start:0x881CE950 end:0x881CE9E0
+	.text       start:0x881FD378 end:0x881FD408
+	.text       start:0x881FD418 end:0x881FD4A0
+	.text       start:0x8820CAE8 end:0x8820CB70

@@ -15467,5 +15467,106 @@
   "symbols": {
    "ts4_xvariant_construct_n_881C6A30": 196
   }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo24_nm_fmt_slot.c",
+  "object": "q5s_nmo24_nm_fmt_slot.obj",
+  "context": [
+   "src/xbox360/cw8_ctx_forward_varargs.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "fn_889073D8": 208,
+   "fn_889074A8": 200,
+   "fn_88907570": 192
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo24_nm_gstr_dtor.c",
+  "object": "q5s_nmo24_nm_gstr_dtor.obj",
+  "context": [],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "fn_88AFF268": 80
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo24_nm_item_str.c",
+  "object": "q5s_nmo24_nm_item_str.obj",
+  "context": [],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_item_word_881FD238": 168
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo24_nm_refarr_release.c",
+  "object": "q5s_nmo24_nm_refarr_release.obj",
+  "context": [],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "fn_881F26C0": 132
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo24_nm_rui_text.c",
+  "object": "q5s_nmo24_nm_rui_text.obj",
+  "context": [],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_rui_text_get_wide_8879DC60": 200,
+   "ts4_rui_text_get_8879DD28": 148
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo24_nm_script_obj.c",
+  "object": "q5s_nmo24_nm_script_obj.obj",
+  "context": [],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_script_obj_get_flag82_887A89C8": 232,
+   "ts4_script_obj_state_ne_887A8BD8": 240,
+   "ts4_script_obj_release_request_887A9108": 236
+  }
+ },
+ {
+  "source": "src/xbox360/q5s_nmo24_nm_text_set.c",
+  "object": "q5s_nmo24_nm_text_set.obj",
+  "context": [],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_text_set_slot_881FD378": 144,
+   "ts4_text_set_name_881FD418": 136,
+   "ts4_text_set_slot_881CE950": 144,
+   "ts4_text_set_8820CAE8": 136
+  }
  }
 ]
