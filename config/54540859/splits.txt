@@ -59639,3 +59639,67 @@ src/xbox360/q5s_nmo26_nm_script_set_name.c:
 src/xbox360/q5s_nmo26_nm_table_blob_load.c:
 	.pdata      start:0x8810C888 end:0x8810C890
 	.text       start:0x88206D48 end:0x88206E9C
+
+src/xbox360/q5s_nmo27_nm_chain_push_slot_values.c:
+	.pdata      start:0x8810BBD8 end:0x8810BBE0
+	.text       start:0x881E0CA0 end:0x881E0E28
+
+src/xbox360/q5s_nmo27_nm_comp_activate_named.c:
+	.pdata      start:0x8810C940 end:0x8810C948
+	.text       start:0x882090A0 end:0x882091F4
+
+src/xbox360/q5s_nmo27_nm_comp_attach_ref_path.c:
+	.pdata      start:0x8810B8D0 end:0x8810B8D8
+	.text       start:0x881D85C8 end:0x881D8758
+
+src/xbox360/q5s_nmo27_nm_comp_event_activate.c:
+	.pdata      start:0x8810B8C8 end:0x8810B8D0
+	.text       start:0x881D83C8 end:0x881D85C8
+
+src/xbox360/q5s_nmo27_nm_cycle_slot_fwd.c:
+	.pdata      start:0x8810BBB0 end:0x8810BBB8
+	.text       start:0x881E07A8 end:0x881E096C
+
+src/xbox360/q5s_nmo27_nm_hash_clear_name0.c:
+	.pdata      start:0x8810B228 end:0x8810B230
+	.text       start:0x881C5950 end:0x881C5AA8
+
+src/xbox360/q5s_nmo27_nm_lua_str_concat.cpp:
+	.pdata      start:0x88128DC0 end:0x88128DC8
+	.text       start:0x887AB820 end:0x887AB974
+
+src/xbox360/q5s_nmo27_nm_lua_text4.c:
+	.pdata      start:0x88128D88 end:0x88128D90
+	.text       start:0x887AB200 end:0x887AB354
+
+src/xbox360/q5s_nmo27_nm_name_list_find_suffix.c:
+	.pdata      start:0x8810B630 end:0x8810B638
+	.text       start:0x881CF858 end:0x881CF9FC
+
+src/xbox360/q5s_nmo27_nm_register_three_props.c:
+	.pdata      start:0x8810BC38 end:0x8810BC40
+	.text       start:0x881E1BB0 end:0x881E1D70
+
+src/xbox360/q5s_nmo27_nm_script_approach_named.c:
+	.pdata      start:0x8810B6B8 end:0x8810B6C0
+	.text       start:0x881D1718 end:0x881D18C0
+
+src/xbox360/q5s_nmo27_nm_script_approach_range2_named.c:
+	.pdata      start:0x8810B6C0 end:0x8810B6C8
+	.text       start:0x881D18C0 end:0x881D1B3C
+
+src/xbox360/q5s_nmo27_nm_script_approach_range_named.c:
+	.pdata      start:0x8810B6C8 end:0x8810B6D0
+	.text       start:0x881D1B40 end:0x881D1D74
+
+src/xbox360/q5s_nmo27_nm_script_approach_scaled_named.c:
+	.pdata      start:0x8810B6B0 end:0x8810B6B8
+	.text       start:0x881D1540 end:0x881D1714
+
+src/xbox360/q5s_nmo27_nm_script_set_typed_node_value.c:
+	.pdata      start:0x8810B708 end:0x8810B710
+	.text       start:0x881D2660 end:0x881D2808
+
+src/xbox360/q5s_nmo27_nm_table_sort_rows.c:
+	.pdata      start:0x8810C9B8 end:0x8810C9C0
+	.text       start:0x88209C78 end:0x88209E7C
