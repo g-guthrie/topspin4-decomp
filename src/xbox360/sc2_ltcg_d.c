@@ -5,14 +5,14 @@ typedef unsigned int u32;
 extern float g_ts4_event_value;
 extern float g_ts4_script_constants[];
 extern char lbl_880EA0C8[];
-extern void *fn_881CCD90(void *o);
+extern void *ts4_unit_scale_node_ctor_881CCD90(void *o);
 typedef struct Sc2Obj { void *vt; char pad[0x30]; u32 w34; u32 w38; float m[9]; } Sc2Obj;
 
 /* Swing_DLL.xex 0x8820F740 */
 Sc2Obj *ts4_matrix_obj_ctor_8820F740(Sc2Obj *o)
 {
     float one, zero;
-    fn_881CCD90(o);
+    ts4_unit_scale_node_ctor_881CCD90(o);
     o->vt = lbl_880EA0C8;
     one = g_ts4_script_constants[0];
     o->w34 = 0;

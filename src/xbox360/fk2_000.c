@@ -177,7 +177,7 @@ ts4_word ts4_call_seq_u32_off4_881C5C30();
 ts4_word fn_881C6D48();
 ts4_word ts4_release_ref_881C70D8();
 ts4_word ts4_call_seq_u32_offc_881CCDF0();
-ts4_word fn_881CECD0();
+ts4_word ts4_refslot_get_or_create_881CECD0();
 ts4_word fn_881CF1C8();
 ts4_word ts4_call_seq_lbl_880E7704_881CF7A0();
 ts4_word fn_881DA660();
@@ -4698,7 +4698,7 @@ ts4_word ts4_if_call_seq_u32_off18_881DBBB8(ts4_word a0, ts4_word a1, ts4_word a
             *(volatile ts4_word *)((char *)(ts4_word)(a0) + 16) = (ts4_word)(*(volatile ts4_word *)((char *)(ts4_word)(t10) + 40));
         }
     }
-    t15 = fn_881CECD0((ts4_word)(*(volatile ts4_word *)((char *)(ts4_word)(a0) + 24)));
+    t15 = ts4_refslot_get_or_create_881CECD0((ts4_word)(*(volatile ts4_word *)((char *)(ts4_word)(a0) + 24)));
     *(volatile ts4_word *)((char *)(ts4_word)(t15) + 24) = (ts4_word)((*(volatile ts4_word *)((char *)(ts4_word)(t15) + 24)) | 268435456);
     return t15;
 }

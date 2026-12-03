@@ -44,7 +44,7 @@ extern char lbl_88D45B1C[];
 extern char lbl_88D4DAD8[];
 ts4_word XNetLogonGetTitleID();
 ts4_word fn_881C31D0();
-ts4_word fn_881CECD0();
+ts4_word ts4_refslot_get_or_create_881CECD0();
 ts4_word fn_88321A38();
 ts4_word fn_88382FB0();
 ts4_word fn_88426178();
@@ -106,7 +106,7 @@ void ts4_if_call_seq_ts4_if_call_seq_u32_off0_881FFDC0_881FFD28(ts4_word a0, ts4
         loc50[0] = (ts4_word)0;
     }
     if ((ts4_word)t4 != 0) {
-        fn_881C31D0((ts4_word)(fn_881CECD0((ts4_word)(*(ts4_word *)((char *)(ts4_word)((ts4_acquire_item_88200D60((ts4_word)(ts4_word)&loc54[0], (ts4_word)a0, (ts4_word)a3))) + 0)))), (ts4_word)a2, (ts4_word)0);
+        fn_881C31D0((ts4_word)(ts4_refslot_get_or_create_881CECD0((ts4_word)(*(ts4_word *)((char *)(ts4_word)((ts4_acquire_item_88200D60((ts4_word)(ts4_word)&loc54[0], (ts4_word)a0, (ts4_word)a3))) + 0)))), (ts4_word)a2, (ts4_word)0);
         t12 = loc54[0];
         if ((ts4_word)t12 != 0) {
             ts4_if_atomic_interlocked_dec_881876D0((ts4_word)t12);
@@ -502,14 +502,14 @@ void ts4_if_call_seq_ts4_tailcall_MmFreePhysicalMemory_8857B158_88884200(ts4_wor
     return;
 }
 
-/* Swing_DLL.xex 0x88907390: if_call_seq u8@0x2c4, fn_881CECD0, fn_881C31D0 */
+/* Swing_DLL.xex 0x88907390: if_call_seq u8@0x2c4, ts4_refslot_get_or_create_881CECD0, fn_881C31D0 */
 void ts4_if_call_seq_u8_off2c4_88907390(ts4_word a0, ts4_word a1, ts4_word a2)
 {
     unsigned char t1;
 
     t1 = *(unsigned char *)((char *)(ts4_word)(a0) + 708);
     if ((ts4_word)t1 != 0) {
-        fn_881C31D0((ts4_word)(fn_881CECD0((ts4_word)a1)), (ts4_word)a2, (ts4_word)0);
+        fn_881C31D0((ts4_word)(ts4_refslot_get_or_create_881CECD0((ts4_word)a1)), (ts4_word)a2, (ts4_word)0);
     }
     return;
 }
@@ -531,7 +531,7 @@ void ts4_if_call_seq_u32_off18_88908710(ts4_word a0, ts4_word a1)
         t6 = *(unsigned char *)((char *)(ts4_word)(a0) + 708);
         t7 = *(ts4_word *)((char *)(ts4_word)(a1) + 92);
         if ((ts4_word)t6 != 0) {
-            fn_881C31D0((ts4_word)(fn_881CECD0((ts4_word)t7)), (ts4_word)(ts4_word)&loc50[0], (ts4_word)0);
+            fn_881C31D0((ts4_word)(ts4_refslot_get_or_create_881CECD0((ts4_word)t7)), (ts4_word)(ts4_word)&loc50[0], (ts4_word)0);
         }
         ts4_call_seq_u32_off0_8819AD80((ts4_word)(ts4_word)&loc50[0]);
         *(ts4_word *)((char *)(ts4_word)(a1) + 24) = (ts4_word)0;

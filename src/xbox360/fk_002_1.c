@@ -124,7 +124,7 @@ ts4_word fn_881C7078();
 ts4_word fn_881C86B0();
 ts4_word ts4_loop_get_u32_off0_881C8D98();
 ts4_word fn_881C8E18();
-ts4_word fn_881CCD90();
+ts4_word ts4_unit_scale_node_ctor_881CCD90();
 ts4_word ts4_call_seq_u32_offc_881CCDF0();
 ts4_word ts4_call_seq_fn_88837880_881CDFE0();
 ts4_word fn_881CEB10();

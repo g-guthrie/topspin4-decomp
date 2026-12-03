@@ -14,7 +14,7 @@ typedef struct Env { u8 pad[0x58]; void *registry; } Env;
 typedef struct Ctx { Host *host; Env *env; u32 pad8; void *field_c; Args *args; } Ctx;
 typedef struct Node { u8 pad[0x6e8]; u8 bit7 : 1; u8 bit6 : 1; u8 bits_lo : 6; } Node;
 typedef struct Holder { u32 pad0; u32 pad4; Node *node; } Holder;
-extern Holder *fn_881CECD0(void *key);
+extern Holder *ts4_refslot_get_or_create_881CECD0(void *key);
 extern void fn_881C1298(Node *node, u32 one, float f);
 extern const float g_ts4_event_value;
 extern Val *g_ts4_default_script_value;
@@ -84,7 +84,7 @@ u32 ts4_script_node_mode_881D2998(Ctx *c)
 {
     u32 mode = arg_at(c->args, 0)->value.integer;
     int on = arg_at(c->args, 1)->value.integer;
-    Node *n = fn_881CECD0(c->env->registry)->node;
+    Node *n = ts4_refslot_get_or_create_881CECD0(c->env->registry)->node;
     if ((long)n != 0) {
         if (mode >= 1) {
             if (mode == 1) {
@@ -105,7 +105,7 @@ u32 ts4_script_node_mode_881D2A70(Ctx *c)
     Val *v1 = arg_at(c->args, 1);
     void *key = c->field_c;
     int on = v1->value.integer;
-    Node *n = fn_881CECD0(key)->node;
+    Node *n = ts4_refslot_get_or_create_881CECD0(key)->node;
     if ((long)n != 0) {
         if (mode >= 1) {
             if (mode == 1) {

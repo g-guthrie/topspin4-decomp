@@ -120,7 +120,7 @@ ts4_word ts4_lua_ref_reset_881B19A0();
 ts4_word ts4_if_call_seq_u32_off0_881B1CF0();
 ts4_word ts4_if_call_seq_fn_888380A8_881B2518();
 ts4_word ts4_if_call_seq_fn_888380A8_881B25F0();
-ts4_word fn_881B26C8();
+ts4_word ts4_lua_blob_read_s8_881B26C8();
 ts4_word fn_881B2808();
 ts4_word ts4_reader_read_handle_881B3268();
 ts4_word ts4_loop_call_seq_u32_off4_881B6840();
@@ -3106,11 +3106,11 @@ ts4_word ts4_tailcall_fn_881B2808_888090C0(ts4_word a0, ts4_word a1)
     return fn_881B2808((ts4_word)a1);
 }
 
-/* Swing_DLL.xex 0x88809178: tailcall fn_881B26C8 */
+/* Swing_DLL.xex 0x88809178: tailcall ts4_lua_blob_read_s8_881B26C8 */
 ts4_word ts4_tailcall_fn_881B26C8_88809178(ts4_word a0, ts4_word a1)
 {
     (void)a0;
-    return fn_881B26C8((ts4_word)a1);
+    return ts4_lua_blob_read_s8_881B26C8((ts4_word)a1);
 }
 
 /* Swing_DLL.xex 0x8880A478: if_call_seq u32@0x0, u32@0x6c, u32@0x0, lib3_lua_type_88822738, ts4_if_call_seq_u32_off8_88837608, fn_888063B0 */

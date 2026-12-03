@@ -101,7 +101,7 @@ ts4_word ts4_counted_ptr_assign_881C38D0();
 ts4_word ts4_ratio_counts_update_881C5BD8();
 ts4_word fn_881C86B0();
 ts4_word fn_881C88B0();
-ts4_word fn_881CCD90();
+ts4_word ts4_unit_scale_node_ctor_881CCD90();
 ts4_word ts4_call_seq_u32_offc_881CCDF0();
 ts4_word ts4_obj_read_config_881CCEE0();
 ts4_word ts4_obj_read_config_881CE5B8();

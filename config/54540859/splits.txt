@@ -59147,3 +59147,49 @@ src/xbox360/q5s_nmo18_nm_tp_runner_fwd.c:
 src/xbox360/q5s_nmo18_nm_wstr_fork.c:
 	.pdata      start:0x88109E20 end:0x88109E28
 	.text       start:0x8819C460 end:0x8819C528
+
+src/xbox360/q5s_nmo19_nm_color_blend.c:
+	.text       start:0x8821CB10 end:0x8821CBD8
+
+src/xbox360/q5s_nmo19_nm_crit_guard.c:
+	.text       start:0x88211EE0 end:0x88211F2C
+	.text       start:0x88211F30 end:0x88211F7C
+
+src/xbox360/q5s_nmo19_nm_getter_arg_call.c:
+	.pdata      start:0x8810D340 end:0x8810D348
+	.text       start:0x882198D0 end:0x88219914
+
+src/xbox360/q5s_nmo19_nm_lua_blob_read_s8.c:
+	.pdata      start:0x8810A810 end:0x8810A818
+	.text       start:0x881B26C8 end:0x881B2808
+
+src/xbox360/q5s_nmo19_nm_named_child_create.cpp:
+	.pdata      start:0x8810B088 end:0x8810B090
+	.text       start:0x881BFE40 end:0x881BFF38
+
+src/xbox360/q5s_nmo19_nm_r94_sort.c:
+	.pdata      start:0x8810AD48 end:0x8810AD50
+	.text       start:0x881B9C48 end:0x881B9D3C
+
+src/xbox360/q5s_nmo19_nm_refslot_get_or_create.c:
+	.pdata      start:0x8810B5F0 end:0x8810B5F8
+	.text       start:0x881CECD0 end:0x881CED34
+
+src/xbox360/q5s_nmo19_nm_thread_slot_byte_swap.c:
+	.pdata      start:0x88109B98 end:0x88109BA0
+	.text       start:0x88199370 end:0x881993D4
+
+src/xbox360/q5s_nmo19_nm_unit_scale_ctor.c:
+	.pdata      start:0x8810B510 end:0x8810B518
+	.text       start:0x881CCD90 end:0x881CCDF0
+
+src/xbox360/q5s_nmo19_nm_vec3_lerp.c:
+	.pdata      start:0x8810A998 end:0x8810A9A0
+	.text       start:0x881B4190 end:0x881B42E0
+
+src/xbox360/q5s_nmo19_nm_vec_lane_x.c:
+	.text       start:0x881A7620 end:0x881A7634
+
+src/xbox360/q5s_nmo19_nm_wstr_append_char.c:
+	.pdata      start:0x88109E00 end:0x88109E08
+	.text       start:0x8819C288 end:0x8819C2D8
