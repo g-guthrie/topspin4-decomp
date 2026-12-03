@@ -91,7 +91,7 @@ u32 ts4_slots_all_ok_887DF390(void *self)
 
 typedef struct Cx40E18 { void *s[6]; void (*s18)(void *, int, int, int, int); } Cx40E18;
 typedef struct Cx40EObj18 { Cx40E18 *vt; } Cx40EObj18;
-extern void *fn_887F1F00(void *);
+extern void *ts4_kt_top_887F1F00(void *);
 /* 0x887F1F68: select the entry for object o in the manager (slot 0x18 with flag 1), then re-run it for the entry found. */
 void ts4_select_entry_887F1F68(Cx40EObj18 *self, char *o)
 {
@@ -100,7 +100,7 @@ void ts4_select_entry_887F1F68(Cx40EObj18 *self, char *o)
         if (k != -1) {
             char *r;
             self->vt->s18(self, k, 1, 0, 0);
-            r = (char *)fn_887F1F00(self);
+            r = (char *)ts4_kt_top_887F1F00(self);
             if (r != 0) {
                 int k2 = *(int *)(r + 0x10);
                 if (k2 != -1) self->vt->s18(self, k2, 0, 0, 0);

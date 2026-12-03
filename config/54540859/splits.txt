@@ -60038,3 +60038,81 @@ src/xbox360/q5s_nmo32_nm_take_pending_key.c:
 src/xbox360/q5s_nmo32_nm_attach_first_usable.c:
 	.pdata      start:0x88129C48 end:0x88129C50
 	.text       start:0x887E6FE8 end:0x887E70C0
+
+src/xbox360/q5s_nmo33_nm_anlz_apply_named.cpp:
+	.pdata      start:0x8812A030 end:0x8812A038
+	.text       start:0x887EF498 end:0x887EF64C
+
+src/xbox360/q5s_nmo33_nm_count_step.c:
+	.pdata      start:0x88129CA8 end:0x88129CB0
+	.text       start:0x887E8280 end:0x887E83A8
+
+src/xbox360/q5s_nmo33_nm_entry_check.cpp:
+	.pdata      start:0x88129BA8 end:0x88129BB0
+	.text       start:0x887E5538 end:0x887E5700
+
+src/xbox360/q5s_nmo33_nm_job_pump.cpp:
+	.pdata      start:0x88129D60 end:0x88129D68
+	.text       start:0x887EA400 end:0x887EA550
+
+src/xbox360/q5s_nmo33_nm_jobs_update.c:
+	.pdata      start:0x88129F20 end:0x88129F28
+	.text       start:0x887ECF20 end:0x887ED02C
+
+src/xbox360/q5s_nmo33_nm_key_idle.c:
+	.pdata      start:0x8812A100 end:0x8812A108
+	.text       start:0x887F1920 end:0x887F1A2C
+
+src/xbox360/q5s_nmo33_nm_key_load.cpp:
+	.pdata      start:0x8812A138 end:0x8812A140
+	.text       start:0x887F1E18 end:0x887F1EFC
+
+src/xbox360/q5s_nmo33_nm_key_msg.cpp:
+	.text       start:0x887F0980 end:0x887F0BD0
+
+src/xbox360/q5s_nmo33_nm_key_pick.c:
+	.pdata      start:0x8812A0B8 end:0x8812A0C0
+	.text       start:0x887F0EE8 end:0x887F1050
+
+src/xbox360/q5s_nmo33_nm_key_refresh.cpp:
+	.pdata      start:0x8812A130 end:0x8812A138
+	.text       start:0x887F1D18 end:0x887F1E14
+
+src/xbox360/q5s_nmo33_nm_key_select.c:
+	.pdata      start:0x8812A148 end:0x8812A150
+	.text       start:0x887F2000 end:0x887F20D0
+
+src/xbox360/q5s_nmo33_nm_key_show.c:
+	.pdata      start:0x8812A120 end:0x8812A128
+	.text       start:0x887F1BC8 end:0x887F1CBC
+
+src/xbox360/q5s_nmo33_nm_key_top.cpp:
+	.text       start:0x887F1F00 end:0x887F1F64
+
+src/xbox360/q5s_nmo33_nm_load_enter.cpp:
+	.pdata      start:0x88129CE0 end:0x88129CE8
+	.text       start:0x887E9290 end:0x887E9384
+
+src/xbox360/q5s_nmo33_nm_msg_dispatch.c:
+	.pdata      start:0x88129C18 end:0x88129C20
+	.text       start:0x887E6638 end:0x887E67F8
+
+src/xbox360/q5s_nmo33_nm_ref_list_add_all.cpp:
+	.pdata      start:0x88129B60 end:0x88129B68
+	.text       start:0x887E37A8 end:0x887E388C
+
+src/xbox360/q5s_nmo33_nm_slot_mode_set.cpp:
+	.pdata      start:0x88129B08 end:0x88129B10
+	.text       start:0x887E2810 end:0x887E2958
+
+src/xbox360/q5s_nmo33_nm_svc_slot_addr.c:
+	.pdata      start:0x88129DB0 end:0x88129DB8
+	.text       start:0x887EAA98 end:0x887EAB90
+
+src/xbox360/q5s_nmo33_nm_svc_slot_save.c:
+	.pdata      start:0x88129E58 end:0x88129E60
+	.text       start:0x887EBAF8 end:0x887EBC98
+
+src/xbox360/q5s_nmo33_nm_tag_remove.c:
+	.pdata      start:0x88129B10 end:0x88129B18
+	.text       start:0x887E2958 end:0x887E2A70

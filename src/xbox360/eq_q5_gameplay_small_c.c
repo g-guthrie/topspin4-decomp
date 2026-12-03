@@ -228,38 +228,7 @@ void ts4_vec2_set_scale_886CEEC0(Q5ScaleDst *d, Q5ScaleSrc *s, float x, float y)
     d->cur.y = (d->cur.y - s->cy) * k + s->cx;
 }
 
-/* ---- 0x887F1F00: re-run the manager entry for the top id of the object's
- * frame stack (a self-relative array behind a self-relative link; offset -1
- * means none). Not byte-matched: the target re-reads the link offset through a
- * `clrrwi` copy and tests the count with `ble` (21 off). */
-typedef struct Q5RelU32Arr { int off; u32 count; } Q5RelU32Arr;
-typedef struct Q5RelLink { int off; } Q5RelLink;
-typedef struct Q5Stack { char pad0[0xe0]; Q5RelLink *frames; } Q5Stack;
-extern void *fn_887F0CA0(Q5Stack *self, u32 *id);
-
-static __inline Q5RelU32Arr *q5_link_target(Q5RelLink *l) { return (Q5RelU32Arr *)((char *)l + l->off); }
-static __inline u32 q5_frame_count(Q5RelLink *l)
-{
-    if (l->off == -1)
-        return 0;
-    return q5_link_target(l)->count;
-}
-static __inline u32 *q5_rel_u32_end(Q5RelU32Arr *a)
-{
-    u32 *e = 0;
-    if (a->off != -1)
-        e = (u32 *)((char *)a + (a->count * 4 + a->off));
-    return e;
-}
-
-/* Swing_DLL.xex 0x887F1F00 */
-/* byte-gap: 21 off; target re-reads the link offset through a clrrwi copy and tests the count with ble */
-void *ts4_stack_top_887F1F00(Q5Stack *self)
-{
-    if (self->frames && q5_frame_count(self->frames) > 0)
-        return fn_887F0CA0(self, q5_rel_u32_end(q5_link_target(self->frames)) - 1);
-    return 0;
-}
+/* 0x887F1F00: byte-exact in q5s_nmo33_nm_key_top.cpp (ts4_kt_top_887F1F00) */
 
 /* ---- 0x8887DA38: constructor of a ramp object (vtable lbl_880DF824): enabled,
  * rate = constants[8], limit = constants[0x10c], everything else zero.
