@@ -161,7 +161,7 @@ ts4_word fn_88569190();
 ts4_word ts4_node_dispatch_with_target_88613268();
 ts4_word fn_887D2B40();
 ts4_word fn_887E1020();
-ts4_word fn_887EE4B0();
+ts4_word ts4_named_singleton_ctor_887EE4B0();
 ts4_word fn_887F4BA0();
 ts4_word ts4_call_seq_fn_887F4BA0_887F5400();
 ts4_word fn_887F9418();

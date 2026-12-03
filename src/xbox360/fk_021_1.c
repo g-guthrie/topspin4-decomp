@@ -124,7 +124,7 @@ ts4_word fn_88778BE8();
 ts4_word fn_8877DC48();
 ts4_word ts4_rend_named_items_destroy_all_8877DF00();
 ts4_word fn_88784DC8();
-ts4_word fn_887EB080();
+ts4_word ts4_glue_flush_887EB080();
 ts4_word ts4_glue_release_handles_887EB4A0();
 ts4_word ts4_set_u8_off42_887F9318();
 ts4_word fn_88803198();

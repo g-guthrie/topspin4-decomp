@@ -55,7 +55,7 @@ u8 ts4_lookup_with_scratch_887DACE0(void *a, void *b, u32 c, u32 d, u32 e)
     return r;
 }
 
-extern void fn_887E67F8(void *, void *, int);
+extern void ts4_bs_seek_next_887E67F8(void *, void *, int);
 typedef struct Cx52Nd69C8 { char pad[0x10]; u32 w10, w14; char pad2[6]; u8 b1e, b1f, b20, b21; } Cx52Nd69C8;
 static __inline u8 cx52_nz69C8(Cx52Nd69C8 *p) { return 0 != p; }
 /* 0x887E69C8: link node o into the owner (optionally as both head slots), reset its state bytes; returns whether o was non-null. */
@@ -68,7 +68,7 @@ u8 ts4_attach_node_887E69C8(char *self, Cx52Nd69C8 *o, u8 flag)
     if (o != 0) {
         o->w10 = 0;
         o->w14 = 0;
-        fn_887E67F8(self, o, 0);
+        ts4_bs_seek_next_887E67F8(self, o, 0);
         o->b1f = 0;
         o->b1e = 1;
         o->b20 = 0;

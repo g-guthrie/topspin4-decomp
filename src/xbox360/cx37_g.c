@@ -264,7 +264,7 @@ CX37_INL void cx37_push2(Cx37PVec *v, Cx37Grp *g, u32 *pg)
 typedef struct Cx37Hub { u8 pad[0x20]; void *w20; } Cx37Hub;
 typedef struct Cx37Glob { u8 pad[0x27c]; u32 w27c; } Cx37Glob;
 extern Cx37Glob *lbl_88D45B1C;
-extern void *fn_887F8218(void *a, void *b, u32 *key);
+extern void *ts4_find_keyed_value_887F8218(void *a, void *b, u32 *key);
 /* 0x88943ED0: collect the groups whose record pair matches the key pair */
 void ts4_collect_groups_88943ED0(Cx37Hub *o, Cx37Root *root, Cx37PVec *vec)
 {
@@ -278,7 +278,7 @@ void ts4_collect_groups_88943ED0(Cx37Hub *o, Cx37Root *root, Cx37PVec *vec)
         L.val = g;
         if (g->n > 0) {
             L.key = lbl_88D45B1C->w27c;
-            if (fn_887F8218(o->w20, &g->wc, &L.key) != 0) {
+            if (ts4_find_keyed_value_887F8218(o->w20, &g->wc, &L.key) != 0) {
                 Cx37Rec *it = (Cx37Rec *)((char *)g + g->off);
                 if (it->key == 0x63D9A4EA) {
                     if (*(u32 *)((char *)it + it->off) == 0xF40584B2)
@@ -301,7 +301,7 @@ void ts4_collect_groups_not_88943FD0(Cx37Hub *o, Cx37Root *root, Cx37PVec *vec)
         L.val = g;
         if (g->n > 0) {
             L.key = lbl_88D45B1C->w27c;
-            if (fn_887F8218(o->w20, &g->wc, &L.key) != 0) {
+            if (ts4_find_keyed_value_887F8218(o->w20, &g->wc, &L.key) != 0) {
                 Cx37Rec *it = (Cx37Rec *)((char *)g + g->off);
                 if (it->key != 0x63D9A4EA || *(u32 *)((char *)it + it->off) != 0xF40584B2)
                     cx37_push2(vec, g, (u32 *)&L.val);

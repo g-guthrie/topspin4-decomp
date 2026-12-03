@@ -26,7 +26,7 @@ extern "C" ScriptEngine *lbl_88D41FC4;
 extern "C" SaveQueue *lbl_88D45A0C;
 extern "C" const char lbl_880D82C4[];
 extern "C" int ts4_obj_sub_vcall_count_887E9778(SaveQueue *q);
-extern "C" void fn_887EB080(SaveQueue *q);
+extern "C" void ts4_glue_flush_887EB080(SaveQueue *q);
 
 /* 0x888CD978: CLoadingManager vtable slot 13. Ready (returns 1) when there is no RUI manager, or the top scene
  * of the script engine's scene stack ([[0x88D41FC4]+0x6c]+0x50) is S4Loading and activated (+0xA4), and the
@@ -42,7 +42,7 @@ extern "C" u8 ts4_loading_mgr_ready_888CD978(void)
     if (0 < ts4_obj_sub_vcall_count_887E9778(lbl_88D45A0C))
         ok = 0;
     if (ok) {
-        fn_887EB080(lbl_88D45A0C);
+        ts4_glue_flush_887EB080(lbl_88D45A0C);
         lbl_88D45A0C->b69 = 0;
     }
     return ok;

@@ -89,7 +89,7 @@ extern void ts4_hash_reset_C750E1AC_888E7278(u32 v);
 extern void fn_8890AA50(u32 a, Tri t);
 extern void ts4_assign_formatted_text(Str *dst, const char *text);
 extern void fn_887BFDA8(RuiMgr *m, Str *name, u32 a, u32 b, u32 c);
-extern void fn_887EB080(SaveQueue *q);
+extern void ts4_glue_flush_887EB080(SaveQueue *q);
 
 /* 0x888E0148: CPlayerLoadingManager Init. Base Init, then cache the match rules object
  * (hash 0x7E35EE14 in [0x88D458F0]) and the XData handle of
@@ -181,7 +181,7 @@ void ts4_loading_mgr_begin_8890BAF8(LoadingMgr *self, LoadReq *req, u32 unused, 
         }
     }
     if (mode == 0) {
-        fn_887EB080(lbl_88D45A0C);
+        ts4_glue_flush_887EB080(lbl_88D45A0C);
         lbl_88D45A0C->b69 = 1;
     }
 }

@@ -587,6 +587,20 @@
    "address": "0x887E6380",
    "kind": "cxx",
    "evidence": "0x887E6380 matches byte for byte on the LTCG route (/Oc) only as the C++ member ?Broadcast@Q5sNmo32Sb_Vec@@QAAXPAUQ5sNmo32Sb_Own@@@Z; as a C function the add/lbzx operands are base-first (2 off, lever K). The alias is the name for C callers (fk_022.c, fk_022_1.c, fk2_006.c)."
+  },
+  {
+   "alias": "ts4_glue_flush_887EB080",
+   "canonical": "?flush@Q5sNmo34GsOwner@@QAA_NXZ",
+   "address": "0x887EB080",
+   "kind": "cxx",
+   "evidence": "0x887EB080 matches byte for byte on LTCG /Oc as the C++ member ?flush@Q5sNmo34GsOwner@@QAA_NXZ. The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_pack_scan_sweep_887F65B8",
+   "canonical": "?sweep@Q5sNmo34PackScan@@QAAXXZ",
+   "address": "0x887F65B8",
+   "kind": "cxx",
+   "evidence": "0x887F65B8 matches byte for byte on LTCG /Oc as the C++ member ?sweep@Q5sNmo34PackScan@@QAAXXZ (virtual calls through owner, container and object vtables). The alias is the name for C callers."
   }
  ]
 }

@@ -173,7 +173,7 @@ ts4_word fn_887D9A10();
 ts4_word ts4_flag_if_sub_ready_887E94F8();
 ts4_word fn_887EA048();
 ts4_word fn_887EDF40();
-ts4_word fn_887EFAE8();
+ts4_word ts4_save_matches_id_887EFAE8();
 ts4_word lib3_lua_dostring_8882ED00();
 ts4_word cx19_lua_tolwstring_888348A0();
 ts4_word ts4_find_child_by_id_888AD568();
@@ -375,7 +375,7 @@ ts4_word ts4_if_get_u32_off10_8879DEE8(ts4_word a0)
     t18 = ((ts4_word (*)(ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(t15) + 688))) + 48))))((ts4_word)(t15 + 688));
     p28 = (ts4_word)t18;
     if ((ts4_word)(t18 & 0xff) != 0) {
-        t19 = fn_887EFAE8((ts4_word)t15);
+        t19 = ts4_save_matches_id_887EFAE8((ts4_word)t15);
         p27 = (ts4_word)t19;
         if ((ts4_word)(t19 & 0xff) == 0) {
             t20 = fn_887EA048((ts4_word)(ts4_word)&loc50[0], (ts4_word)t15);
