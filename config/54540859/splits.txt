@@ -59510,3 +59510,58 @@ src/xbox360/q5s_nmo24_nm_text_set.c:
 	.text       start:0x881FD378 end:0x881FD408
 	.text       start:0x881FD418 end:0x881FD4A0
 	.text       start:0x8820CAE8 end:0x8820CB70
+
+src/xbox360/q5s_nmo25_nm_com_release.c:
+	.pdata      start:0x8811BA38 end:0x8811BA40
+	.text       start:0x884F6FA8 end:0x884F7024
+
+src/xbox360/q5s_nmo25_nm_comp_attach_ref.c:
+	.pdata      start:0x8810C948 end:0x8810C950
+	.text       start:0x882091F8 end:0x88209310
+
+src/xbox360/q5s_nmo25_nm_dtor_misc.c:
+	.pdata      start:0x8810BB58 end:0x8810BB60
+	.pdata      start:0x8810C0D0 end:0x8810C0D8
+	.text       start:0x881DDF90 end:0x881DE084
+	.text       start:0x881F0730 end:0x881F07F8
+
+src/xbox360/q5s_nmo25_nm_lua_nilstr.c:
+	.pdata      start:0x88128D98 end:0x88128DA0
+	.pdata      start:0x88128DA0 end:0x88128DA8
+	.pdata      start:0x88128DA8 end:0x88128DB0
+	.pdata      start:0x88128DB0 end:0x88128DB8
+	.text       start:0x887AB3C8 end:0x887AB764
+
+src/xbox360/q5s_nmo25_nm_o1_pool.c:
+	.pdata      start:0x8811DEB0 end:0x8811DEB8
+	.pdata      start:0x8811E798 end:0x8811E7A0
+	.text       start:0x88593B18 end:0x88593BAC
+	.text       start:0x885AA208 end:0x885AA288
+
+src/xbox360/q5s_nmo25_nm_req_send.c:
+	.pdata      start:0x88129088 end:0x88129090
+	.pdata      start:0x88129098 end:0x881290A0
+	.text       start:0x887BD430 end:0x887BD524
+	.text       start:0x887BD680 end:0x887BD798
+
+src/xbox360/q5s_nmo25_nm_rui_cancel_open.c:
+	.pdata      start:0x88129168 end:0x88129170
+	.text       start:0x887C4148 end:0x887C4248
+
+src/xbox360/q5s_nmo25_nm_script_flag.c:
+	.pdata      start:0x88128CC0 end:0x88128CC8
+	.pdata      start:0x88128CE8 end:0x88128CF0
+	.text       start:0x887A8AB0 end:0x887A8BD8
+	.text       start:0x887A8FB0 end:0x887A9104
+
+src/xbox360/q5s_nmo25_nm_script_text_arg.cpp:
+	.pdata      start:0x88128CB0 end:0x88128CB8
+	.text       start:0x887A8898 end:0x887A89C8
+
+src/xbox360/q5s_nmo25_nm_script_text_set.c:
+	.pdata      start:0x88128D30 end:0x88128D38
+	.text       start:0x887A9CC8 end:0x887A9E48
+
+src/xbox360/q5s_nmo25_nm_worker_thread.c:
+	.pdata      start:0x88134230 end:0x88134238
+	.text       start:0x889D1230 end:0x889D1300
