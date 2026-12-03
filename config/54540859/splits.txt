@@ -59565,3 +59565,77 @@ src/xbox360/q5s_nmo25_nm_script_text_set.c:
 src/xbox360/q5s_nmo25_nm_worker_thread.c:
 	.pdata      start:0x88134230 end:0x88134238
 	.text       start:0x889D1230 end:0x889D1300
+
+src/xbox360/q5s_nmo26_nm_add_named_if_absent.c:
+	.pdata      start:0x881291A8 end:0x881291B0
+	.text       start:0x887C4AA0 end:0x887C4BF4
+
+src/xbox360/q5s_nmo26_nm_cfg_entry_ref.c:
+	.pdata      start:0x8810CD38 end:0x8810CD40
+	.text       start:0x882112C8 end:0x88211414
+
+src/xbox360/q5s_nmo26_nm_cfg_name_ref.c:
+	.pdata      start:0x8810CC68 end:0x8810CC70
+	.text       start:0x8820FEE8 end:0x88210008
+
+src/xbox360/q5s_nmo26_nm_chain_slot_values.c:
+	.pdata      start:0x8810BBE0 end:0x8810BBE8
+	.text       start:0x881E0E28 end:0x881E0F78
+
+src/xbox360/q5s_nmo26_nm_cycle_slot.c:
+	.pdata      start:0x8810BBA8 end:0x8810BBB0
+	.text       start:0x881E0628 end:0x881E07A4
+
+src/xbox360/q5s_nmo26_nm_name_hash_clear.c:
+	.pdata      start:0x8810C038 end:0x8810C040
+	.pdata      start:0x8810C060 end:0x8810C068
+	.text       start:0x881EF5F8 end:0x881EF750
+	.text       start:0x881EFB38 end:0x881EFC90
+
+src/xbox360/q5s_nmo26_nm_name_list_hash_clear.c:
+	.pdata      start:0x8810C018 end:0x8810C020
+	.text       start:0x881EF270 end:0x881EF3D0
+
+src/xbox360/q5s_nmo26_nm_named_list_mark.c:
+	.pdata      start:0x8810C760 end:0x8810C768
+	.text       start:0x88202CD8 end:0x88202DF0
+
+src/xbox360/q5s_nmo26_nm_named_obj_dtor.c:
+	.pdata      start:0x8810CAA0 end:0x8810CAA8
+	.text       start:0x8820B580 end:0x8820B6C4
+
+src/xbox360/q5s_nmo26_nm_named_target_forward.c:
+	.pdata      start:0x88129078 end:0x88129080
+	.text       start:0x887BCEB8 end:0x887BCFFC
+
+src/xbox360/q5s_nmo26_nm_ordinal_suffix.c:
+	.pdata      start:0x88128A20 end:0x88128A28
+	.text       start:0x887A1168 end:0x887A1234
+
+src/xbox360/q5s_nmo26_nm_register_u32_getters.c:
+	.pdata      start:0x881290F8 end:0x88129100
+	.text       start:0x887BFBA0 end:0x887BFCEC
+
+src/xbox360/q5s_nmo26_nm_rui_keyed_scene.c:
+	.pdata      start:0x88128170 end:0x88128178
+	.text       start:0x8878C020 end:0x8878C120
+
+src/xbox360/q5s_nmo26_nm_script_music_set.c:
+	.pdata      start:0x88128980 end:0x88128988
+	.text       start:0x8879FD18 end:0x8879FE64
+
+src/xbox360/q5s_nmo26_nm_script_obj_pair.c:
+	.pdata      start:0x8810B710 end:0x8810B718
+	.text       start:0x881D2808 end:0x881D2994
+
+src/xbox360/q5s_nmo26_nm_script_obj_text.c:
+	.pdata      start:0x88128D28 end:0x88128D30
+	.text       start:0x887A9B38 end:0x887A9CC4
+
+src/xbox360/q5s_nmo26_nm_script_set_name.c:
+	.pdata      start:0x88128948 end:0x88128950
+	.text       start:0x8879F328 end:0x8879F43C
+
+src/xbox360/q5s_nmo26_nm_table_blob_load.c:
+	.pdata      start:0x8810C888 end:0x8810C890
+	.text       start:0x88206D48 end:0x88206E9C
