@@ -59333,3 +59333,79 @@ src/xbox360/q5s_nmo21_nm_svc_block_ctor.c:
 src/xbox360/q5s_nmo21_nm_vec48_erase.c:
 	.pdata      start:0x8810A1D8 end:0x8810A1E0
 	.text       start:0x881A6788 end:0x881A6854
+
+src/xbox360/q5s_nmo22_nm_argb_col4.c:
+	.text       start:0x881CDF58 end:0x881CDFE0
+
+src/xbox360/q5s_nmo22_nm_busy_scope.c:
+	.pdata      start:0x881096D0 end:0x881096D8
+	.text       start:0x8818F298 end:0x8818F320
+
+src/xbox360/q5s_nmo22_nm_elem2c_construct.c:
+	.pdata      start:0x8810B9B8 end:0x8810B9C0
+	.text       start:0x881DA4D8 end:0x881DA558
+
+src/xbox360/q5s_nmo22_nm_guarded_free.cpp:
+	.pdata      start:0x8810B058 end:0x8810B060
+	.text       start:0x881BDD20 end:0x881BDDAC
+
+src/xbox360/q5s_nmo22_nm_guarded_pool_free.cpp:
+	.pdata      start:0x8810B008 end:0x8810B010
+	.text       start:0x881BD828 end:0x881BD89C
+
+src/xbox360/q5s_nmo22_nm_hash_clear.c:
+	.pdata      start:0x88109C30 end:0x88109C38
+	.text       start:0x88199F00 end:0x8819A020
+
+src/xbox360/q5s_nmo22_nm_heap_partition.c:
+	.pdata      start:0x8810A6A0 end:0x8810A6A8
+	.text       start:0x881AFF28 end:0x881B000C
+
+src/xbox360/q5s_nmo22_nm_lex_ident.c:
+	.pdata      start:0x88109FA8 end:0x88109FB0
+	.text       start:0x881A2EC0 end:0x881A2FE0
+
+src/xbox360/q5s_nmo22_nm_obj74b8_ctor.c:
+	.pdata      start:0x8810B050 end:0x8810B058
+	.text       start:0x881BDC50 end:0x881BDD1C
+
+src/xbox360/q5s_nmo22_nm_obj8030_ctor.c:
+	.pdata      start:0x8810B770 end:0x8810B778
+	.text       start:0x881D4050 end:0x881D40B8
+
+src/xbox360/q5s_nmo22_nm_poly_eval.c:
+	.text       start:0x881C95E8 end:0x881C967C
+
+src/xbox360/q5s_nmo22_nm_quat6_pack.c:
+	.pdata      start:0x88108C70 end:0x88108C78
+	.text       start:0x881801B8 end:0x88180228
+
+src/xbox360/q5s_nmo22_nm_scope_lookup.c:
+	.pdata      start:0x8810B398 end:0x8810B3A0
+	.text       start:0x881C8AC8 end:0x881C8B5C
+
+src/xbox360/q5s_nmo22_nm_table_owner_delete.c:
+	.pdata      start:0x8810B208 end:0x8810B210
+	.text       start:0x881C5628 end:0x881C56C0
+
+src/xbox360/q5s_nmo22_nm_tuning_apply.c:
+	.text       start:0x881CC8C0 end:0x881CC958
+
+src/xbox360/q5s_nmo22_nm_vec_rec_new.c:
+	.pdata      start:0x8810B468 end:0x8810B470
+	.text       start:0x881CB690 end:0x881CB720
+
+src/xbox360/q5s_nmo22_nm_word_table_get.cpp:
+	.text       start:0x881D6AF8 end:0x881D6B08
+
+src/xbox360/q5s_nmo22_nm_wpool_get.cpp:
+	.pdata      start:0x88109CA0 end:0x88109CA8
+	.text       start:0x8819A9D8 end:0x8819AAB4
+
+src/xbox360/q5s_nmo22_nm_wstr_clone.cpp:
+	.pdata      start:0x88109DE0 end:0x88109DE8
+	.text       start:0x8819C090 end:0x8819C128
+
+src/xbox360/q5s_nmo22_nm_xval_assign.c:
+	.pdata      start:0x8810B368 end:0x8810B370
+	.text       start:0x881C8568 end:0x881C85FC

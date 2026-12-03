@@ -4,6 +4,8 @@
  * byte-offset counter inside the guard (B; 1), base/offset cast orders, u32 address arithmetic, pointer-to-field
  * (*pd)[i] (CG), inline helpers clr(q)/clr2(arr,i), C++ member Init and forceinline member, reversed stores,
  * i+items, word pointer, zero struct copy (22), /O1 /Os (5), /O2 (1).
+ * nmo22 2026-12-03: dead pad-local grid (0..16 zeroed u32 pads) x two element-address forms (items base
+ * local + i; byte-offset counter += 16): best stays 1 off (work/q5/tmp_nm/nmo22/qa).
  * check: fn_check_ltcg.py <this> fn_889320B8=0x889320B8 --flags /Oc */
 typedef unsigned int u32;
 typedef struct Q5sNmo21DrQaCtx { u32 f0[3]; void *heap; } Q5sNmo21DrQaCtx;
