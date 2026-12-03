@@ -59832,3 +59832,61 @@ src/xbox360/q5s_nmo29_nm_vec40_record_dtor.c:
 src/xbox360/q5s_nmo29_nm_xform_node_ctor.c:
 	.pdata      start:0x88128F58 end:0x88128F60
 	.text       start:0x887B5E20 end:0x887B5EAC
+
+src/xbox360/q5s_nmo30_nm_clr_view_clear.c:
+	.pdata      start:0x88129308 end:0x88129310
+	.text       start:0x887CA228 end:0x887CA2B8
+
+src/xbox360/q5s_nmo30_nm_counter_bump.c:
+	.text       start:0x887CE690 end:0x887CE6BC
+
+src/xbox360/q5s_nmo30_nm_ctl_node_init.c:
+	.pdata      start:0x88129450 end:0x88129458
+	.text       start:0x887CCA98 end:0x887CCB00
+
+src/xbox360/q5s_nmo30_nm_ctl_node_open.c:
+	.pdata      start:0x88129440 end:0x88129448
+	.text       start:0x887CC988 end:0x887CCA38
+
+src/xbox360/q5s_nmo30_nm_key_name_lookup.c:
+	.text       start:0x887CF878 end:0x887CF934
+
+src/xbox360/q5s_nmo30_nm_key_remap.cpp:
+	.text       start:0x887CEFD8 end:0x887CF0A8
+
+src/xbox360/q5s_nmo30_nm_notif_cond.cpp:
+	.text       start:0x887CDE98 end:0x887CDF4C
+	.text       start:0x887CDF50 end:0x887CDFD4
+	.text       start:0x887CF6A0 end:0x887CF744
+
+src/xbox360/q5s_nmo30_nm_notif_count_mult10.cpp:
+	.text       start:0x887CDDE8 end:0x887CDE94
+
+src/xbox360/q5s_nmo30_nm_obj_set_value.cpp:
+	.pdata      start:0x8810B678 end:0x8810B680
+	.text       start:0x881D0960 end:0x881D0AD8
+
+src/xbox360/q5s_nmo30_nm_pose_publish.c:
+	.text       start:0x887CEB60 end:0x887CEBC0
+
+src/xbox360/q5s_nmo30_nm_rng_fill.c:
+	.text       start:0x887CECA8 end:0x887CED64
+
+src/xbox360/q5s_nmo30_nm_slot_item_flag.c:
+	.text       start:0x887CFA08 end:0x887CFAC0
+
+src/xbox360/q5s_nmo30_nm_slot_sync.c:
+	.pdata      start:0x88128F68 end:0x88128F70
+	.text       start:0x887B5F70 end:0x887B602C
+
+src/xbox360/q5s_nmo30_nm_svc280_ctor.c:
+	.pdata      start:0x88129240 end:0x88129248
+	.text       start:0x887C7DD8 end:0x887C7E20
+
+src/xbox360/q5s_nmo30_nm_tsu_scale_fill.c:
+	.pdata      start:0x881294F8 end:0x88129500
+	.text       start:0x887CF3F0 end:0x887CF490
+
+src/xbox360/q5s_nmo30_nm_vec40_record_ctor.c:
+	.pdata      start:0x88129000 end:0x88129008
+	.text       start:0x887BA2C8 end:0x887BA3D4
