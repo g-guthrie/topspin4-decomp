@@ -1,4 +1,4 @@
-/* Swing_DLL.xex 0x887DA038-0x887DA124: reset an owner: fn_887D9A58(&o->f58, fn_887D9C90(&tmp, o)),
+/* Swing_DLL.xex 0x887DA038-0x887DA124: reset an owner: ts4_elem_vec_flush_887D9A58(&o->f58, fn_887D9C90(&tmp, o)),
  * then if the item-pointer vector at +0x48 is non-empty, fn_887CDC40 + `delete` each item (inline
  * dtor releases owned +0x18; class operator delete is ts4_tsu_cleanup_end) and clear the vector;
  * finally clear the four slot vectors at +0x08 (stride 0x10) with the fn_88562DC0 copy idiom.
@@ -17,7 +17,7 @@ struct Q5sNmo10IsrItem;
 struct Q5sNmo10IsrTmp { u32 w[4]; };
 extern "C" void fn_887CDC40(Q5sNmo10IsrItem *p);
 extern "C" Q5sNmo10IsrTmp *fn_887D9C90(Q5sNmo10IsrTmp *ret, void *o);
-extern "C" void fn_887D9A58(void *dst, Q5sNmo10IsrTmp *src);
+extern "C" void ts4_elem_vec_flush_887D9A58(void *dst, Q5sNmo10IsrTmp *src);
 template <class T> static __forceinline T *q5s_nmo10_isr_copy(T *first, T *last, T *dest)
 {
     if (first == last) {
@@ -52,7 +52,7 @@ struct Q5sNmo10IsrObj {
 void Q5sNmo10IsrObj::reset_all()
 {
     Q5sNmo10IsrTmp tmp;
-    fn_887D9A58(f58, fn_887D9C90(&tmp, this));
+    ts4_elem_vec_flush_887D9A58(f58, fn_887D9C90(&tmp, this));
     if (items.size() > 0) {
         Q5sNmo10IsrItem **it;
         Q5sNmo10IsrItem **e = items.end();

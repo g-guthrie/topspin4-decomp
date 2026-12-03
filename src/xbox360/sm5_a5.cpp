@@ -24,7 +24,7 @@ extern void fn_887934A8(void *);
 extern int ts4_glue_handle_resolve_88923530(u64, u64, u32);
 extern void ts4_string_assign_string_88150600(void *, void *);
 extern int fn_887CE478(void *, void *, int);
-extern void fn_887DD110(void *, u32, int, int);
+extern void ts4_id12_resolve_887DD110(void *, u32, int, int);
 extern void ts4_if_call_seq_NtSetEvent_8857C1F8(void *);
 
 /* Swing_DLL.xex 0x887935C8 */

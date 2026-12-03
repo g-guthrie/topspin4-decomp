@@ -86,7 +86,7 @@ extern void fn_88652CC0(void *, float *);
 extern char *lbl_88D45940;
 extern void *lbl_88D45A0C;
 extern void *ts4_find_record_by_key_881ACFC8(void *, u32 *);
-extern void fn_887DD110(void *, u32, u8, u32);
+extern void ts4_id12_resolve_887DD110(void *, u32, u8, u32);
 extern void cx49_luaobj_set_named_888368B0(void *, int, void *);
 extern void fn_887FEA98(void *, int, int, u64);
 extern void fn_88947E40(void *, u64, int);
@@ -116,7 +116,7 @@ void ts4_set_flag_and_call_887DF088(char *self, u8 a, u32 b)
 {
     ts4_sm3_tmp16 t;
     self[0x34] = a;
-    fn_887DD110(&t, *(u32 *)(self + 0x24), a, b);
+    ts4_id12_resolve_887DD110(&t, *(u32 *)(self + 0x24), a, b);
 }
 
 /* 0x888373F8: build a {tag=1, value=(u8)c} record on the stack and pass it on. */

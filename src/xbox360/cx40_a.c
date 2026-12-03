@@ -91,7 +91,7 @@ void ts4_u32_vec_push_887F81B0(char *self, u32 val)
 typedef struct Cx40Vt8 { void *s[2]; void (*s8)(void *); } Cx40Vt8;
 typedef struct Cx40Obj8 { Cx40Vt8 *vt; char pad[4]; u8 b8; } Cx40Obj8;
 extern void ts4_mgr_update_active_slots_887D98D0(void *);
-extern void fn_887D7FB0(void *);
+extern void ts4_xform_sync_blocks_887D7FB0(void *);
 /* 0x887D9970: when active, run slot 2 on the three sub-objects (the one at +0xe0 with its flag raised), refresh slots. */
 void ts4_mgr_refresh_887D9970(char *self, u8 flag)
 {
@@ -108,7 +108,7 @@ void ts4_mgr_refresh_887D9970(char *self, u8 flag)
         q = *(Cx40Obj8 **)(self + 0xe4);
         q->vt->s8(q);
         if (flag != 0) ts4_mgr_update_active_slots_887D98D0(self);
-        fn_887D7FB0(self);
+        ts4_xform_sync_blocks_887D7FB0(self);
     }
 }
 

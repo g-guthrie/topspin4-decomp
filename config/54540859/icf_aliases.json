@@ -566,6 +566,20 @@
    "address": "0x881C2C38",
    "kind": "cxx",
    "evidence": "0x881C2C38 matches byte for byte as the C++ constructor ??0Q5sNmo17RefSlot@@QAA@XZ (LTCG, /Oc); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_elem_vec_flush_887D9A58",
+   "canonical": "?Flush@Q5sNmo31Ve_Vec@@QAAXPAPAX@Z",
+   "address": "0x887D9A58",
+   "kind": "cxx",
+   "evidence": "0x887D9A58 matches byte for byte on the LTCG route only as the C++ member ?Flush@Q5sNmo31Ve_Vec@@QAAXPAPAX@Z; as a C function (any element-address form) the add/lbzx operands are base-first (2 off). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_setting_read_887CB8B8",
+   "canonical": "?Read@Q5sNmo31XsTbl@@QAAHHPBIPAUQ5sNmo31XsOut@@@Z",
+   "address": "0x887CB8B8",
+   "kind": "cxx",
+   "evidence": "0x887CB8B8 matches byte for byte on the LTCG route only as the C++ member ?Read@Q5sNmo31XsTbl@@QAAHHPBIPAUQ5sNmo31XsOut@@@Z. The C function form (same body, memset zeroing) loads the table before moving user into r3 (26 off). The alias is the name for C callers."
   }
  ]
 }
