@@ -146,7 +146,7 @@ def finish(a):
     extra = [os.path.relpath(p, ROOT) for pat in ("src/xbox360/drafts/q5[kf]*",) for p in glob.glob(os.path.join(ROOT, pat))]
     extra.append("src/xbox360/include/ts4/")
     sh("git add -f " + " ".join(extra))
-    msg = (f"b{n}: +{nf} byte-exact (Haiku solver wave)\n\n"
+    msg = (f"b{n}: +{nf} byte-exact (solver wave)\n\n"
            f"Build b{n}: {int(m.group(1)):,} functions, {int(m.group(2)):,}/{int(m.group(3)):,} "
            f"code bytes ({float(m.group(4)):.2f}%).\n\n{TRAILER}\n")
     open(os.path.join(W, "q5_cycle_msg.txt"), "w").write(msg)
