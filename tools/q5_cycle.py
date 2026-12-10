@@ -143,8 +143,8 @@ def finish(a):
     sh("git add -A config/ README.md reports/ docs/ tools/ tests/ && git add -u src/ "
        "&& git add -f reports/byte_exact_backlog.md")
     sh("git add " + " ".join(sorted(srcs)))
-    extra = [os.path.relpath(p, ROOT) for pat in ("src/xbox360/q5k*_*.c", "src/xbox360/q5k*_*.cpp",
-             "src/xbox360/drafts/q5k*") for p in glob.glob(os.path.join(ROOT, pat))]
+    extra = [os.path.relpath(p, ROOT) for pat in ("src/xbox360/q5[kf]*_*.c", "src/xbox360/q5[kf]*_*.cpp",
+             "src/xbox360/drafts/q5[kf]*") for p in glob.glob(os.path.join(ROOT, pat))]
     extra.append("src/xbox360/include/ts4/")
     sh("git add -f " + " ".join(extra))
     msg = (f"b{n}: +{nf} byte-exact (Haiku solver wave)\n\n"
