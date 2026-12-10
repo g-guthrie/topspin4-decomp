@@ -53478,6 +53478,18 @@ MATCHING_UNITS = (
         "object": "q5f2j_pub_takeover_with_named_values.obj",
         "symbols": {"ts4_pub_takeover_with_named_values_88907090": 124},
     },
+    {
+        "source": "src/xbox360/q5f1n_eng_comp_find_bracket_name.c",
+        "object": "q5f1n_eng_comp_find_bracket_name.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"fn_8863B6E8": 208},
+    },
+    {
+        "source": "src/xbox360/q5f2k_input_strips_clip_y.c",
+        "object": "q5f2k_input_strips_clip_y.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_input_strips_clip_y_8890D868": 176},
+    },
 )
 
 

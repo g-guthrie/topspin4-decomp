@@ -19413,5 +19413,81 @@
   "symbols": {
    "ts4_pub_get_or_create_save_entry_888F5460": 492
   }
+ },
+ {
+  "source": "src/xbox360/q5f1n_eng_named_object_get.cpp",
+  "object": "q5f1n_eng_named_object_get.obj",
+  "context": [
+   "src/xbox360/fam5_g_000.c",
+   "flags(/Ob1):src/xbox360/q5f1m_cont_string_copy_ctor.c",
+   "src/xbox360/cw5_core_a.c",
+   "flags(/Ob1):src/xbox360/fk_002.c",
+   "src/xbox360/fam5_nm6_000.c",
+   "src/xbox360/cw8_core_d.c",
+   "flags(/Ob1):src/xbox360/fam4_refstr_000.c",
+   "flags(/Ob1):src/xbox360/q5s_cont_r13_handler_run_node.c",
+   "flags(/Ob1):src/xbox360/q5s_cont_r8_thread_slot_exchange.c",
+   "src/xbox360/cw8_core_c.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_loop_get_u32_off0_881C2190",
+   "ts4_loop_get_u32_off0_881977B0",
+   "fn_8818EB10",
+   "ts4_string_map_chars_8819BA08",
+   "ts4_if_call_seq_u32_off0_881ED4C8",
+   "ts4_if_call_seq_u32_off0_8819B0C8",
+   "ts4_log_format_881E4EC0",
+   "ts4_call_seq_u32_off0_8819AD80",
+   "ts4_handler_run_node_881992A8",
+   "ts4_thread_slot_word_exchange_88198CE0",
+   "ts4_htable_find_or_add_881EE128"
+  ],
+  "symbols": {
+   "ts4_named_object_get_881EB668": 384
+  }
+ },
+ {
+  "source": "src/xbox360/q5f1n_eng_table_erase_if_single.cpp",
+  "object": "q5f1n_eng_table_erase_if_single.obj",
+  "context": [
+   "flags(/Ob1):flags(/Oc):src/xbox360/q5s_cont_r8_thread_slot_exchange.c",
+   "flags(/Ob1):flags(/Oc):src/xbox360/q5f1m_cont_string_copy_ctor.c",
+   "src/xbox360/cw5_core_a.c",
+   "flags(/Oc):src/xbox360/cw8_core_c.c",
+   "src/xbox360/dg1_string_table_find.c",
+   "src/xbox360/fam4_refstr_000.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [],
+  "no_include": false,
+  "include": [
+   "ts4_thread_slot_word_exchange_88198CE0",
+   "fn_8818EB10",
+   "ts4_string_map_chars_8819BA08",
+   "ts4_table_find_value_881EB5E8",
+   "ts4_string_table_find_881FBA58",
+   "ts4_if_call_seq_u32_off0_881F0208"
+  ],
+  "symbols": {
+   "ts4_table_erase_if_single_881EB7E8": 320
+  }
+ },
+ {
+  "source": "src/xbox360/q5f1n_math_curve_owner_assign.cpp",
+  "object": "q5f1n_math_curve_owner_assign.obj",
+  "context": [],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_curve_owner_assign_88272A10": 432
+  }
  }
 ]

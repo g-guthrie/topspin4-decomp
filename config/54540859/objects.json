@@ -20192,6 +20192,26 @@
       "src/xbox360/q5f2j_pub_takeover_with_named_values.c": {
         "status": "Matching",
         "source": "xbox360/q5f2j_pub_takeover_with_named_values.c"
+      },
+      "src/xbox360/q5f1n_eng_comp_find_bracket_name.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1n_eng_comp_find_bracket_name.c"
+      },
+      "src/xbox360/q5f1n_eng_named_object_get.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5f1n_eng_named_object_get.cpp"
+      },
+      "src/xbox360/q5f1n_eng_table_erase_if_single.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5f1n_eng_table_erase_if_single.cpp"
+      },
+      "src/xbox360/q5f1n_math_curve_owner_assign.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5f1n_math_curve_owner_assign.cpp"
+      },
+      "src/xbox360/q5f2k_input_strips_clip_y.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2k_input_strips_clip_y.c"
       }
     }
   }

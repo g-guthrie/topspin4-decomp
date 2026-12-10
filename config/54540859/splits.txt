@@ -60958,3 +60958,23 @@ src/xbox360/q5f2j_pub_get_or_create_save_entry.c:
 src/xbox360/q5f2j_pub_takeover_with_named_values.c:
 	.pdata      start:0x88130018 end:0x88130020
 	.text       start:0x88907090 end:0x8890710C
+
+src/xbox360/q5f1n_eng_comp_find_bracket_name.c:
+	.pdata      start:0x881226E8 end:0x881226F0
+	.text       start:0x8863B6E8 end:0x8863B7B8
+
+src/xbox360/q5f1n_eng_named_object_get.cpp:
+	.pdata      start:0x8810BE90 end:0x8810BE98
+	.text       start:0x881EB668 end:0x881EB7E8
+
+src/xbox360/q5f1n_eng_table_erase_if_single.cpp:
+	.pdata      start:0x8810BE98 end:0x8810BEA0
+	.text       start:0x881EB7E8 end:0x881EB928
+
+src/xbox360/q5f1n_math_curve_owner_assign.cpp:
+	.pdata      start:0x8810F180 end:0x8810F188
+	.text       start:0x88272A10 end:0x88272BC0
+
+src/xbox360/q5f2k_input_strips_clip_y.c:
+	.pdata      start:0x881301C8 end:0x881301D0
+	.text       start:0x8890D868 end:0x8890D918
