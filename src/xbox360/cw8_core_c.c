@@ -268,8 +268,8 @@ extern void *lbl_88D41FC0;
 extern char lbl_880C1320[];
 extern void *ts4_thread_slot_word_exchange_88198CE0(void *p);
 extern void *ts4_dispatch2_88199068(u32 zero, u32 size, Cw8AllocArgs *args);
-extern void fn_881DAA70(void *obj, u32 n);
-extern void fn_881DAC88(void *obj);
+extern void ts4_hash_rehash_881DAA70(void *obj, u32 n);
+extern void ts4_hash_rehash32_881DAC88(void *obj);
 extern void *fn_881DAFA8(void *obj, const char *s, u32 n);
 
 typedef struct Cw8HNode { u32 pad0; u32 pad4; u32 chain; u32 hash; } Cw8HNode;

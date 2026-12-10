@@ -19940,6 +19940,58 @@
       "src/xbox360/q5f2h_pres_umpire_point_cue_text.c": {
         "status": "Matching",
         "source": "xbox360/q5f2h_pres_umpire_point_cue_text.c"
+      },
+      "src/xbox360/q5f1j_eng_handle_child_by_name.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5f1j_eng_handle_child_by_name.cpp"
+      },
+      "src/xbox360/q5f1k_cont_hash_rehash.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1k_cont_hash_rehash.c"
+      },
+      "src/xbox360/q5f1k_cont_hash_rehash32.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1k_cont_hash_rehash32.c"
+      },
+      "src/xbox360/q5f1k_eng_elem80_array_new.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1k_eng_elem80_array_new.c"
+      },
+      "src/xbox360/q5f1k_eng_svc_wname_get.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5f1k_eng_svc_wname_get.cpp"
+      },
+      "src/xbox360/q5f1k_eng_text_sink_ctor.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1k_eng_text_sink_ctor.c"
+      },
+      "src/xbox360/q5f1k_eng_var_fmax.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1k_eng_var_fmax.c"
+      },
+      "src/xbox360/q5f1k_eng_var_fmin.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1k_eng_var_fmin.c"
+      },
+      "src/xbox360/q5f2h_input_dispatch_net_message.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2h_input_dispatch_net_message.c"
+      },
+      "src/xbox360/q5f2h_pub_publish_value_with_rank.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2h_pub_publish_value_with_rank.c"
+      },
+      "src/xbox360/q5f2h_pub_slot_arm_or_release.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5f2h_pub_slot_arm_or_release.cpp"
+      },
+      "src/xbox360/q5f2h_world_resize3_and_fill.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2h_world_resize3_and_fill.c"
+      },
+      "src/xbox360/q5f2i_cam_bind_read_extras.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2i_cam_bind_read_extras.c"
       }
     }
   }

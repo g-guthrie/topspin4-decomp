@@ -221,7 +221,7 @@ ts4_word ts4_state_reset_888C93E8();
 ts4_word fn_888C9A68();
 ts4_word fn_888CCFF0();
 ts4_word fn_888CD190();
-ts4_word fn_888CD2B8();
+ts4_word ts4_world_resize3_and_fill_888CD2B8();
 ts4_word fn_888CE8D0();
 ts4_word ts4_world_assign_item_tags_888CF650();
 ts4_word fn_888D3648();

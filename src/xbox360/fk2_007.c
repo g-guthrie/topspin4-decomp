@@ -218,7 +218,7 @@ ts4_word ts4_state_reset_888C93E8();
 ts4_word fn_888C9A68();
 ts4_word fn_888CCFF0();
 ts4_word fn_888CD190();
-ts4_word fn_888CD2B8();
+ts4_word ts4_world_resize3_and_fill_888CD2B8();
 ts4_word fn_888CE8D0();
 ts4_word ts4_world_assign_item_tags_888CF650();
 ts4_word fn_888D3648();
@@ -3458,7 +3458,7 @@ ts4_word ts4_call_seq_u32_off0_888F1D50(ts4_word a0, ts4_word a1)
     t3 = ts4_resource_from_blob_882908C0((ts4_word)(ts4_word)lbl_880D0830);
     *(ts4_word *)((char *)(ts4_word)(a0) + 16) = (ts4_word)t3;
     fn_888F1B30((ts4_word)a0);
-    fn_888CD2B8((ts4_word)a0, (ts4_word)a1);
+    ts4_world_resize3_and_fill_888CD2B8((ts4_word)a0, (ts4_word)a1);
     t6 = fn_888CD190((ts4_word)a0);
     t7 = *(float *)((char *)(ts4_word)(a1) + 28);
     *(float *)((char *)(ts4_word)(a0) + 44) = ((*(float *)((char *)(ts4_word)((ts4_word)g_ts4_script_constants) + 1084)) / t7);

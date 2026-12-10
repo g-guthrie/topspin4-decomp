@@ -1,6 +1,6 @@
 /* Swing_DLL.xex 0x886BEBC8-0x886BECC4 (vtable lbl_880F4340 slot 1): set up an item pool from the
  * owner context count n: ts4_pool_init_8826B188(&o->f1c, n); then an inline pool init at +0x04: allocate n
- * 0x80-byte items (fn_88270D28), store buf/buf_end, resize the item-pointer vector to n (inline
+ * 0x80-byte items (ts4_elem80_array_new_88270D28), store buf/buf_end, resize the item-pointer vector to n (inline
  * erase via the fn_88562DC0 copy idiom, else ts4_u32vec_fill_insert_88281CA8 with a zero value),
  * set cur = first and point slot i at item i; finally call fn_886BEA58(o, *it) for every slot.
  * Matched (nmo10): LTCG /Oc, context pp1_pool_primer.c, as a C++ member with an inline
@@ -15,7 +15,7 @@ struct Q5sNmo10RbCtx { char pad[0x44]; int count; };
 struct Q5sNmo10RbOwner { char pad[0x68]; Q5sNmo10RbCtx *ctx; };
 template <class T> struct Q5sNmo10RbVec;
 extern "C" void ts4_pool_init_8826B188(void *p, int n);
-extern "C" Q5sNmo10RbItem *fn_88270D28(int n);
+extern "C" Q5sNmo10RbItem *ts4_elem80_array_new_88270D28(int n);
 extern "C" void ts4_u32vec_fill_insert_88281CA8(void *v, Q5sNmo10RbItem **where, u32 n, Q5sNmo10RbItem *const *val);
 extern "C" void fn_886BEA58(void *self, Q5sNmo10RbItem *it);
 extern "C" void *fn_88562DC0(void *d, const void *s, u32 n);
@@ -49,7 +49,7 @@ struct Q5sNmo10RbPool {
     __forceinline void init(int n) {
         int i;
         Q5sNmo10RbItem **p;
-        buf = fn_88270D28(n);
+        buf = ts4_elem80_array_new_88270D28(n);
         buf_end = buf + n;
         v.resize(n);
         p = v.first;

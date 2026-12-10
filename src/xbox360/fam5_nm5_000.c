@@ -27,7 +27,7 @@ ts4_word fn_881643D0();
 ts4_word fn_8816CAA0();
 ts4_word fn_88755168();
 ts4_word ts4_scene_activate_named_88761508();
-ts4_word fn_889123A0();
+ts4_word ts4_input_dispatch_net_message_889123A0();
 ts4_word fn_88923238();
 ts4_word fn_889489E0();
 ts4_word fn_88949908();
@@ -584,7 +584,7 @@ void ts4_loop_call_seq_u32_off4_889C7BE8(ts4_word a0, ts4_word a1)
     if ((ts4_word)t6 != (ts4_word)t5) {
         lv7 = (ts4_word)t6;
         do {
-            t9 = fn_889123A0((ts4_word)(*(ts4_word *)((char *)(ts4_word)(lv7) + 0)), (ts4_word)a1);
+            t9 = ts4_input_dispatch_net_message_889123A0((ts4_word)(*(ts4_word *)((char *)(ts4_word)(lv7) + 0)), (ts4_word)a1);
         } while ((ts4_word)(t9 & 0xff) == 0 && (ts4_word)(lv7 += 4) != (ts4_word)t5);
     }
     return;

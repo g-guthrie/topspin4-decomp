@@ -174,7 +174,7 @@ typedef struct Q5Name { void *owned; u32 w[3]; } Q5Name;
 typedef struct Q5Key { u32 w[4]; } Q5Key;
 typedef struct Q5Inner { char p[0x20]; void *scope; } Q5Inner;
 typedef struct Q5Outer { char p[0x20]; Q5Inner *inner; } Q5Outer;
-extern void fn_8861E118(Q5Name *out, void *scope, u32 hash);
+extern void ts4_svc_wname_get_8861E118(Q5Name *out, void *scope, u32 hash);
 extern void *fn_882823E0(Q5Key *out, Q5Name *name);
 extern void fn_88625EA8(Q5Inner *inner, void *key, u32 hash, void *arg, u32 a5, u32 a6,
                         void (*cb)(void), u32 a8, u8 a9);
@@ -188,7 +188,7 @@ void ts4_bind_A3794455_888DA428(Q5Outer *self, void *arg)
     Q5Inner *inner = self->inner;
     Q5Name name;
     Q5Key key;
-    fn_8861E118(&name, inner->scope, 0xA3794455);
+    ts4_svc_wname_get_8861E118(&name, inner->scope, 0xA3794455);
     fn_88625EA8(inner, fn_882823E0(&key, &name), 0xA3794455, arg, 0, 2, ts4_noop_881B3360, 0, 0);
     ts4_destroy_owned_object(name.owned);
 }

@@ -10,7 +10,7 @@
  * output slot whose byte 1 selects a mode through the hash selector. Mode 0x95B29297: take the
  * minimum of the input variables (relative-offset int table in the context's variable block),
  * store it in the output variable and notify the sink (virtual slot +0x34). Mode 0xCD0B222F:
- * hand off to fn_881B53A0. Always returns 1.
+ * hand off to ts4_var_fmin_node_881B53A0. Always returns 1.
  * Sister 0x887F8A50 is the same with the comparison reversed (maximum: `if (m < v) m = v`). */
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -30,7 +30,7 @@ public:
 };
 typedef struct Q5Op { char p0[8]; u32 w8; char pc[0x14]; Q5Ctx *ctx; Q5Sink *sink; Q5Desc *desc; u32 w2c; } Q5Op;
 extern "C" u32 *ts4_set_u32_off0_887F7B18(u32 *, u8);
-extern "C" void fn_881B53A0(Q5Op *);
+extern "C" void ts4_var_fmin_node_881B53A0(Q5Op *);
 static void *q5_rel(Q5Rel *r) { return (char *)r + r->off; }
 /* byte-gap: 75 off; LTCG register swap of self and the running minimum (r7/r8); 14 off under fn_check_ltcg */
 extern "C" u32 ts4_var_min_node_887F8920(Q5Op *self)
@@ -49,7 +49,7 @@ extern "C" u32 ts4_var_min_node_887F8920(Q5Op *self)
         { Q5Sink *k = self->sink; k->notify(self->w8, self->w2c); }
         break; }
     case 0xCD0B222Fu:
-        fn_881B53A0(self);
+        ts4_var_fmin_node_881B53A0(self);
         break;
     }
     return 1;

@@ -19121,5 +19121,96 @@
   "symbols": {
    "ts4_umpire_point_cue_text_8888D700": 556
   }
+ },
+ {
+  "source": "src/xbox360/q5f1j_eng_handle_child_by_name.cpp",
+  "object": "q5f1j_eng_handle_child_by_name.obj",
+  "context": [
+   "src/xbox360/q5s_eng_handle_copy.cpp",
+   "flags(/Ob1):src/xbox360/me_ts4_str_equal_88639D48.c",
+   "flags(/Ob1):src/xbox360/fam2_handle_forward.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_checked_handle_from_ref_8860FF08",
+   "ts4_str_equal_88639D48",
+   "ts4_handle_forward_cached_8860FE90"
+  ],
+  "symbols": {
+   "ts4_handle_child_by_name_8863DB48": 308
+  }
+ },
+ {
+  "source": "src/xbox360/q5f1k_eng_elem80_array_new.c",
+  "object": "q5f1k_eng_elem80_array_new.obj",
+  "context": [
+   "src/xbox360/cx13_core_a.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_node_dispatch_with_target_88613268"
+  ],
+  "symbols": {
+   "ts4_elem80_array_new_88270D28": 256
+  }
+ },
+ {
+  "source": "src/xbox360/q5f1k_eng_svc_wname_get.cpp",
+  "object": "q5f1k_eng_svc_wname_get.obj",
+  "context": [
+   "src/xbox360/q5s_eng_wstr_from_cstr.c",
+   "flags(/Ob1):src/xbox360/fk2_000.c",
+   "flags(/Ob1):src/xbox360/q5s_nmo11_nm_pool_str_ctors.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_wstr_ctor_cstr_881AB4F0",
+   "ts4_pool_str16_ctor_88152DF8"
+  ],
+  "symbols": {
+   "ts4_svc_wname_get_8861E118": 248
+  }
+ },
+ {
+  "source": "src/xbox360/q5f1k_eng_var_fmax.c",
+  "object": "q5f1k_eng_var_fmax.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_var_fmax_node_881B5150": 588
+  }
+ },
+ {
+  "source": "src/xbox360/q5f1k_eng_var_fmin.c",
+  "object": "q5f1k_eng_var_fmin.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_var_fmin_node_881B53A0": 588
+  }
  }
 ]

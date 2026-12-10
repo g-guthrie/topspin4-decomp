@@ -61,7 +61,7 @@ ts4_word ts4_handle_fwd_slot6c_8860A988();
 ts4_word ts4_find_service_by_path_8860F6A0();
 ts4_word fn_88617D88();
 ts4_word fn_88625478();
-ts4_word fn_886290B0();
+ts4_word ts4_text_sink_ctor_886290B0();
 ts4_word fn_8862BF38();
 ts4_word fn_887CFAC0();
 ts4_word fn_887F0CA0();
@@ -339,7 +339,7 @@ ts4_word ts4_if_set_u32_off0_8862BE08(int a0, ts4_word a1)
         t117 = t217;
         t4 = ((ts4_word (*)(ts4_word))((*(volatile ts4_word *)((char *)(ts4_word)(t117) + 48))))((ts4_word)t1);
         if ((ts4_word)(t4 & 0xff) != 0) {
-            fn_886290B0((ts4_word)(ts4_word)&loc270[0]);
+            ts4_text_sink_ctor_886290B0((ts4_word)(ts4_word)&loc270[0]);
             loc270[0] = (ts4_word)(ts4_word)lbl_880DC520;
             fn_88625478((ts4_word)(ts4_word)&loc270[0], (ts4_word)(ts4_word)&loc70[0]);
             t7 = *(volatile unsigned char *)((char *)loc270 + 4128);
@@ -378,7 +378,7 @@ ts4_word ts4_if_set_u32_off0_8862C0E8(ts4_word a0, ts4_word a1)
     t1 = ts4_find_service_by_path_8860F6A0((ts4_word)a1, (ts4_word)(ts4_word)&loc70[0]);
     if ((ts4_word)t1 != 0) {
         if ((ts4_word)((((ts4_word (*)(ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(t1) + 0))) + 48))))((ts4_word)t1)) & 0xff) != 0) {
-            fn_886290B0((ts4_word)(ts4_word)&loc470[0]);
+            ts4_text_sink_ctor_886290B0((ts4_word)(ts4_word)&loc470[0]);
             loc470[0] = (ts4_word)(ts4_word)lbl_880DC520;
             fn_88625478((ts4_word)(ts4_word)&loc470[0], (ts4_word)(ts4_word)&loc70[0]);
             t10 = ts4_handle_forward_886105A0((ts4_word)(ts4_word)&loc50[0], (ts4_word)(((ts4_word (*)(ts4_word, ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(t1) + 0))) + 40))))((ts4_word)(ts4_word)&loc60[0], (ts4_word)t1)), (ts4_word)(ts4_word)&loc470[0]);
