@@ -20096,6 +20096,30 @@
       "src/xbox360/q5f1l_math_track_reset.c": {
         "status": "Matching",
         "source": "xbox360/q5f1l_math_track_reset.c"
+      },
+      "src/xbox360/q5f1l_cont_item16vec_fill_insert.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1l_cont_item16vec_fill_insert.c"
+      },
+      "src/xbox360/q5f1m_cont_hashtable_rehash_packed.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1m_cont_hashtable_rehash_packed.c"
+      },
+      "src/xbox360/q5f1m_cont_string_copy_ctor.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1m_cont_string_copy_ctor.c"
+      },
+      "src/xbox360/q5f1m_eng_comp_find_by_crc_name.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1m_eng_comp_find_by_crc_name.c"
+      },
+      "src/xbox360/q5f1m_eng_hashtable_rehash.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1m_eng_hashtable_rehash.c"
+      },
+      "src/xbox360/q5f1m_eng_htab_begin.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1m_eng_htab_begin.c"
       }
     }
   }

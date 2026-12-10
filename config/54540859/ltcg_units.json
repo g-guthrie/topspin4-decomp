@@ -19302,5 +19302,38 @@
   "symbols": {
    "ts4_path_split_brackets_8861BBA0": 596
   }
+ },
+ {
+  "source": "src/xbox360/q5f1m_eng_comp_find_by_crc_name.c",
+  "object": "q5f1m_eng_comp_find_by_crc_name.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/q5s_eng_crc.c",
+   "src/xbox360/q5s_eng_format_text.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_crc32_cstr_seed_88608590",
+   "ts4_format_text"
+  ],
+  "symbols": {
+   "ts4_comp_find_by_crc_name_8863A7F0": 252
+  }
+ },
+ {
+  "source": "src/xbox360/q5f1m_eng_htab_begin.c",
+  "object": "q5f1m_eng_htab_begin.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_htab_begin_881EE260": 100
+  }
  }
 ]

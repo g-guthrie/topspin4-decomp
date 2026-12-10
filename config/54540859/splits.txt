@@ -60864,3 +60864,26 @@ src/xbox360/q5f1l_math_rec188_ctor.cpp:
 src/xbox360/q5f1l_math_track_reset.c:
 	.pdata      start:0x8812D538 end:0x8812D540
 	.text       start:0x888711F8 end:0x88871308
+
+src/xbox360/q5f1l_cont_item16vec_fill_insert.c:
+	.pdata      start:0x88108C88 end:0x88108C90
+	.text       start:0x88180550 end:0x88180730
+
+src/xbox360/q5f1m_cont_hashtable_rehash_packed.c:
+	.pdata      start:0x881096C0 end:0x881096C8
+	.text       start:0x8818F060 end:0x8818F1D8
+
+src/xbox360/q5f1m_cont_string_copy_ctor.c:
+	.pdata      start:0x88109688 end:0x88109690
+	.text       start:0x8818EB10 end:0x8818EB70
+
+src/xbox360/q5f1m_eng_comp_find_by_crc_name.c:
+	.pdata      start:0x88122678 end:0x88122680
+	.text       start:0x8863A7F0 end:0x8863A8EC
+
+src/xbox360/q5f1m_eng_hashtable_rehash.c:
+	.pdata      start:0x8810F620 end:0x8810F628
+	.text       start:0x8827BD88 end:0x8827BEFC
+
+src/xbox360/q5f1m_eng_htab_begin.c:
+	.text       start:0x881EE260 end:0x881EE2C4
