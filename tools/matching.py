@@ -53034,6 +53034,63 @@ MATCHING_UNITS = (
         "object": "q5f2e_world_pose_save_sets.obj",
         "symbols": {"ts4_pose_save_sets_887FFDB0": 520},
     },
+    {
+        "source": "src/xbox360/q5f1h_cont_deque_map_grow.c",
+        "object": "q5f1h_cont_deque_map_grow.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_deque_map_grow_back_8816EC48": 380},
+    },
+    {
+        "source": "src/xbox360/q5f1h_cont_pair8vec_fill_insert.c",
+        "object": "q5f1h_cont_pair8vec_fill_insert.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_pair8vec_fill_insert_88180B38": 456},
+    },
+    {
+        "source": "src/xbox360/q5f1h_cont_textvec_fill_insert.c",
+        "object": "q5f1h_cont_textvec_fill_insert.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_textvec_fill_insert_88177EC8": 440},
+    },
+    {
+        "source": "src/xbox360/q5f1h_cont_triplevec_b_fill_insert.c",
+        "object": "q5f1h_cont_triplevec_b_fill_insert.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_triplevec_b_fill_insert_88163390": 496},
+    },
+    {
+        "source": "src/xbox360/q5f1h_cont_triplevec_fill_insert.c",
+        "object": "q5f1h_cont_triplevec_fill_insert.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_triplevec_fill_insert_8817F9C8": 492},
+    },
+    {
+        "source": "src/xbox360/q5f1h_cont_word4_vector_assign.c",
+        "object": "q5f1h_cont_word4_vector_assign.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_vector_word4_assign_88171A38": 472},
+    },
+    {
+        "source": "src/xbox360/q5f1i_cont_tagtext_vector_assign.c",
+        "object": "q5f1i_cont_tagtext_vector_assign.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_vector_tagtext_assign_881864B8": 436},
+    },
+    {
+        "source": "src/xbox360/q5f2f_glue_elem24_vec_clear.c",
+        "object": "q5f2f_glue_elem24_vec_clear.obj",
+        "symbols": {"ts4_elem24_vec_clear_88871198": 92},
+    },
+    {
+        "source": "src/xbox360/q5f2f_glue_set_prefixed_wide_name.c",
+        "object": "q5f2f_glue_set_prefixed_wide_name.obj",
+        "symbols": {"ts4_set_prefixed_wide_name_88852498": 176},
+    },
+    {
+        "source": "src/xbox360/q5f2f_pub_update_view_count.c",
+        "object": "q5f2f_pub_update_view_count.obj",
+        "symbols": {"ts4_pub_update_view_count_888E70F0": 180},
+    },
 )
 
 

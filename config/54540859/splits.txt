@@ -60550,3 +60550,43 @@ src/xbox360/q5f2e_anlz_xowner_load_section.cpp:
 src/xbox360/q5f2e_world_pose_save_sets.c:
 	.pdata      start:0x8812A6A8 end:0x8812A6B0
 	.text       start:0x887FFDB0 end:0x887FFFB8
+
+src/xbox360/q5f1h_cont_deque_map_grow.c:
+	.pdata      start:0x881080C0 end:0x881080C8
+	.text       start:0x8816EC48 end:0x8816EDC4
+
+src/xbox360/q5f1h_cont_pair8vec_fill_insert.c:
+	.pdata      start:0x88108CA0 end:0x88108CA8
+	.text       start:0x88180B38 end:0x88180D00
+
+src/xbox360/q5f1h_cont_textvec_fill_insert.c:
+	.pdata      start:0x88108768 end:0x88108770
+	.text       start:0x88177EC8 end:0x88178080
+
+src/xbox360/q5f1h_cont_triplevec_b_fill_insert.c:
+	.pdata      start:0x881078C8 end:0x881078D0
+	.text       start:0x88163390 end:0x88163580
+
+src/xbox360/q5f1h_cont_triplevec_fill_insert.c:
+	.pdata      start:0x88108C38 end:0x88108C40
+	.text       start:0x8817F9C8 end:0x8817FBB4
+
+src/xbox360/q5f1h_cont_word4_vector_assign.c:
+	.pdata      start:0x88108258 end:0x88108260
+	.text       start:0x88171A38 end:0x88171C10
+
+src/xbox360/q5f1i_cont_tagtext_vector_assign.c:
+	.pdata      start:0x88109170 end:0x88109178
+	.text       start:0x881864B8 end:0x8818666C
+
+src/xbox360/q5f2f_glue_elem24_vec_clear.c:
+	.pdata      start:0x8812D530 end:0x8812D538
+	.text       start:0x88871198 end:0x888711F4
+
+src/xbox360/q5f2f_glue_set_prefixed_wide_name.c:
+	.pdata      start:0x8812CAD8 end:0x8812CAE0
+	.text       start:0x88852498 end:0x88852548
+
+src/xbox360/q5f2f_pub_update_view_count.c:
+	.pdata      start:0x8812F8C8 end:0x8812F8D0
+	.text       start:0x888E70F0 end:0x888E71A4

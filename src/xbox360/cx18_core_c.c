@@ -37,7 +37,7 @@ typedef struct Cx18NamedRec { u8 pad0[8]; int name_off; u32 fc; } Cx18NamedRec;
 typedef struct Cx18NamedOut { u8 pad0[4]; u32 f4; } Cx18NamedOut;
 extern const char lbl_880C1320[];
 extern void fn_8885B4A8(Cx18NamedRec *self, Cx18NamedOut *out);
-extern void fn_88852498(const char *name, Cx18NamedOut *out);
+extern void ts4_set_prefixed_wide_name_88852498(const char *name, Cx18NamedOut *out);
 
 /* 0x8885E200: fill the output from the record, then format its name and copy the word at +0xc */
 void ts4_named_rec_fill_8885E200(Cx18NamedRec *self, Cx18NamedOut *out)
@@ -47,6 +47,6 @@ void ts4_named_rec_fill_8885E200(Cx18NamedRec *self, Cx18NamedOut *out)
     fn_8885B4A8(self, out);
     own = &self->name_off;
     name = *own != -1 ? (char *)own + *own : lbl_880C1320;
-    fn_88852498(name, out);
+    ts4_set_prefixed_wide_name_88852498(name, out);
     out->f4 = self->fc;
 }

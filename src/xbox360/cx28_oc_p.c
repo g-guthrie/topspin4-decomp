@@ -10,7 +10,7 @@ typedef struct cx28_vec12r {
     cx28_e12r *end;
 } cx28_vec12r;
 
-extern void fn_88163390(cx28_vec12r *v, cx28_e12r *pos, cx28_u32 n, cx28_e12r *val);
+extern void ts4_triplevec_b_fill_insert_88163390(cx28_vec12r *v, cx28_e12r *pos, cx28_u32 n, cx28_e12r *val);
 
 /* Swing_DLL.xex 0x88161240: resize to n elements (shrink erases the tail, grow appends default elements) */
 void ts4_cx28_vec12r_resize_88161240(cx28_vec12r *v, cx28_u32 n)
@@ -36,6 +36,6 @@ void ts4_cx28_vec12r_resize_88161240(cx28_vec12r *v, cx28_u32 n)
         }
         v->end = p;
     } else {
-        fn_88163390(v, v->end, n - (v->end - v->begin), &def);
+        ts4_triplevec_b_fill_insert_88163390(v, v->end, n - (v->end - v->begin), &def);
     }
 }

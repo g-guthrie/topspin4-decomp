@@ -76,7 +76,7 @@ typedef struct Cx21F3Vec { Cx21F3 *first; Cx21F3 *last; Cx21F3 *cap; } Cx21F3Vec
 typedef struct Cx21T4 { u32 a, b, c, d; } Cx21T4;
 typedef struct Cx21T4Vec { Cx21T4 *first; Cx21T4 *last; Cx21T4 *cap; } Cx21T4Vec;
 extern void ts4_vector_u32triple_insert_n_88264928(Cx21F3Vec *v, Cx21F3 *where, u32 n, Cx21F3 *value);
-extern void fn_8817F9C8(Cx21T3Vec *v, Cx21T3 *where, u32 n, Cx21T3 *value);
+extern void ts4_triplevec_fill_insert_8817F9C8(Cx21T3Vec *v, Cx21T3 *where, u32 n, Cx21T3 *value);
 extern void ts4_item16vec_fill_insert_8817FBB8(Cx21T4Vec *v, Cx21T4 *where, u32 n, Cx21T4 *value);
 
 CX21_INL Cx21F3 *f3_copy(Cx21F3 *first, Cx21F3 *last, Cx21F3 *dest)
@@ -128,7 +128,7 @@ void ts4_t3vec_resize_88158C70(Cx21T3Vec *v, u32 n)
         Cx21T3 *p = v->first + n;
         v->last = t3_copy(v->last, v->last, p);
     } else {
-        fn_8817F9C8(v, v->last, n - size, &zero);
+        ts4_triplevec_fill_insert_8817F9C8(v, v->last, n - size, &zero);
     }
 }
 

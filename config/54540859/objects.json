@@ -19780,6 +19780,46 @@
       "src/xbox360/q5f2e_world_pose_save_sets.c": {
         "status": "Matching",
         "source": "xbox360/q5f2e_world_pose_save_sets.c"
+      },
+      "src/xbox360/q5f1h_cont_deque_map_grow.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1h_cont_deque_map_grow.c"
+      },
+      "src/xbox360/q5f1h_cont_pair8vec_fill_insert.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1h_cont_pair8vec_fill_insert.c"
+      },
+      "src/xbox360/q5f1h_cont_textvec_fill_insert.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1h_cont_textvec_fill_insert.c"
+      },
+      "src/xbox360/q5f1h_cont_triplevec_b_fill_insert.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1h_cont_triplevec_b_fill_insert.c"
+      },
+      "src/xbox360/q5f1h_cont_triplevec_fill_insert.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1h_cont_triplevec_fill_insert.c"
+      },
+      "src/xbox360/q5f1h_cont_word4_vector_assign.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1h_cont_word4_vector_assign.c"
+      },
+      "src/xbox360/q5f1i_cont_tagtext_vector_assign.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1i_cont_tagtext_vector_assign.c"
+      },
+      "src/xbox360/q5f2f_glue_elem24_vec_clear.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2f_glue_elem24_vec_clear.c"
+      },
+      "src/xbox360/q5f2f_glue_set_prefixed_wide_name.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2f_glue_set_prefixed_wide_name.c"
+      },
+      "src/xbox360/q5f2f_pub_update_view_count.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2f_pub_update_view_count.c"
       }
     }
   }
