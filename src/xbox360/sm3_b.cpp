@@ -88,7 +88,7 @@ extern void *lbl_88D45A0C;
 extern void *ts4_find_record_by_key_881ACFC8(void *, u32 *);
 extern void ts4_id12_resolve_887DD110(void *, u32, u8, u32);
 extern void cx49_luaobj_set_named_888368B0(void *, int, void *);
-extern void fn_887FEA98(void *, int, int, u64);
+extern void ts4_anlz_var_store_from_handle_887FEA98(void *, int, int, u64);
 extern void fn_88947E40(void *, u64, int);
 extern u32 ts4_get_u32__imp_KeTimeStampBundle_8857B830(void);
 extern float fn_88771618(void *, int);
@@ -132,7 +132,7 @@ void ts4_call_with_tagged_byte_888373F8(void *self, int b, u8 c)
 /* 0x887FEC60: forward the high word of a 64-bit argument (low word cleared). */
 void ts4_forward_high_word_887FEC60(char *self, int b, int c, u64 a)
 {
-    fn_887FEA98(*(void **)(self + 0x20), b, c, (u64)*(u32 *)&a << 32);
+    ts4_anlz_var_store_from_handle_887FEA98(*(void **)(self + 0x20), b, c, (u64)*(u32 *)&a << 32);
 }
 
 /* 0x8894D698: same high-word forwarding with a trailing 0. */

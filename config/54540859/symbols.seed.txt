@@ -35431,3 +35431,6 @@ ts4_glue_bindings_unbind_all_8897D340 = .text:0x8897D340; // type:function size:
 ts4_shot_graph_nodes_load_886B7AF0 = .text:0x886B7AF0; // type:function size:0x208
 ts4_glue_key_equal_collect_88928650 = .text:0x88928650; // type:function size:0x1E0
 ts4_slot_quad_ctor_88272ED0 = .text:0x88272ED0; // type:function size:0x1B8
+ts4_anlz_var_store_from_handle_887FEA98 = .text:0x887FEA98; // type:function size:0x1C4
+ts4_fmap_insert_882705F8 = .text:0x882705F8; // type:function size:0x124
+ts4_variant_destroy_881C6E30 = .text:0x881C6E30; // type:function size:0x1F4

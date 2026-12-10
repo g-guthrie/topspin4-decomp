@@ -60494,3 +60494,15 @@ src/xbox360/q5f2d_glue_key_equal_collect.cpp:
 src/xbox360/q5f2d_math_slot_quad_ctor.cpp:
 	.pdata      start:0x8810F198 end:0x8810F1A0
 	.text       start:0x88272ED0 end:0x88273088
+
+src/xbox360/q5f2d_anlz_var_store_from_handle.cpp:
+	.pdata      start:0x8812A650 end:0x8812A658
+	.text       start:0x887FEA98 end:0x887FEC5C
+
+src/xbox360/q5f2d_eng_fmap_insert.c:
+	.pdata      start:0x8810F0D8 end:0x8810F0E0
+	.text       start:0x882705F8 end:0x8827071C
+
+src/xbox360/q5f2d_eng_variant_destroy.c:
+	.pdata      start:0x8810B2F0 end:0x8810B2F8
+	.text       start:0x881C6E30 end:0x881C7024
