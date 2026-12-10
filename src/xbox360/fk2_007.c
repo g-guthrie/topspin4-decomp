@@ -243,7 +243,7 @@ ts4_word ts4_ring_release_next_8890CB18();
 ts4_word fn_8890F370();
 ts4_word fn_8890F428();
 ts4_word fn_88914A70();
-ts4_word fn_88929E70();
+ts4_word ts4_glue_owner_clear_88929E70();
 ts4_word ts4_loop_call_seq_lbl_880D6268_8892AF80();
 ts4_word ts4_call_seq_fn_88617D88_8892AFF0();
 ts4_word ts4_if_get_u32_off0_8892FE20();
@@ -3494,7 +3494,7 @@ ts4_word ts4_if_addr_fn_8883F238_888F3338(ts4_word a0, ts4_word a1)
         t10 = loc60[0];
         t12 = ((ts4_word (*)(ts4_word, ts4_word))((*(ts4_word *)((char *)(ts4_word)(t10) + 76))))((ts4_word)(ts4_word)&loc60[0], (ts4_word)0);
         ts4_world_assign_item_tags_888CF650((ts4_word)a0, (ts4_word)(t12 + 128), (ts4_word)0);
-        fn_88929E70((ts4_word)(ts4_word)&loc60[0]);
+        ts4_glue_owner_clear_88929E70((ts4_word)(ts4_word)&loc60[0]);
         t15 = loc50[0];
         t16 = *(ts4_word *)((char *)(ts4_word)(t15) + 4);
         ((ts4_word (*)(ts4_word, ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(t16) + 0))) + 88))))((ts4_word)t16, (ts4_word)(ts4_word)&loc50[0]);

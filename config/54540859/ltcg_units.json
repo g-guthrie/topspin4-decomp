@@ -18971,5 +18971,111 @@
   "symbols": {
    "ts4_rec30_copy_backward_88279D48": 444
   }
+ },
+ {
+  "source": "src/xbox360/q5f1i_cont_npool_get.cpp",
+  "object": "q5f1i_cont_npool_get.obj",
+  "context": [
+   "src/xbox360/cx13_core_a.c",
+   "src/xbox360/q5s_nmo5_nm_pool_ctor.cpp",
+   "flags(/Ob1):src/xbox360/cw5_core_a.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_node_dispatch_with_target_88613268",
+   "??0?$Q5sNmo5Pool@$0CA@$0BA@@@QAA@XZ",
+   "ts4_string_make_unique_8819B390"
+  ],
+  "symbols": {
+   "fn_881519D0": 156
+  }
+ },
+ {
+  "source": "src/xbox360/q5f2f_pub_reset_values.cpp",
+  "object": "q5f2f_pub_reset_values.obj",
+  "context": [
+   "src/xbox360/fk6_000.c",
+   "flags(/Ob1):src/xbox360/fk_000.c",
+   "flags(/Ob1):src/xbox360/fk_003.c",
+   "src/xbox360/q5a_gameplay_small_i.c",
+   "src/xbox360/q5s_world_r9_hashsvc.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_if_set_u32_off0_8862BE08",
+   "ts4_get_u32_off0_8816CD98",
+   "ts4_get_u32_off0_8822AFE8",
+   "ts4_register_two_names_888683F0",
+   "ts4_world_hash_service_fill4_888CD7A0"
+  ],
+  "symbols": {
+   "ts4_pub_reset_values_888E6CF8": 232
+  }
+ },
+ {
+  "source": "src/xbox360/q5f2f_pub_show_percent_once.c",
+  "object": "q5f2f_pub_show_percent_once.obj",
+  "context": [
+   "src/xbox360/q5s_nmo24_nm_fmt_slot.c",
+   "src/xbox360/cw8_ctx_forward_varargs.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "fn_889073D8"
+  ],
+  "symbols": {
+   "ts4_pub_show_percent_once_88908958": 192
+  }
+ },
+ {
+  "source": "src/xbox360/q5f2g_cam_handles_emitter_ctor.c",
+  "object": "q5f2g_cam_handles_emitter_ctor.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/q5s_nmo5_nm_ball_emitter_ctor.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_ball_emitter_ctor_888AF5C0"
+  ],
+  "symbols": {
+   "ts4_cam_handles_emitter_ctor_888B1230": 180
+  }
+ },
+ {
+  "source": "src/xbox360/q5f2g_pub_slot_tick_meter.cpp",
+  "object": "q5f2g_pub_slot_tick_meter.obj",
+  "context": [
+   "src/xbox360/q5s_nmo24_nm_fmt_slot.c",
+   "src/xbox360/cw8_ctx_forward_varargs.c",
+   "src/xbox360/cx33_h.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "fn_889074A8",
+   "ts4_slot_report_88908530"
+  ],
+  "symbols": {
+   "ts4_pub_slot_tick_meter_88909360": 296
+  }
  }
 ]

@@ -231,7 +231,7 @@ ts4_word ts4_world_pick_variant_888D8368();
 ts4_word fn_8890F370();
 ts4_word ts4_if_set_u32_off48_88913BD8();
 ts4_word fn_88925640();
-ts4_word fn_88929E70();
+ts4_word ts4_glue_owner_clear_88929E70();
 ts4_word fn_8892A380();
 ts4_word fn_8892D5F8();
 ts4_word fn_88933EF8();
@@ -4638,7 +4638,7 @@ ts4_word ts4_if_get_fn_88608A40_8875B568(ts4_word a0, ts4_word a1)
         t14 = loc60[0];
         t16 = ((ts4_word (*)(ts4_word, ts4_word))((*(ts4_word *)((char *)(ts4_word)(t14) + 76))))((ts4_word)(ts4_word)&loc60[0], (ts4_word)0);
         t17 = fn_88758A00((ts4_word)a0, (ts4_word)t16, (ts4_word)(ts4_word)&loc1d0[0]);
-        fn_88929E70((ts4_word)(ts4_word)&loc60[0]);
+        ts4_glue_owner_clear_88929E70((ts4_word)(ts4_word)&loc60[0]);
         ts4_rend_elem_request_88719330((ts4_word)(ts4_word)&loc50[0]);
         ts4_loop_call_seq_lbl_880D6268_8892AF80((ts4_word)(ts4_word)&loc60[0]);
         return t17;

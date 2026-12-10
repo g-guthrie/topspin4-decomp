@@ -163,7 +163,7 @@ ts4_word cx49_luaobj_set_named_888368B0();
 ts4_word fn_88838B00();
 ts4_word ts4_member_field_addr_8883B578();
 ts4_word ts4_member_is_listed_8883DDA0();
-ts4_word fn_888429E8();
+ts4_word ts4_glue_build_numbered_path_888429E8();
 ts4_word ts4_reltbl_record_da554856_mode_88843650();
 ts4_word fn_8884C160();
 ts4_word ts4_hash_lookup_null_release_clear_8884CB50();

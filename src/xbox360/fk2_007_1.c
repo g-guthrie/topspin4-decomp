@@ -246,7 +246,7 @@ ts4_word ts4_ring_release_next_8890CB18();
 ts4_word fn_8890F370();
 ts4_word fn_8890F428();
 ts4_word fn_88914A70();
-ts4_word fn_88929E70();
+ts4_word ts4_glue_owner_clear_88929E70();
 ts4_word ts4_loop_call_seq_lbl_880D6268_8892AF80();
 ts4_word ts4_call_seq_fn_88617D88_8892AFF0();
 ts4_word ts4_if_get_u32_off0_8892FE20();

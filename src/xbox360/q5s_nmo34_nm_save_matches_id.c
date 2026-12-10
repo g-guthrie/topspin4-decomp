@@ -1,4 +1,4 @@
-/* Swing_DLL.xex 0x887EFAE8 (0x168, LTCG /Oc): check whether the pad's save file belongs to this profile. Needs a nonzero id at +0x1bc and the sub-object at +0x1dc reporting ready (slot 0x30); the pad record of +0x1d4 (ts4_pad_record_find on lbl_88D45B1C+0x234) must exist with its present byte +0x1a set. Then formats the save entry name (lbl_880D1CE0) into a 0x200 buffer, opens it through the save file system (slot 0x28, 0xC00 bytes), and when a file comes back reads it with a 0x60-byte reader (ctor 0x8892AFF0, attach 0x8892FE20, header slot 0x4c) comparing header+0xcc with +0x1bc, closes the reader (fn_88929E70), releases the file through its owner (slot 0x58) and destroys the reader. Single exit with ok = 0; the header must go through a named local (the mr r9,r3) and the compare is written self->id == h->id. Same save API as q5s_world_r4_save.c. */
+/* Swing_DLL.xex 0x887EFAE8 (0x168, LTCG /Oc): check whether the pad's save file belongs to this profile. Needs a nonzero id at +0x1bc and the sub-object at +0x1dc reporting ready (slot 0x30); the pad record of +0x1d4 (ts4_pad_record_find on lbl_88D45B1C+0x234) must exist with its present byte +0x1a set. Then formats the save entry name (lbl_880D1CE0) into a 0x200 buffer, opens it through the save file system (slot 0x28, 0xC00 bytes), and when a file comes back reads it with a 0x60-byte reader (ctor 0x8892AFF0, attach 0x8892FE20, header slot 0x4c) comparing header+0xcc with +0x1bc, closes the reader (ts4_glue_owner_clear_88929E70), releases the file through its owner (slot 0x58) and destroys the reader. Single exit with ok = 0; the header must go through a named local (the mr r9,r3) and the compare is written self->id == h->id. Same save API as q5s_world_r4_save.c. */
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef struct Q5sNmo34SvFile Q5sNmo34SvFile;
@@ -34,7 +34,7 @@ extern Q5sNmo34SvFs *ts4_if_call_seq_u32_lbl_88D459E4_8883F238(void);
 extern void ts4_format_save_entry_8886B1B0(u32 pad, char *buf, u32 size, const char *name, u32 a);
 extern void ts4_call_seq_fn_88617D88_8892AFF0(Q5sNmo34SvRd *r);
 extern void ts4_if_get_u32_off0_8892FE20(Q5sNmo34SvRd *r, Q5sNmo34SvFile *f, u32 a, u32 b, u32 c, u32 d);
-extern void fn_88929E70(Q5sNmo34SvRd *r);
+extern void ts4_glue_owner_clear_88929E70(Q5sNmo34SvRd *r);
 extern void ts4_loop_call_seq_lbl_880D6268_8892AF80(Q5sNmo34SvRd *r);
 u8 ts4_save_matches_id_887EFAE8(Q5sNmo34SvSelf *self)
 {
@@ -55,7 +55,7 @@ u8 ts4_save_matches_id_887EFAE8(Q5sNmo34SvSelf *self)
                 ts4_call_seq_fn_88617D88_8892AFF0(&rd);
                 ts4_if_get_u32_off0_8892FE20(&rd, ref.file, 0, 0, 0, 0);
                 { Q5sNmo34SvHdr *h = rd.vt->header(&rd, 0); ok = self->id == h->id; }
-                fn_88929E70(&rd);
+                ts4_glue_owner_clear_88929E70(&rd);
                 ref.file->owner->vt->release(ref.file->owner, &ref);
                 ts4_loop_call_seq_lbl_880D6268_8892AF80(&rd);
             }

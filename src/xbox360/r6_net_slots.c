@@ -27,7 +27,7 @@ typedef struct Ts4NetSlotOwner {
     u32 reset_2c8;      /* 0x2c8 */
 } Ts4NetSlotOwner;
 
-void fn_88908958(Ts4NetSlotOwner *owner, Ts4NetSlot *slot);
+void ts4_pub_show_percent_once_88908958(Ts4NetSlotOwner *owner, Ts4NetSlot *slot);
 void fn_88908870(Ts4NetSlotOwner *owner, Ts4NetSlot *slot, int which);
 void fn_889087F0(Ts4NetSlotOwner *owner, Ts4NetSlot *slot, int which);
 void fn_88907570(Ts4NetSlotOwner *owner, u32 handle, void *text, u32 value);
@@ -43,7 +43,7 @@ void ts4_net_update_slots_88908B80(Ts4NetSlotOwner *owner, u8 mode_a, u8 mode_b)
             continue;
         }
         if (mode_a) {
-            fn_88908958(owner, slot);
+            ts4_pub_show_percent_once_88908958(owner, slot);
             if (mode_b) {
                 fn_88908870(owner, slot, 0);
                 fn_88908870(owner, slot, 1);

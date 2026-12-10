@@ -60590,3 +60590,67 @@ src/xbox360/q5f2f_glue_set_prefixed_wide_name.c:
 src/xbox360/q5f2f_pub_update_view_count.c:
 	.pdata      start:0x8812F8C8 end:0x8812F8D0
 	.text       start:0x888E70F0 end:0x888E71A4
+
+src/xbox360/q5f1i_cont_npool_get.cpp:
+	.pdata      start:0x88106D30 end:0x88106D38
+	.text       start:0x881519D0 end:0x88151A6C
+
+src/xbox360/q5f1i_cont_slot_owner_dtor.c:
+	.pdata      start:0x88109600 end:0x88109608
+	.text       start:0x8818C868 end:0x8818C918
+
+src/xbox360/q5f1i_eng_fmap_insert_equal.c:
+	.pdata      start:0x8810ED68 end:0x8810ED70
+	.text       start:0x8826B3F0 end:0x8826B478
+
+src/xbox360/q5f1i_eng_global_pool_pop.c:
+	.pdata      start:0x8810FA40 end:0x8810FA48
+	.text       start:0x88280E60 end:0x88280ED4
+
+src/xbox360/q5f2f_glue_build_numbered_path.c:
+	.pdata      start:0x8812C510 end:0x8812C518
+	.text       start:0x888429E8 end:0x88842AD8
+
+src/xbox360/q5f2f_glue_owner_clear.c:
+	.pdata      start:0x88130BB8 end:0x88130BC0
+	.text       start:0x88929E70 end:0x88929F4C
+
+src/xbox360/q5f2f_glue_owner_create_item.cpp:
+	.pdata      start:0x88130A88 end:0x88130A90
+	.text       start:0x889274A8 end:0x88927594
+
+src/xbox360/q5f2f_glue_tagged_handle.c:
+	.pdata      start:0x881282B8 end:0x881282C0
+	.text       start:0x8878FA48 end:0x8878FB24
+
+src/xbox360/q5f2f_input_device_selector_init.cpp:
+	.pdata      start:0x8812DD38 end:0x8812DD40
+	.text       start:0x88888F90 end:0x8888907C
+
+src/xbox360/q5f2f_pub_reset_values.cpp:
+	.pdata      start:0x8812F8A8 end:0x8812F8B0
+	.text       start:0x888E6CF8 end:0x888E6DE0
+
+src/xbox360/q5f2f_pub_show_percent_once.c:
+	.pdata      start:0x881300B8 end:0x881300C0
+	.text       start:0x88908958 end:0x88908A18
+
+src/xbox360/q5f2g_cam_handles_emitter_ctor.c:
+	.pdata      start:0x8812E678 end:0x8812E680
+	.text       start:0x888B1230 end:0x888B12E4
+
+src/xbox360/q5f2g_pub_apply_named_mode.c:
+	.pdata      start:0x8812F750 end:0x8812F758
+	.text       start:0x888E1DD0 end:0x888E1EE0
+
+src/xbox360/q5f2g_pub_entry_result_if_listed.c:
+	.pdata      start:0x8812F800 end:0x8812F808
+	.text       start:0x888E3C90 end:0x888E3D74
+
+src/xbox360/q5f2g_pub_slot_begin_wait.cpp:
+	.pdata      start:0x881300A0 end:0x881300A8
+	.text       start:0x889085E8 end:0x8890870C
+
+src/xbox360/q5f2g_pub_slot_tick_meter.cpp:
+	.pdata      start:0x88130110 end:0x88130118
+	.text       start:0x88909360 end:0x88909488

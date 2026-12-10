@@ -237,7 +237,7 @@ ts4_word fn_88838B00();
 ts4_word ts4_member_field_addr_8883B578();
 ts4_word ts4_member_is_listed_8883DDA0();
 ts4_word ts4_if_call_seq_u32_lbl_88D459E4_8883F238();
-ts4_word fn_888429E8();
+ts4_word ts4_glue_build_numbered_path_888429E8();
 ts4_word ts4_reltbl_record_da554856_mode_88843650();
 ts4_word fn_8884C160();
 ts4_word ts4_format_save_path_entry_88867E68();
@@ -4523,7 +4523,7 @@ ts4_word ts4_if_get_fn_8883F238_88848698(ts4_word a0, ts4_word a1)
         t5 = ((ts4_word (*)(ts4_word, ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(t2) + 0))) + 76))))((ts4_word)t2, (ts4_word)0);
         t6 = *(ts4_word *)((char *)(ts4_word)(t5) + 12);
         ts4_small_string512_ctor_881A50F0((ts4_word)(ts4_word)&loc60[0]);
-        fn_888429E8((ts4_word)t6, (ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 388)), (ts4_word)(ts4_word)&loc60[0]);
+        ts4_glue_build_numbered_path_888429E8((ts4_word)t6, (ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 388)), (ts4_word)(ts4_word)&loc60[0]);
         t10 = *(ts4_word *)((char *)(ts4_word)(t1) + 0);
         t11 = loc60[0];
         t13 = ((ts4_word (*)(ts4_word, ts4_word))((*(ts4_word *)((char *)(ts4_word)(t10) + 68))))((ts4_word)t1, (ts4_word)t11);

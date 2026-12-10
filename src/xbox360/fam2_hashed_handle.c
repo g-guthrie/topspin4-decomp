@@ -18,7 +18,7 @@ extern void *ts4_glue_handle_resolve_88923530(u32 pool, Ts4Handle12 h, u32 hash)
 extern void fn_88627EC0(void *object, Ts4Handle12 h);
 extern void ts4_if_call_seq_fn_88627EC0_88628D48(void *object, Ts4Handle12 h);
 extern void *ts4_find_service(void *key);
-extern void fn_88888F90(void *self, void *target);
+extern void ts4_device_selector_init_88888F90(void *self, void *target);
 
 /* Resolve the handle and pass the object to the virtual setter at vtable offset SLOT. */
 #define TS4_HANDLE_VSET(A, HASH, SLOT) \
@@ -86,5 +86,5 @@ TS4_HANDLE_READ_SERVICE(88219C20, fn_88627EC0, 0x85EA561D)
 TS4_HANDLE_READ_SERVICE(8893D738, fn_88627EC0, 0x210D0583)
 TS4_HANDLE_READ_SERVICE(8899B610, fn_88627EC0, 0x210D0583)
 TS4_HANDLE_READ_SERVICE(889B13B0, fn_88627EC0, 0x210D0583)
-TS4_HANDLE_READ_CALL(88889080, fn_88627EC0, 0xEF231875, fn_88888F90)
+TS4_HANDLE_READ_CALL(88889080, fn_88627EC0, 0xEF231875, ts4_device_selector_init_88888F90)
 TS4_HANDLE_STORE_RELATIVE(88662F10, 0xA4FFC421)

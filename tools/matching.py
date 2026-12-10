@@ -53091,6 +53091,64 @@ MATCHING_UNITS = (
         "object": "q5f2f_pub_update_view_count.obj",
         "symbols": {"ts4_pub_update_view_count_888E70F0": 180},
     },
+    {
+        "source": "src/xbox360/q5f1i_cont_slot_owner_dtor.c",
+        "object": "q5f1i_cont_slot_owner_dtor.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_slot_owner_dtor_8818C868": 176},
+    },
+    {
+        "source": "src/xbox360/q5f1i_eng_fmap_insert_equal.c",
+        "object": "q5f1i_eng_fmap_insert_equal.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_fmap_insert_equal_8826B3F0": 136},
+    },
+    {
+        "source": "src/xbox360/q5f1i_eng_global_pool_pop.c",
+        "object": "q5f1i_eng_global_pool_pop.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"fn_88280E60": 116},
+    },
+    {
+        "source": "src/xbox360/q5f2f_glue_build_numbered_path.c",
+        "object": "q5f2f_glue_build_numbered_path.obj",
+        "symbols": {"ts4_glue_build_numbered_path_888429E8": 240},
+    },
+    {
+        "source": "src/xbox360/q5f2f_glue_owner_clear.c",
+        "object": "q5f2f_glue_owner_clear.obj",
+        "symbols": {"ts4_glue_owner_clear_88929E70": 220},
+    },
+    {
+        "source": "src/xbox360/q5f2f_glue_owner_create_item.cpp",
+        "object": "q5f2f_glue_owner_create_item.obj",
+        "symbols": {"ts4_glue_owner_create_item_889274A8": 236},
+    },
+    {
+        "source": "src/xbox360/q5f2f_glue_tagged_handle.c",
+        "object": "q5f2f_glue_tagged_handle.obj",
+        "symbols": {"ts4_glue_tagged_handle_8878FA48": 220},
+    },
+    {
+        "source": "src/xbox360/q5f2f_input_device_selector_init.cpp",
+        "object": "q5f2f_input_device_selector_init.obj",
+        "symbols": {"ts4_device_selector_init_88888F90": 236},
+    },
+    {
+        "source": "src/xbox360/q5f2g_pub_apply_named_mode.c",
+        "object": "q5f2g_pub_apply_named_mode.obj",
+        "symbols": {"ts4_pub_apply_named_mode_888E1DD0": 272},
+    },
+    {
+        "source": "src/xbox360/q5f2g_pub_entry_result_if_listed.c",
+        "object": "q5f2g_pub_entry_result_if_listed.obj",
+        "symbols": {"ts4_pub_entry_result_if_listed_888E3C90": 228},
+    },
+    {
+        "source": "src/xbox360/q5f2g_pub_slot_begin_wait.cpp",
+        "object": "q5f2g_pub_slot_begin_wait.obj",
+        "symbols": {"ts4_pub_slot_begin_wait_889085E8": 292},
+    },
 )
 
 

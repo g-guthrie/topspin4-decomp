@@ -26,7 +26,7 @@ typedef struct Q5sNmo21HtSelf {
 extern const char lbl_880DCF20[], lbl_880DD020[], lbl_880DD088[];
 extern void ts4_handler_slots_release_88190040(Q5sNmo21HtSlot *s, u32 n);
 extern void ts4_handler_run_node_881992A8(u32 zero, void *ptr);
-extern void fn_8818C868(void *p);
+extern void ts4_slot_owner_dtor_8818C868(void *p);
 extern void ts4_if_call_seq_u32_off20_8818B590(Q5sNmo21HtSub *p);
 extern void ts4_clear_bucket_table_881902D0(Q5sNmo21HtList *l);
 extern void ts4_node_list_run_8818A530(void *n);
@@ -55,7 +55,7 @@ void fn_88190200(Q5sNmo21HtSelf *self)
         if (t->slots)
             ts4_handler_run_node_881992A8(0, t->slots);
     }
-    fn_8818C868(self->m8c);
+    ts4_slot_owner_dtor_8818C868(self->m8c);
     self->sub.vt = lbl_880DD020;
     ts4_if_call_seq_u32_off20_8818B590(&self->sub);
     self->sub.vt = lbl_880DD088;

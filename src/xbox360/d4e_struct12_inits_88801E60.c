@@ -17,7 +17,7 @@ extern void fn_88628D48(void *self, Ts4Id12 id);
 extern char *ts4_glue_handle_resolve_88923530(u32 c, Ts4Id12 id, u32 key);
 extern void fn_88801428(u32 flag);
 extern void ts4_arr8_init_888866E8(char *dst, u32 value);
-extern void fn_88888F90(void *self, char *record);
+extern void ts4_device_selector_init_88888F90(void *self, char *record);
 extern void *lbl_88D459F8;
 
 /* Base initialiser, then copy three fields from the id's record. */

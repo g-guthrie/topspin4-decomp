@@ -174,7 +174,7 @@ ts4_word fn_88907128();
 ts4_word fn_889074A8();
 ts4_word fn_88907570();
 ts4_word ts4_slot_report_88908530();
-ts4_word fn_88909360();
+ts4_word ts4_pub_slot_tick_meter_88909360();
 ts4_word fn_88923238();
 ts4_word fn_88939C30();
 ts4_word fn_889423E0();
@@ -2052,7 +2052,7 @@ void ts4_if_call_seq_u8_off20_88909488(ts4_word a0, ts4_word a1, ts4_word a2, ts
             t18 = *(ts4_word *)((char *)(ts4_word)(a1) + 88);
             *(ts4_word *)((char *)(ts4_word)(a1) + 24) = (ts4_word)3;
             fn_88907570((ts4_word)a0, (ts4_word)t18, (ts4_word)(ts4_word)lbl_880D991C, (ts4_word)t17, (ts4_word)a4, (ts4_word)a5, (ts4_word)a6);
-            fn_88909360((ts4_word)a0, (ts4_word)a1);
+            ts4_pub_slot_tick_meter_88909360((ts4_word)a0, (ts4_word)a1);
         } else {
             t10 = *(ts4_word *)((char *)(ts4_word)(a1) + 84);
             if ((int)t10 == 0 && (ts4_word)(*(unsigned char *)((char *)(ts4_word)(a0) + 696)) != 0) {
