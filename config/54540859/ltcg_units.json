@@ -18684,5 +18684,47 @@
   "symbols": {
    "ts4_glue_bindings_unbind_all_8897D340": 332
   }
+ },
+ {
+  "source": "src/xbox360/q5f2d_glue_key_equal_collect.cpp",
+  "object": "q5f2d_glue_key_equal_collect.obj",
+  "context": [
+   "src/xbox360/gp0_xdata_get.c",
+   "src/xbox360/q5s_cont_r6_xdata_u32.cpp",
+   "src/xbox360/q5s_eng_crc.c",
+   "src/xbox360/fk_000.c",
+   "flags(/Ob1):src/xbox360/span28_append.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_gp0_xdata_get_bool_88163C60",
+   "ts4_gp0_xdata_get_int32_88163D18",
+   "ts4_xdata_get_u32_88169350",
+   "ts4_crc32_cstr_seed_88608590",
+   "ts4_if_get_u32_off0_8816CE90",
+   "ts4_span28_append"
+  ],
+  "symbols": {
+   "ts4_glue_key_equal_collect_88928650": 480
+  }
+ },
+ {
+  "source": "src/xbox360/q5f2d_math_slot_quad_ctor.cpp",
+  "object": "q5f2d_math_slot_quad_ctor.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_slot_quad_ctor_88272ED0": 440
+  }
  }
 ]

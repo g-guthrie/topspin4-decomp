@@ -35428,3 +35428,6 @@ ts4_shot_rate_rewards_88673C50 = .text:0x88673C50; // type:function size:0x1F0
 ts4_f10_copy_881AA340 = .text:0x881AA340; // type:function size:0x1F4
 ts4_rec24_copy_8816AE68 = .text:0x8816AE68; // type:function size:0x1C0
 ts4_glue_bindings_unbind_all_8897D340 = .text:0x8897D340; // type:function size:0x14C
+ts4_shot_graph_nodes_load_886B7AF0 = .text:0x886B7AF0; // type:function size:0x208
+ts4_glue_key_equal_collect_88928650 = .text:0x88928650; // type:function size:0x1E0
+ts4_slot_quad_ctor_88272ED0 = .text:0x88272ED0; // type:function size:0x1B8

@@ -53018,6 +53018,12 @@ MATCHING_UNITS = (
         "object": "q5f1d_shot_rate_rewards.obj",
         "symbols": {"ts4_shot_rate_rewards_88673C50": 496},
     },
+    {
+        "source": "src/xbox360/q5f1e_shot_graph_nodes_load.c",
+        "object": "q5f1e_shot_graph_nodes_load.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_shot_graph_nodes_load_886B7AF0": 520},
+    },
 )
 
 

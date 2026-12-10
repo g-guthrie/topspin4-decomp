@@ -19708,6 +19708,18 @@
       "src/xbox360/q5f2d_glue_bindings_unbind_all.c": {
         "status": "Matching",
         "source": "xbox360/q5f2d_glue_bindings_unbind_all.c"
+      },
+      "src/xbox360/q5f1e_shot_graph_nodes_load.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1e_shot_graph_nodes_load.c"
+      },
+      "src/xbox360/q5f2d_glue_key_equal_collect.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5f2d_glue_key_equal_collect.cpp"
+      },
+      "src/xbox360/q5f2d_math_slot_quad_ctor.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5f2d_math_slot_quad_ctor.cpp"
       }
     }
   }
