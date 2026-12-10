@@ -290,7 +290,7 @@ typedef struct Q5Rally {
 extern void ts4_if_call_seq_u32_off34_88696340(Q5Rally *self);
 extern void ts4_ctrl_reset_slot_table_886643F8(Q5Rally *self);
 extern void ts4_clear_entries_8865AF70(Q5Rally *self);
-extern void fn_88271ED8(void *anim_state);
+extern void ts4_rec188_ctor_88271ED8(void *anim_state);
 /* Swing_DLL.xex 0x886A1628: restart the rally state: reset the sub-objects, the 0x78 interval, the 0x7fffffff limit and phase
  * 0x968230B3, clear the shot entries (8865AF70) and the player animation (88271ED8), then flag the shots for reset */
 /* byte-gap: 42 off (not attempted; LTCG); the target keeps r6 = 0 live across the call to 886643F8 */
@@ -309,6 +309,6 @@ void ts4_rally_restart_886A1628(Q5Rally *self)
     self->pending = 1;
     self->phase = 0x968230B3;
     ts4_clear_entries_8865AF70(self);
-    fn_88271ED8(self->player->anim + 0x66c);
+    ts4_rec188_ctor_88271ED8(self->player->anim + 0x66c);
     self->shots->reset = 1;
 }

@@ -232,7 +232,7 @@ struct W8dS_88658268 {
     char pad28[0x44 - 0x28]; struct W8dItem_88658268 **begin; struct W8dItem_88658268 **end;
 };
 struct W8dTriple_88658268 { int a, b, c; };
-extern void fn_882738F8(struct W8dS_88658268 *s, struct W8dTriple_88658268 *t);
+extern void ts4_kobj_post_id_882738F8(struct W8dS_88658268 *s, struct W8dTriple_88658268 *t);
 int ts4_find_and_clear_88658268(struct W8dS_88658268 *s, unsigned key)
 {
     struct W8dItem_88658268 **p;
@@ -256,7 +256,7 @@ int ts4_find_and_clear_88658268(struct W8dS_88658268 *s, unsigned key)
         t.a = 0; t.b = 0; t.c = 0;
         q->w0c = 0;
         q->w10 = 0;
-        fn_882738F8(s, &t);
+        ts4_kobj_post_id_882738F8(s, &t);
         s->lk.vt->unlock(&s->lk);
         return 1;
     }

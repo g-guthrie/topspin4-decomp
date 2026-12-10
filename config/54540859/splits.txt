@@ -60837,3 +60837,30 @@ src/xbox360/q5f2i_pub_table_cursor_step.c:
 src/xbox360/q5f2i_world_load_kind_resource.c:
 	.pdata      start:0x8812EEE8 end:0x8812EEF0
 	.text       start:0x888CCFF0 end:0x888CD190
+
+src/xbox360/q5f1l_cont_deque_u32_push_back.c:
+	.pdata      start:0x88108008 end:0x88108010
+	.text       start:0x8816DBB8 end:0x8816DC98
+
+src/xbox360/q5f1l_eng_desc30_emit.cpp:
+	.pdata      start:0x8810EE60 end:0x8810EE68
+	.text       start:0x8826CF98 end:0x8826D010
+
+src/xbox360/q5f1l_eng_kobj_post_id.cpp:
+	.pdata      start:0x8810F1F0 end:0x8810F1F8
+	.text       start:0x882738F8 end:0x88273964
+
+src/xbox360/q5f1l_eng_str_escape.cpp:
+	.pdata      start:0x8810B258 end:0x8810B260
+	.text       start:0x881C5E38 end:0x881C5F64
+
+src/xbox360/q5f1l_eng_wstr_escape.cpp:
+	.pdata      start:0x8810B250 end:0x8810B258
+	.text       start:0x881C5D08 end:0x881C5E38
+
+src/xbox360/q5f1l_math_rec188_ctor.cpp:
+	.text       start:0x88271ED8 end:0x8827207C
+
+src/xbox360/q5f1l_math_track_reset.c:
+	.pdata      start:0x8812D538 end:0x8812D540
+	.text       start:0x888711F8 end:0x88871308
