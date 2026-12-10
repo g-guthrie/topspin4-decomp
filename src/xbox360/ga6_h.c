@@ -12,7 +12,7 @@ void ts4_tailcall_fn_88584548_8857AFE8(int arg);
 void fn_886D2E78(void *self);
 void ga6_run_hold_set_886D7C28(void *a, ts4_word b);
 void ga6_wait_loop_886D7970(void *a);
-void fn_886DADB8(void *self);
+void ts4_swan_dump_clips_886DADB8(void *self);
 void ts4_clear_rec8c_values_886C50D0(void *self);
 
 /* Repeat (at most 1000 times) while the node with id is of type 4: run the idle hook and step the owner. */
@@ -54,7 +54,7 @@ void ga6_flush_subsystem_886DAF38(struct Ga6Sys *self)
 {
     struct Ga6Flags *flags = &self->sub->flags;
     if (flags->active) {
-        fn_886DADB8(self);
+        ts4_swan_dump_clips_886DADB8(self);
         if (flags->pending)
             ts4_clear_rec8c_values_886C50D0(self);
         flags->active = 0;

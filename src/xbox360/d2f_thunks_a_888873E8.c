@@ -225,7 +225,7 @@ ts4_word fn_88918FA0();
 ts4_word ts4_glue_front_handle_88923380();
 ts4_word fn_88923790();
 ts4_word fn_88925640();
-ts4_word fn_88927110();
+ts4_word ts4_owner_attach_node_88927110();
 ts4_word fn_88929E70();
 ts4_word ts4_loop_call_seq_lbl_880D6268_8892AF80();
 ts4_word ts4_call_seq_fn_88617D88_8892AFF0();

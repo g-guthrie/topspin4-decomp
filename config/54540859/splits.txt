@@ -60417,3 +60417,43 @@ src/xbox360/q5f1c_ball_snd_apply_params.c:
 src/xbox360/q5f2c_world_save_slot_publish.c:
 	.pdata      start:0x8812F208 end:0x8812F210
 	.text       start:0x888D66C8 end:0x888D6720
+
+src/xbox360/q5f1c_move_pair_nodes_init.c:
+	.pdata      start:0x88123F88 end:0x88123F90
+	.text       start:0x88691980 end:0x88691B38
+
+src/xbox360/q5f1c_move_pending_flush.c:
+	.pdata      start:0x881234B0 end:0x881234B8
+	.text       start:0x88669040 end:0x8866909C
+
+src/xbox360/q5f1c_swan_dump_clips.c:
+	.pdata      start:0x88125060 end:0x88125068
+	.text       start:0x886DADB8 end:0x886DAF34
+
+src/xbox360/q5f2c_cont_item16vec_fill_insert.c:
+	.pdata      start:0x88108C40 end:0x88108C48
+	.text       start:0x8817FBB8 end:0x8817FE14
+
+src/xbox360/q5f2c_cont_sort_words_int0.cpp:
+	.pdata      start:0x88108C48 end:0x88108C50
+	.text       start:0x8817FE18 end:0x8817FF0C
+
+src/xbox360/q5f2c_cont_sort_words_int4.cpp:
+	.pdata      start:0x88108C50 end:0x88108C58
+	.text       start:0x8817FF10 end:0x88180004
+
+src/xbox360/q5f2c_eng_global_pool_grow.c:
+	.pdata      start:0x8810FA50 end:0x8810FA58
+	.text       start:0x88280FB0 end:0x8828108C
+
+src/xbox360/q5f2c_eng_rec68_introsort_loop.cpp:
+	.pdata      start:0x8810F0D0 end:0x8810F0D8
+	.text       start:0x88270470 end:0x882705F4
+
+src/xbox360/q5f2c_glue_owner_attach_node.c:
+	.pdata      start:0x88130A68 end:0x88130A70
+	.text       start:0x88927110 end:0x889271D8
+
+src/xbox360/q5f2c_glue_player_rec_copy.c:
+	.pdata      start:0x8812C998 end:0x8812C9A0
+	.text       start:0x8884F160 end:0x8884F26C

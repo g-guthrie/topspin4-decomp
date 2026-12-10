@@ -52993,6 +52993,11 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"ts4_save_slot_publish_name_888D66C8": 88},
     },
+    {
+        "source": "src/xbox360/q5f1c_move_pair_nodes_init.c",
+        "object": "q5f1c_move_pair_nodes_init.obj",
+        "symbols": {"ts4_move_pair_nodes_init_88691980": 440},
+    },
 )
 
 

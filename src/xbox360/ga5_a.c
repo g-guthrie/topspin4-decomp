@@ -248,7 +248,7 @@ void ts4_release_owned_object_886CA428(char *self)
 }
 
 extern void ts4_loop_call_seq_u32_off18_886A0350(void *slot, void *ctx);
-extern void fn_88691980(void *self, void *ctx);
+extern void ts4_move_pair_nodes_init_88691980(void *self, void *ctx);
 extern void fn_886B6050(void *self);
 
 /* Swing_DLL.xex 0x886B61D0: bind the context (+0x18, and its +0x48 word into +0x1C), run the per-slot
@@ -263,7 +263,7 @@ void ts4_bind_slots_to_context_886B61D0(char *self, char *ctx)
         ts4_loop_call_seq_u32_off18_886A0350(slot, ctx);
         slot += 0x41c;
     }
-    fn_88691980(self + 0x20, ctx);
+    ts4_move_pair_nodes_init_88691980(self + 0x20, ctx);
     fn_886B6050(self);
 }
 

@@ -82,7 +82,7 @@ void ts4_gp0_run_command_steps_886C1E80(void *instance)
     } while (i < 8);
 }
 
-/* ---- ts4_gp0_instance_tail_steps_8869EE60 / ts4_gp0_force_state_hash_88697B90 / fn_88669040 -------------------------- */
+/* ---- ts4_gp0_instance_tail_steps_8869EE60 / ts4_gp0_force_state_hash_88697B90 / ts4_move_pending_flush_88669040 -------------------------- */
 
 struct Gp0MatchStateC { gp0_u8 u_0000[0x324]; gp0_u8 mode_flag_324; };
 
