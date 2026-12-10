@@ -20240,6 +20240,18 @@
       "src/xbox360/q5f2k_world_build_item_slots.c": {
         "status": "Matching",
         "source": "xbox360/q5f2k_world_build_item_slots.c"
+      },
+      "src/xbox360/q5f2k_glue_send_queue_push.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5f2k_glue_send_queue_push.cpp"
+      },
+      "src/xbox360/q5f2k_glue_tables_clear_all.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5f2k_glue_tables_clear_all.cpp"
+      },
+      "src/xbox360/q5f2k_world_clear_and_zero.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2k_world_clear_and_zero.c"
       }
     }
   }

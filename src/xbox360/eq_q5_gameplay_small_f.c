@@ -281,38 +281,6 @@ void ts4_layers_unwind_886D5028(void *self, Q5Layers *obj)
     }
 }
 
-/* ---- 0x888C4160: empty the 0x1c-byte vector at +0xc by repeatedly erasing its first
- * element (ts4_rec1c_copy_88185878 moves the tail down), then zero the vec3 at
- * self->+4->+0x44->+0x10 (+0xc..+0x14).
- * Not byte-matched: the final pointer lands in r8 instead of r11. */
-typedef struct Q5E1c { char b[0x1c]; } Q5E1c;
-typedef struct Q5Vec1c { Q5E1c *begin; Q5E1c *end; } Q5Vec1c;
-typedef struct Q5Tgt { char p[0xc]; float x, y, z; } Q5Tgt;
-typedef struct Q5Mid { char p[0x10]; Q5Tgt *tgt; } Q5Mid;
-typedef struct Q5Top { char p[0x44]; Q5Mid *mid; } Q5Top;
-typedef struct Q5Clr { u32 w0; Q5Top *top; char p8[4]; Q5Vec1c v; } Q5Clr;
-extern Q5E1c *ts4_rec1c_copy_88185878(Q5E1c *first, Q5E1c *last, Q5E1c *dest);
-static __inline void q5_set3(Q5Tgt *t, float x, float y, float z)
-{
-    t->x = x;
-    t->y = y;
-    t->z = z;
-}
-
-/* Swing_DLL.xex 0x888C4160 */
-/* byte-gap: 4 off; final pointer lands in r8 instead of r11 */
-void ts4_clear_and_zero_888C4160(Q5Clr *self)
-{
-    Q5Vec1c *v = &self->v;
-    while (v->end - v->begin != 0) {
-        Q5E1c *b = v->begin;
-        if (b + 1 != v->end)
-            ts4_rec1c_copy_88185878(b + 1, v->end, b);
-        v->end--;
-    }
-    q5_set3(self->top->mid->tgt, lbl_8814B440, lbl_8814B440, lbl_8814B440);
-}
-
 /* ---- 0x886B1578: constructor: vtables lbl_880F4424 (+0) and lbl_880F4854 (+0x20),
  * ten 0x41c-byte shots at +0x34 built by fn_886AD158, all other fields cleared.
  * Not byte-matched: LTCG keeps the shot pointer, count and zero in r3/r4/r5 across

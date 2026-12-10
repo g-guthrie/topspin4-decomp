@@ -19529,5 +19529,29 @@
   "symbols": {
    "ts4_world_build_item_slots_888D2148": 400
   }
+ },
+ {
+  "source": "src/xbox360/q5f2k_glue_send_queue_push.cpp",
+  "object": "q5f2k_glue_send_queue_push.obj",
+  "context": [
+   "src/xbox360/cx11_core_b.c",
+   "src/xbox360/q5s_glue_obj_ctor.cpp",
+   "src/xbox360/sm6_a.c",
+   "src/xbox360/q5f1l_cont_deque_u32_push_back.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_node_dispatch_8860DCF8",
+   "??0TS4Obj880D2A0C@@QAA@XZ",
+   "ts4_copy_with_base_8816D2D0",
+   "ts4_deque_u32_push_back_8816DBB8"
+  ],
+  "symbols": {
+   "ts4_glue_send_queue_push_8893AC50": 320
+  }
  }
 ]

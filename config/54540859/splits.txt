@@ -61007,3 +61007,15 @@ src/xbox360/q5f2k_pub_tick_resources_and_points.c:
 src/xbox360/q5f2k_world_build_item_slots.c:
 	.pdata      start:0x8812F0C8 end:0x8812F0D0
 	.text       start:0x888D2148 end:0x888D22D8
+
+src/xbox360/q5f2k_glue_send_queue_push.cpp:
+	.pdata      start:0x881313F8 end:0x88131400
+	.text       start:0x8893AC50 end:0x8893AD90
+
+src/xbox360/q5f2k_glue_tables_clear_all.cpp:
+	.pdata      start:0x8812D578 end:0x8812D580
+	.text       start:0x888718A8 end:0x88871928
+
+src/xbox360/q5f2k_world_clear_and_zero.c:
+	.pdata      start:0x8812EAC8 end:0x8812EAD0
+	.text       start:0x888C4160 end:0x888C41EC

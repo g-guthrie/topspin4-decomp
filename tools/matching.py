@@ -53520,6 +53520,18 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"ts4_pub_tick_resources_and_points_888E2BE8": 612},
     },
+    {
+        "source": "src/xbox360/q5f2k_glue_tables_clear_all.cpp",
+        "object": "q5f2k_glue_tables_clear_all.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"fn_888718A8": 128},
+    },
+    {
+        "source": "src/xbox360/q5f2k_world_clear_and_zero.c",
+        "object": "q5f2k_world_clear_and_zero.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_clear_and_zero_888C4160": 140},
+    },
 )
 
 
