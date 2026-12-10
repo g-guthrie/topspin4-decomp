@@ -78,7 +78,7 @@ extern void *lbl_88D45954;
 extern void *lbl_88D45A60;
 extern void *lbl_88D45B30;
 extern void fn_888C7C28(void *, u32 *);
-extern void fn_88887A00(u32);
+extern void ts4_device_selector_reset_88887A00(u32);
 extern void *ts4_find_service(u32 id);
 extern void fn_888CB3F0(void *svc, int a, u32 b);
 extern void ts4_rec_copy_88187900(void *dst, void *src);
@@ -123,7 +123,7 @@ u32 ts4_script_each_slot_88782AA8(Ctx *c)
                     break;
                 }
             }
-            fn_88887A00(r);
+            ts4_device_selector_reset_88887A00(r);
         }
     }
     return 0;

@@ -9,7 +9,7 @@ typedef struct Sub { char p[0x18]; Pair saved; Pair cur; char p2[0x12c - 0x28]; 
     char p3[0x170 - 0x138]; RelArray pairs; } Sub;
 typedef struct Obj { char p[0x28]; Sub *sub; char p2[0x37c - 0x2c]; unsigned char dirty; char p3[0x3a4 - 0x37d]; unsigned char pending; } Obj;
 void ts4_clear_state_8865C018(Obj *o);
-Obj *fn_88668DF8(Obj *o);
+Obj *ts4_move_tracker_reset_slots_88668DF8(Obj *o);
 Obj *ts4_clear_records_88668D70(Obj *o);
 void ts4_clear_records_88668C80(Obj *o);
 void ts4_bump_side_tallies_88668780(Obj *o);
@@ -27,7 +27,7 @@ void ts4_reset_tracker_88668EE8(Obj *o)
         { int *c = &o->sub->c12c; c[0] = 0; c[1] = 0; c[2] = 0; }
     } else {
         ts4_clear_state_8865C018(o);
-        ts4_clear_records_88668C80(ts4_clear_records_88668D70(fn_88668DF8(o)));
+        ts4_clear_records_88668C80(ts4_clear_records_88668D70(ts4_move_tracker_reset_slots_88668DF8(o)));
         { int *c = &o->sub->c12c; c[0] = 0; c[1] = 0; c[2] = 0; }
         {
             RelArray *a = &o->sub->pairs;

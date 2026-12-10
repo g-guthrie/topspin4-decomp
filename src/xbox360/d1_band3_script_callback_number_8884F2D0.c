@@ -13,7 +13,7 @@ void fn_888532F8(void *object, int value);
 void fn_88853E18(void *object, int value);
 void fn_88855B70(void *object, int value);
 extern void *lbl_88D459D4;
-void fn_8886BB78(void *object, int value);
+void ts4_rules_pad_mgr_select_8886BB78(void *object, int value);
 void fn_8885D370(void *object, int value);
 void fn_8885B830(void *object, int value);
 void fn_8886E910(void *object, int value);
@@ -81,7 +81,7 @@ unsigned int ts4_script_callback_88857AF8(void *unused, struct TS4CallContext *c
 unsigned int ts4_script_callback_88858EE0(void *unused, struct TS4CallContext *context)
 {
     int value = (int)fn_88822420(context->state->args->list, 1);
-    fn_8886BB78(lbl_88D459D4, value);
+    ts4_rules_pad_mgr_select_8886BB78(lbl_88D459D4, value);
     (void)unused;
     return 0;
 }

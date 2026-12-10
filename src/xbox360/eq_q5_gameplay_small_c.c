@@ -128,7 +128,7 @@ typedef struct Q5Pending {
     char pad1f[0x37c - 0x1f];
     u8 dirty;           /* +0x37c */
 } Q5Pending;
-extern void fn_88668DF8(Q5Pending *o);
+extern void ts4_move_tracker_reset_slots_88668DF8(Q5Pending *o);
 extern void ts4_clear_records_88668D70(Q5Pending *o);
 
 /* Swing_DLL.xex 0x88669040 */
@@ -137,7 +137,7 @@ void ts4_pending_flush_88669040(Q5Pending *o)
 {
     if (o->rebuild == 1) {
         o->rebuild = 0;
-        fn_88668DF8(o);
+        ts4_move_tracker_reset_slots_88668DF8(o);
     }
     if (o->clear == 1) {
         o->clear = 0;

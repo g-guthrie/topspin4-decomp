@@ -4,7 +4,7 @@
 
 extern void fn_88668650(void *);
 extern void ts4_clear_records_88668D70(void *);
-extern void fn_88668DF8(void *);
+extern void ts4_move_tracker_reset_slots_88668DF8(void *);
 extern void fn_8890DDA8(void *);
 
 unsigned int ts4_get_u32_5bc_886602E8(const char *object)

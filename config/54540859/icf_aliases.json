@@ -601,6 +601,13 @@
    "address": "0x887F65B8",
    "kind": "cxx",
    "evidence": "0x887F65B8 matches byte for byte on LTCG /Oc as the C++ member ?sweep@Q5sNmo34PackScan@@QAAXXZ (virtual calls through owner, container and object vtables). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_init_pair_88657F68_icf_b",
+   "canonical": "ts4_init_pair_88657F68",
+   "address": "0x88657F68",
+   "kind": "icf",
+   "evidence": "0x88658338 has two separate allocate + `bl 0x88657F68` arms (default at +0x104..+0x120, hash 0xDEC70121 at +0x128..+0x144) that differ only in the last argument (owner +0x50 / +0x1c); with one constructor symbol cl 16.00.10224 merges the arms into one call with a selected argument (size 0x190 instead of 0x1ac), with two symbols the function matches byte for byte, so the source constructed two classes whose identical constructors the linker folded (/OPT:ICF)."
   }
  ]
 }

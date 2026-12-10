@@ -1,9 +1,9 @@
-/* Swing_DLL.xex 0x8890EBB8: reserves 32 pairs in the vector at +4 (heap allocator via ts4_if_call_seq_fn_88883CD0_8860D250/ts4_node_alloc_for_owner_88613570, element copy, ts4_destroy_owned_object), then calls fn_8890EA30 on the owner.
+/* Swing_DLL.xex 0x8890EBB8: reserves 32 pairs in the vector at +4 (heap allocator via ts4_if_call_seq_fn_88883CD0_8860D250/ts4_node_alloc_for_owner_88613570, element copy, ts4_destroy_owned_object), then calls ts4_input_register_handlers_8890EA30 on the owner.
  * /Oc. Forceinline allocate/reserve; the copy loop is written in place (src walk with a separate dest). */
 typedef struct Pair { unsigned int a; unsigned int b; } Pair;
 typedef struct UVec { Pair *first; Pair *last; Pair *end; } UVec;
 typedef struct Owner { unsigned int f0; UVec items; } Owner;
-void fn_8890EA30(Owner *o);
+void ts4_input_register_handlers_8890EA30(Owner *o);
 extern void *lbl_88D45B38;
 void *ts4_if_call_seq_fn_88883CD0_8860D250(void *heap);
 void *ts4_node_alloc_for_owner_88613570(void *alloc, unsigned int size, unsigned int align, void *owner);
@@ -42,5 +42,5 @@ static __forceinline void reserve(UVec *v, unsigned int n)
 void fn_8890EBB8(Owner *o)
 {
     reserve(&o->items, 32);
-    fn_8890EA30(o);
+    ts4_input_register_handlers_8890EA30(o);
 }

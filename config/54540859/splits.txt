@@ -60354,3 +60354,42 @@ src/xbox360/q5f2_stat_service_dtor.cpp:
 src/xbox360/q5k2_ctrl_pair_push.c:
 	.pdata      start:0x881240E8 end:0x881240F0
 	.text       start:0x886965E0 end:0x886966A0
+
+src/xbox360/q5f1_move_tracker_reset.c:
+	.text       start:0x88668DF8 end:0x88668EE8
+
+src/xbox360/q5f1_rules_pad_refresh.c:
+	.pdata      start:0x8812D3E0 end:0x8812D3E8
+	.text       start:0x8886CBA8 end:0x8886CC74
+
+src/xbox360/q5f1b_ball_snd_pause.c:
+	.pdata      start:0x8812D758 end:0x8812D760
+	.text       start:0x88879EC8 end:0x8887A018
+
+src/xbox360/q5f1b_rules_entry_title.c:
+	.pdata      start:0x8812D238 end:0x8812D240
+	.text       start:0x88868D60 end:0x88868E78
+
+src/xbox360/q5f1b_rules_pad_select.c:
+	.pdata      start:0x8812D3A0 end:0x8812D3A8
+	.text       start:0x8886BB78 end:0x8886BCB4
+
+src/xbox360/q5f2b_input_device_selector_reset.c:
+	.pdata      start:0x8812DC40 end:0x8812DC48
+	.text       start:0x88887A00 end:0x88887AC8
+
+src/xbox360/q5f2b_input_register_handlers.c:
+	.pdata      start:0x88130248 end:0x88130250
+	.text       start:0x8890EA30 end:0x8890EBB4
+
+src/xbox360/q5f2b_stat_add_entry.c:
+	.pdata      start:0x88123118 end:0x88123120
+	.text       start:0x88658338 end:0x886584E4
+
+src/xbox360/q5f2b_stat_heat_color.c:
+	.pdata      start:0x881231A8 end:0x881231B0
+	.text       start:0x88659F00 end:0x8865A048
+
+src/xbox360/q5f2b_world_find_leaf.c:
+	.pdata      start:0x8812F1B0 end:0x8812F1B8
+	.text       start:0x888D5F50 end:0x888D60B0

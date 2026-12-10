@@ -8,7 +8,7 @@ void ts4_record_value_887E1C50(void *object);
 void ts4_register_hash_list32_8886BCE0(void);
 void ts4_register_hash_list16_8886BEC8(void);
 void fn_8897D628(void);
-void fn_8886CBA8(void *object);
+void ts4_rules_pad_mgr_refresh_last_8886CBA8(void *object);
 void fn_889813B8(void *object);
 void fn_88981270(void *object);
 void fn_888FF550(void *object);
@@ -47,7 +47,7 @@ ts4_u32 ts4_script_unload_all_players_player_creator(void)
 /* Registered as Debug_ResetAllUnlocks. */
 ts4_u32 ts4_script_debug_reset_all_unlocks(void)
 {
-    fn_8886CBA8(lbl_88D459D4);
+    ts4_rules_pad_mgr_refresh_last_8886CBA8(lbl_88D459D4);
     return 0;
 }
 
