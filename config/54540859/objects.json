@@ -20356,6 +20356,18 @@
       "src/xbox360/q5f2p_world_ring_append_tracks.c": {
         "status": "Matching",
         "source": "xbox360/q5f2p_world_ring_append_tracks.c"
+      },
+      "src/xbox360/q5f1u_ball_physic_pairs_load.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1u_ball_physic_pairs_load.c"
+      },
+      "src/xbox360/q5f1u_ctrl_slot_events_flush.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1u_ctrl_slot_events_flush.c"
+      },
+      "src/xbox360/q5f2q_world_registered_ctor.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5f2q_world_registered_ctor.cpp"
       }
     }
   }

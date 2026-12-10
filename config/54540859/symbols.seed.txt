@@ -35589,3 +35589,6 @@ ts4_umpire_game_score_cue_8888CB48 = .text:0x8888CB48; // type:function size:0x1
 ts4_alloc_zeroed_pairs_88890860 = .text:0x88890860; // type:function size:0x8C
 ts4_pub_reset_slot_pairs_888F09E0 = .text:0x888F09E0; // type:function size:0xD4
 ts4_world_ring_append_tracks_888C6718 = .text:0x888C6718; // type:function size:0x1D8
+ts4_physic_pairs_load_888807E8 = .text:0x888807E8; // type:function size:0x310
+ts4_slot_events_flush_88696D40 = .text:0x88696D40; // type:function size:0x2EC
+??0Q5f2qRegObj@@QAA@XZ = .text:0x888DE300; // type:function size:0x68

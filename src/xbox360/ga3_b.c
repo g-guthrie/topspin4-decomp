@@ -73,7 +73,7 @@ struct Ga3Sampler {
     unsigned char pad_15C[0x148];
     int values[4];                /* +0x2A4 sampled copies */
 };
-void fn_88696D40(struct Ga3Sampler *self, int index);
+void ts4_slot_events_flush_88696D40(struct Ga3Sampler *self, int index);
 
 /* Refreshes the slot data and copies the value each source pointer refers to; 4 slots when mode 0xDD4BF7D9 or 0xFB595DB2 is set, else 2. */
 void ga3_sample_sources_88697030(struct Ga3Sampler *self)
@@ -86,7 +86,7 @@ void ga3_sample_sources_88697030(struct Ga3Sampler *self)
     else
         count = 2;
     for (i = 0; i < count; i++) {
-        fn_88696D40(self, i);
+        ts4_slot_events_flush_88696D40(self, i);
         self->values[i] = *self->sources[i];
     }
 }

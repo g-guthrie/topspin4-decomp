@@ -53630,6 +53630,12 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"ts4_world_ring_append_tracks_888C6718": 472},
     },
+    {
+        "source": "src/xbox360/q5f2q_world_registered_ctor.cpp",
+        "object": "q5f2q_world_registered_ctor.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"??0Q5f2qRegObj@@QAA@XZ": 104},
+    },
 )
 
 

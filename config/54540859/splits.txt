@@ -61123,3 +61123,15 @@ src/xbox360/q5f2p_pub_reset_slot_pairs.c:
 src/xbox360/q5f2p_world_ring_append_tracks.c:
 	.pdata      start:0x8812EB98 end:0x8812EBA0
 	.text       start:0x888C6718 end:0x888C68F0
+
+src/xbox360/q5f1u_ball_physic_pairs_load.c:
+	.pdata      start:0x8812D970 end:0x8812D978
+	.text       start:0x888807E8 end:0x88880AF8
+
+src/xbox360/q5f1u_ctrl_slot_events_flush.c:
+	.pdata      start:0x88124100 end:0x88124108
+	.text       start:0x88696D40 end:0x8869702C
+
+src/xbox360/q5f2q_world_registered_ctor.cpp:
+	.pdata      start:0x8812F5E8 end:0x8812F5F0
+	.text       start:0x888DE300 end:0x888DE368

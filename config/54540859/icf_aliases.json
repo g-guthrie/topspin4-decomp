@@ -615,6 +615,13 @@
    "address": "0x88271ED8",
    "kind": "cxx",
    "evidence": "0x88271ED8 matches byte for byte (plain /Oc) only as the C++ default constructor ??0Q5f1lR188_R@@QAA@XZ; a flat C function hoists the integer stores across the whole body. C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_world_registered_obj_ctor_888DE300",
+   "canonical": "??0Q5f2qRegObj@@QAA@XZ",
+   "address": "0x888DE300",
+   "kind": "cxx",
+   "evidence": "0x888DE300 matches byte for byte as the C++ constructor ??0Q5f2qRegObj@@QAA@XZ (plain /Oc) with two three-word member sub-objects; C callers cannot spell the decorated name."
   }
  ]
 }
