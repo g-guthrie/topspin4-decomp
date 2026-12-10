@@ -19512,5 +19512,22 @@
   "symbols": {
    "fn_886DC400": 524
   }
+ },
+ {
+  "source": "src/xbox360/q5f2k_world_build_item_slots.c",
+  "object": "q5f2k_world_build_item_slots.obj",
+  "context": [
+   "src/xbox360/me_ts4_vector_grow_append_8817F368.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_vector_grow_append_8817F368"
+  ],
+  "symbols": {
+   "ts4_world_build_item_slots_888D2148": 400
+  }
  }
 ]

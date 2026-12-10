@@ -20228,6 +20228,18 @@
       "src/xbox360/q5f1o_swan_layer_set_shutdown.c": {
         "status": "Matching",
         "source": "xbox360/q5f1o_swan_layer_set_shutdown.c"
+      },
+      "src/xbox360/q5f1o_rules_player_tag_text.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5f1o_rules_player_tag_text.cpp"
+      },
+      "src/xbox360/q5f2k_pub_tick_resources_and_points.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2k_pub_tick_resources_and_points.c"
+      },
+      "src/xbox360/q5f2k_world_build_item_slots.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2k_world_build_item_slots.c"
       }
     }
   }

@@ -60995,3 +60995,15 @@ src/xbox360/q5f1o_rules_pad_save_record_ops.c:
 src/xbox360/q5f1o_swan_layer_set_shutdown.c:
 	.pdata      start:0x881250D0 end:0x881250D8
 	.text       start:0x886DC400 end:0x886DC60C
+
+src/xbox360/q5f1o_rules_player_tag_text.cpp:
+	.pdata      start:0x8812D3B8 end:0x8812D3C0
+	.text       start:0x8886BFF0 end:0x8886C1C0
+
+src/xbox360/q5f2k_pub_tick_resources_and_points.c:
+	.pdata      start:0x8812F790 end:0x8812F798
+	.text       start:0x888E2BE8 end:0x888E2E4C
+
+src/xbox360/q5f2k_world_build_item_slots.c:
+	.pdata      start:0x8812F0C8 end:0x8812F0D0
+	.text       start:0x888D2148 end:0x888D22D8

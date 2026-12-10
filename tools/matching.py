@@ -53509,6 +53509,17 @@ MATCHING_UNITS = (
             "fn_8886B230": 340,
         },
     },
+    {
+        "source": "src/xbox360/q5f1o_rules_player_tag_text.cpp",
+        "object": "q5f1o_rules_player_tag_text.obj",
+        "symbols": {"fn_8886BFF0": 464},
+    },
+    {
+        "source": "src/xbox360/q5f2k_pub_tick_resources_and_points.c",
+        "object": "q5f2k_pub_tick_resources_and_points.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_pub_tick_resources_and_points_888E2BE8": 612},
+    },
 )
 
 

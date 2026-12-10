@@ -35556,3 +35556,6 @@ fn_886BCC98 = .text:0x886BCC98; // type:function size:0x10C
 fn_8886B388 = .text:0x8886B388; // type:function size:0x13C
 fn_8886B230 = .text:0x8886B230; // type:function size:0x154
 fn_886DC400 = .text:0x886DC400; // type:function size:0x20C
+fn_8886BFF0 = .text:0x8886BFF0; // type:function size:0x1D0
+ts4_pub_tick_resources_and_points_888E2BE8 = .text:0x888E2BE8; // type:function size:0x264
+ts4_world_build_item_slots_888D2148 = .text:0x888D2148; // type:function size:0x190
