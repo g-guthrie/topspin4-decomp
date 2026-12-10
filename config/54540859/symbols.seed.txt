@@ -35584,3 +35584,6 @@ ts4_glue_send_queue_send_8893CE58 = .text:0x8893CE58; // type:function size:0x17
 fn_888FF5C0 = .text:0x888FF5C0; // type:function size:0x174
 fn_888F08A0 = .text:0x888F08A0; // type:function size:0x13C
 ts4_pub_roll_upset_888E3D78 = .text:0x888E3D78; // type:function size:0x274
+ts4_names_lookup_record_88206FD0 = .text:0x88206FD0; // type:function size:0x16C
+ts4_umpire_game_score_cue_8888CB48 = .text:0x8888CB48; // type:function size:0x1A0
+ts4_alloc_zeroed_pairs_88890860 = .text:0x88890860; // type:function size:0x8C

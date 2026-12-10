@@ -53613,6 +53613,11 @@ MATCHING_UNITS = (
         "object": "q5f2n_pub_relent_mark_owned.obj",
         "symbols": {"fn_888F08A0": 316},
     },
+    {
+        "source": "src/xbox360/q5f2o_pres_umpire_game_score_cue.cpp",
+        "object": "q5f2o_pres_umpire_game_score_cue.obj",
+        "symbols": {"ts4_umpire_game_score_cue_8888CB48": 416},
+    },
 )
 
 

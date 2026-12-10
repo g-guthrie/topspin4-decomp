@@ -61103,3 +61103,15 @@ src/xbox360/q5f2n_pub_relent_mark_owned.c:
 src/xbox360/q5f2n_pub_roll_upset.c:
 	.pdata      start:0x8812F808 end:0x8812F810
 	.text       start:0x888E3D78 end:0x888E3FEC
+
+src/xbox360/q5f1s_eng_names_lookup_record.c:
+	.pdata      start:0x8810C898 end:0x8810C8A0
+	.text       start:0x88206FD0 end:0x8820713C
+
+src/xbox360/q5f2o_pres_umpire_game_score_cue.cpp:
+	.pdata      start:0x8812DE28 end:0x8812DE30
+	.text       start:0x8888CB48 end:0x8888CCE8
+
+src/xbox360/q5f2o_world_alloc_zeroed_pairs.c:
+	.pdata      start:0x8812DF08 end:0x8812DF10
+	.text       start:0x88890860 end:0x888908EC

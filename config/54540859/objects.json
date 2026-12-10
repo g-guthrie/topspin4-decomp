@@ -20336,6 +20336,18 @@
       "src/xbox360/q5f2n_pub_roll_upset.c": {
         "status": "Matching",
         "source": "xbox360/q5f2n_pub_roll_upset.c"
+      },
+      "src/xbox360/q5f1s_eng_names_lookup_record.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1s_eng_names_lookup_record.c"
+      },
+      "src/xbox360/q5f2o_pres_umpire_game_score_cue.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5f2o_pres_umpire_game_score_cue.cpp"
+      },
+      "src/xbox360/q5f2o_world_alloc_zeroed_pairs.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2o_world_alloc_zeroed_pairs.c"
       }
     }
   }
