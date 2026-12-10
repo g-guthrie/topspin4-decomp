@@ -170,7 +170,7 @@ ts4_word ts4_if_call_seq_lbl_880F7EE4_88617D28();
 ts4_word fn_88617D88();
 ts4_word fn_88619E50();
 ts4_word ts4_pad_set_reset_8861AB88();
-ts4_word fn_88622E88();
+ts4_word ts4_io_pool_init_88622E88();
 ts4_word fn_8862A1F0();
 ts4_word ts4_if_set_u32_off0_8862C0E8();
 ts4_word ts4_dtor_body_88631048();

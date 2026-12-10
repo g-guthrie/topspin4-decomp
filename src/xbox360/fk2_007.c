@@ -167,7 +167,7 @@ ts4_word ts4_if_call_seq_lbl_880F7EE4_88617D28();
 ts4_word fn_88617D88();
 ts4_word fn_88619E50();
 ts4_word ts4_pad_set_reset_8861AB88();
-ts4_word fn_88622E88();
+ts4_word ts4_io_pool_init_88622E88();
 ts4_word fn_8862A1F0();
 ts4_word ts4_if_set_u32_off0_8862C0E8();
 ts4_word ts4_dtor_body_88631048();
@@ -1269,7 +1269,7 @@ ts4_word ts4_addr_lbl_880DF260_88889220(ts4_word a0)
     return ts4_dtor_body_88631048((ts4_word)a0);
 }
 
-/* Swing_DLL.xex 0x8888A568: loop_call_seq fn_88622E88, ts4_worker_start_8888A4E8 */
+/* Swing_DLL.xex 0x8888A568: loop_call_seq ts4_io_pool_init_88622E88, ts4_worker_start_8888A4E8 */
 ts4_word ts4_loop_call_seq_fn_88622E88_8888A568(ts4_word a0)
 {
     ts4_word lv2;
@@ -1278,7 +1278,7 @@ ts4_word ts4_loop_call_seq_fn_88622E88_8888A568(ts4_word a0)
     ts4_word t1;
     ts4_word t3;
 
-    t1 = fn_88622E88();
+    t1 = ts4_io_pool_init_88622E88();
     p5 = (ts4_word)t1;
     if ((ts4_word)(a0 + 5364) != (ts4_word)(a0 + 5340)) {
         lv2 = (ts4_word)(a0 + 5340);

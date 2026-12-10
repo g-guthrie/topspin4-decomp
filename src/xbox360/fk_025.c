@@ -133,7 +133,7 @@ ts4_word fn_888FBEB0();
 ts4_word fn_88901010();
 ts4_word fn_88901810();
 ts4_word fn_88904C40();
-ts4_word fn_88906EE8();
+ts4_word ts4_pub_takeover_main_thread_88906EE8();
 ts4_word fn_88907128();
 ts4_word ts4_pending_pop_first_88908258();
 ts4_word fn_88908B80();
@@ -1579,10 +1579,10 @@ ts4_word ts4_call_seq_fn_8857B598_88905750(void)
     return 0;
 }
 
-/* Swing_DLL.xex 0x88907110: tailcall fn_88906EE8 */
+/* Swing_DLL.xex 0x88907110: tailcall ts4_pub_takeover_main_thread_88906EE8 */
 ts4_word ts4_tailcall_fn_88906EE8_88907110(void)
 {
-    return fn_88906EE8((ts4_word)0, (ts4_word)0, (ts4_word)0, (ts4_word)0, (ts4_word)0);
+    return ts4_pub_takeover_main_thread_88906EE8((ts4_word)0, (ts4_word)0, (ts4_word)0, (ts4_word)0, (ts4_word)0);
 }
 
 /* Swing_DLL.xex 0x88907630: call_seq ts4_find_service, fn_88907128 */

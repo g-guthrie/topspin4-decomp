@@ -45,7 +45,7 @@ struct VT34 { ts4_script_u32 (**vt)(void *, void *); };
 extern void *lbl_88D459E0;
 extern void *ts4_find_service(ts4_script_u32);
 extern void fn_889A6BE0(void *, ts4_script_u32);
-extern void fn_8879FF30(void *, int, int);
+extern void ts4_glue_end_member_session_8879FF30(void *, int, int);
 extern void ts4_if_set_u32_off0_8862BE08(void *, void *);
 extern void ts4_xdata_get_u32_88169350(void *, void *);
 extern char lbl_880D41AC[];

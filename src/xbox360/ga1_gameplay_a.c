@@ -295,7 +295,7 @@ struct Ga1Fallback {
 };
 extern struct Ga1System *lbl_88D45B1C;
 extern struct Ga1Fallback *lbl_88D45B2C;
-ts4_u32 fn_8861AD70(ts4_u32 a, struct Ga1VCallObject *object, ts4_u32 b, struct Ga1Fallback *fallback);
+ts4_u32 ts4_stream_copy_8861AD70(ts4_u32 a, struct Ga1VCallObject *object, ts4_u32 b, struct Ga1Fallback *fallback);
 
 /* When *use_primary is set, tail-calls vtable slot 0x44 of the system's object; otherwise calls
    slot 0x44 of the fallback object when one exists, else returns 0. Swing_DLL.xex 0x88655628 */
@@ -313,7 +313,7 @@ ts4_u32 ts4_forward_vcall_44_88655628(ts4_u8 *use_primary)
 }
 
 /* Same dispatch for slot 0x4C with two forwarded arguments (and -1); the fallback path runs
-   fn_8861AD70 when the fallback is active. Swing_DLL.xex 0x886575F0 */
+   ts4_stream_copy_8861AD70 when the fallback is active. Swing_DLL.xex 0x886575F0 */
 ts4_u32 ts4_forward_vcall_4c_886575F0(ts4_u8 *use_primary, ts4_u32 a, ts4_u32 b)
 {
     ts4_u32 result = 0;
@@ -323,7 +323,7 @@ ts4_u32 ts4_forward_vcall_4c_886575F0(ts4_u8 *use_primary, ts4_u32 a, ts4_u32 b)
     } else {
         struct Ga1Fallback *g = lbl_88D45B2C;
         if (g != 0 && g->active != 0)
-            result = fn_8861AD70(a, lbl_88D45B1C->object, b, g);
+            result = ts4_stream_copy_8861AD70(a, lbl_88D45B1C->object, b, g);
     }
     return result;
 }

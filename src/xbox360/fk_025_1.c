@@ -136,7 +136,7 @@ ts4_word fn_888FBEB0();
 ts4_word fn_88901010();
 ts4_word fn_88901810();
 ts4_word fn_88904C40();
-ts4_word fn_88906EE8();
+ts4_word ts4_pub_takeover_main_thread_88906EE8();
 ts4_word fn_88907128();
 ts4_word ts4_pending_pop_first_88908258();
 ts4_word fn_88908B80();

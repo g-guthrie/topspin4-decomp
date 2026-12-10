@@ -93,7 +93,7 @@ ts4_word ts4_u32_vec_push_8861AA20();
 ts4_word fn_8861B128();
 ts4_word fn_8861B4D8();
 ts4_word ts4_if_call_seq_u8_off824_8861B790();
-ts4_word fn_8861B8E0();
+ts4_word ts4_parser_attr_8861B8E0();
 ts4_word fn_8861C4F0();
 ts4_word fn_8861C830();
 ts4_word fn_8861E938();
