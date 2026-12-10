@@ -10,7 +10,7 @@ extern void ts4_handler_run_node_881992A8(u32, void *);
 extern void ts4_call_seq_u32_off4_881F0400(void *node);
 extern u32 fn_881F0388(void *ht, u32 n);
 extern void ts4_hashtable_rehash_881EFE08(void *ht, u32 n);
-extern void fn_881C5AA8(void *ht, u32 n, u32 flag);
+extern void ts4_ratio_counts_reset_881C5AA8(void *ht, u32 n, u32 flag);
 struct Cw9HNode;
 extern struct Cw9HNode *ts4_node_pool_alloc_8818F1D8(void *ht);
 
@@ -33,7 +33,7 @@ Cw9HNode *ts4_hashtable_insert_881EEBB0(Cw9HT *ht, u32 key, u32 idx, u32 val)
 {
     Cw9HNode *node;
     if (ht->buckets == 0)
-        fn_881C5AA8(ht, ht->nbuckets, 1);
+        ts4_ratio_counts_reset_881C5AA8(ht, ht->nbuckets, 1);
     node = ts4_node_pool_alloc_8818F1D8(ht);
     if (node != 0) {
         Cw9Singleton *s;
@@ -75,6 +75,6 @@ void ts4_hashtable_clear_881EEE60(Cw9HT *ht)
     if (ht->buckets != 0) ts4_handler_run_node_881992A8(0, ht->buckets);
     ht->buckets = 0;
     ht->count = 0;
-    if (ht->depth == 0) fn_881C5AA8(ht, fn_881F0388(ht, 0), 0);
+    if (ht->depth == 0) ts4_ratio_counts_reset_881C5AA8(ht, fn_881F0388(ht, 0), 0);
     ht->depth--;
 }

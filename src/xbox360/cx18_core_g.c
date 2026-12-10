@@ -22,7 +22,7 @@ CX18_INL void vec2_clear(Cx18Vec2 *v)
 
 typedef struct Cx18Reg { u8 pad[0x70]; void *f70; } Cx18Reg;
 extern Cx18Reg *lbl_88D41FC4;
-extern void fn_882107D0(void *owner, u32 *hash, int flag);
+extern void ts4_query_owner_cancel_882107D0(void *owner, u32 *hash, int flag);
 typedef struct Cx18Own { u8 pad[0xa0]; Cx18Vec2 v; } Cx18Own;
 
 /* 0x8886B8E0: register the second word of every record with the owner at +0x70 of the global, then empty the list */
@@ -30,7 +30,7 @@ void ts4_register_records_8886B8E0(Cx18Own *o)
 {
     Cx18Rec2 *p;
     for (p = o->v.begin; p != o->v.end; p++)
-        fn_882107D0(lbl_88D41FC4->f70, &p->b, 0);
+        ts4_query_owner_cancel_882107D0(lbl_88D41FC4->f70, &p->b, 0);
     vec2_clear(&o->v);
 }
 

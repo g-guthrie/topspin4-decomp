@@ -45,7 +45,7 @@ typedef struct Ts4BucketTable38 {
 
 extern void *fn_881F0388(void *table, int flag);
 extern void ts4_handler_run_node_881992A8(void *context, void *memory);
-extern void fn_881C5AA8(void *table, void *value, int flag);
+extern void ts4_ratio_counts_reset_881C5AA8(void *table, void *value, int flag);
 extern void fn_881906E8(Ts4BucketTable14 *table, Ts4BucketNode14 *node);
 extern void fn_881C5B50(Ts4BucketTable8 *table, Ts4BucketNode8 *node);
 extern void fn_881EFF80(Ts4BucketTable8 *table, Ts4BucketNode8 *node);
@@ -76,7 +76,7 @@ void ts4_clear_bucket_table_881902D0(Ts4BucketTable14 *table)
     table->buckets = 0;
     table->bucket_count_field = 0;
     if (table->busy == 0) {
-        fn_881C5AA8(table, fn_881F0388(table, 0), 0);
+        ts4_ratio_counts_reset_881C5AA8(table, fn_881F0388(table, 0), 0);
     }
     table->busy = table->busy - 1;
 }
@@ -104,7 +104,7 @@ void ts4_clear_bucket_table_881C5878(Ts4BucketTable8 *table)
     table->buckets = 0;
     table->bucket_count_field = 0;
     if (table->busy == 0) {
-        fn_881C5AA8(table, fn_881F0388(table, 0), 0);
+        ts4_ratio_counts_reset_881C5AA8(table, fn_881F0388(table, 0), 0);
     }
     table->busy = table->busy - 1;
 }
@@ -132,7 +132,7 @@ void ts4_clear_bucket_table_881EF198(Ts4BucketTable8 *table)
     table->buckets = 0;
     table->bucket_count_field = 0;
     if (table->busy == 0) {
-        fn_881C5AA8(table, fn_881F0388(table, 0), 0);
+        ts4_ratio_counts_reset_881C5AA8(table, fn_881F0388(table, 0), 0);
     }
     table->busy = table->busy - 1;
 }
@@ -160,7 +160,7 @@ void ts4_clear_bucket_table_881EF750(Ts4BucketTable38 *table)
     table->buckets = 0;
     table->bucket_count_field = 0;
     if (table->busy == 0) {
-        fn_881C5AA8(table, fn_881F0388(table, 0), 0);
+        ts4_ratio_counts_reset_881C5AA8(table, fn_881F0388(table, 0), 0);
     }
     table->busy = table->busy - 1;
 }
@@ -188,7 +188,7 @@ void ts4_clear_bucket_table_881EFA60(Ts4BucketTable8 *table)
     table->buckets = 0;
     table->bucket_count_field = 0;
     if (table->busy == 0) {
-        fn_881C5AA8(table, fn_881F0388(table, 0), 0);
+        ts4_ratio_counts_reset_881C5AA8(table, fn_881F0388(table, 0), 0);
     }
     table->busy = table->busy - 1;
 }
@@ -216,7 +216,7 @@ void ts4_clear_bucket_table_8827B998(Ts4BucketTable8 *table)
     table->buckets = 0;
     table->bucket_count_field = 0;
     if (table->busy == 0) {
-        fn_881C5AA8(table, fn_881F0388(table, 0), 0);
+        ts4_ratio_counts_reset_881C5AA8(table, fn_881F0388(table, 0), 0);
     }
     table->busy = table->busy - 1;
 }

@@ -1,6 +1,6 @@
 /* 0x88199F00: clear a bucketed hash table (node link at +0x08). Bumps the busy counter, releases every
  * chained node through ts4_if_call_seq_u32_off0_881F02C8, frees the bucket array, clears count and, when
- * the table is not otherwise busy, resizes to the prime from fn_881F0388(t, 0) (fn_881C5AA8 with flag 0,
+ * the table is not otherwise busy, resizes to the prime from fn_881F0388(t, 0) (ts4_ratio_counts_reset_881C5AA8 with flag 0,
  * inlined: bucket count, then the two ratio-derived counts as ts4_ratio_counts_update_881C5BD8).
  * Route: LTCG, /Oc. The busy word is read once into a local before the resize and decremented from
  * that copy (the target keeps it in r30 across the call and duplicates the decrement per exit). */

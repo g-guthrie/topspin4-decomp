@@ -4,7 +4,7 @@
  * the table's free list (+0x00), decrement count and shrink through
  * ts4_hashtable_rehash_* when count drops below n_min (+0x30) and the table is
  * not busy; then free the bucket array, zero count and, when not busy, reset
- * the size via fn_881C5AA8(t, fn_881F0388(t, 0), 0).
+ * the size via ts4_ratio_counts_reset_881C5AA8(t, fn_881F0388(t, 0), 0).
  *   0x881EF5F8: node {link, name, next}       rehash 0x881EFE08
  *   0x881EFB38: node {name, ..., next @+0x2C}  rehash 0x881EFC90
  * Check: work/q5/tmp_nm/nmo26/chk.sh <src> ts4_name_hash_clear_881EF5F8=0x881EF5F8 ts4_name_hash_clear_881EFB38=0x881EFB38 --flags "/Oc"
@@ -33,7 +33,7 @@ extern void ts4_handler_run_node_881992A8(u32 ctx, void *mem);
 extern u32 fn_881F0388(Q5sNmo26HkTable *t, u32 n);
 extern void ts4_hashtable_rehash_881EFE08(Q5sNmo26HkTable *t, u32 n);
 extern void ts4_hashtable_rehash_881EFC90(Q5sNmo26HkTable *t, u32 n);
-extern void fn_881C5AA8(Q5sNmo26HkTable *t, u32 n, u32 flag);
+extern void ts4_ratio_counts_reset_881C5AA8(Q5sNmo26HkTable *t, u32 n, u32 flag);
 
 static __forceinline void q5s_nmo26_hk_free_a(Q5sNmo26HkTable *t, Q5sNmo26HkNodeA *node)
 {
@@ -74,7 +74,7 @@ void ts4_name_hash_clear_881EF5F8(Q5sNmo26HkTable *t)
     t->buckets = 0;
     t->count = 0;
     if (t->busy == 0)
-        fn_881C5AA8(t, fn_881F0388(t, 0), 0);
+        ts4_ratio_counts_reset_881C5AA8(t, fn_881F0388(t, 0), 0);
     t->busy = t->busy - 1;
 }
 
@@ -97,6 +97,6 @@ void ts4_name_hash_clear_881EFB38(Q5sNmo26HkTable *t)
     t->buckets = 0;
     t->count = 0;
     if (t->busy == 0)
-        fn_881C5AA8(t, fn_881F0388(t, 0), 0);
+        ts4_ratio_counts_reset_881C5AA8(t, fn_881F0388(t, 0), 0);
     t->busy = t->busy - 1;
 }

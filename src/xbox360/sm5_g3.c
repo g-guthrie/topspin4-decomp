@@ -15,7 +15,7 @@ extern void ts4_if_get_u32_off1c_886570B8(void *, ts4_script_u32);
 extern void fn_888D0838(void *, ts4_script_u32);
 extern void fn_889A5200(void *, int, int, int);
 extern void fn_88855170(void *, int, int, int, int, int);
-extern void fn_882107D0(void *, ts4_script_u32 *, int);
+extern void ts4_query_owner_cancel_882107D0(void *, ts4_script_u32 *, int);
 extern void fn_888C7C28(void *, ts4_script_u32 *);
 extern ts4_script_u32 fn_8899CA48(void *, ts4_script_u32 *);
 extern void *ts4_member_field_addr_8883B578(void *, int);

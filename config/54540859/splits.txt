@@ -60666,3 +60666,47 @@ src/xbox360/q5f1j_eng_rec12vec_fill_insert.c:
 src/xbox360/q5f2g_pub_owner_clear.c:
 	.pdata      start:0x8812FBD8 end:0x8812FBE0
 	.text       start:0x888F1FE8 end:0x888F2170
+
+src/xbox360/q5f1j_eng_fvec4_vector_fill_insert.c:
+	.pdata      start:0x8810F4E8 end:0x8810F4F0
+	.text       start:0x88279090 end:0x882792B0
+
+src/xbox360/q5f1j_eng_hash_clear_881FBB40.c:
+	.pdata      start:0x8810C508 end:0x8810C510
+	.text       start:0x881FBB40 end:0x881FBC60
+
+src/xbox360/q5f1j_eng_kv8_sort.cpp:
+	.pdata      start:0x8810EB00 end:0x8810EB08
+	.text       start:0x88265FD0 end:0x882660C0
+
+src/xbox360/q5f1j_eng_query_owner_cancel.c:
+	.pdata      start:0x8810CCB8 end:0x8810CCC0
+	.text       start:0x882107D0 end:0x882108C4
+
+src/xbox360/q5f1j_eng_ratio_counts_reset.c:
+	.pdata      start:0x8810B230 end:0x8810B238
+	.text       start:0x881C5AA8 end:0x881C5B50
+
+src/xbox360/q5f1j_eng_rec_owner_dtor.c:
+	.pdata      start:0x88122470 end:0x88122478
+	.text       start:0x88636CF0 end:0x88636DC8
+
+src/xbox360/q5f1j_eng_sb38_resize.c:
+	.pdata      start:0x8810B2B8 end:0x8810B2C0
+	.text       start:0x881C68D0 end:0x881C6994
+
+src/xbox360/q5f2g_pub_bind_named_slots.c:
+	.pdata      start:0x8812F870 end:0x8812F878
+	.text       start:0x888E64B8 end:0x888E6680
+
+src/xbox360/q5f2h_cam_handles_emitter_release.c:
+	.pdata      start:0x8812E670 end:0x8812E678
+	.text       start:0x888B1070 end:0x888B122C
+
+src/xbox360/q5f2h_glue_svc_gate_save.c:
+	.pdata      start:0x881309C8 end:0x881309D0
+	.text       start:0x88925640 end:0x88925860
+
+src/xbox360/q5f2h_pres_umpire_point_cue_text.c:
+	.pdata      start:0x8812DE68 end:0x8812DE70
+	.text       start:0x8888D700 end:0x8888D92C

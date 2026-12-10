@@ -174,7 +174,7 @@ ts4_word fn_88622E88();
 ts4_word fn_8862A1F0();
 ts4_word ts4_if_set_u32_off0_8862C0E8();
 ts4_word ts4_dtor_body_88631048();
-ts4_word fn_88636CF0();
+ts4_word ts4_rec_owner_dtor_88636CF0();
 ts4_word fn_887D9C90();
 ts4_word ts4_if_call_seq_u32_offc_887E6550();
 ts4_word ts4_glue_release_handles_887EB4A0();

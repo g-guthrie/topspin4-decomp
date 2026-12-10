@@ -2,7 +2,7 @@
  * Gets the slot address via ts4_svc_slot_addr_887EAA98; when the resource (+0x1bc) is set, the gate (+0x1dc)
  * is ready and the address is non-zero, opens the lbl_880E4B08 handle on the service named by +0x1c4, reads
  * the payload size (item vslot 5), writes a 0x14-byte header {res, 0x14, base+0x14, base+0x28, size} through
- * the stream's vslot 4, lets fn_88925640 serialise the gate, then (handle open) allocates a size-byte buffer
+ * the stream's vslot 4, lets ts4_svc_gate_save_88925640 serialise the gate, then (handle open) allocates a size-byte buffer
  * from lbl_88D45B38, reads the payload into it (item vslot 1), writes it, releases the handle (owner vslot 22)
  * and frees the buffer.  Returns the slot address.
  */
@@ -46,7 +46,7 @@ typedef struct Q5sNmo33SwSelf {
     Q5sNmo33SwGate gate; char pad1e0[0x24]; u32 base;
 } Q5sNmo33SwSelf;
 extern u32 ts4_svc_slot_addr_887EAA98(Q5sNmo33SwSelf *self);
-extern void fn_88925640(Q5sNmo33SwGate *gate, Q5sNmo33SwStream *s);
+extern void ts4_svc_gate_save_88925640(Q5sNmo33SwGate *gate, Q5sNmo33SwStream *s);
 
 u32 ts4_svc_slot_save_887EBAF8(Q5sNmo33SwSelf *self, Q5sNmo33SwStream *out)
 {
@@ -68,7 +68,7 @@ u32 ts4_svc_slot_save_887EBAF8(Q5sNmo33SwSelf *self, Q5sNmo33SwStream *out)
         hd.b = a + 0x14;
         hd.size = size;
         out->vt->write(out, &hd, 0x14);
-        fn_88925640(&self->gate, out);
+        ts4_svc_gate_save_88925640(&self->gate, out);
         if (h.p) {
             void *buf = ts4_node_dispatch_with_target_88613268(lbl_88D45B38, size, 1, 0, 0);
             h.p->vt->read(h.p, buf, size);

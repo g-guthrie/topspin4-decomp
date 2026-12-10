@@ -7,7 +7,7 @@ extern u32 lbl_88D4D8F0[32];
 extern u32 lbl_88D4D970;
 extern u32 lbl_88D4D978[16];
 extern u32 lbl_88D4D9B8;
-extern void fn_882107D0(void *owner, u32 *hash, int flag);
+extern void ts4_query_owner_cancel_882107D0(void *owner, u32 *hash, int flag);
 extern void ts4_register_hash_list32_8886BCE0(void);
 
 /* 0x8886BCE0: register 32 hashes (list built on first use) with the owner at +0x70 of the global */
@@ -54,7 +54,7 @@ void ts4_register_hash_list32_8886BCE0(void)
         lbl_88D4D8F0[31] = 0x44B879A0;
     }
     p = lbl_88D4D8F0;
-    for (n = 32; n != 0; n--, p++) fn_882107D0(lbl_88D41FC4->f70, p, 0);
+    for (n = 32; n != 0; n--, p++) ts4_query_owner_cancel_882107D0(lbl_88D41FC4->f70, p, 0);
 }
 
 /* 0x8886BEC8: register 16 hashes (list built on first use), then the 32-hash list */
@@ -82,6 +82,6 @@ void ts4_register_hash_list16_8886BEC8(void)
         lbl_88D4D978[15] = 0x091B10A0;
     }
     p = lbl_88D4D978;
-    for (n = 16; n != 0; n--, p++) fn_882107D0(lbl_88D41FC4->f70, p, 0);
+    for (n = 16; n != 0; n--, p++) ts4_query_owner_cancel_882107D0(lbl_88D41FC4->f70, p, 0);
     ts4_register_hash_list32_8886BCE0();
 }

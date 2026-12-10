@@ -3,7 +3,7 @@
  * node's name, push the node on the free list (+0x00), decrement count and
  * shrink through ts4_hashtable_rehash_881EFE08 when count drops below n_min
  * and the table is not busy; then free the bucket array, zero count and, when
- * not busy, reset the size via fn_881C5AA8(t, fn_881F0388(t, 0), 0).
+ * not busy, reset the size via ts4_ratio_counts_reset_881C5AA8(t, fn_881F0388(t, 0), 0).
  * Route: ltcg, /Oc. Same shape as q5s_nmo26_nm_name_hash_clear.c (node layout
  * differs). Name stays fn_: fam4_refstr_000.c and fam4_v_000.c call it. */
 #include "fam4_refstr.h"
@@ -29,7 +29,7 @@ typedef struct Q5sNmo27HcTable {
 extern void ts4_handler_run_node_881992A8(q5s_nmo27_hc_u32 ctx, void *mem);
 extern q5s_nmo27_hc_u32 fn_881F0388(Q5sNmo27HcTable *t, q5s_nmo27_hc_u32 n);
 extern void ts4_hashtable_rehash_881EFE08(Q5sNmo27HcTable *t, q5s_nmo27_hc_u32 n);
-extern void fn_881C5AA8(Q5sNmo27HcTable *t, q5s_nmo27_hc_u32 n, q5s_nmo27_hc_u32 flag);
+extern void ts4_ratio_counts_reset_881C5AA8(Q5sNmo27HcTable *t, q5s_nmo27_hc_u32 n, q5s_nmo27_hc_u32 flag);
 
 static __forceinline void q5s_nmo27_hc_free_a(Q5sNmo27HcTable *t, Q5sNmo27HcNodeA *node)
 {
@@ -60,7 +60,7 @@ void fn_881C5950(Q5sNmo27HcTable *t)
     t->buckets = 0;
     t->count = 0;
     if (t->busy == 0)
-        fn_881C5AA8(t, fn_881F0388(t, 0), 0);
+        ts4_ratio_counts_reset_881C5AA8(t, fn_881F0388(t, 0), 0);
     t->busy = t->busy - 1;
 }
 

@@ -14,7 +14,7 @@ extern void ts4_keytable_release_8886B840(Mgr *m, u32 id);
 extern void *fn_888EC5F8(void);
 extern Ent *ts4_find_record_by_key_88187800(void *r, u32 *id);
 extern u8 ts4_relname_equals_8816C440(char *a, char *b);
-extern void fn_882107D0(void *q, u32 *id, int z);
+extern void ts4_query_owner_cancel_882107D0(void *q, u32 *id, int z);
 static E12 *find(Mgr *m, u32 id) { E12 *e = m->last, *it; for (it = m->first; it != e; it++) if (id == it->id) break; return it; }
 void ts4_record_release_or_reset_888FD9C8(u32 id)
 {
@@ -25,7 +25,7 @@ void ts4_record_release_or_reset_888FD9C8(u32 id)
         if (r) {
             Ent *p = ts4_find_record_by_key_88187800(r, &id);
             if (p && !ts4_relname_equals_8816C440(p->name, lbl_880D9C70)) {
-                fn_882107D0(lbl_88D41FC4->q, &id, 0);
+                ts4_query_owner_cancel_882107D0(lbl_88D41FC4->q, &id, 0);
                 p->b30 = 0;
             }
         }

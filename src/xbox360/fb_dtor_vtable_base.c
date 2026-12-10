@@ -79,7 +79,7 @@ extern char lbl_880DCE14;
 extern char lbl_880DF1F8;
 extern char lbl_880DF40C;
 extern char lbl_880DF490;
-extern void fn_88636CF0(Ts4Object *object);
+extern void ts4_rec_owner_dtor_88636CF0(Ts4Object *object);
 extern char lbl_880DF8D8;
 extern char lbl_880DF9D0;
 extern void fn_8861B4D8(Ts4Object *object);
@@ -229,7 +229,7 @@ TS4_DTOR(ts4_dtor_vtable_base_881887A0, lbl_880DC550, fn_8860BBD8) /* Swing_DLL.
 TS4_DTOR(ts4_dtor_vtable_base_88189C58, lbl_880DCE14, fn_88617D28) /* Swing_DLL.xex 0x88189C58 */
 TS4_DTOR(ts4_dtor_vtable_base_881A5278, lbl_880DF1F8, fn_88617D28) /* Swing_DLL.xex 0x881A5278 */
 TS4_DTOR(ts4_dtor_vtable_base_881A57A8, lbl_880DF40C, fn_88617D28) /* Swing_DLL.xex 0x881A57A8 */
-TS4_DTOR(ts4_dtor_vtable_base_881A5870, lbl_880DF490, fn_88636CF0) /* Swing_DLL.xex 0x881A5870 */
+TS4_DTOR(ts4_dtor_vtable_base_881A5870, lbl_880DF490, ts4_rec_owner_dtor_88636CF0) /* Swing_DLL.xex 0x881A5870 */
 TS4_DTOR(ts4_dtor_vtable_base_881A6540, lbl_880DF8D8, fn_88617D28) /* Swing_DLL.xex 0x881A6540 */
 TS4_DTOR(ts4_dtor_vtable_base_881A7888, lbl_880DF9D0, fn_8861B4D8) /* Swing_DLL.xex 0x881A7888 */
 TS4_DTOR(ts4_dtor_vtable_base_881AD448, lbl_880E16AC, fn_88617D28) /* Swing_DLL.xex 0x881AD448 */
@@ -286,7 +286,7 @@ TS4_DTOR(ts4_dtor_vtable_base_8827F048, lbl_880F7B80, fn_882804F0) /* Swing_DLL.
 TS4_DTOR(ts4_dtor_vtable_base_8827F198, lbl_880F8928, fn_88617D28) /* Swing_DLL.xex 0x8827F198 */
 TS4_DTOR(ts4_dtor_vtable_base_8827F1F8, lbl_880F8950, fn_88617D28) /* Swing_DLL.xex 0x8827F1F8 */
 TS4_DTOR(ts4_dtor_vtable_base_8827F258, lbl_880F8978, fn_88617D28) /* Swing_DLL.xex 0x8827F258 */
-TS4_DTOR(ts4_dtor_vtable_base_8827F8D8, lbl_880F8B3C, fn_88636CF0) /* Swing_DLL.xex 0x8827F8D8 */
+TS4_DTOR(ts4_dtor_vtable_base_8827F8D8, lbl_880F8B3C, ts4_rec_owner_dtor_88636CF0) /* Swing_DLL.xex 0x8827F8D8 */
 TS4_DTOR(ts4_dtor_vtable_base_8827FBD8, lbl_880F8C74, ts4_loop_call_seq_u32_off4_886178A0) /* Swing_DLL.xex 0x8827FBD8 */
 TS4_DTOR(ts4_dtor_vtable_base_8827FC88, lbl_880F8B94, fn_88617D28) /* Swing_DLL.xex 0x8827FC88 */
 TS4_DTOR(ts4_dtor_vtable_base_8827FCE8, lbl_880F8C78, fn_882806A8) /* Swing_DLL.xex 0x8827FCE8 */

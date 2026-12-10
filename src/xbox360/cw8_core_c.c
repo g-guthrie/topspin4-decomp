@@ -283,7 +283,7 @@ typedef struct Cw8HTable {
     u32 pad30;
     u32 f34;
 } Cw8HTable;
-extern void fn_881C5AA8(Cw8HTable *t, u32 n, u32 flag);
+extern void ts4_ratio_counts_reset_881C5AA8(Cw8HTable *t, u32 n, u32 flag);
 extern Cw8HNode *ts4_node_pool_alloc_8818F1D8(Cw8HTable *t);
 extern void *fn_8818EB10(void *node, const void *key);
 extern u32 fn_881F0388(Cw8HTable *t);
@@ -297,7 +297,7 @@ void *ts4_htable_find_or_add_881EE128(Cw8HTable *t, const void *key)
     if (n == 0) {
         u32 off;
         if (t->buckets == 0)
-            fn_881C5AA8(t, t->pad1c, 1);
+            ts4_ratio_counts_reset_881C5AA8(t, t->pad1c, 1);
         n = ts4_node_pool_alloc_8818F1D8(t);
         if (n != 0) {
             fn_8818EB10(n, key);

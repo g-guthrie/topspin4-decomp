@@ -1,6 +1,6 @@
 /* Swing_DLL.xex 0x88280570-0x882805D4: destructor of a class (vtable lbl_880F8B0C) with
  * a u32 vector member at +0x2c: inline clear() (erase(begin,end) via the fn_88562DC0 copy
- * helper), vector storage release, then the base destructor fn_88636CF0.
+ * helper), vector storage release, then the base destructor ts4_rec_owner_dtor_88636CF0.
  * Matched (nmo10): LTCG /Oc, context pp1_pool_primer.c. */
 typedef unsigned int u32;
 #ifdef _MSC_VER
@@ -10,7 +10,7 @@ typedef unsigned int u32;
 #endif
 typedef struct Q5sNmo10VmVec { u32 *first; u32 *last; u32 *cap; } Q5sNmo10VmVec;
 typedef struct Q5sNmo10VmObj { const void *vt; char pad[0x28]; Q5sNmo10VmVec v; } Q5sNmo10VmObj;
-extern void fn_88636CF0(Q5sNmo10VmObj *self);
+extern void ts4_rec_owner_dtor_88636CF0(Q5sNmo10VmObj *self);
 extern const char lbl_880F8B0C[];
 extern void *fn_88562DC0(void *dst, const void *src, u32 n);
 extern void ts4_destroy_owned_object(void *p);
@@ -39,5 +39,5 @@ void ts4_vec_member_dtor_88280570(Q5sNmo10VmObj *self)
     self->vt = lbl_880F8B0C;
     q5s_nmo10_vm_clear(&self->v);
     q5s_nmo10_vm_vdtor(&self->v);
-    fn_88636CF0(self);
+    ts4_rec_owner_dtor_88636CF0(self);
 }

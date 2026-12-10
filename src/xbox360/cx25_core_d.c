@@ -3,7 +3,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 extern void ts4_handler_run_node_881992A8(u32, void *);
 extern u32 fn_881F0388(void *ht, u32 n);
-extern void fn_881C5AA8(void *ht, u32 n, u32 flag);
+extern void ts4_ratio_counts_reset_881C5AA8(void *ht, u32 n, u32 flag);
 extern void ts4_if_call_seq_u32_off14_881FBD30(void *ht, u32 n);
 extern void *ts4_dispatch2_88199068(u32 z, u32 bytes, void *tag);
 #ifdef _MSC_VER
@@ -32,7 +32,7 @@ void ts4_hashtable_rehash_881EFE08(Cx25dHTA *ht, u32 n)
     if (n == 0) n = fn_881F0388(ht, ht->count);
     if (n == ht->nbuckets) return;
     if (ht->buckets == 0) {
-        fn_881C5AA8(ht, n, 0);
+        ts4_ratio_counts_reset_881C5AA8(ht, n, 0);
         return;
     }
     bytes = n * 4;
@@ -80,7 +80,7 @@ void ts4_hashtable_rehash_881EF828(Cx25dHTB *ht, u32 n)
     if (n == 0) n = fn_881F0388(ht, ht->count);
     if (n == ht->nbuckets) return;
     if (ht->buckets == 0) {
-        fn_881C5AA8(ht, n, 0);
+        ts4_ratio_counts_reset_881C5AA8(ht, n, 0);
         return;
     }
     bytes = n * 4;
@@ -128,7 +128,7 @@ void ts4_hashtable_rehash_881EFC90(Cx25dHTC *ht, u32 n)
     if (n == 0) n = fn_881F0388(ht, ht->count);
     if (n == ht->nbuckets) return;
     if (ht->buckets == 0) {
-        fn_881C5AA8(ht, n, 0);
+        ts4_ratio_counts_reset_881C5AA8(ht, n, 0);
         return;
     }
     bytes = n * 4;

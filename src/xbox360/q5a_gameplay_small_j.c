@@ -8,7 +8,7 @@ typedef struct Q5Global70 { char pad[0x70]; void *owner; } Q5Global70;
 typedef struct Q5Engine27C { char pad[0x27c]; u32 none; } Q5Engine27C;
 extern Q5Global70 *lbl_88D41FC4;
 extern Q5Engine27C *lbl_88D45B1C;
-extern void fn_882107D0(void *owner, u32 *hash, int flag);
+extern void ts4_query_owner_cancel_882107D0(void *owner, u32 *hash, int flag);
 
 /* Swing_DLL.xex 0x8886B840: find key in the 12-byte (key, aux, value) table at +0x84 (falls through to the end slot);
  * when its value is set, release it through the owner service (882107D0) and reset it to the engine's "none" handle, returning 1 */
@@ -20,7 +20,7 @@ unsigned char ts4_keytable_release_8886B840(Q5KeyTable *self, u32 key)
         it++;
     v = &it->value;
     if (*v) {
-        fn_882107D0(lbl_88D41FC4->owner, v, 0);
+        ts4_query_owner_cancel_882107D0(lbl_88D41FC4->owner, v, 0);
         *v = lbl_88D45B1C->none;
         return 1;
     }

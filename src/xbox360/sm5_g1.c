@@ -15,7 +15,7 @@ extern void ts4_if_get_u32_off1c_886570B8(void *, ts4_script_u32);
 extern void fn_888D0838(void *, ts4_script_u32);
 extern void fn_889A5200(void *, int, int, int);
 extern void fn_88855170(void *, int, int, int, int, int);
-extern void fn_882107D0(void *, ts4_script_u32 *, int);
+extern void ts4_query_owner_cancel_882107D0(void *, ts4_script_u32 *, int);
 extern void fn_888C7C28(void *, ts4_script_u32 *);
 extern ts4_script_u32 fn_8899CA48(void *, ts4_script_u32 *);
 extern void *ts4_member_field_addr_8883B578(void *, int);
@@ -59,4 +59,4 @@ ts4_script_u32 ts4_script_call_lobby_88788D90(struct TS4ScriptContext *context) 
 /* Swing_DLL.xex 0x88788E40 */
 ts4_script_u32 ts4_script_call_lobby_88788E40(struct TS4ScriptContext *context) { struct TS4ScriptValue *value; double number; struct G60 *s; void *p; TS4_SCRIPT_NUM(context, number) s = g_ts4_session_context; p = *(void **)((char *)s + 0x1c); if (p) fn_889A5200(p, (int)number, 0, 1); return 0; }
 /* Swing_DLL.xex 0x887A0ED0 */
-ts4_script_u32 ts4_script_call_with_ref_887A0ED0(struct TS4ScriptContext *context) { struct TS4ScriptValue *value; double number; ts4_script_u32 v; TS4_SCRIPT_NUM(context, number) v = (ts4_script_u32)number; fn_882107D0(*(void **)((char *)lbl_88D41FC4 + 0x70), &v, 0); return 0; }
+ts4_script_u32 ts4_script_call_with_ref_887A0ED0(struct TS4ScriptContext *context) { struct TS4ScriptValue *value; double number; ts4_script_u32 v; TS4_SCRIPT_NUM(context, number) v = (ts4_script_u32)number; ts4_query_owner_cancel_882107D0(*(void **)((char *)lbl_88D41FC4 + 0x70), &v, 0); return 0; }

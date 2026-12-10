@@ -28,7 +28,7 @@ typedef struct Q5sNmo26HlTable {
 extern void ts4_handler_run_node_881992A8(u32 ctx, void *mem);
 extern u32 fn_881F0388(Q5sNmo26HlTable *t, u32 n);
 extern void ts4_hashtable_rehash_881EFE08(Q5sNmo26HlTable *t, u32 n);
-extern void fn_881C5AA8(Q5sNmo26HlTable *t, u32 n, u32 flag);
+extern void ts4_ratio_counts_reset_881C5AA8(Q5sNmo26HlTable *t, u32 n, u32 flag);
 extern void ts4_free_list_release_881E1D70(void *fl);
 
 static __forceinline void q5s_nmo26_hl_free_c(Q5sNmo26HlTable *t, Q5sNmo26HlNodeC *node)
@@ -60,6 +60,6 @@ void ts4_name_list_hash_clear_881EF270(Q5sNmo26HlTable *t)
     t->buckets = 0;
     t->count = 0;
     if (t->busy == 0)
-        fn_881C5AA8(t, fn_881F0388(t, 0), 0);
+        ts4_ratio_counts_reset_881C5AA8(t, fn_881F0388(t, 0), 0);
     t->busy = t->busy - 1;
 }

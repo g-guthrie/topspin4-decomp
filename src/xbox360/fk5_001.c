@@ -287,7 +287,7 @@ ts4_word ts4_glue_front_handle_88923380();
 ts4_word ts4_glue_handle_resolve_alt_88923458();
 ts4_word ts4_glue_handle_resolve_88923530();
 ts4_word ts4_glue_release_current_889254C8();
-ts4_word fn_88925640();
+ts4_word ts4_svc_gate_save_88925640();
 ts4_word ts4_glue_owner_clear_88929E70();
 ts4_word ts4_bits_step_88936BB0();
 ts4_word fn_88939470();
@@ -1258,7 +1258,7 @@ void ts4_if_get_u32_off1c_88657290(ts4_word a0, ts4_word a1, ts4_word a2)
                 t12 = *(ts4_u64 *)((char *)(ts4_word)(a0) + 112);
                 if ((ts4_u64)t12 == (ts4_u64)t11) {
                     *(ts4_u64 *)((char *)(ts4_word)(t10) + 88) = (ts4_u64)t11;
-                    fn_88925640((ts4_word)(a0 + 28), (ts4_word)a1);
+                    ts4_svc_gate_save_88925640((ts4_word)(a0 + 28), (ts4_word)a1);
                 }
             }
         }

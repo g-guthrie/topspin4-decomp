@@ -53166,6 +53166,57 @@ MATCHING_UNITS = (
         "object": "q5f2g_pub_owner_clear.obj",
         "symbols": {"ts4_pub_owner_clear_888F1FE8": 392},
     },
+    {
+        "source": "src/xbox360/q5f1j_eng_hash_clear_881FBB40.c",
+        "object": "q5f1j_eng_hash_clear_881FBB40.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_clear_bucket_table_881FBB40": 288},
+    },
+    {
+        "source": "src/xbox360/q5f1j_eng_kv8_sort.cpp",
+        "object": "q5f1j_eng_kv8_sort.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_kv8_sort_88265FD0": 240},
+    },
+    {
+        "source": "src/xbox360/q5f1j_eng_query_owner_cancel.c",
+        "object": "q5f1j_eng_query_owner_cancel.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_query_owner_cancel_882107D0": 244},
+    },
+    {
+        "source": "src/xbox360/q5f1j_eng_ratio_counts_reset.c",
+        "object": "q5f1j_eng_ratio_counts_reset.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_ratio_counts_reset_881C5AA8": 168},
+    },
+    {
+        "source": "src/xbox360/q5f1j_eng_rec_owner_dtor.c",
+        "object": "q5f1j_eng_rec_owner_dtor.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_rec_owner_dtor_88636CF0": 216},
+    },
+    {
+        "source": "src/xbox360/q5f1j_eng_sb38_resize.c",
+        "object": "q5f1j_eng_sb38_resize.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_sb38_resize_881C68D0": 196},
+    },
+    {
+        "source": "src/xbox360/q5f2g_pub_bind_named_slots.c",
+        "object": "q5f2g_pub_bind_named_slots.obj",
+        "symbols": {"ts4_pub_bind_named_slots_888E64B8": 456},
+    },
+    {
+        "source": "src/xbox360/q5f2h_cam_handles_emitter_release.c",
+        "object": "q5f2h_cam_handles_emitter_release.obj",
+        "symbols": {"ts4_cam_handles_emitter_release_888B1070": 444},
+    },
+    {
+        "source": "src/xbox360/q5f2h_glue_svc_gate_save.c",
+        "object": "q5f2h_glue_svc_gate_save.obj",
+        "symbols": {"ts4_svc_gate_save_88925640": 544},
+    },
 )
 
 

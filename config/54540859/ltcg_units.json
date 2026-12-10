@@ -19077,5 +19077,49 @@
   "symbols": {
    "ts4_pub_slot_tick_meter_88909360": 296
   }
+ },
+ {
+  "source": "src/xbox360/q5f1j_eng_fvec4_vector_fill_insert.c",
+  "object": "q5f1j_eng_fvec4_vector_fill_insert.obj",
+  "context": [
+   "src/xbox360/q5f1g_eng_fvec4_realloc_insert.c",
+   "src/xbox360/fk2_004.c",
+   "flags(/Ob1):src/xbox360/q5s_nmo13_nm_node_alloc.c",
+   "flags(/Ob0):src/xbox360/drafts/q5s_nmo13_88883E80_nearmiss.c",
+   "flags(/Ob1):src/xbox360/cx26_core_b.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_fvec4_vector_realloc_insert_88279550"
+  ],
+  "symbols": {
+   "ts4_fvec4_vector_fill_insert_88279090": 544
+  }
+ },
+ {
+  "source": "src/xbox360/q5f2h_pres_umpire_point_cue_text.c",
+  "object": "q5f2h_pres_umpire_point_cue_text.obj",
+  "context": [
+   "src/xbox360/q5s_eng_format_text.c",
+   "flags(/Ob1):src/xbox360/hs1_strbuf.c",
+   "src/xbox360/fam3_byte_string.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_format_text",
+   "ts4_small_string256_from_cstr_881A5020",
+   "ts4_byte_string_assign_8816D090"
+  ],
+  "symbols": {
+   "ts4_umpire_point_cue_text_8888D700": 556
+  }
  }
 ]

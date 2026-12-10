@@ -171,7 +171,7 @@ ts4_word fn_88622E88();
 ts4_word fn_8862A1F0();
 ts4_word ts4_if_set_u32_off0_8862C0E8();
 ts4_word ts4_dtor_body_88631048();
-ts4_word fn_88636CF0();
+ts4_word ts4_rec_owner_dtor_88636CF0();
 ts4_word fn_887D9C90();
 ts4_word ts4_if_call_seq_u32_offc_887E6550();
 ts4_word ts4_glue_release_handles_887EB4A0();
@@ -4106,7 +4106,7 @@ ts4_word ts4_if_call_seq_lbl_880D75C4_88911FC0(ts4_word a0)
     if ((ts4_word)t4 != 0) {
         ts4_destroy_owned_object((ts4_word)t4);
     }
-    t7 = fn_88636CF0((ts4_word)a0);
+    t7 = ts4_rec_owner_dtor_88636CF0((ts4_word)a0);
     return t7;
 }
 

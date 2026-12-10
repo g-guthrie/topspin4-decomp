@@ -187,7 +187,7 @@ ts4_word fn_88851628();
 ts4_word fn_888522D0();
 ts4_word fn_88854258();
 ts4_word ts4_glue_release_current_889254C8();
-ts4_word fn_88925640();
+ts4_word ts4_svc_gate_save_88925640();
 ts4_word cx19_luaM_realloc_889CE718();
 ts4_word ts4_assign_formatted_text();
 ts4_word ts4_build_name_from_two_literals_8883AEE0();
