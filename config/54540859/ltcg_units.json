@@ -19553,5 +19553,25 @@
   "symbols": {
    "ts4_glue_send_queue_push_8893AC50": 320
   }
+ },
+ {
+  "source": "src/xbox360/q5f1p_rules_script_blocks_load.cpp",
+  "object": "q5f1p_rules_script_blocks_load.obj",
+  "context": [
+   "src/xbox360/q5s_eng_rec34_fill_insert.c",
+   "src/xbox360/q5s_eng_fill34.c",
+   "src/xbox360/me_ts4_vector_realloc_insert_881ABCC0.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_rec34vec_fill_insert_881AB978"
+  ],
+  "symbols": {
+   "fn_88866030": 584
+  }
  }
 ]

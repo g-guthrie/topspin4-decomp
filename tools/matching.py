@@ -53532,6 +53532,60 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"ts4_clear_and_zero_888C4160": 140},
     },
+    {
+        "source": "src/xbox360/q5f1p_ball_index_remap_load.cpp",
+        "object": "q5f1p_ball_index_remap_load.obj",
+        "symbols": {"ts4_ball_index_remap_load_888AFB28": 596},
+    },
+    {
+        "source": "src/xbox360/q5f2l_input_flag_obj_ctor.c",
+        "object": "q5f2l_input_flag_obj_ctor.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"fn_88886608": 112},
+    },
+    {
+        "source": "src/xbox360/q5f2l_pub_bind_services.c",
+        "object": "q5f2l_pub_bind_services.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_bind_services_888E6C78": 124},
+    },
+    {
+        "source": "src/xbox360/q5f2l_pub_get_service.c",
+        "object": "q5f2l_pub_get_service.obj",
+        "symbols": {
+            "fn_888EC548": 176,
+            "fn_888EC5F8": 176,
+        },
+    },
+    {
+        "source": "src/xbox360/q5f2l_pub_session_post_pair.c",
+        "object": "q5f2l_pub_session_post_pair.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_session_post_pair_888E5190": 164},
+    },
+    {
+        "source": "src/xbox360/q5f2l_world_bind_a3794455.c",
+        "object": "q5f2l_world_bind_a3794455.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"fn_888DA428": 136},
+    },
+    {
+        "source": "src/xbox360/q5f2l_world_save_apply_packet.c",
+        "object": "q5f2l_world_save_apply_packet.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"fn_888DDD70": 172},
+    },
+    {
+        "source": "src/xbox360/q5f2l_world_window_ctor.c",
+        "object": "q5f2l_world_window_ctor.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"fn_888DF740": 112},
+    },
+    {
+        "source": "src/xbox360/q5f2l_world_xdata_forward.c",
+        "object": "q5f2l_world_xdata_forward.obj",
+        "symbols": {"ts4_xdata_forward_5392B268_888D9368": 76},
+    },
 )
 
 

@@ -61019,3 +61019,44 @@ src/xbox360/q5f2k_glue_tables_clear_all.cpp:
 src/xbox360/q5f2k_world_clear_and_zero.c:
 	.pdata      start:0x8812EAC8 end:0x8812EAD0
 	.text       start:0x888C4160 end:0x888C41EC
+
+src/xbox360/q5f1p_ball_index_remap_load.cpp:
+	.pdata      start:0x8812E5F0 end:0x8812E5F8
+	.text       start:0x888AFB28 end:0x888AFD7C
+
+src/xbox360/q5f1p_rules_script_blocks_load.cpp:
+	.pdata      start:0x8812D040 end:0x8812D048
+	.text       start:0x88866030 end:0x88866278
+
+src/xbox360/q5f2l_input_flag_obj_ctor.c:
+	.pdata      start:0x8812DB78 end:0x8812DB80
+	.text       start:0x88886608 end:0x88886678
+
+src/xbox360/q5f2l_pub_bind_services.c:
+	.pdata      start:0x8812F8A0 end:0x8812F8A8
+	.text       start:0x888E6C78 end:0x888E6CF4
+
+src/xbox360/q5f2l_pub_get_service.c:
+	.pdata      start:0x8812FA40 end:0x8812FA48
+	.pdata      start:0x8812FA48 end:0x8812FA50
+	.text       start:0x888EC548 end:0x888EC6A8
+
+src/xbox360/q5f2l_pub_session_post_pair.c:
+	.pdata      start:0x8812F850 end:0x8812F858
+	.text       start:0x888E5190 end:0x888E5234
+
+src/xbox360/q5f2l_world_bind_a3794455.c:
+	.pdata      start:0x8812F408 end:0x8812F410
+	.text       start:0x888DA428 end:0x888DA4B0
+
+src/xbox360/q5f2l_world_save_apply_packet.c:
+	.pdata      start:0x8812F5A8 end:0x8812F5B0
+	.text       start:0x888DDD70 end:0x888DDE1C
+
+src/xbox360/q5f2l_world_window_ctor.c:
+	.pdata      start:0x8812F6A8 end:0x8812F6B0
+	.text       start:0x888DF740 end:0x888DF7B0
+
+src/xbox360/q5f2l_world_xdata_forward.c:
+	.pdata      start:0x8812F3B0 end:0x8812F3B8
+	.text       start:0x888D9368 end:0x888D93B4
