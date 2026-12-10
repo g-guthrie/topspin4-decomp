@@ -4,7 +4,7 @@ extern void *lbl_88D459E0;
 void *ts4_find_service(ts4_u32 service_id);
 ts4_u32 fn_888ED7E0(void *service);
 void fn_888ED8C0(void *service);
-void fn_888F03B0(void *service);
+void ts4_pub_build_kind_name_crc_888F03B0(void *service);
 void fn_888F09E0(void *service);
 void fn_888F2D70(void *service);
 void fn_888548F8(void *object);
@@ -27,7 +27,7 @@ ts4_u32 ts4_script_king_of_the_court_prepare_next_match(void)
 /* Registered as Minigame_UpdateCamera. */
 ts4_u32 ts4_script_minigame_update_camera(void)
 {
-    fn_888F03B0(ts4_find_service(0x585B1D0A));
+    ts4_pub_build_kind_name_crc_888F03B0(ts4_find_service(0x585B1D0A));
     return 0;
 }
 

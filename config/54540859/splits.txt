@@ -60930,3 +60930,31 @@ src/xbox360/q5f2i_input_settings_from_blob.c:
 src/xbox360/q5f2i_pres_xml_init_scan.c:
 	.pdata      start:0x8812DF80 end:0x8812DF88
 	.text       start:0x88891310 end:0x888915BC
+
+src/xbox360/q5f2i_pub_build_kind_name_crc.c:
+	.pdata      start:0x8812FB10 end:0x8812FB18
+	.text       start:0x888F03B0 end:0x888F0584
+
+src/xbox360/q5f2j_anlz_node_find_entry.c:
+	.pdata      start:0x8812A0A8 end:0x8812A0B0
+	.text       start:0x887F0CA0 end:0x887F0E84
+
+src/xbox360/q5f2j_glue_table_save.c:
+	.pdata      start:0x8812D520 end:0x8812D528
+	.text       start:0x88871040 end:0x88871108
+
+src/xbox360/q5f2j_input_device_selector_start.c:
+	.pdata      start:0x8812DC98 end:0x8812DCA0
+	.text       start:0x88888210 end:0x88888330
+
+src/xbox360/q5f2j_input_view_shutdown.c:
+	.pdata      start:0x88130480 end:0x88130488
+	.text       start:0x88914CF0 end:0x88914E4C
+
+src/xbox360/q5f2j_pub_get_or_create_save_entry.c:
+	.pdata      start:0x8812FC70 end:0x8812FC78
+	.text       start:0x888F5460 end:0x888F564C
+
+src/xbox360/q5f2j_pub_takeover_with_named_values.c:
+	.pdata      start:0x88130018 end:0x88130020
+	.text       start:0x88907090 end:0x8890710C

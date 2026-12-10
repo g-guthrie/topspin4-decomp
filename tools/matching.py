@@ -53448,6 +53448,36 @@ MATCHING_UNITS = (
         "object": "q5f2i_pres_xml_init_scan.obj",
         "symbols": {"ts4_xml_init_scan_88891310": 684},
     },
+    {
+        "source": "src/xbox360/q5f2i_pub_build_kind_name_crc.c",
+        "object": "q5f2i_pub_build_kind_name_crc.obj",
+        "symbols": {"ts4_pub_build_kind_name_crc_888F03B0": 468},
+    },
+    {
+        "source": "src/xbox360/q5f2j_anlz_node_find_entry.c",
+        "object": "q5f2j_anlz_node_find_entry.obj",
+        "symbols": {"fn_887F0CA0": 484},
+    },
+    {
+        "source": "src/xbox360/q5f2j_glue_table_save.c",
+        "object": "q5f2j_glue_table_save.obj",
+        "symbols": {"ts4_glue_table_save_88871040": 200},
+    },
+    {
+        "source": "src/xbox360/q5f2j_input_device_selector_start.c",
+        "object": "q5f2j_input_device_selector_start.obj",
+        "symbols": {"fn_88888210": 288},
+    },
+    {
+        "source": "src/xbox360/q5f2j_input_view_shutdown.c",
+        "object": "q5f2j_input_view_shutdown.obj",
+        "symbols": {"ts4_input_view_shutdown_88914CF0": 348},
+    },
+    {
+        "source": "src/xbox360/q5f2j_pub_takeover_with_named_values.c",
+        "object": "q5f2j_pub_takeover_with_named_values.obj",
+        "symbols": {"ts4_pub_takeover_with_named_values_88907090": 124},
+    },
 )
 
 
