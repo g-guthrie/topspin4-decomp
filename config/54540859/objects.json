@@ -20120,6 +20120,26 @@
       "src/xbox360/q5f1m_eng_htab_begin.c": {
         "status": "Matching",
         "source": "xbox360/q5f1m_eng_htab_begin.c"
+      },
+      "src/xbox360/q5f2i_anlz_node_sync_level.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2i_anlz_node_sync_level.c"
+      },
+      "src/xbox360/q5f2i_glue_collect_group_names.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2i_glue_collect_group_names.c"
+      },
+      "src/xbox360/q5f2i_glue_key_equal_collect_b.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5f2i_glue_key_equal_collect_b.cpp"
+      },
+      "src/xbox360/q5f2i_pub_minigame_hide_tracksides.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2i_pub_minigame_hide_tracksides.c"
+      },
+      "src/xbox360/q5f2i_world_shuffle_order.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2i_world_shuffle_order.c"
       }
     }
   }

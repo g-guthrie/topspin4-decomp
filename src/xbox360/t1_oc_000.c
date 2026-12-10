@@ -12,7 +12,7 @@ typedef long long ts4_s64;
 #endif
 typedef unsigned long ts4_word;
 
-ts4_word fn_887F49B8();
+ts4_word ts4_anlz_node_sync_level_887F49B8();
 ts4_word ts4_loop_get_u32_off8_88890670();
 
 /* Swing_DLL.xex 0x886091E0: get u32@0x0, u32@0x10, vcall */
@@ -57,7 +57,7 @@ void ts4_loop_get_u32_off0_887F4D30(ts4_word a0)
     ((ts4_word (*)(ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(a0) + 0))) + 40))))((ts4_word)a0);
     ((ts4_word (*)(ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(a0) + 0))) + 44))))((ts4_word)a0);
     ((ts4_word (*)(ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(a0) + 0))) + 48))))((ts4_word)a0);
-    fn_887F49B8((ts4_word)a0);
+    ts4_anlz_node_sync_level_887F49B8((ts4_word)a0);
     t18 = *(ts4_word *)((char *)(ts4_word)(a0) + 44);
     t19 = *(ts4_word *)((char *)(ts4_word)(a0) + 36);
     t20 = *(ts4_word *)((char *)(ts4_word)(a0) + 168);

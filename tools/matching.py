@@ -53402,6 +53402,26 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"fn_8827BD88": 372},
     },
+    {
+        "source": "src/xbox360/q5f2i_anlz_node_sync_level.c",
+        "object": "q5f2i_anlz_node_sync_level.obj",
+        "symbols": {"ts4_anlz_node_sync_level_887F49B8": 472},
+    },
+    {
+        "source": "src/xbox360/q5f2i_glue_collect_group_names.c",
+        "object": "q5f2i_glue_collect_group_names.obj",
+        "symbols": {"ts4_glue_collect_group_names_887EBC98": 540},
+    },
+    {
+        "source": "src/xbox360/q5f2i_pub_minigame_hide_tracksides.c",
+        "object": "q5f2i_pub_minigame_hide_tracksides.obj",
+        "symbols": {"ts4_minigame_hide_unused_tracksides": 520},
+    },
+    {
+        "source": "src/xbox360/q5f2i_world_shuffle_order.c",
+        "object": "q5f2i_world_shuffle_order.obj",
+        "symbols": {"ts4_world_shuffle_order_888DB0A8": 448},
+    },
 )
 
 

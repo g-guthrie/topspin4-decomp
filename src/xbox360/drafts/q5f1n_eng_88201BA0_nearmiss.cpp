@@ -11,6 +11,12 @@
  *  - The text pointer must live in a register across the compare (target r31): the raw/owner split below does
  *    that; reading it from the stack object reloads it after fn_885630C0 (noalias on the prototype did not help).
  *  - Equality must be `if (len != len) return false; return cmp == 0;` (the ?: form flips the branch).
+ *  - The plain scope-class form with every exchange called (flags(/Ob1): on the exchange context) has the
+ *    target's register numbering from +0x0 (old = r24); only the two inlined restores are missing. So the
+ *    original is a scope class whose destructor was inlined at two of three exits by the linker.
+ *  - Same mix elsewhere (exchange called at entry, restore inlined at late exits, called at early exits):
+ *    0x881EBA18, 0x8818F500, 0x8818FC30, 0x881E6328, 0x881E65A8, 0x88195578, 0x8818CB08, 0x881E7A80,
+ *    0x881E8990, 0x88640A30 (none matched yet). #pragma inline_depth is ignored under LTCG.
  * Tried for the coalescing: helper textually identical to the exchange, a scope object with leave methods,
  * a cross-module inlined twin, two-variable restore helper: all coalesce. */
 #ifndef _MSC_VER

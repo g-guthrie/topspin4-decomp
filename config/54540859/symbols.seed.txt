@@ -35529,3 +35529,7 @@ fn_8818EB10 = .text:0x8818EB10; // type:function size:0x60
 ts4_comp_find_by_crc_name_8863A7F0 = .text:0x8863A7F0; // type:function size:0xFC
 fn_8827BD88 = .text:0x8827BD88; // type:function size:0x174
 ts4_htab_begin_881EE260 = .text:0x881EE260; // type:function size:0x64
+ts4_anlz_node_sync_level_887F49B8 = .text:0x887F49B8; // type:function size:0x1D8
+ts4_glue_collect_group_names_887EBC98 = .text:0x887EBC98; // type:function size:0x21C
+ts4_glue_key_equal_collect_88928830 = .text:0x88928830; // type:function size:0x1E0
+ts4_world_shuffle_order_888DB0A8 = .text:0x888DB0A8; // type:function size:0x1C0

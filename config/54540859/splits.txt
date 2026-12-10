@@ -60887,3 +60887,23 @@ src/xbox360/q5f1m_eng_hashtable_rehash.c:
 
 src/xbox360/q5f1m_eng_htab_begin.c:
 	.text       start:0x881EE260 end:0x881EE2C4
+
+src/xbox360/q5f2i_anlz_node_sync_level.c:
+	.pdata      start:0x8812A1D0 end:0x8812A1D8
+	.text       start:0x887F49B8 end:0x887F4B90
+
+src/xbox360/q5f2i_glue_collect_group_names.c:
+	.pdata      start:0x88129E60 end:0x88129E68
+	.text       start:0x887EBC98 end:0x887EBEB4
+
+src/xbox360/q5f2i_glue_key_equal_collect_b.cpp:
+	.pdata      start:0x88130B00 end:0x88130B08
+	.text       start:0x88928830 end:0x88928A10
+
+src/xbox360/q5f2i_pub_minigame_hide_tracksides.c:
+	.pdata      start:0x8812F7A8 end:0x8812F7B0
+	.text       start:0x888E31E8 end:0x888E33F0
+
+src/xbox360/q5f2i_world_shuffle_order.c:
+	.pdata      start:0x8812F458 end:0x8812F460
+	.text       start:0x888DB0A8 end:0x888DB268
