@@ -60393,3 +60393,27 @@ src/xbox360/q5f2b_stat_heat_color.c:
 src/xbox360/q5f2b_world_find_leaf.c:
 	.pdata      start:0x8812F1B0 end:0x8812F1B8
 	.text       start:0x888D5F50 end:0x888D60B0
+
+src/xbox360/q5f1b_anim_net_recv.c:
+	.pdata      start:0x88122CB8 end:0x88122CC0
+	.text       start:0x8864D910 end:0x8864DA90
+
+src/xbox360/q5f1b_ball_group_shutdown.c:
+	.pdata      start:0x8812E5E8 end:0x8812E5F0
+	.text       start:0x888AF978 end:0x888AFB24
+
+src/xbox360/q5f1b_ball_snd_bank_shutdown.c:
+	.pdata      start:0x8812D8E0 end:0x8812D8E8
+	.text       start:0x8887E8A0 end:0x8887EA54
+
+src/xbox360/q5f1b_rules_pad_has_pair.cpp:
+	.pdata      start:0x8812D3E8 end:0x8812D3F0
+	.text       start:0x8886CC78 end:0x8886CE08
+
+src/xbox360/q5f1c_ball_snd_apply_params.c:
+	.pdata      start:0x8812D770 end:0x8812D778
+	.text       start:0x8887A188 end:0x8887A330
+
+src/xbox360/q5f2c_world_save_slot_publish.c:
+	.pdata      start:0x8812F208 end:0x8812F210
+	.text       start:0x888D66C8 end:0x888D6720

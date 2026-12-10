@@ -19616,6 +19616,30 @@
       "src/xbox360/q5f2b_world_find_leaf.c": {
         "status": "Matching",
         "source": "xbox360/q5f2b_world_find_leaf.c"
+      },
+      "src/xbox360/q5f1b_anim_net_recv.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1b_anim_net_recv.c"
+      },
+      "src/xbox360/q5f1b_ball_group_shutdown.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1b_ball_group_shutdown.c"
+      },
+      "src/xbox360/q5f1b_ball_snd_bank_shutdown.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1b_ball_snd_bank_shutdown.c"
+      },
+      "src/xbox360/q5f1b_rules_pad_has_pair.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5f1b_rules_pad_has_pair.cpp"
+      },
+      "src/xbox360/q5f1c_ball_snd_apply_params.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1c_ball_snd_apply_params.c"
+      },
+      "src/xbox360/q5f2c_world_save_slot_publish.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2c_world_save_slot_publish.c"
       }
     }
   }

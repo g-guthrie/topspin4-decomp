@@ -52977,6 +52977,22 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"ts4_world_find_leaf_888D5F50": 352},
     },
+    {
+        "source": "src/xbox360/q5f1b_anim_net_recv.c",
+        "object": "q5f1b_anim_net_recv.obj",
+        "symbols": {"ts4_net_recv_encrypted_8864D910": 384},
+    },
+    {
+        "source": "src/xbox360/q5f1c_ball_snd_apply_params.c",
+        "object": "q5f1c_ball_snd_apply_params.obj",
+        "symbols": {"ts4_ball_snd_group_apply_params_8887A188": 424},
+    },
+    {
+        "source": "src/xbox360/q5f2c_world_save_slot_publish.c",
+        "object": "q5f2c_world_save_slot_publish.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_save_slot_publish_name_888D66C8": 88},
+    },
 )
 
 

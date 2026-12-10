@@ -147,7 +147,7 @@ void *ts4_init_service_tables_88673860(struct W2cO88673860 *o)
 /* Swing_DLL.xex 0x8864DBD8: runs the handler of the current state (1, 4 or 5); on success stamps the time. */
 extern unsigned ts4_get_u32__imp_KeTimeStampBundle_8857B830();
 extern unsigned char ts4_if_call_seq_u32_off28_8864D470(void *o);
-extern unsigned char fn_8864D910(void *o);
+extern unsigned char ts4_net_recv_encrypted_8864D910(void *o);
 extern unsigned char ts4_recv_header_8864DA90(void *o);
 struct W2cO8864DBD8 { W2C_PAD(4); int state; W2C_PAD(0x128); unsigned long long stamp; };
 int ts4_run_state_handler_8864DBD8(struct W2cO8864DBD8 *o)
@@ -158,7 +158,7 @@ int ts4_run_state_handler_8864DBD8(struct W2cO8864DBD8 *o)
         unsigned char r = 0;
         switch (s) {
         case 1: r = ts4_recv_header_8864DA90(o); break;
-        case 4: r = fn_8864D910(o); break;
+        case 4: r = ts4_net_recv_encrypted_8864D910(o); break;
         case 5: r = ts4_if_call_seq_u32_off28_8864D470(o); break;
         }
         if (!r)
