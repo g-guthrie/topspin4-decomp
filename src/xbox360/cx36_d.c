@@ -172,14 +172,14 @@ void ts4_dispatch_entry_88926600(Cx36Disp *d, u32 a, u32 *key, u32 c)
 /* 0x8892EFD0 */
 extern void fn_8892EB28(void *s, int a);
 extern u32 ts4_if_call_seq_u32_off8_8892ED88(void *s, int a);
-extern void *fn_8892E8F8(void *o, u32 v, u32 a);
+extern void *ts4_glue_save_to_path_8892E8F8(void *o, u32 v, u32 a);
 typedef struct Cx36Fwd { u8 pad[0xc]; void *wc; u8 sub[1]; } Cx36Fwd;
 #if 0 /* near miss, not byte-identical */
 void *ts4_forward_sub_8892EFD0(Cx36Fwd *o, u32 a)
 {
     if (o->wc) {
         fn_8892EB28(o->sub, 0);
-        return fn_8892E8F8(o->wc, ts4_if_call_seq_u32_off8_8892ED88(o->sub, 0), a);
+        return ts4_glue_save_to_path_8892E8F8(o->wc, ts4_if_call_seq_u32_off8_8892ED88(o->sub, 0), a);
     }
     return 0;
 }

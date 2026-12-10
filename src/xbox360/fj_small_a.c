@@ -150,7 +150,7 @@ extern char lbl_880F5848;
 extern void fn_8860BBD8(void *);
 extern char lbl_880F4E18;
 extern char lbl_88C6ADC8;
-extern u32 fn_88891310(char *, int, int, int, int, int);
+extern u32 ts4_xml_init_scan_88891310(char *, int, int, int, int, int);
 extern char lbl_88C6ADAC;
 extern float g_ts4_script_constants[];
 extern u8 lbl_88D429E3;
@@ -1472,13 +1472,13 @@ void ts4_init_vtable_zero_field8_call_base_8865AD18(char *a)
 /* Swing_DLL.xex 0x88894B08 */
 u32 ts4_forward_with_global_and_one_88894B08(int a, int b, int c, int d)
 {
-    return fn_88891310(&lbl_88C6ADC8, a, 1, b, c, d);
+    return ts4_xml_init_scan_88891310(&lbl_88C6ADC8, a, 1, b, c, d);
 }
 
 /* Swing_DLL.xex 0x88894B58 */
 u32 ts4_forward_with_global_and_one_88894B58(int a, int b, int c, int d)
 {
-    return fn_88891310(&lbl_88C6ADAC, a, 1, b, c, d);
+    return ts4_xml_init_scan_88891310(&lbl_88C6ADAC, a, 1, b, c, d);
 }
 
 /* compare_chain_field_to_key */

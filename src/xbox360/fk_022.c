@@ -159,7 +159,7 @@ ts4_word ts4_loop_get_ts4_object_finalize_887D3BB0();
 ts4_word fn_887D3C88();
 ts4_word fn_887D4460();
 ts4_word fn_887D6528();
-ts4_word fn_887D73C0();
+ts4_word ts4_glue_pick_random_item_887D73C0();
 ts4_word fn_887D8170();
 ts4_word fn_887D87C0();
 ts4_word fn_887D9C90();
@@ -289,10 +289,10 @@ ts4_word ts4_call_seq_u32_lbl_88D459DC_88789BF8(void)
     return 0;
 }
 
-/* Swing_DLL.xex 0x88789D88: call_seq u32@g_ts4_tsu_notification_object, fn_887D73C0 */
+/* Swing_DLL.xex 0x88789D88: call_seq u32@g_ts4_tsu_notification_object, ts4_glue_pick_random_item_887D73C0 */
 ts4_word ts4_call_seq_u32_g_ts4_tsu_notification_object_88789D88(void)
 {
-    fn_887D73C0((ts4_word)(*(ts4_word *)g_ts4_tsu_notification_object));
+    ts4_glue_pick_random_item_887D73C0((ts4_word)(*(ts4_word *)g_ts4_tsu_notification_object));
     return 0;
 }
 

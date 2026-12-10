@@ -208,7 +208,7 @@ ts4_word fn_88882868();
 ts4_word ts4_loop_call_seq_u32_off0_88884FD0();
 ts4_word fn_888860A0();
 ts4_word ts4_worker_start_8888A4E8();
-ts4_word fn_88891310();
+ts4_word ts4_xml_init_scan_88891310();
 ts4_word fn_888A10A0();
 ts4_word ts4_xml_pool_grow_888A2F00();
 ts4_word ts4_if_get_u8_offec_888A8610();

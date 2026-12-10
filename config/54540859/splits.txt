@@ -60907,3 +60907,26 @@ src/xbox360/q5f2i_pub_minigame_hide_tracksides.c:
 src/xbox360/q5f2i_world_shuffle_order.c:
 	.pdata      start:0x8812F458 end:0x8812F460
 	.text       start:0x888DB0A8 end:0x888DB268
+
+src/xbox360/q5f1n_cont_hashtable_clear_packed.c:
+	.pdata      start:0x881096A0 end:0x881096A8
+	.text       start:0x8818ECC0 end:0x8818EDD0
+
+src/xbox360/q5f1n_eng_lex_string.c:
+	.pdata      start:0x88109FA0 end:0x88109FA8
+	.text       start:0x881A2B18 end:0x881A2EC0
+
+src/xbox360/q5f2i_glue_pick_random_item.c:
+	.pdata      start:0x88129790 end:0x88129798
+	.text       start:0x887D73C0 end:0x887D759C
+
+src/xbox360/q5f2i_glue_save_to_path.c:
+	.pdata      start:0x88130D50 end:0x88130D58
+	.text       start:0x8892E8F8 end:0x8892EA98
+
+src/xbox360/q5f2i_input_settings_from_blob.c:
+	.text       start:0x88916158 end:0x88916404
+
+src/xbox360/q5f2i_pres_xml_init_scan.c:
+	.pdata      start:0x8812DF80 end:0x8812DF88
+	.text       start:0x88891310 end:0x888915BC

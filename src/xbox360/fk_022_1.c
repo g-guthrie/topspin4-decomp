@@ -162,7 +162,7 @@ ts4_word fn_887D3C88();
 ts4_word fn_887D4460();
 ts4_word ts4_if_call_seq_u32_off2d4_887D4D18();
 ts4_word fn_887D6528();
-ts4_word fn_887D73C0();
+ts4_word ts4_glue_pick_random_item_887D73C0();
 ts4_word fn_887D8170();
 ts4_word fn_887D87C0();
 ts4_word fn_887D9C90();

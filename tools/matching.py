@@ -53422,6 +53422,32 @@ MATCHING_UNITS = (
         "object": "q5f2i_world_shuffle_order.obj",
         "symbols": {"ts4_world_shuffle_order_888DB0A8": 448},
     },
+    {
+        "source": "src/xbox360/q5f1n_cont_hashtable_clear_packed.c",
+        "object": "q5f1n_cont_hashtable_clear_packed.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"fn_8818ECC0": 272},
+    },
+    {
+        "source": "src/xbox360/q5f2i_glue_pick_random_item.c",
+        "object": "q5f2i_glue_pick_random_item.obj",
+        "symbols": {"ts4_glue_pick_random_item_887D73C0": 476},
+    },
+    {
+        "source": "src/xbox360/q5f2i_glue_save_to_path.c",
+        "object": "q5f2i_glue_save_to_path.obj",
+        "symbols": {"ts4_glue_save_to_path_8892E8F8": 416},
+    },
+    {
+        "source": "src/xbox360/q5f2i_input_settings_from_blob.c",
+        "object": "q5f2i_input_settings_from_blob.obj",
+        "symbols": {"ts4_input_settings_from_blob_88916158": 684},
+    },
+    {
+        "source": "src/xbox360/q5f2i_pres_xml_init_scan.c",
+        "object": "q5f2i_pres_xml_init_scan.obj",
+        "symbols": {"ts4_xml_init_scan_88891310": 684},
+    },
 )
 
 
