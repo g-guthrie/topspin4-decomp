@@ -8,10 +8,10 @@ extern char lbl_880D75FC[];
 extern char lbl_880D7604[];
 extern char lbl_880DC604[];
 void ts4_destroy_owned_object(void *object);
-void *fn_881AA340(void *dst, void *src, u32 count);
+void *ts4_f10_copy_881AA340(void *dst, void *src, u32 count);
 void *ts4_copy_vec3_range_8816B0F8(void *dst, void *src, u32 count);
 void *ts4_copy_friend_leaderboard_records(void *dst, void *src, u32 count);
-u32 fn_8887B148(void *object, u32 tag);
+u32 ts4_ball_setup_group_filter_8887B148(void *object, u32 tag);
 struct TS4BufferPair { u32 size; void *data; };
 
 /* Destructor: install the vtable, then destroy the owned object in FIELD if present (as ts4_dtor_owned_8867C0E0). */
@@ -39,7 +39,7 @@ TS4_DESTROY_HELD(888716B8, 0)
 typedef struct obj_##A { char pad[OFF]; struct TS4BufferPair pair; } obj_##A; \
 void ts4_buffer_step_##A(obj_##A *self); \
 void ts4_buffer_step_##A(obj_##A *self) { struct TS4BufferPair *pair = &self->pair; pair->data = OP(pair->data, pair->data, pair->size); }
-TS4_BUFFER_STEP(888709F8, fn_881AA340, 0xc)
+TS4_BUFFER_STEP(888709F8, ts4_f10_copy_881AA340, 0xc)
 TS4_BUFFER_STEP(8887DCB0, ts4_copy_vec3_range_8816B0F8, 0xbc)
 TS4_BUFFER_STEP(8899C9F8, ts4_copy_friend_leaderboard_records, 0x20)
 
@@ -69,9 +69,9 @@ TS4_INIT_THREE_WORDS(888AE338, lbl_880DC604)
 #define TS4_FORWARD_TAG(A, OP, TAG) \
 u32 ts4_forward_tag_##A(void *object); \
 u32 ts4_forward_tag_##A(void *object) { return OP(object, TAG); }
-TS4_FORWARD_TAG(8887C388, fn_8887B148, 0x01505C7E)
-TS4_FORWARD_TAG(8887C398, fn_8887B148, 0x26296DD2)
-TS4_FORWARD_TAG(8887C3A8, fn_8887B148, 0x2B05E119)
+TS4_FORWARD_TAG(8887C388, ts4_ball_setup_group_filter_8887B148, 0x01505C7E)
+TS4_FORWARD_TAG(8887C398, ts4_ball_setup_group_filter_8887B148, 0x26296DD2)
+TS4_FORWARD_TAG(8887C3A8, ts4_ball_setup_group_filter_8887B148, 0x2B05E119)
 
 /* Clear the byte at OFF of the object referenced at +8. */
 #define TS4_CLEAR_CHILD_BYTE(A, OFF) \

@@ -19680,6 +19680,34 @@
       "src/xbox360/q5f2c_glue_player_rec_copy.c": {
         "status": "Matching",
         "source": "xbox360/q5f2c_glue_player_rec_copy.c"
+      },
+      "src/xbox360/q5f1d_anim_url_parse.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1d_anim_url_parse.c"
+      },
+      "src/xbox360/q5f1d_ball_group_filter_setup.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5f1d_ball_group_filter_setup.cpp"
+      },
+      "src/xbox360/q5f1d_shot_fill_summary.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1d_shot_fill_summary.c"
+      },
+      "src/xbox360/q5f1d_shot_rate_rewards.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1d_shot_rate_rewards.c"
+      },
+      "src/xbox360/q5f2c_math_f10_copy.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2c_math_f10_copy.c"
+      },
+      "src/xbox360/q5f2c_math_rec24_copy.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2c_math_rec24_copy.c"
+      },
+      "src/xbox360/q5f2d_glue_bindings_unbind_all.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2d_glue_bindings_unbind_all.c"
       }
     }
   }

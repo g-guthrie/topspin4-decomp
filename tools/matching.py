@@ -52998,6 +52998,26 @@ MATCHING_UNITS = (
         "object": "q5f1c_move_pair_nodes_init.obj",
         "symbols": {"ts4_move_pair_nodes_init_88691980": 440},
     },
+    {
+        "source": "src/xbox360/q5f1d_anim_url_parse.c",
+        "object": "q5f1d_anim_url_parse.obj",
+        "symbols": {"ts4_url_parse_8864D668": 448},
+    },
+    {
+        "source": "src/xbox360/q5f1d_ball_group_filter_setup.cpp",
+        "object": "q5f1d_ball_group_filter_setup.obj",
+        "symbols": {"ts4_ball_setup_group_filter_8887B148": 480},
+    },
+    {
+        "source": "src/xbox360/q5f1d_shot_fill_summary.c",
+        "object": "q5f1d_shot_fill_summary.obj",
+        "symbols": {"ts4_shot_fill_summary_88675840": 468},
+    },
+    {
+        "source": "src/xbox360/q5f1d_shot_rate_rewards.c",
+        "object": "q5f1d_shot_rate_rewards.obj",
+        "symbols": {"ts4_shot_rate_rewards_88673C50": 496},
+    },
 )
 
 

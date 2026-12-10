@@ -20,7 +20,7 @@ typedef struct Q5h3NodeSet {
 } Q5h3NodeSet;
 typedef struct Q5h3SetHost { char p00[0x34]; Q5h3NodeSet *set; /* +0x34 */ } Q5h3SetHost;
 typedef struct Q5h3SetUser { void *vt; Q5h3SetHost *host; /* +0x04 */ } Q5h3SetUser;
-extern u32 fn_8887B148(Q5h3Node *node, struct Ga3Id tag);
+extern u32 ts4_ball_setup_group_filter_8887B148(Q5h3Node *node, struct Ga3Id tag);
 
 #ifdef _MSC_VER
 #define Q5h3_INLINE static __forceinline
@@ -36,7 +36,7 @@ Q5h3_INLINE Q5h3Node *q5h3_find_node(Q5h3NodeSet *s, u32 type)
     return 0;
 }
 
-/* 0x888C9DD8: under the set's lock, apply tag 0x26296DD2 (fn_8887B148) to the first node of type 0xC0BA51F5. */
+/* 0x888C9DD8: under the set's lock, apply tag 0x26296DD2 (ts4_ball_setup_group_filter_8887B148) to the first node of type 0xC0BA51F5. */
 void ts4_tag_node_c0ba51f5_26296dd2_888C9DD8(Q5h3SetUser *self)
 {
     Q5h3Lockable *lock = &self->host->set->lock;
@@ -45,7 +45,7 @@ void ts4_tag_node_c0ba51f5_26296dd2_888C9DD8(Q5h3SetUser *self)
     lock->vt->lock(lock);
     n = q5h3_find_node(self->host->set, 0xC0BA51F5u);
     tag.value = 0x26296DD2u;
-    fn_8887B148(n, tag);
+    ts4_ball_setup_group_filter_8887B148(n, tag);
     lock->vt->unlock(lock);
 }
 
@@ -58,6 +58,6 @@ void ts4_tag_node_c0ba51f5_2b05e119_888C9E98(Q5h3SetUser *self)
     lock->vt->lock(lock);
     n = q5h3_find_node(self->host->set, 0xC0BA51F5u);
     tag.value = 0x2B05E119u;
-    fn_8887B148(n, tag);
+    ts4_ball_setup_group_filter_8887B148(n, tag);
     lock->vt->unlock(lock);
 }

@@ -18622,5 +18622,67 @@
   "symbols": {
    "ts4_player_rec_copy_8884F160": 268
   }
+ },
+ {
+  "source": "src/xbox360/q5f2c_math_f10_copy.c",
+  "object": "q5f2c_math_f10_copy.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_f10_copy_881AA340": 500
+  }
+ },
+ {
+  "source": "src/xbox360/q5f2c_math_rec24_copy.c",
+  "object": "q5f2c_math_rec24_copy.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_rec24_copy_8816AE68": 448
+  }
+ },
+ {
+  "source": "src/xbox360/q5f2d_glue_bindings_unbind_all.c",
+  "object": "q5f2d_glue_bindings_unbind_all.obj",
+  "context": [
+   "src/xbox360/q5s_glue_r17_slot_rekey.c",
+   "src/xbox360/q5s_nm_88945960.c",
+   "flags(/Ob1):src/xbox360/q5s_eng_crc.c",
+   "src/xbox360/q5s_eng_mgr_find_id.cpp",
+   "src/xbox360/q5s_swan_r9_set_enabled.c",
+   "flags(/Ob1):src/xbox360/fam2_handle_forward.c",
+   "flags(/Ob1):src/xbox360/fk_003.c",
+   "flags(/Ob1):src/xbox360/cx21_core_c.c",
+   "flags(/Ob1):src/xbox360/w9d_886e7010.c",
+   "flags(/Ob1):src/xbox360/me_ts4_rb_tree_increment_8815D480.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_glue_slot_reset_8894B2D8",
+   "ts4_crc32_cstr_seed_88608590",
+   "ts4_find_service",
+   "ts4_swan_set_enabled_886E7CC8",
+   "ts4_bind_blob_886E7010",
+   "ts4_rb_tree_increment_8815D480"
+  ],
+  "symbols": {
+   "ts4_glue_bindings_unbind_all_8897D340": 332
+  }
  }
 ]

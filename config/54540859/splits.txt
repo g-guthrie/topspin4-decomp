@@ -60457,3 +60457,28 @@ src/xbox360/q5f2c_glue_owner_attach_node.c:
 src/xbox360/q5f2c_glue_player_rec_copy.c:
 	.pdata      start:0x8812C998 end:0x8812C9A0
 	.text       start:0x8884F160 end:0x8884F26C
+
+src/xbox360/q5f1d_anim_url_parse.c:
+	.pdata      start:0x88122CA8 end:0x88122CB0
+	.text       start:0x8864D668 end:0x8864D828
+
+src/xbox360/q5f1d_ball_group_filter_setup.cpp:
+	.pdata      start:0x8812D7B0 end:0x8812D7B8
+	.text       start:0x8887B148 end:0x8887B328
+
+src/xbox360/q5f1d_shot_fill_summary.c:
+	.text       start:0x88675840 end:0x88675A14
+
+src/xbox360/q5f1d_shot_rate_rewards.c:
+	.pdata      start:0x88123790 end:0x88123798
+	.text       start:0x88673C50 end:0x88673E40
+
+src/xbox360/q5f2c_math_f10_copy.c:
+	.text       start:0x881AA340 end:0x881AA534
+
+src/xbox360/q5f2c_math_rec24_copy.c:
+	.text       start:0x8816AE68 end:0x8816B028
+
+src/xbox360/q5f2d_glue_bindings_unbind_all.c:
+	.pdata      start:0x881327D8 end:0x881327E0
+	.text       start:0x8897D340 end:0x8897D48C

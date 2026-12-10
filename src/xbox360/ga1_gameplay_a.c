@@ -651,7 +651,7 @@ struct Ga1RegistrarSource {
     char text_61[8];
 };
 extern void fn_885635D0(struct Ga1Record80 *out, char *format, char *a, char *b);
-extern void fn_8864D668(struct Ga1Registry *registry, struct Ga1Record80 *record);
+extern void ts4_url_parse_8864D668(struct Ga1Registry *registry, struct Ga1Record80 *record);
 extern void fn_8864DCA0(struct Ga1Registry *registry, char *block);
 extern void ts4_if_call_seq_u32_off0_8864D5D0(struct Ga1Registry *registry, ts4_u32 a, ts4_u32 b);
 
@@ -664,7 +664,7 @@ ts4_u32 ts4_registrar_submit_8864C040(struct Ga1Registrar *self, struct Ga1Regis
     for (i = 0; i < 16; i++)
         record.q[i] = 0;
     fn_885635D0(&record, lbl_880D1EE0, self->text_98, (char *)src + 0x61);
-    fn_8864D668(self->registry, &record);
+    ts4_url_parse_8864D668(self->registry, &record);
     fn_8864DCA0(self->registry, self->block_1b0);
     ts4_if_call_seq_u32_off0_8864D5D0(self->registry, src->value_3c, src->value_1c);
     return 0;
