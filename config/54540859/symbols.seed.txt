@@ -35472,3 +35472,6 @@ ts4_pub_apply_named_mode_888E1DD0 = .text:0x888E1DD0; // type:function size:0x11
 ts4_pub_entry_result_if_listed_888E3C90 = .text:0x888E3C90; // type:function size:0xE4
 ts4_pub_slot_begin_wait_889085E8 = .text:0x889085E8; // type:function size:0x124
 ts4_pub_slot_tick_meter_88909360 = .text:0x88909360; // type:function size:0x128
+ts4_f10vec_fill_insert_881A8318 = .text:0x881A8318; // type:function size:0x1D0
+ts4_rec12vec_fill_insert_88265158 = .text:0x88265158; // type:function size:0x228
+ts4_pub_owner_clear_888F1FE8 = .text:0x888F1FE8; // type:function size:0x188

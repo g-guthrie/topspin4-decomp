@@ -60654,3 +60654,15 @@ src/xbox360/q5f2g_pub_slot_begin_wait.cpp:
 src/xbox360/q5f2g_pub_slot_tick_meter.cpp:
 	.pdata      start:0x88130110 end:0x88130118
 	.text       start:0x88909360 end:0x88909488
+
+src/xbox360/q5f1j_eng_f10vec_fill_insert.c:
+	.pdata      start:0x8810A2D8 end:0x8810A2E0
+	.text       start:0x881A8318 end:0x881A84E8
+
+src/xbox360/q5f1j_eng_rec12vec_fill_insert.c:
+	.pdata      start:0x8810EAB8 end:0x8810EAC0
+	.text       start:0x88265158 end:0x88265380
+
+src/xbox360/q5f2g_pub_owner_clear.c:
+	.pdata      start:0x8812FBD8 end:0x8812FBE0
+	.text       start:0x888F1FE8 end:0x888F2170

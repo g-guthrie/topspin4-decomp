@@ -19884,6 +19884,18 @@
       "src/xbox360/q5f2g_pub_slot_tick_meter.cpp": {
         "status": "Matching",
         "source": "xbox360/q5f2g_pub_slot_tick_meter.cpp"
+      },
+      "src/xbox360/q5f1j_eng_f10vec_fill_insert.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1j_eng_f10vec_fill_insert.c"
+      },
+      "src/xbox360/q5f1j_eng_rec12vec_fill_insert.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1j_eng_rec12vec_fill_insert.c"
+      },
+      "src/xbox360/q5f2g_pub_owner_clear.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f2g_pub_owner_clear.c"
       }
     }
   }
