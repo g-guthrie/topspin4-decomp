@@ -61060,3 +61060,27 @@ src/xbox360/q5f2l_world_window_ctor.c:
 src/xbox360/q5f2l_world_xdata_forward.c:
 	.pdata      start:0x8812F3B0 end:0x8812F3B8
 	.text       start:0x888D9368 end:0x888D93B4
+
+src/xbox360/q5f1r_anim_hkx_parse.cpp:
+	.pdata      start:0x88122A00 end:0x88122A08
+	.text       start:0x886472C0 end:0x88647438
+
+src/xbox360/af1_mat_mul_quat.c:
+	.pdata      start:0x88122D00 end:0x88122D08
+	.text       start:0x8864E4B0 end:0x8864E5A4
+
+src/xbox360/q5f1r_eng_rec68_insertion_sort.cpp:
+	.pdata      start:0x8810F0F8 end:0x8810F100
+	.text       start:0x88270C60 end:0x88270D24
+
+src/xbox360/q5f1r_swan_refresh_scale.c:
+	.pdata      start:0x881250F0 end:0x881250F8
+	.text       start:0x886DC7A8 end:0x886DC858
+
+src/xbox360/q5f2m_pres_umpire_point_score_cue.cpp:
+	.pdata      start:0x8812DE30 end:0x8812DE38
+	.text       start:0x8888CCE8 end:0x8888CF3C
+
+src/xbox360/q5f2m_world_release_keys.cpp:
+	.pdata      start:0x8812EA28 end:0x8812EA30
+	.text       start:0x888C2560 end:0x888C285C

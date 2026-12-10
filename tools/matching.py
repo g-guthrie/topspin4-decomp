@@ -53586,6 +53586,17 @@ MATCHING_UNITS = (
         "object": "q5f2l_world_xdata_forward.obj",
         "symbols": {"ts4_xdata_forward_5392B268_888D9368": 76},
     },
+    {
+        "source": "src/xbox360/q5f2m_pres_umpire_point_score_cue.cpp",
+        "object": "q5f2m_pres_umpire_point_score_cue.obj",
+        "symbols": {"ts4_umpire_point_score_cue_8888CCE8": 596},
+    },
+    {
+        "source": "src/xbox360/q5f2m_world_release_keys.cpp",
+        "object": "q5f2m_world_release_keys.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"fn_888C2560": 764},
+    },
 )
 
 

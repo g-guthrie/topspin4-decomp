@@ -19573,5 +19573,96 @@
   "symbols": {
    "fn_88866030": 584
   }
+ },
+ {
+  "source": "src/xbox360/q5f1r_anim_hkx_parse.cpp",
+  "object": "q5f1r_anim_hkx_parse.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/fk2_004.c",
+   "src/xbox360/q5s_eng_id_registry_find.c",
+   "flags(/Ob1):src/xbox360/fam5_nm7_000.c",
+   "flags(/Ob1):src/xbox360/fk_012.c",
+   "flags(/Ob1):src/xbox360/fam5_h_000.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_if_call_seq_fn_88883CD0_8860D250",
+   "ts4_id_registry_find_88618998",
+   "ts4_if_call_seq_u32_off8_8841B2F0",
+   "ts4_get_u32_lbl_88D26F84_884CE818",
+   "ts4_if_get_u32_off8_88890718"
+  ],
+  "symbols": {
+   "ts4_anim_hkx_parse_886472C0": 376
+  }
+ },
+ {
+  "source": "src/xbox360/af1_mat_mul_quat.c",
+  "object": "af1_mat_mul_quat.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/q5s_anim_xform.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_anim_mat_from_quat_8864E310"
+  ],
+  "symbols": {
+   "ts4_matrix_mul_quat_in_place_8864E4B0": 244
+  }
+ },
+ {
+  "source": "src/xbox360/q5f1r_eng_rec68_insertion_sort.cpp",
+  "object": "q5f1r_eng_rec68_insertion_sort.obj",
+  "context": [
+   "src/xbox360/q5f1n_math_rec68_copy_backward.cpp",
+   "src/xbox360/fk_004.c",
+   "src/xbox360/q5s_eng_sort68.cpp",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_rec68_copy_backward_88271970",
+   "ts4_get_u32_off18_88271478",
+   "ts4_rec68_unguarded_insert_88271600"
+  ],
+  "symbols": {
+   "ts4_rec68_insertion_sort_88270C60": 196
+  }
+ },
+ {
+  "source": "src/xbox360/q5f1r_swan_refresh_scale.c",
+  "object": "q5f1r_swan_refresh_scale.obj",
+  "context": [
+   "src/xbox360/q5s_swan_pose.c",
+   "src/xbox360/q5s_swan_clip_weights.c",
+   "flags(/Ob1):src/xbox360/w5a_e.c",
+   "src/xbox360/ga6_o.c",
+   "src/xbox360/me_886C44C0_cand_normalize_shares.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_pose_slots_sync_886C6590",
+   "ts4_swan_clamp_clip_weights_886CAF98",
+   "ga6_erase_idle_entries_886DC708",
+   "ts4_cand_normalize_shares"
+  ],
+  "symbols": {
+   "ts4_refresh_scale_886DC7A8": 176
+  }
  }
 ]
