@@ -61115,3 +61115,11 @@ src/xbox360/q5f2o_pres_umpire_game_score_cue.cpp:
 src/xbox360/q5f2o_world_alloc_zeroed_pairs.c:
 	.pdata      start:0x8812DF08 end:0x8812DF10
 	.text       start:0x88890860 end:0x888908EC
+
+src/xbox360/q5f2p_pub_reset_slot_pairs.c:
+	.pdata      start:0x8812FB48 end:0x8812FB50
+	.text       start:0x888F09E0 end:0x888F0AB4
+
+src/xbox360/q5f2p_world_ring_append_tracks.c:
+	.pdata      start:0x8812EB98 end:0x8812EBA0
+	.text       start:0x888C6718 end:0x888C68F0

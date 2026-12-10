@@ -5,7 +5,7 @@ void *ts4_find_service(ts4_u32 service_id);
 ts4_u32 fn_888ED7E0(void *service);
 void fn_888ED8C0(void *service);
 void ts4_pub_build_kind_name_crc_888F03B0(void *service);
-void fn_888F09E0(void *service);
+void ts4_pub_reset_slot_pairs_888F09E0(void *service);
 void fn_888F2D70(void *service);
 void fn_888548F8(void *object);
 void fn_888F3478(void *service);
@@ -34,7 +34,7 @@ ts4_u32 ts4_script_minigame_update_camera(void)
 /* Registered as KingOfTheCourt_StartMatch. */
 ts4_u32 ts4_script_king_of_the_court_start_match(void)
 {
-    fn_888F09E0(ts4_find_service(0xFB595DB2));
+    ts4_pub_reset_slot_pairs_888F09E0(ts4_find_service(0xFB595DB2));
     return 0;
 }
 

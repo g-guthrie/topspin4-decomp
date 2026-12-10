@@ -53618,6 +53618,18 @@ MATCHING_UNITS = (
         "object": "q5f2o_pres_umpire_game_score_cue.obj",
         "symbols": {"ts4_umpire_game_score_cue_8888CB48": 416},
     },
+    {
+        "source": "src/xbox360/q5f2p_pub_reset_slot_pairs.c",
+        "object": "q5f2p_pub_reset_slot_pairs.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_pub_reset_slot_pairs_888F09E0": 212},
+    },
+    {
+        "source": "src/xbox360/q5f2p_world_ring_append_tracks.c",
+        "object": "q5f2p_world_ring_append_tracks.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_world_ring_append_tracks_888C6718": 472},
+    },
 )
 
 
