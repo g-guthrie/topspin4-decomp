@@ -60978,3 +60978,20 @@ src/xbox360/q5f1n_math_curve_owner_assign.cpp:
 src/xbox360/q5f2k_input_strips_clip_y.c:
 	.pdata      start:0x881301C8 end:0x881301D0
 	.text       start:0x8890D868 end:0x8890D918
+
+src/xbox360/q5f1n_math_rec68_copy_backward.cpp:
+	.text       start:0x88271970 end:0x88271E64
+
+src/xbox360/q5f1o_ctrl_graph_sets_load.c:
+	.pdata      start:0x881248E8 end:0x881248F0
+	.text       start:0x886BCC98 end:0x886BCDA4
+
+src/xbox360/q5f1o_rules_pad_save_record_ops.c:
+	.pdata      start:0x8812D350 end:0x8812D358
+	.pdata      start:0x8812D358 end:0x8812D360
+	.text       start:0x8886B230 end:0x8886B384
+	.text       start:0x8886B388 end:0x8886B4C4
+
+src/xbox360/q5f1o_swan_layer_set_shutdown.c:
+	.pdata      start:0x881250D0 end:0x881250D8
+	.text       start:0x886DC400 end:0x886DC60C

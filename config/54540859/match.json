@@ -6524,6 +6524,9 @@
     ],
     "src/xbox360/q5f2k_input_strips_clip_y.c": [
       "/Oc"
+    ],
+    "src/xbox360/q5f1n_math_rec68_copy_backward.cpp": [
+      "/Oc"
     ]
   },
   "jeff_version": "0.3.5 with patches/jeff-v0.3.5-topspin4.patch",
@@ -42474,15 +42477,20 @@
     {"source":"src/xbox360/q5f2k_input_strips_clip_y.c","symbol":"ts4_input_strips_clip_y_8890D868","text_range":"0x8890D868-0x8890D918","pdata_range":"0x881301C8-0x881301D0","matched_code_bytes":176,"function_match_percent":100.0},
     {"source":"src/xbox360/q5f1n_eng_named_object_get.cpp","symbol":"ts4_named_object_get_881EB668","text_range":"0x881EB668-0x881EB7E8","pdata_range":"0x8810BE90-0x8810BE98","matched_code_bytes":384,"function_match_percent":100.0},
     {"source":"src/xbox360/q5f1n_eng_table_erase_if_single.cpp","symbol":"ts4_table_erase_if_single_881EB7E8","text_range":"0x881EB7E8-0x881EB928","pdata_range":"0x8810BE98-0x8810BEA0","matched_code_bytes":320,"function_match_percent":100.0},
-    {"source":"src/xbox360/q5f1n_math_curve_owner_assign.cpp","symbol":"ts4_curve_owner_assign_88272A10","text_range":"0x88272A10-0x88272BC0","pdata_range":"0x8810F180-0x8810F188","matched_code_bytes":432,"function_match_percent":100.0}
+    {"source":"src/xbox360/q5f1n_math_curve_owner_assign.cpp","symbol":"ts4_curve_owner_assign_88272A10","text_range":"0x88272A10-0x88272BC0","pdata_range":"0x8810F180-0x8810F188","matched_code_bytes":432,"function_match_percent":100.0},
+    {"source":"src/xbox360/q5f1n_math_rec68_copy_backward.cpp","symbol":"ts4_rec68_copy_backward_88271970","text_range":"0x88271970-0x88271E64","matched_code_bytes":1268,"function_match_percent":100.0},
+    {"source":"src/xbox360/q5f1o_ctrl_graph_sets_load.c","symbol":"fn_886BCC98","text_range":"0x886BCC98-0x886BCDA4","pdata_range":"0x881248E8-0x881248F0","matched_code_bytes":268,"function_match_percent":100.0},
+    {"source":"src/xbox360/q5f1o_rules_pad_save_record_ops.c","symbol":"fn_8886B388","text_range":"0x8886B388-0x8886B4C4","pdata_range":"0x8812D350-0x8812D358","matched_code_bytes":316,"function_match_percent":100.0},
+    {"source":"src/xbox360/q5f1o_rules_pad_save_record_ops.c","symbol":"fn_8886B230","text_range":"0x8886B230-0x8886B384","pdata_range":"0x8812D350-0x8812D358","matched_code_bytes":340,"function_match_percent":100.0},
+    {"source":"src/xbox360/q5f1o_swan_layer_set_shutdown.c","symbol":"fn_886DC400","text_range":"0x886DC400-0x886DC60C","pdata_range":"0x881250D0-0x881250D8","matched_code_bytes":524,"function_match_percent":100.0}
   ],
-  "matched_code_bytes": 3892384,
+  "matched_code_bytes": 3895100,
   "module_total_code_bytes": 10154020,
-  "module_matched_code_percent": 38.333427,
+  "module_matched_code_percent": 38.360176,
   "module_total_functions": 46733,
-  "module_matched_functions": 35481,
-  "module_matched_functions_percent": 75.92279,
-  "module_total_units": 27998,
-  "module_complete_units": 5048,
-  "note": "The canonical whole-module report verifies all thirty-five thousand four hundred eighty-one functions at 100%; functions with .pdata also have relocation-aware matching sections. Progress reports code bytes only; source units are provisional measurement units until original object boundaries are independently proven."
+  "module_matched_functions": 35486,
+  "module_matched_functions_percent": 75.933495,
+  "module_total_units": 28006,
+  "module_complete_units": 5052,
+  "note": "The canonical whole-module report verifies all thirty-five thousand four hundred eighty-six functions at 100%; functions with .pdata also have relocation-aware matching sections. Progress reports code bytes only; source units are provisional measurement units until original object boundaries are independently proven."
 }

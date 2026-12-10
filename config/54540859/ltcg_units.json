@@ -19489,5 +19489,28 @@
   "symbols": {
    "ts4_curve_owner_assign_88272A10": 432
   }
+ },
+ {
+  "source": "src/xbox360/q5f1o_swan_layer_set_shutdown.c",
+  "object": "q5f1o_swan_layer_set_shutdown.obj",
+  "context": [
+   "src/xbox360/w6b_f.c",
+   "src/xbox360/cx11_core_c.c",
+   "flags(/Ob1):src/xbox360/d7w_node_visit_8860DBC8.cpp",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_clear_three_vectors_886C3658",
+   "ts4_clear_four_vectors_886C3820",
+   "ts4_find_range_owner_8860D360",
+   "ts4_node_visit_8860DBC8"
+  ],
+  "symbols": {
+   "fn_886DC400": 524
+  }
  }
 ]
