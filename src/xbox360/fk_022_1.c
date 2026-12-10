@@ -188,7 +188,7 @@ ts4_word fn_887F20D0();
 ts4_word fn_887F72B8();
 ts4_word fn_887F9168();
 ts4_word ts4_name_keys_register_887FB3B0();
-ts4_word fn_887FFDB0();
+ts4_word ts4_pose_save_sets_887FFDB0();
 ts4_word ts4_reltbl_find_e94_by_handle_887FFFB8();
 ts4_word ts4_reltbl_index_of_e10_88800080();
 ts4_word ts4_call_seq_fn_88617D88_88800BF8();

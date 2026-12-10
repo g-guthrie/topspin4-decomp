@@ -60529,3 +60529,24 @@ src/xbox360/q5f1g_eng_kv8_introsort_loop.cpp:
 
 src/xbox360/q5f1g_math_curve_set_assign.cpp:
 	.text       start:0x88272870 end:0x88272A0C
+
+src/xbox360/q5f1g_eng_fvec4_realloc_insert.c:
+	.pdata      start:0x8810F500 end:0x8810F508
+	.text       start:0x88279550 end:0x88279708
+
+src/xbox360/q5f1g_math_f10_copy_backward.c:
+	.text       start:0x881A9E98 end:0x881AA09C
+
+src/xbox360/q5f1g_math_rec30_copy.c:
+	.text       start:0x88279AA0 end:0x88279C64
+
+src/xbox360/q5f1g_math_rec30_copy_backward.c:
+	.text       start:0x88279D48 end:0x88279F04
+
+src/xbox360/q5f2e_anlz_xowner_load_section.cpp:
+	.pdata      start:0x8812E610 end:0x8812E618
+	.text       start:0x888B0370 end:0x888B0570
+
+src/xbox360/q5f2e_world_pose_save_sets.c:
+	.pdata      start:0x8812A6A8 end:0x8812A6B0
+	.text       start:0x887FFDB0 end:0x887FFFB8

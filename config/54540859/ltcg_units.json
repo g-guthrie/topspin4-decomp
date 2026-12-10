@@ -18903,5 +18903,73 @@
   "symbols": {
    "ts4_curve_set_assign_88272870": 412
   }
+ },
+ {
+  "source": "src/xbox360/q5f1g_eng_fvec4_realloc_insert.c",
+  "object": "q5f1g_eng_fvec4_realloc_insert.obj",
+  "context": [
+   "src/xbox360/fk2_004.c",
+   "flags(/Ob1):src/xbox360/q5s_nmo13_nm_node_alloc.c",
+   "flags(/Ob0):src/xbox360/drafts/q5s_nmo13_88883E80_nearmiss.c",
+   "flags(/Ob1):src/xbox360/cx26_core_b.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_if_call_seq_fn_88883CD0_8860D250",
+   "ts4_node_alloc_for_owner_88613570",
+   "ts4_destroy_owned_object"
+  ],
+  "symbols": {
+   "ts4_fvec4_vector_realloc_insert_88279550": 440
+  }
+ },
+ {
+  "source": "src/xbox360/q5f1g_math_f10_copy_backward.c",
+  "object": "q5f1g_math_f10_copy_backward.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_f10_copy_backward_881A9E98": 516
+  }
+ },
+ {
+  "source": "src/xbox360/q5f1g_math_rec30_copy.c",
+  "object": "q5f1g_math_rec30_copy.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_rec30_copy_88279AA0": 452
+  }
+ },
+ {
+  "source": "src/xbox360/q5f1g_math_rec30_copy_backward.c",
+  "object": "q5f1g_math_rec30_copy_backward.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_rec30_copy_backward_88279D48": 444
+  }
  }
 ]

@@ -185,7 +185,7 @@ ts4_word fn_887F20D0();
 ts4_word fn_887F72B8();
 ts4_word fn_887F9168();
 ts4_word ts4_name_keys_register_887FB3B0();
-ts4_word fn_887FFDB0();
+ts4_word ts4_pose_save_sets_887FFDB0();
 ts4_word ts4_reltbl_find_e94_by_handle_887FFFB8();
 ts4_word ts4_reltbl_index_of_e10_88800080();
 ts4_word ts4_call_seq_fn_88617D88_88800BF8();
@@ -1535,7 +1535,7 @@ ts4_word ts4_if_call_seq_u32_lbl_88D45A24_887D3288(ts4_word a0, ts4_word a1, ts4
     return 1;
 }
 
-/* Swing_DLL.xex 0x887D4C08: if_call_seq u32@0x0, ts4_find_service, fn_887FFDB0 */
+/* Swing_DLL.xex 0x887D4C08: if_call_seq u32@0x0, ts4_find_service, ts4_pose_save_sets_887FFDB0 */
 ts4_word ts4_if_call_seq_u32_off0_887D4C08(ts4_word a0)
 {
     ts4_word p4;
@@ -1545,7 +1545,7 @@ ts4_word ts4_if_call_seq_u32_off0_887D4C08(ts4_word a0)
     t2 = ts4_find_service((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 0)));
     p4 = (ts4_word)t2;
     if ((ts4_word)t2 != 0) {
-        t3 = fn_887FFDB0((ts4_word)t2);
+        t3 = ts4_pose_save_sets_887FFDB0((ts4_word)t2);
         p4 = (ts4_word)t3;
     }
     return p4;

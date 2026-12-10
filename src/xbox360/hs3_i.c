@@ -50,7 +50,7 @@ struct HS3Mgr {
 void fn_887DC570(struct HS3Mgr *mgr, struct HS3Slot *slot);
 void fn_887D4360(struct HS3Slot *slot);
 void *ts4_find_service(unsigned id);
-void fn_887FFDB0(void *svc);
+void ts4_pose_save_sets_887FFDB0(void *svc);
 void fn_887D8040(struct HS3Mgr *mgr, void *sub);
 
 /* Store a mode byte, then notify every active slot. */
@@ -111,7 +111,7 @@ void ts4_mgr_update_active_slots_887D98D0(struct HS3Mgr *self)
         if (it->flag75) {
             void *svc = ts4_find_service(it->id98);
             if (svc)
-                fn_887FFDB0(svc);
+                ts4_pose_save_sets_887FFDB0(svc);
             fn_887D8040(self, it->sub70);
         }
     }

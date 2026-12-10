@@ -53024,6 +53024,16 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"ts4_shot_graph_nodes_load_886B7AF0": 520},
     },
+    {
+        "source": "src/xbox360/q5f2e_anlz_xowner_load_section.cpp",
+        "object": "q5f2e_anlz_xowner_load_section.obj",
+        "symbols": {"ts4_xowner_load_section_888B0370": 512},
+    },
+    {
+        "source": "src/xbox360/q5f2e_world_pose_save_sets.c",
+        "object": "q5f2e_world_pose_save_sets.obj",
+        "symbols": {"ts4_pose_save_sets_887FFDB0": 520},
+    },
 )
 
 
