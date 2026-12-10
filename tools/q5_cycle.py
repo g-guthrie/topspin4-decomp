@@ -142,9 +142,8 @@ def finish(a):
     m = re.search(r"Matched (\d+) functions: (\d+)/(\d+) code bytes \(([\d.]+)%\)", line)
     sh("git add -A config/ README.md reports/ docs/ tools/ tests/ && git add -u src/ "
        "&& git add -f reports/byte_exact_backlog.md")
-    sh("git add " + " ".join(sorted(srcs)))
-    extra = [os.path.relpath(p, ROOT) for pat in ("src/xbox360/q5[kf]*_*.c", "src/xbox360/q5[kf]*_*.cpp",
-             "src/xbox360/drafts/q5[kf]*") for p in glob.glob(os.path.join(ROOT, pat))]
+    sh("git add -f " + " ".join(sorted(srcs)))
+    extra = [os.path.relpath(p, ROOT) for pat in ("src/xbox360/drafts/q5[kf]*",) for p in glob.glob(os.path.join(ROOT, pat))]
     extra.append("src/xbox360/include/ts4/")
     sh("git add -f " + " ".join(extra))
     msg = (f"b{n}: +{nf} byte-exact (Haiku solver wave)\n\n"

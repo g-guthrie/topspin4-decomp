@@ -3,7 +3,7 @@
 
 
 
-/* ---- one-shot trigger: hand the caller's argument to fn_886965E0 once, unless the state mode excludes it ---- */
+/* ---- one-shot trigger: hand the caller's argument to ts4_push_pair_886965E0 once, unless the state mode excludes it ---- */
 struct Ga3ModeState { unsigned char pad_00[0xD0]; unsigned int mode; };  /* +0xD0 current mode hash */
 struct Ga3OnceObj {
     unsigned char pad_00[0x20];
@@ -13,16 +13,16 @@ struct Ga3OnceObj {
     unsigned char pad_3C[0x368];
     unsigned char fired;          /* +0x3A4 */
 };
-void fn_886965E0(void *target, struct Ga3Id id, unsigned int arg);
+void ts4_push_pair_886965E0(void *target, struct Ga3Id id, unsigned int arg);
 
-/* Fires fn_886965E0(target, 0x1AD280AF, arg) the first time, unless the mode is 0xC222A5E0 or 0x5E11F1A7; marks the object as fired. */
+/* Fires ts4_push_pair_886965E0(target, 0x1AD280AF, arg) the first time, unless the mode is 0xC222A5E0 or 0x5E11F1A7; marks the object as fired. */
 void ga3_fire_once_886966A0(struct Ga3OnceObj *self, unsigned int arg)
 {
     if (!self->fired) {
         unsigned int mode = self->state->mode;
         if (mode != 0xC222A5E0u && mode != 0x5E11F1A7u) {
             struct Ga3Id id = {0x1AD280AFu};
-            fn_886965E0(self->target, id, arg);
+            ts4_push_pair_886965E0(self->target, id, arg);
         }
     }
     self->fired = 1;

@@ -1,3 +1,4 @@
+/* F1 2026-12-10: still 2 off. Tried: real C++ member array with ~Slot (compiler calls ??_I vector dtor iterator, not inline); forceinline vec-dtor helpers (ptr,size,count) and (first,last); while(--i>=0), do-while, i=10 down, unsigned, up-count; vtable store via inline setter / cast / after s,i init; cached &global; plain /Oc (2), /O1 (27). stw always precedes li r27. */
 /* nmo4 2026-12-02: still 2 off (documented LTCG context). Vtable stored through a pointer to the field (block-local or hoisted pointer): 2; i = 9 before/after the vtable store: 3; do-while counter: 2. */
 /* nearmiss: 2 off (Swing_DLL.xex 0x8887EB10, slot-array dtor). li r27,9 and the vtable stw are swapped.
  * Concrete blocker: the target reloads lbl_88D45B38 only after calls, which MSVC does only when the global is

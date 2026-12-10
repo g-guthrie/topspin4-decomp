@@ -228,7 +228,7 @@ ts4_word ts4_if_set_u32_off0_8862C0E8();
 ts4_word fn_8862CC90();
 ts4_word ts4_if_get_u32_off1c_88656900();
 ts4_word ts4_vector_clear_8865A5E0();
-ts4_word fn_8865E638();
+ts4_word ts4_move_bind_ctx_8865E638();
 ts4_word ts4_matrix_flip_z_swap_rows_88661188();
 ts4_word ts4_finalize_and_clear_88661A70();
 ts4_word fn_8866CDC8();
@@ -1671,7 +1671,7 @@ void ts4_get_u32_off14_8866CD98(ts4_word a0, ts4_word a1, ts4_word a2)
     return;
 }
 
-/* Swing_DLL.xex 0x8866CF40: call_seq u32@0x10, u32@0x18, u32@0x74, u32@0x14, fn_8865E638 */
+/* Swing_DLL.xex 0x8866CF40: call_seq u32@0x10, u32@0x18, u32@0x74, u32@0x14, ts4_move_bind_ctx_8865E638 */
 ts4_word ts4_call_seq_u32_off10_8866CF40(ts4_word a0)
 {
     __vector4 vv5;
@@ -1683,7 +1683,7 @@ ts4_word ts4_call_seq_u32_off10_8866CF40(ts4_word a0)
     t1 = *(ts4_word *)((char *)(ts4_word)(a0) + 16);
     t2 = *(ts4_word *)((char *)(ts4_word)(a0) + 24);
     *(ts4_word *)((char *)(ts4_word)(a0) + 20) = (ts4_word)((*(ts4_word *)((char *)(ts4_word)(t1) + 116)) + 2464);
-    t4 = fn_8865E638((ts4_word)t2, (ts4_word)t1);
+    t4 = ts4_move_bind_ctx_8865E638((ts4_word)t2, (ts4_word)t1);
     vv5 = __vspltisw(0);
     t6 = *(float *)g_ts4_event_value;
     *(float *)((char *)(ts4_word)(a0) + 100) = t6;

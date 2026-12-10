@@ -52948,6 +52948,12 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"ts4_mixer_reset_channels_88345478": 72},
     },
+    {
+        "source": "src/xbox360/q5f2_anlz_rel_fixup.c",
+        "object": "q5f2_anlz_rel_fixup.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"ts4_anlz_block_resolve_rel_pointers_887FF268": 124},
+    },
 )
 
 

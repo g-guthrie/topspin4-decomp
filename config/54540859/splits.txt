@@ -60335,3 +60335,22 @@ src/xbox360/q5s_nmo37_nm_lua_reg_object.c:
 src/xbox360/q5s_nmo37_nm_script_handle_num.c:
 	.pdata      start:0x8812AC78 end:0x8812AC80
 	.text       start:0x8880B388 end:0x8880B488
+
+src/xbox360/q5f1_move_bind_ctx.c:
+	.pdata      start:0x881232B0 end:0x881232B8
+	.text       start:0x8865E638 end:0x8865E6A4
+
+src/xbox360/q5f2_anlz_rel_fixup.c:
+	.text       start:0x887FF268 end:0x887FF2E4
+
+src/xbox360/q5f2_glue_view_value.c:
+	.pdata      start:0x8812C600 end:0x8812C608
+	.text       start:0x88844C68 end:0x88844CDC
+
+src/xbox360/q5f2_stat_service_dtor.cpp:
+	.pdata      start:0x88123178 end:0x88123180
+	.text       start:0x88658DC8 end:0x88658E40
+
+src/xbox360/q5k2_ctrl_pair_push.c:
+	.pdata      start:0x881240E8 end:0x881240F0
+	.text       start:0x886965E0 end:0x886966A0
