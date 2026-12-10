@@ -19664,5 +19664,44 @@
   "symbols": {
    "ts4_refresh_scale_886DC7A8": 176
   }
+ },
+ {
+  "source": "src/xbox360/q5f1r_move_check_idle_input.c",
+  "object": "q5f1r_move_check_idle_input.obj",
+  "context": [
+   "src/xbox360/q5k2_ctrl_pair_push.c",
+   "src/xbox360/me_ts4_vector_realloc_insert_scalar4_88263908.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_push_pair_886965E0"
+  ],
+  "symbols": {
+   "ts4_check_idle_input_88697750": 320
+  }
+ },
+ {
+  "source": "src/xbox360/q5f2n_pub_roll_upset.c",
+  "object": "q5f2n_pub_roll_upset.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/fam2_hash_find_null.c",
+   "src/xbox360/cx34_d.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_hash_find_arg_88180F08",
+   "ts4_hash_to_kind_888C1AB8"
+  ],
+  "symbols": {
+   "ts4_pub_roll_upset_888E3D78": 628
+  }
  }
 ]

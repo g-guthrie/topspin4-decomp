@@ -61084,3 +61084,22 @@ src/xbox360/q5f2m_pres_umpire_point_score_cue.cpp:
 src/xbox360/q5f2m_world_release_keys.cpp:
 	.pdata      start:0x8812EA28 end:0x8812EA30
 	.text       start:0x888C2560 end:0x888C285C
+
+src/xbox360/q5f1r_move_check_idle_input.c:
+	.text       start:0x88697750 end:0x88697890
+
+src/xbox360/q5f2m_glue_send_queue_send.c:
+	.pdata      start:0x881315A8 end:0x881315B0
+	.text       start:0x8893CE58 end:0x8893CFD0
+
+src/xbox360/q5f2n_pub_records_refresh.c:
+	.pdata      start:0x8812FE78 end:0x8812FE80
+	.text       start:0x888FF5C0 end:0x888FF734
+
+src/xbox360/q5f2n_pub_relent_mark_owned.c:
+	.pdata      start:0x8812FB40 end:0x8812FB48
+	.text       start:0x888F08A0 end:0x888F09DC
+
+src/xbox360/q5f2n_pub_roll_upset.c:
+	.pdata      start:0x8812F808 end:0x8812F810
+	.text       start:0x888E3D78 end:0x888E3FEC
