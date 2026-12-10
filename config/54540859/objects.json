@@ -19732,6 +19732,30 @@
       "src/xbox360/q5f2d_eng_variant_destroy.c": {
         "status": "Matching",
         "source": "xbox360/q5f2d_eng_variant_destroy.c"
+      },
+      "src/xbox360/q5f1g_cont_rec38vec_fill_insert.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1g_cont_rec38vec_fill_insert.c"
+      },
+      "src/xbox360/q5f1g_cont_rec60_vector_assign.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1g_cont_rec60_vector_assign.c"
+      },
+      "src/xbox360/q5f1g_cont_rec84_copy.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1g_cont_rec84_copy.c"
+      },
+      "src/xbox360/q5f1g_cont_recf0vec_fill_insert.c": {
+        "status": "Matching",
+        "source": "xbox360/q5f1g_cont_recf0vec_fill_insert.c"
+      },
+      "src/xbox360/q5f1g_eng_kv8_introsort_loop.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5f1g_eng_kv8_introsort_loop.cpp"
+      },
+      "src/xbox360/q5f1g_math_curve_set_assign.cpp": {
+        "status": "Matching",
+        "source": "xbox360/q5f1g_math_curve_set_assign.cpp"
       }
     }
   }

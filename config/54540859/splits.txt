@@ -60506,3 +60506,26 @@ src/xbox360/q5f2d_eng_fmap_insert.c:
 src/xbox360/q5f2d_eng_variant_destroy.c:
 	.pdata      start:0x8810B2F0 end:0x8810B2F8
 	.text       start:0x881C6E30 end:0x881C7024
+
+src/xbox360/q5f1g_cont_rec38vec_fill_insert.c:
+	.pdata      start:0x88108C90 end:0x88108C98
+	.text       start:0x88180730 end:0x88180914
+
+src/xbox360/q5f1g_cont_rec60_vector_assign.c:
+	.pdata      start:0x88108898 end:0x881088A0
+	.text       start:0x8817ADC8 end:0x8817AFC0
+
+src/xbox360/q5f1g_cont_rec84_copy.c:
+	.pdata      start:0x88107E00 end:0x88107E08
+	.text       start:0x8816B028 end:0x8816B0F8
+
+src/xbox360/q5f1g_cont_recf0vec_fill_insert.c:
+	.pdata      start:0x88108D00 end:0x88108D08
+	.text       start:0x881812F8 end:0x881814DC
+
+src/xbox360/q5f1g_eng_kv8_introsort_loop.cpp:
+	.pdata      start:0x8810EBA8 end:0x8810EBB0
+	.text       start:0x882678F8 end:0x88267A48
+
+src/xbox360/q5f1g_math_curve_set_assign.cpp:
+	.text       start:0x88272870 end:0x88272A0C
