@@ -282,7 +282,7 @@ void ts4_layers_unwind_886D5028(void *self, Q5Layers *obj)
 }
 
 /* ---- 0x888C4160: empty the 0x1c-byte vector at +0xc by repeatedly erasing its first
- * element (fn_88185878 moves the tail down), then zero the vec3 at
+ * element (ts4_rec1c_copy_88185878 moves the tail down), then zero the vec3 at
  * self->+4->+0x44->+0x10 (+0xc..+0x14).
  * Not byte-matched: the final pointer lands in r8 instead of r11. */
 typedef struct Q5E1c { char b[0x1c]; } Q5E1c;
@@ -291,7 +291,7 @@ typedef struct Q5Tgt { char p[0xc]; float x, y, z; } Q5Tgt;
 typedef struct Q5Mid { char p[0x10]; Q5Tgt *tgt; } Q5Mid;
 typedef struct Q5Top { char p[0x44]; Q5Mid *mid; } Q5Top;
 typedef struct Q5Clr { u32 w0; Q5Top *top; char p8[4]; Q5Vec1c v; } Q5Clr;
-extern Q5E1c *fn_88185878(Q5E1c *first, Q5E1c *last, Q5E1c *dest);
+extern Q5E1c *ts4_rec1c_copy_88185878(Q5E1c *first, Q5E1c *last, Q5E1c *dest);
 static __inline void q5_set3(Q5Tgt *t, float x, float y, float z)
 {
     t->x = x;
@@ -307,7 +307,7 @@ void ts4_clear_and_zero_888C4160(Q5Clr *self)
     while (v->end - v->begin != 0) {
         Q5E1c *b = v->begin;
         if (b + 1 != v->end)
-            fn_88185878(b + 1, v->end, b);
+            ts4_rec1c_copy_88185878(b + 1, v->end, b);
         v->end--;
     }
     q5_set3(self->top->mid->tgt, lbl_8814B440, lbl_8814B440, lbl_8814B440);

@@ -357,7 +357,7 @@ typedef struct KSelf { u8 pad[0x80c]; u32 *begin; u32 *end; u8 pad814[8]; int st
 extern u8 ts4_path_push_if_root_8861BB18(KSelf *self, u32 s);
 extern u8 ts4_path_handle_parent_ref_8861BAA0(KSelf *self, u32 s);
 extern u8 ts4_parser_attr_8861B8E0(KSelf *self, u32 s);
-extern u8 fn_88624B58(KSelf *self, u32 s);
+extern u8 ts4_parser_index_token_88624B58(KSelf *self, u32 s);
 
 /* 0x88624E20: offer each queued entry to four handlers in turn; stop at the first one nobody takes, moving the state to 8 when the flag is set */
 void ts4_queue_dispatch_88624E20(KSelf *self)
@@ -369,7 +369,7 @@ void ts4_queue_dispatch_88624E20(KSelf *self)
         u8 r = ts4_path_push_if_root_8861BB18(self, s);
         if (r == 0) r = ts4_path_handle_parent_ref_8861BAA0(self, s);
         if (r == 0) r = ts4_parser_attr_8861B8E0(self, s);
-        if (r == 0) r = fn_88624B58(self, s);
+        if (r == 0) r = ts4_parser_index_token_88624B58(self, s);
         if (r == 0) {
             if (self->b824 == 1 && self->state == 0) self->state = 8;
         }

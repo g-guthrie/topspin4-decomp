@@ -179,7 +179,7 @@ void fn_88867958(void);
 void ts4_ball_update_8887B5A8(void);
 void fn_888860A0(void);
 void ts4_input_pick_event_88886938(void);
-void fn_88887BE0(void);
+void ts4_input_enumerate_devices_88887BE0(void);
 void fn_8888D120(void);
 void ts4_type_register_88890140(void);
 void ts4_publish_position_triples_888AEBF8(void);
@@ -410,7 +410,7 @@ TS4_FORWARD(888842D0, fn_88569098)
 TS4_FORWARD(888842D8, fn_88568C20)
 TS4_FORWARD(888842E8, fn_8856C718)
 TS4_FORWARD(88886A10, fn_8861A8D0)
-TS4_FORWARD(88888330, fn_88887BE0)
+TS4_FORWARD(88888330, ts4_input_enumerate_devices_88887BE0)
 TS4_FORWARD(8888D220, fn_8888D120)
 TS4_FORWARD(88890208, ts4_type_register_88890140)
 TS4_FORWARD(888902E0, fn_8841B618)

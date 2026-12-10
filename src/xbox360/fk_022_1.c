@@ -215,7 +215,7 @@ ts4_word ts4_publish_mode_hash_888C8CA0();
 ts4_word fn_888CF860();
 ts4_word fn_888D3780();
 ts4_word fn_888EE0E8();
-ts4_word fn_888F5BE8();
+ts4_word ts4_pub_save_pad_record_888F5BE8();
 ts4_word fn_888F67B8();
 ts4_word fn_8892AF80();
 ts4_word fn_8892AFF0();

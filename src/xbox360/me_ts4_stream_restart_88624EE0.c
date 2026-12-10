@@ -30,13 +30,13 @@ static __forceinline char *copy_bytes(char *first, char *last, char *dest)
 }
 static __inline void vec_clear(ByteVec *v) { v->last = copy_bytes(v->last, v->last, v->first); }
 static __inline void buf_reset(TextBuf *b) { vec_clear(&b->vec); b->cursor = b->data; b->data[0] = 0; }
-void fn_8861BBA0(Stream *s, void *arg);
+void ts4_path_split_brackets_8861BBA0(Stream *s, void *arg);
 void ts4_queue_dispatch_88624E20(Stream *s);
 int fn_88624EE0(Stream *s, void *arg)
 {
     ts4_object_finalize(s);
     s->a = 0;
-    fn_8861BBA0(s, arg);
+    ts4_path_split_brackets_8861BBA0(s, arg);
     ts4_queue_dispatch_88624E20(s);
     buf_reset(&s->buf);
     return 0 == (s->a + 0);   /* the "+ 0" reproduces the target's addi r11,r11,0 */

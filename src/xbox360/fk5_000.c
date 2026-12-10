@@ -372,7 +372,7 @@ ts4_word ts4_rend_handle_vec_destroy_886F79F8();
 ts4_word fn_88721B58();
 ts4_word ts4_rend_four_vec_block_dtor_88755B50();
 ts4_word fn_88837880();
-ts4_word fn_88887BE0();
+ts4_word ts4_input_enumerate_devices_88887BE0();
 ts4_word ts4_world_map_columns_888C34C0();
 ts4_word fn_888C7368();
 ts4_word fn_8892EE88();
@@ -1555,7 +1555,7 @@ void ts4_loop_call_seq_lbl_880F20B0_882368D8(ts4_word a0, ts4_word a1)
     loc50[0] = (ts4_word)0;
     loc50[1] = (ts4_word)0;
     loc50[2] = (ts4_word)0;
-    fn_88887BE0((ts4_word)t4, (ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880C1320);
+    ts4_input_enumerate_devices_88887BE0((ts4_word)t4, (ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880C1320);
     t6 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 316);
     t7 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 320);
     if ((ts4_word)t6 != (ts4_word)t7) {
@@ -1623,7 +1623,7 @@ void ts4_loop_call_seq_lbl_880F20B0_88236F20(ts4_word a0, ts4_word a1)
     loc50[0] = (ts4_word)0;
     loc50[1] = (ts4_word)0;
     loc50[2] = (ts4_word)0;
-    fn_88887BE0((ts4_word)t4, (ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880C1320);
+    ts4_input_enumerate_devices_88887BE0((ts4_word)t4, (ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880C1320);
     t6 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 316);
     t7 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 320);
     if ((ts4_word)t6 != (ts4_word)t7) {
@@ -1691,7 +1691,7 @@ void ts4_loop_call_seq_lbl_880F20B0_88237688(ts4_word a0, ts4_word a1)
     loc50[0] = (ts4_word)0;
     loc50[1] = (ts4_word)0;
     loc50[2] = (ts4_word)0;
-    fn_88887BE0((ts4_word)t4, (ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880F3260);
+    ts4_input_enumerate_devices_88887BE0((ts4_word)t4, (ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880F3260);
     t6 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 316);
     t7 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 320);
     if ((ts4_word)t6 != (ts4_word)t7) {
@@ -1759,7 +1759,7 @@ void ts4_loop_call_seq_lbl_880F20B0_882377C0(ts4_word a0, ts4_word a1)
     loc50[0] = (ts4_word)0;
     loc50[1] = (ts4_word)0;
     loc50[2] = (ts4_word)0;
-    fn_88887BE0((ts4_word)t4, (ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880F3260);
+    ts4_input_enumerate_devices_88887BE0((ts4_word)t4, (ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880F3260);
     t6 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 316);
     t7 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 320);
     if ((ts4_word)t6 != (ts4_word)t7) {
@@ -1827,7 +1827,7 @@ void ts4_loop_call_seq_lbl_880F20B0_88237B90(ts4_word a0, ts4_word a1)
     loc50[0] = (ts4_word)0;
     loc50[1] = (ts4_word)0;
     loc50[2] = (ts4_word)0;
-    fn_88887BE0((ts4_word)t4, (ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880F3278);
+    ts4_input_enumerate_devices_88887BE0((ts4_word)t4, (ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880F3278);
     t6 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 316);
     t7 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 320);
     if ((ts4_word)t6 != (ts4_word)t7) {
@@ -1895,7 +1895,7 @@ void ts4_loop_call_seq_lbl_880F20B0_88237F60(ts4_word a0, ts4_word a1)
     loc50[0] = (ts4_word)0;
     loc50[1] = (ts4_word)0;
     loc50[2] = (ts4_word)0;
-    fn_88887BE0((ts4_word)t4, (ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880F3270);
+    ts4_input_enumerate_devices_88887BE0((ts4_word)t4, (ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880F3270);
     t6 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 316);
     t7 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 320);
     if ((ts4_word)t6 != (ts4_word)t7) {
@@ -1963,7 +1963,7 @@ void ts4_loop_call_seq_lbl_880F20B0_88238A30(ts4_word a0, ts4_word a1)
     loc50[0] = (ts4_word)0;
     loc50[1] = (ts4_word)0;
     loc50[2] = (ts4_word)0;
-    fn_88887BE0((ts4_word)t4, (ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880F3268);
+    ts4_input_enumerate_devices_88887BE0((ts4_word)t4, (ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880F3268);
     t6 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 316);
     t7 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 320);
     if ((ts4_word)t6 != (ts4_word)t7) {
@@ -2031,7 +2031,7 @@ void ts4_loop_call_seq_lbl_880F20B0_88238B68(ts4_word a0, ts4_word a1)
     loc50[0] = (ts4_word)0;
     loc50[1] = (ts4_word)0;
     loc50[2] = (ts4_word)0;
-    fn_88887BE0((ts4_word)t4, (ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880C1320);
+    ts4_input_enumerate_devices_88887BE0((ts4_word)t4, (ts4_word)(ts4_word)&loc50[0], (ts4_word)(ts4_word)lbl_880C1320);
     t6 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 316);
     t7 = *(volatile ts4_word *)((char *)(ts4_word)(a0) + 320);
     if ((ts4_word)t6 != (ts4_word)t7) {

@@ -100,7 +100,7 @@ extern char *strcat(char *, const char *);
 #else
 #include <string.h>
 #endif
-extern u32 fn_88887BE0(char *path, u32 a, u32 b);
+extern u32 ts4_input_enumerate_devices_88887BE0(char *path, u32 a, u32 b);
 typedef struct PathSelf { u8 pad[0x222]; char prefix[0x100]; } PathSelf;
 /* 0x88626A48: join the self prefix and the given path (skipping a drive spec when a prefix exists) and hand it on */
 u32 ts4_join_path_88626A48(PathSelf *self, const char *path, u32 a, u32 b)
@@ -109,7 +109,7 @@ u32 ts4_join_path_88626A48(PathSelf *self, const char *path, u32 a, u32 b)
     if (self->prefix[0] != 0 && path[1] == ':') path += 3;
     strcpy(buf, self->prefix);
     strcat(buf, path);
-    return fn_88887BE0(buf, a, b);
+    return ts4_input_enumerate_devices_88887BE0(buf, a, b);
 }
 
 extern void *fn_886376E0(void *owner, u32 key);
