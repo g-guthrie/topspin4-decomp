@@ -1,0 +1,627 @@
+{
+ "aliases": [
+  {
+   "alias": "ts4_call_seq_u32_off0_881A2570_icf_b",
+   "canonical": "ts4_call_seq_u32_off0_881A2570",
+   "address": "0x881A2570",
+   "kind": "icf",
+   "evidence": "0x881A2508 has two separate `bl 0x881A2570` (at +0x34 for type 0xfffe, at +0x40 for types 0xfffd/0xffff) with identical arguments; cl 16.00.10224 tail-merges two calls of one function (15 instructions off), so the source called two functions whose identical bodies the linker folded (/OPT:ICF)."
+  },
+  {
+   "alias": "lbl_880D6B70_icf_b",
+   "canonical": "??_7Ts4TrackerShell@@6B@",
+   "address": "0x880D6B70",
+   "kind": "icf",
+   "evidence": "0x886D0EB0 materializes 0x880D6B70 twice (lis r11 at +0x3C for the +0xA0 sub-object, lis r9 at +0x44 for the +0x74 sub-object); cl reuses one lis/addi for two loads of one symbol (31 instructions off), so the two sub-objects have distinct classes whose identical vtables the linker folded."
+  },
+  {
+   "alias": "ts4_wstr_set_string_8819C360",
+   "canonical": "?SetString@Ts4WStr@@QAAXPBGH@Z",
+   "address": "0x8819C360",
+   "kind": "cxx",
+   "evidence": "0x8819C360 matches byte for byte only as the member Ts4WStr::SetString(const unsigned short *, int) (as an extern \"C\" function the sthx at +0x80 has its operands swapped); C units (fam5_nm6_000.c, q5s_cont_strings.cpp via extern \"C\") call it and cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_hkey_less_881509F8",
+   "canonical": "??MHKey@@QBA_NABU0@@Z",
+   "address": "0x881509F8",
+   "kind": "cxx",
+   "evidence": "0x881509F8 matches byte for byte only as the member HKey::operator<(const HKey &) const (39 instructions off as an extern \"C\" function); the alias is the name for C callers (four unmatched callers in the original: 0x88657410, 0x8899DE24, 0x889A0540 ranges)."
+  },
+  {
+   "alias": "ts4_xform_block_set_88187B18",
+   "canonical": "?Set@Ts4XformBlock@@QAAXABU1@@Z",
+   "address": "0x88187B18",
+   "kind": "cxx",
+   "evidence": "0x88187B18 matches byte for byte as the C++ member ?Set@Ts4XformBlock@@QAAXABU1@@Z (class-recovery pass, docs/agents/classes.md); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_xform_record_set_88187BC0",
+   "canonical": "?Set@Ts4XformRecord@@QAAXABU1@@Z",
+   "address": "0x88187BC0",
+   "kind": "cxx",
+   "evidence": "0x88187BC0 matches byte for byte as the C++ member ?Set@Ts4XformRecord@@QAAXABU1@@Z (class-recovery pass, docs/agents/classes.md); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_tracker_reset_886CBC30",
+   "canonical": "?Reset@Ts4Tracker@@QAAXXZ",
+   "address": "0x886CBC30",
+   "kind": "cxx",
+   "evidence": "0x886CBC30 matches byte for byte as the C++ member ?Reset@Ts4Tracker@@QAAXXZ (class-recovery pass, docs/agents/classes.md); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_items24_at_8841ED80",
+   "canonical": "?At@Ts4Items24Owner_8841ED80@@QAAPAUTs4Item24_8841ED80@@H@Z",
+   "address": "0x8841ED80",
+   "kind": "cxx",
+   "evidence": "0x8841ED80 returns &items[i] for 24-byte items at +0x18 and matches byte for byte only as the C++ member ?At@Ts4Items24Owner_8841ED80@@QAAPAUTs4Item24_8841ED80@@H@Z (fn_check plain, flags none and /Oc, b225 split, 2026-11-24); as a C or extern \"C\" function the load takes r10 instead of r11 (2-4 instructions off, drafts/me_8841ED80_nearmiss.cpp). C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_items20_at_8841F0D8",
+   "canonical": "?At@Ts4Items20Owner_8841F0D8@@QAAPAUTs4Item20_8841F0D8@@H@Z",
+   "address": "0x8841F0D8",
+   "kind": "cxx",
+   "evidence": "0x8841F0D8 returns &items[i] for 20-byte items at +0x10 and matches byte for byte only as the C++ member ?At@Ts4Items20Owner_8841F0D8@@QAAPAUTs4Item20_8841F0D8@@H@Z (fn_check plain, flags none and /Oc, b225 split, 2026-11-24); as a C or extern \"C\" function the load takes r10 instead of r11 (2-4 instructions off, drafts/me_8841F0D8_nearmiss.cpp). C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_quad_word1_at_88443518",
+   "canonical": "?Word1At@Ts4QuadOwner_88443518@@QAAIH@Z",
+   "address": "0x88443518",
+   "kind": "cxx",
+   "evidence": "0x88443518 returns items[i].b for 16-byte items at +0x8 and matches byte for byte only as the C++ member ?Word1At@Ts4QuadOwner_88443518@@QAAIH@Z (fn_check plain, flags none and /Oc, b225 split, 2026-11-24); as a C or extern \"C\" function the load takes r10 instead of r11 (2-4 instructions off, drafts/me_88443518_nearmiss.cpp). C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_quad_word1_shr12_at_88605DA0",
+   "canonical": "?Word1Shr12At@Ts4QuadOwner_88605DA0@@QAAIH@Z",
+   "address": "0x88605DA0",
+   "kind": "cxx",
+   "evidence": "0x88605DA0 returns items[i].b >> 12 for 16-byte items at +0x1c and matches byte for byte only as the C++ member ?Word1Shr12At@Ts4QuadOwner_88605DA0@@QAAIH@Z (fn_check plain, flags none and /Oc, b225 split, 2026-11-24); as a C or extern \"C\" function the load takes r10 instead of r11 (2-4 instructions off, drafts/me_88605DA0_nearmiss.cpp). C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_items16_at_886EBA80",
+   "canonical": "?At@Ts4Items16Owner_886EBA80@@QAAPAUTs4Item16_886EBA80@@H@Z",
+   "address": "0x886EBA80",
+   "kind": "cxx",
+   "evidence": "0x886EBA80 returns &items[i] for 16-byte items at +0x10 and matches byte for byte only as the C++ member ?At@Ts4Items16Owner_886EBA80@@QAAPAUTs4Item16_886EBA80@@H@Z (fn_check plain, flags none and /Oc, b225 split, 2026-11-24); as a C or extern \"C\" function the load takes r10 instead of r11 (2-4 instructions off, drafts/me_886EBA80_nearmiss.cpp). C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_float_grid_ctor_881591F8",
+   "canonical": "??0Ts4FloatGrid@@QAA@II@Z",
+   "address": "0x881591F8",
+   "kind": "cxx",
+   "evidence": "0x881591F8 matches byte for byte only as the C++ constructor Ts4FloatGrid::Ts4FloatGrid(u32, u32) (member initialisers; the C spelling loads w before h for the multiply); C callers 0x8815B888 and 0x889913B0 cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_entry32_vector_insert_overflow_8815C0B0",
+   "canonical": "?_M_insert_overflow@Entry32Vector@@QAAXPAUEntry32@@ABU2@I@Z",
+   "address": "0x8815C0B0",
+   "kind": "cxx",
+   "evidence": "0x8815C0B0 matches byte for byte only as the C++ member ?_M_insert_overflow@Entry32Vector@@QAAXPAUEntry32@@ABU2@I@Z; as an extern \"C\" function the indexed/add operand order differs (1 off, regalloc.md C1 member rule). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_entry48_vector_insert_overflow_8815C708",
+   "canonical": "?_M_insert_overflow@Entry48Vector@@QAAXPAUEntry48@@ABU2@I@Z",
+   "address": "0x8815C708",
+   "kind": "cxx",
+   "evidence": "0x8815C708 matches byte for byte only as the C++ member ?_M_insert_overflow@Entry48Vector@@QAAXPAUEntry48@@ABU2@I@Z; as an extern \"C\" function the indexed/add operand order differs (1 off, regalloc.md C1 member rule). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_int_slot_list_get_at_88329478",
+   "canonical": "?GetAt@Ts4IntSlotList@@QAAHHPAH@Z",
+   "address": "0x88329478",
+   "kind": "cxx",
+   "evidence": "0x88329478 matches byte for byte only as the C++ member ?GetAt@Ts4IntSlotList@@QAAHHPAH@Z; as an extern \"C\" function the indexed/add operand order differs (1 off, regalloc.md C1 member rule). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_item_list_forward_883F9D78",
+   "canonical": "?Forward@Ts4ItemList@@QAAHIIPAX@Z",
+   "address": "0x883F9D78",
+   "kind": "cxx",
+   "evidence": "0x883F9D78 matches byte for byte only as the C++ member ?Forward@Ts4ItemList@@QAAHIIPAX@Z; as an extern \"C\" function the indexed/add operand order differs (1 off, regalloc.md C1 member rule). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_word_hash_set_init_external_88423580",
+   "canonical": "?InitExternal@Ts4WordHashSet@@QAAXPAII@Z",
+   "address": "0x88423580",
+   "kind": "cxx",
+   "evidence": "0x88423580 matches byte for byte only as the C++ member ?InitExternal@Ts4WordHashSet@@QAAXPAII@Z; as an extern \"C\" function the indexed/add operand order differs (1 off, regalloc.md C1 member rule). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_qword_hash_set_init_external_88423600",
+   "canonical": "?InitExternal@Ts4QwordHashSet@@QAAXPA_JI@Z",
+   "address": "0x88423600",
+   "kind": "cxx",
+   "evidence": "0x88423600 matches byte for byte only as the C++ member ?InitExternal@Ts4QwordHashSet@@QAAXPA_JI@Z; as an extern \"C\" function the indexed/add operand order differs (1 off, regalloc.md C1 member rule). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_elem8_table_ctor_expected_88423C28",
+   "canonical": "??0Ts4Elem8Table@@QAA@H@Z",
+   "address": "0x88423C28",
+   "kind": "cxx",
+   "evidence": "0x88423C28 matches byte for byte only as the C++ member ??0Ts4Elem8Table@@QAA@H@Z; as an extern \"C\" function the indexed/add operand order differs (1 off, regalloc.md C1 member rule). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_elem8_table_ctor_from_pairs_88432B08",
+   "canonical": "??0Ts4Elem8Table@@QAA@ABUTs4Elem8Vec@@@Z",
+   "address": "0x88432B08",
+   "kind": "cxx",
+   "evidence": "0x88432B08 matches byte for byte only as the C++ member ??0Ts4Elem8Table@@QAA@ABUTs4Elem8Vec@@@Z; as an extern \"C\" function the indexed/add operand order differs (1 off, regalloc.md C1 member rule). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_item_owner_call_sub_88464D78",
+   "canonical": "?CallSub@Ts4ItemOwner@@QAAHH@Z",
+   "address": "0x88464D78",
+   "kind": "cxx",
+   "evidence": "0x88464D78 matches byte for byte only as the C++ member ?CallSub@Ts4ItemOwner@@QAAHH@Z; as an extern \"C\" function the indexed/add operand order differs (1 off, regalloc.md C1 member rule). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_ref_list_owner_remove_at_8847EBD0",
+   "canonical": "?RemoveAt@Ts4RefListOwner@@QAAXH@Z",
+   "address": "0x8847EBD0",
+   "kind": "cxx",
+   "evidence": "0x8847EBD0 matches byte for byte only as the C++ member ?RemoveAt@Ts4RefListOwner@@QAAXH@Z; as an extern \"C\" function the indexed/add operand order differs (1 off, regalloc.md C1 member rule). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_fixup_table_apply_884D14F8",
+   "canonical": "?Apply@Ts4FixupTable@@QBAXPAD@Z",
+   "address": "0x884D14F8",
+   "kind": "cxx",
+   "evidence": "0x884D14F8 matches byte for byte only as the C++ member ?Apply@Ts4FixupTable@@QBAXPAD@Z; as an extern \"C\" function taking the object as its first parameter the indexed/add operand order differs (1 off, regalloc.md C1 member rule). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_locked_writer_write_items_884EC070",
+   "canonical": "?WriteItems@Ts4LockedWriter@@QAAXPAUTs4ItemArray@@@Z",
+   "address": "0x884EC070",
+   "kind": "cxx",
+   "evidence": "0x884EC070 matches byte for byte only as the C++ member ?WriteItems@Ts4LockedWriter@@QAAXPAUTs4ItemArray@@@Z; as an extern \"C\" function taking the object as its first parameter the indexed/add operand order differs (1 off, regalloc.md C1 member rule). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_float_matrix_sub_8851EC30",
+   "canonical": "?Sub@Ts4FloatMatrix@@QAAXABU1@@Z",
+   "address": "0x8851EC30",
+   "kind": "cxx",
+   "evidence": "0x8851EC30 matches byte for byte only as the C++ member ?Sub@Ts4FloatMatrix@@QAAXABU1@@Z; as an extern \"C\" function taking the object as its first parameter the indexed/add operand order differs (1 off, regalloc.md C1 member rule). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_cell_grid_a_set_cell_885E39B0",
+   "canonical": "?SetCell@Ts4CellGridA@@QAAXHHH@Z",
+   "address": "0x885E39B0",
+   "kind": "cxx",
+   "evidence": "0x885E39B0 matches byte for byte only on /O1 as the C++ member ?SetCell@Ts4CellGridA@@QAAXHHH@Z; as an extern \"C\" function the add/stbx operand order differs (regalloc.md C1 member rule), and /Oc allocates the row+j sum to r9 instead of reusing r11. The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_cell_grid_b_set_cell_885E60F0",
+   "canonical": "?SetCell@Ts4CellGridB@@QAAXHHH@Z",
+   "address": "0x885E60F0",
+   "kind": "cxx",
+   "evidence": "0x885E60F0 matches byte for byte only on /O1 as the C++ member ?SetCell@Ts4CellGridB@@QAAXHHH@Z; as an extern \"C\" function the add/stbx operand order differs (regalloc.md C1 member rule), and /Oc allocates the row+j sum to r9 instead of reusing r11. The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_pos_object_add_position_8864E640",
+   "canonical": "?AddPosition@Ts4PosObject8864E640@@QAAXMMM@Z",
+   "address": "0x8864E640",
+   "kind": "cxx",
+   "evidence": "0x8864E640 matches byte for byte only as the C++ member ?AddPosition@Ts4PosObject8864E640@@QAAXMMM@Z indexing a Vec3 through operator[] (float&); as an extern \"C\" function the fadds operand order differs (regalloc.md C1 member rule), and direct field += reorders the loads. The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_obj_owner_reset_88702BF0",
+   "canonical": "?Reset@Ts4ObjOwner@@QAAXXZ",
+   "address": "0x88702BF0",
+   "kind": "cxx",
+   "evidence": "0x88702BF0 matches byte for byte only as the C++ member ?Reset@Ts4ObjOwner@@QAAXXZ with vector begin()/end()/clear() members; the C struct-pointer form is 3 off (end/first load order of the loop guard). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_gauge_owner_on_event_8870FF70",
+   "canonical": "?OnEvent@Ts4GaugeOwner@@QAAXPBUTs4GaugeEvent@@@Z",
+   "address": "0x8870FF70",
+   "kind": "cxx",
+   "evidence": "0x8870FF70 matches byte for byte only as the C++ member ?OnEvent@Ts4GaugeOwner@@QAAXPBUTs4GaugeEvent@@@Z with the gauge taken by reference (Get().value += Get().rate loads rate before value); the C pointer form is 3 off. The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_id_table_init_889A0540",
+   "canonical": "?Init@Ts4IdTable@@QAAHI@Z",
+   "address": "0x889A0540",
+   "kind": "cxx",
+   "evidence": "0x889A0540 matches byte for byte only as the C++ member ?Init@Ts4IdTable@@QAAHI@Z; as an extern \"C\" function taking the table first the fill stwx operand order differs (1 off, regalloc.md C1 member rule). The alias is the name for C callers (fn_889A4888)."
+  },
+  {
+   "alias": "ts4_vtbl_TS4Obj880D2A0C",
+   "canonical": "??_7TS4Obj880D2A0C@@6B@",
+   "address": "0x880D2A0C",
+   "kind": "cxx",
+   "evidence": "0x88934788 matches byte for byte only as the C++ constructor ??0TS4Obj880D2A0C@@QAA@XZ, whose vtable is the compiler-named ??_7TS4Obj880D2A0C@@6B@ at 0x880D2A0C; C units (cx36_d.c, cx36_i.c) reference the vtable and cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_pres_shared_handle_ctor_888907A0",
+   "canonical": "??0Ts4SharedHandle880DCE3C@@QAA@I@Z",
+   "address": "0x888907A0",
+   "kind": "cxx",
+   "evidence": "0x888907A0 stores vtable 0x880DCE3C, sets +6 = 1 (base ctor, base vtable 0x88089574 store dead) and +0xC = 1, then fills +8 from service slot 10 by sret; it matches byte for byte only as the C++ constructor ??0Ts4SharedHandle880DCE3C@@QAA@I@Z (fn_check_ltcg /Oc, context pp1_pool_primer.c, b215, 2026-11-24); C bodies with a hand-written vtable store are 5-15 off. C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_vtbl_Ts4SharedHandle880DCE3C",
+   "canonical": "??_7Ts4SharedHandle880DCE3C@@6B@",
+   "address": "0x880DCE3C",
+   "kind": "cxx",
+   "evidence": "0x888907A0 matches byte for byte only as the C++ constructor ??0Ts4SharedHandle880DCE3C@@QAA@I@Z, whose vtable is the compiler-named ??_7Ts4SharedHandle880DCE3C@@6B@ at 0x880DCE3C; C units (d2f_thunks_a_888873E8.c, fam5_h_000.c, fk2_007.c, fk2_007_1.c) reference the vtable and cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_ring_write_88655310",
+   "canonical": "?Write@Ts4ByteRing@@QAAXPBEI@Z",
+   "address": "0x88655310",
+   "kind": "cxx",
+   "evidence": "0x88655310 matches byte for byte as the C++ member ?Write@Ts4ByteRing@@QAAXPBEI@Z; the C free-function form is 1 off (add operand order). C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_tracker_item_copy_88266740",
+   "canonical": "??0Q5sTrackerItem@@QAA@ABU0@@Z",
+   "address": "0x88266740",
+   "kind": "cxx",
+   "evidence": "0x88266740 matches byte for byte as the C++ copy constructor ??0Q5sTrackerItem@@QAA@ABU0@@Z (LTCG, primer context); C callers (me_ts4_vector_realloc_insert_88266840.c) cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_vtbl_Q5sTrackerItem880F3798",
+   "canonical": "??_7Q5sTrackerItem@@6B@",
+   "address": "0x880F3798",
+   "kind": "cxx",
+   "evidence": "0x88266740 matches byte for byte only as the C++ copy constructor ??0Q5sTrackerItem@@QAA@ABU0@@Z, which stores the compiler-named vtable ??_7Q5sTrackerItem@@6B@ at 0x880F3798; C units reference the vtable and cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_vtbl_Ts4TrackerShell880D6B70",
+   "canonical": "??_7Ts4TrackerShell@@6B@",
+   "address": "0x880D6B70",
+   "kind": "cxx",
+   "evidence": "0x88266740 matches byte for byte only with the +0x08 member typed Ts4TrackerShell (include/ts4/classes.h), whose compiler-named vtable ??_7Ts4TrackerShell@@6B@ is at 0x880D6B70; C units reference the vtable and cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_anim_worker_reset_8864A5E8",
+   "canonical": "?Reset@Q5sAnimWorker@@QAAXXZ",
+   "address": "0x8864A5E8",
+   "kind": "cxx",
+   "evidence": "0x8864A5E8 matches byte for byte as the C++ member ?Reset@Q5sAnimWorker@@QAAXXZ (plain /Oc); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_selfrel_find_rec24_88265938",
+   "canonical": "?find@?$Ts4SelfRelArray@UTs4Rec24@@@@QAAPAUTs4Rec24@@PBI@Z",
+   "address": "0x88265938",
+   "kind": "cxx",
+   "evidence": "0x88265938 matches byte for byte as the C++ template member ?find@?$Ts4SelfRelArray@UTs4Rec24@@@@QAAPAUTs4Rec24@@PBI@Z (/Oc, src/xbox360/q5s_eng_selfrel_find.cpp); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_selfrel_find_rec12_88265E30",
+   "canonical": "?find@?$Ts4SelfRelArray@UTs4Rec12@@@@QAAPAUTs4Rec12@@PBI@Z",
+   "address": "0x88265E30",
+   "kind": "cxx",
+   "evidence": "0x88265E30 matches byte for byte as the C++ template member ?find@?$Ts4SelfRelArray@UTs4Rec12@@@@QAAPAUTs4Rec12@@PBI@Z (/Oc, src/xbox360/q5s_eng_selfrel_find.cpp); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_world_recent_touch_888CA778",
+   "canonical": "?touch@Q5R5Recent@@QAAXI@Z",
+   "address": "0x888CA778",
+   "kind": "cxx",
+   "evidence": "0x888CA778 matches byte for byte as the C++ member ?touch@Q5R5Recent@@QAAXI@Z (LTCG, /Oc); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_world_slots_setup_888D87A8",
+   "canonical": "?setup@Q5R5Slots@@QAAXH_N@Z",
+   "address": "0x888D87A8",
+   "kind": "cxx",
+   "evidence": "0x888D87A8 matches byte for byte as the C++ member ?setup@Q5R5Slots@@QAAXH_N@Z (LTCG, /Oc); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_rules_update_zone_flags_8867AC60",
+   "canonical": "?update_zone_flags@RulesZoneProbe@@QAAXXZ",
+   "address": "0x8867AC60",
+   "kind": "cxx",
+   "evidence": "0x8867AC60 matches byte for byte as the C++ member ?update_zone_flags@RulesZoneProbe@@QAAXXZ (/Oc); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_ball_update_8887B5A8",
+   "canonical": "?update@BallUpdater@@QAAXXZ",
+   "address": "0x8887B5A8",
+   "kind": "cxx",
+   "evidence": "0x8887B5A8 matches byte for byte as the C++ member ?update@BallUpdater@@QAAXXZ (/Oc); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_key8_equal_882736E8",
+   "canonical": "?equals@Ts4Key8@@QBA_NABU1@@Z",
+   "address": "0x882736E8",
+   "kind": "cxx",
+   "evidence": "0x882736E8 matches byte for byte only as the C++ member Ts4Key8::equals (LTCG /Oc, pool primer context); C callers (fam4_v_000.c) cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_eng_record_dtor_881B83E8",
+   "canonical": "??1Ts4EngRecordD@@QAA@XZ",
+   "address": "0x881B83E8",
+   "kind": "cxx",
+   "evidence": "0x881B83E8 matches byte for byte only as the out-of-line C++ destructor Ts4EngRecordD::~Ts4EngRecordD (LTCG /Oc, pool primer context); the C caller me_ts4_pooled_delete_881B8360.c cannot spell the decorated name."
+  },
+  {
+   "alias": "lbl_880D1F18_icf_b",
+   "canonical": "lbl_880D1F18",
+   "address": "0x880D1F18",
+   "kind": "icf",
+   "evidence": "0x881BA630 materializes 0x880D1F18 twice (lis r10 at +0x40 for the header store, lis r6 at +0x7C after the ts4_memset call); cl keeps one symbol's address in a saved register (r27) across the call (28 instructions off), so the control block's derived class has its own vtable that the linker folded with the base vtable at 0x880D1F18 (/OPT:ICF)."
+  },
+  {
+   "alias": "ts4_two_vec_owner_dtor_88178378",
+   "canonical": "??1Ts4TwoVecOwner@@QAA@XZ",
+   "address": "0x88178378",
+   "kind": "cxx",
+   "evidence": "Matched C++ destructor; C callers (d5g_vector_assign_8817AA88.c, me_ts4_vector_grow_append_881788A0.c, me_ts4_elem36_vec_reserve_881798E0.c) cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_trigger_edge_886095B8",
+   "canonical": "?edge@EngTrigs@@QAAXHE@Z",
+   "address": "0x886095B8",
+   "kind": "cxx",
+   "evidence": "0x886095B8 matches byte for byte only as the C++ member ?edge@EngTrigs@@QAAXHE@Z (LTCG /Oc, pool primer context); the free C function form is 1 instruction off (add r11 operand order)."
+  },
+  {
+   "alias": "ts4_fmap_count_8826C728",
+   "canonical": "?count@EngFMap@@QBAIABM@Z",
+   "address": "0x8826C728",
+   "kind": "cxx",
+   "evidence": "0x8826C728 matches byte for byte as the C++ const member ?count@EngFMap@@QBAIABM@Z (LTCG /Oc, pool primer context); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_bool_node_update_881B5820",
+   "canonical": "?update@EngBoolNode@@QAAXXZ",
+   "address": "0x881B5820",
+   "kind": "cxx",
+   "evidence": "0x881B5820 matches byte for byte as the C++ member ?update@EngBoolNode@@QAAXXZ (LTCG /Oc, pool primer context): virtual eval/send calls and the if/else send pair give the target's load order."
+  },
+  {
+   "alias": "ts4_int_cmp_node_update_881B5708",
+   "canonical": "?update@EngIntCmpNode@@QAAXXZ",
+   "address": "0x881B5708",
+   "kind": "cxx",
+   "evidence": "0x881B5708 matches byte for byte as the C++ member ?update@EngIntCmpNode@@QAAXXZ (LTCG /Oc, pool primer context): virtual eval/send calls and the if/else send pair give the target's load order."
+  },
+  {
+   "alias": "ts4_float_cmp_node_update_881B55F0",
+   "canonical": "?update@EngFloatCmpNode@@QAAXXZ",
+   "address": "0x881B55F0",
+   "kind": "cxx",
+   "evidence": "0x881B55F0 matches byte for byte as the C++ member ?update@EngFloatCmpNode@@QAAXXZ (LTCG /Oc, pool primer context): virtual eval/send calls and the if/else send pair give the target's load order."
+  },
+  {
+   "alias": "ts4_rules_script_reset_8886EE08",
+   "canonical": "?reset@Q5sR7ScriptRules@@QAAXXZ",
+   "address": "0x8886EE08",
+   "kind": "cxx",
+   "evidence": "0x8886EE08 matches byte for byte (fn_check_ltcg /Oc, contexts as listed, 0x881AC4B0 left opaque) as the C++ member ?reset@Q5sR7ScriptRules@@QAAXXZ."
+  },
+  {
+   "alias": "ts4_cursor_link_complete_88660520",
+   "canonical": "?link_complete@Q5sR7Cursor@@QAA_NXZ",
+   "address": "0x88660520",
+   "kind": "cxx",
+   "evidence": "0x88660520 matches byte for byte as the C++ member ?link_complete@Q5sR7Cursor@@QAA_NXZ (LTCG, /Oc, flags(/Ob1) context q5s_shot_r7_ctx_603c0.c which itself byte-matches 0x886603C0); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_shot_slots_reset_8866FDD0",
+   "canonical": "?reset@Q5sR7ShotSlots@@QAAXXZ",
+   "address": "0x8866FDD0",
+   "kind": "cxx",
+   "evidence": "0x8866FDD0 matches byte for byte (fn_check /Oc) as the C++ member ?reset@Q5sR7ShotSlots@@QAAXXZ; C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_item5c_copy_ctor_88181BF0",
+   "canonical": "??0Ts4Item5C@@QAA@ABU0@@Z",
+   "address": "0x88181BF0",
+   "kind": "cxx",
+   "evidence": "0x88181BF0 matches byte for byte only as the implicit C++ copy constructor of Ts4Item5C (member-wise copy with array members); the C caller 0x8817EF28 cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_world_slots_scan_888DC088",
+   "canonical": "?scan@Q5R5Slots@@QAAXXZ",
+   "address": "0x888DC088",
+   "kind": "cxx",
+   "evidence": "0x888DC088 matches byte for byte as the C++ member ?scan@Q5R5Slots@@QAAXXZ (LTCG, /Oc); it calls ?setup@Q5R5Slots@@QAAXH_N@Z on this."
+  },
+  {
+   "alias": "ts4_rend_chan_set_bind_8876FBD0",
+   "canonical": "?Bind@Q5sNmoChan_SetB@@QAAXPAUTs4RelArray@@PAUQ5sNmoChan_ItemVec@@@Z",
+   "address": "0x8876FBD0",
+   "kind": "cxx",
+   "evidence": "0x8876FBD0 matches byte for byte as the C++ member ?Bind@Q5sNmoChan_SetB@@QAAXPAUTs4RelArray@@PAUQ5sNmoChan_ItemVec@@@Z (LTCG, /Oc, context pp1_pool_primer.c)."
+  },
+  {
+   "alias": "ts4_cell_grid_set_cell_885E3968",
+   "canonical": "?SetCell@Ts4Nmo2CellGrid@@QAAXHHH@Z",
+   "address": "0x885E3968",
+   "kind": "cxx",
+   "evidence": "0x885E3968 matches byte for byte only on /O1 as the C++ member ?SetCell@Ts4Nmo2CellGrid@@QAAXHHH@Z (twin of 0x885E39B0); as a C function or on /Oc the add/stbx registers differ (regalloc.md C1 member rule). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_cell_grid_get_cell_885E39F8",
+   "canonical": "?GetCell@Ts4Nmo2CellGrid@@QAAEHH@Z",
+   "address": "0x885E39F8",
+   "kind": "cxx",
+   "evidence": "0x885E39F8 matches byte for byte only on /O1 as the C++ member ?GetCell@Ts4Nmo2CellGrid@@QAAEHH@Z; as a C function or on /Oc the row+j sum lands in r10 instead of reusing r11. The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_byte_table_get_6c_88606DC0",
+   "canonical": "?Get6c@Q5sNmo3ByteTab@@QAAEH@Z",
+   "address": "0x88606DC0",
+   "kind": "cxx",
+   "evidence": "0x88606DC0 matches byte for byte as the C++ member ?Get6c@Q5sNmo3ByteTab@@QAAEH@Z (LTCG /Oc); the C (obj, index) form gives add r11,r3,r4."
+  },
+  {
+   "alias": "ts4_byte_table_get_60_88606DD0",
+   "canonical": "?Get60@Q5sNmo3ByteTab@@QAAEH@Z",
+   "address": "0x88606DD0",
+   "kind": "cxx",
+   "evidence": "0x88606DD0 matches byte for byte as the C++ member ?Get60@Q5sNmo3ByteTab@@QAAEH@Z (LTCG /Oc); the C (obj, index) form gives add r11,r3,r4."
+  },
+  {
+   "alias": "ts4_registered_obj_ctor_888C80A0",
+   "canonical": "??0Ts4Nmo4RegObj@@QAA@XZ",
+   "address": "0x888C80A0",
+   "kind": "cxx",
+   "evidence": "0x888C80A0 matches byte for byte as the C++ constructor ??0Ts4Nmo4RegObj@@QAA@XZ (plain /Oc) with the range id stored through a pointer to the field; C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_pool_32x16_ctor_8819A0B0",
+   "canonical": "??0?$Q5sNmo5Pool@$0CA@$0BA@@@QAA@XZ",
+   "address": "0x8819A0B0",
+   "kind": "cxx",
+   "evidence": "0x8819A0B0 matches byte for byte only as the C++ constructor of Q5sNmo5Pool<32,16> (inlined bucket, header and lock constructors; the vtable base is built before the members). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_pool_16x32_ctor_8819A508",
+   "canonical": "??0?$Q5sNmo5Pool@$0BA@$0CA@@@QAA@XZ",
+   "address": "0x8819A508",
+   "kind": "cxx",
+   "evidence": "0x8819A508 is the Q5sNmo5Pool<16,32> instance of the same constructor (vtable lbl_880DD798, lock at +0x3A0); it matches byte for byte only as that C++ constructor. The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_query_entry_ctor_882101A8",
+   "canonical": "??0Q5sNmo9QeObj@@QAA@ABIABUQ5sNmo9QeStr@@I0I11EIUQ5sNmo9QeTriple@@II@Z",
+   "address": "0x882101A8",
+   "kind": "cxx",
+   "evidence": "0x882101A8 matches byte for byte (LTCG /Oc) as the C++ constructor ??0Q5sNmo9QeObj@@QAA@ABIABUQ5sNmo9QeStr@@I0I11EIUQ5sNmo9QeTriple@@II@Z; as a C function the member-init zero stores schedule before the name store. C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_rec_table_singleton_dtor_887A0388",
+   "canonical": "??1Q5sNmo9RuObj@@QAA@XZ",
+   "address": "0x887A0388",
+   "kind": "cxx",
+   "evidence": "0x887A0388 matches byte for byte (LTCG /Oc) as the C++ destructor ??1Q5sNmo9RuObj@@QAA@XZ with its members as subobjects (fam3_service_dtor.cpp model). C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_vec_shell_service_dtor_88639130",
+   "canonical": "??1Q5sNmo9SvObj@@QAA@XZ",
+   "address": "0x88639130",
+   "kind": "cxx",
+   "evidence": "0x88639130 matches byte for byte (LTCG /Oc) as the C++ destructor ??1Q5sNmo9SvObj@@QAA@XZ with its members as subobjects; the same sequence as a C function is 5 off (instance-pointer lis scheduled early). C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_grid_quad_apply_88957148",
+   "canonical": "?apply@Q5sNmo10MgObj@@QAAXM@Z",
+   "address": "0x88957148",
+   "kind": "cxx",
+   "evidence": "LTCG /Oc byte-exact match (fn_check_ltcg MATCH size 0x164), member function apply(float) of a private owner struct"
+  },
+  {
+   "alias": "ts4_item_list_clear_887D96E0",
+   "canonical": "?clear_items@Q5sNmo10ItxObj@@QAAXXZ",
+   "address": "0x887D96E0",
+   "kind": "cxx",
+   "evidence": "0x887D96E0 matches byte for byte (LTCG /Oc) only as the C++ member ?clear_items@Q5sNmo10ItxObj@@QAAXXZ, whose delete-expression keeps the null test and whose inline item destructor reproduces the second clear; C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_item_pool_setup_886BEBC8",
+   "canonical": "?setup@Q5sNmo10RbObj@@QAAXXZ",
+   "address": "0x886BEBC8",
+   "kind": "cxx",
+   "evidence": "0x886BEBC8 matches byte for byte (LTCG /Oc) only as the C++ member ?setup@Q5sNmo10RbObj@@QAAXXZ with an inline pool-init member and vector resize"
+  },
+  {
+   "alias": "ts4_item_slots_reset_887DA038",
+   "canonical": "?reset_all@Q5sNmo10IsrObj@@QAAXXZ",
+   "address": "0x887DA038",
+   "kind": "cxx",
+   "evidence": "cxx member Q5sNmo10IsrObj::reset_all matched 887DA038 via fn_check_ltcg"
+  },
+  {
+   "alias": "ts4_owned_list_reset_88927D10",
+   "canonical": "?reset@Q5sNmo10BvObj@@QAAXXZ",
+   "address": "0x88927D10",
+   "kind": "cxx",
+   "evidence": "LTCG /Oc byte-exact match (fn_check_ltcg MATCH size 0x168), member function reset() of a private owner struct"
+  },
+  {
+   "alias": "ts4_rec_item_owner_reset_8893E550",
+   "canonical": "?reset@Q5sNmo10OwObj@@QAAXXZ",
+   "address": "0x8893E550",
+   "kind": "cxx",
+   "evidence": "LTCG /Oc byte-exact match (fn_check_ltcg MATCH size 0x180), member function reset() of a private owner struct"
+  },
+  {
+   "alias": "ts4_rec_list_reset_886262D8",
+   "canonical": "?reset@Q5sNmo10RrObj@@QAAXXZ",
+   "address": "0x886262D8",
+   "kind": "cxx",
+   "evidence": "0x886262D8 matches byte for byte (LTCG /Oc) only as the C++ member ?reset@Q5sNmo10RrObj@@QAAXXZ with inline vector clear() members and field-wise operator="
+  },
+  {
+   "alias": "ts4_rec_owner_reset_8825FC78",
+   "canonical": "?reset@Q5sNmo10RcObj@@QAAXXZ",
+   "address": "0x8825FC78",
+   "kind": "cxx",
+   "evidence": "0x8825FC78 matches byte for byte (LTCG /Oc) only as the C++ member ?reset@Q5sNmo10RcObj@@QAAXXZ with inline vector clear() members"
+  },
+  {
+   "alias": "ts4_text_key_unregister_dtor_8879D048",
+   "canonical": "??1Q5sNmo10UqObj@@QAA@XZ",
+   "address": "0x8879D048",
+   "kind": "cxx",
+   "evidence": "0x8879D048 matches byte for byte (LTCG /Oc) only as the C++ destructor ??1Q5sNmo10UqObj@@QAA@XZ with its vector and shell members as subobjects whose inline destructors run after the body; C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_refslot_ctor_881C2C38",
+   "canonical": "??0Q5sNmo17RefSlot@@QAA@XZ",
+   "address": "0x881C2C38",
+   "kind": "cxx",
+   "evidence": "0x881C2C38 matches byte for byte as the C++ constructor ??0Q5sNmo17RefSlot@@QAA@XZ (LTCG, /Oc); C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_elem_vec_flush_887D9A58",
+   "canonical": "?Flush@Q5sNmo31Ve_Vec@@QAAXPAPAX@Z",
+   "address": "0x887D9A58",
+   "kind": "cxx",
+   "evidence": "0x887D9A58 matches byte for byte on the LTCG route only as the C++ member ?Flush@Q5sNmo31Ve_Vec@@QAAXPAPAX@Z; as a C function (any element-address form) the add/lbzx operands are base-first (2 off). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_setting_read_887CB8B8",
+   "canonical": "?Read@Q5sNmo31XsTbl@@QAAHHPBIPAUQ5sNmo31XsOut@@@Z",
+   "address": "0x887CB8B8",
+   "kind": "cxx",
+   "evidence": "0x887CB8B8 matches byte for byte on the LTCG route only as the C++ member ?Read@Q5sNmo31XsTbl@@QAAHHPBIPAUQ5sNmo31XsOut@@@Z. The C function form (same body, memset zeroing) loads the table before moving user into r3 (26 off). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_slot_vec_broadcast_887E6380",
+   "canonical": "?Broadcast@Q5sNmo32Sb_Vec@@QAAXPAUQ5sNmo32Sb_Own@@@Z",
+   "address": "0x887E6380",
+   "kind": "cxx",
+   "evidence": "0x887E6380 matches byte for byte on the LTCG route (/Oc) only as the C++ member ?Broadcast@Q5sNmo32Sb_Vec@@QAAXPAUQ5sNmo32Sb_Own@@@Z; as a C function the add/lbzx operands are base-first (2 off, lever K). The alias is the name for C callers (fk_022.c, fk_022_1.c, fk2_006.c)."
+  },
+  {
+   "alias": "ts4_glue_flush_887EB080",
+   "canonical": "?flush@Q5sNmo34GsOwner@@QAA_NXZ",
+   "address": "0x887EB080",
+   "kind": "cxx",
+   "evidence": "0x887EB080 matches byte for byte on LTCG /Oc as the C++ member ?flush@Q5sNmo34GsOwner@@QAA_NXZ. The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_pack_scan_sweep_887F65B8",
+   "canonical": "?sweep@Q5sNmo34PackScan@@QAAXXZ",
+   "address": "0x887F65B8",
+   "kind": "cxx",
+   "evidence": "0x887F65B8 matches byte for byte on LTCG /Oc as the C++ member ?sweep@Q5sNmo34PackScan@@QAAXXZ (virtual calls through owner, container and object vtables). The alias is the name for C callers."
+  },
+  {
+   "alias": "ts4_init_pair_88657F68_icf_b",
+   "canonical": "ts4_init_pair_88657F68",
+   "address": "0x88657F68",
+   "kind": "icf",
+   "evidence": "0x88658338 has two separate allocate + `bl 0x88657F68` arms (default at +0x104..+0x120, hash 0xDEC70121 at +0x128..+0x144) that differ only in the last argument (owner +0x50 / +0x1c); with one constructor symbol cl 16.00.10224 merges the arms into one call with a selected argument (size 0x190 instead of 0x1ac), with two symbols the function matches byte for byte, so the source constructed two classes whose identical constructors the linker folded (/OPT:ICF)."
+  },
+  {
+   "alias": "ts4_rec188_ctor_88271ED8",
+   "canonical": "??0Q5f1lR188_R@@QAA@XZ",
+   "address": "0x88271ED8",
+   "kind": "cxx",
+   "evidence": "0x88271ED8 matches byte for byte (plain /Oc) only as the C++ default constructor ??0Q5f1lR188_R@@QAA@XZ; a flat C function hoists the integer stores across the whole body. C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "ts4_world_registered_obj_ctor_888DE300",
+   "canonical": "??0Q5f2qRegObj@@QAA@XZ",
+   "address": "0x888DE300",
+   "kind": "cxx",
+   "evidence": "0x888DE300 matches byte for byte as the C++ constructor ??0Q5f2qRegObj@@QAA@XZ (plain /Oc) with two three-word member sub-objects; C callers cannot spell the decorated name."
+  }
+ ]
+}
