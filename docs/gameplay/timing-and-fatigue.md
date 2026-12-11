@@ -86,13 +86,21 @@ is 2 and the rally clock runs):
 4. **`CurrentVigor = max(0, 1 - (carried + cost) / (2 x capacity))`**.
 
 **At the end of a point** (`fn_8866EE48`, from `fn_8869F760` and `fn_886A5D38`):
-1. `total += cost`, then `total = max(total - bonus, 0)` where the bonus is the controller's
-   `+0x34` or `+0x30` when the match-info flags `+0xD5` / `+0xD4` are set (I: end of set / game).
+1. `total += cost`, then `total = max(total - bonus, 0)` where the bonus is `F78` = 10 on a set over or
+   `F74` = 5 on a game over (offsets in the fatigue block; base `+0x34` / `+0x30` of the Output block).
+   *Settled (runtime-answers-d R11, C):* `fn_88669878` publishes the match-info bytes `+0xD4` = game
+   over, `+0xD5` = set over, `+0xD6` = match over, `+0xDC` = ends changed (not in a tie-break); the
+   caller `fn_886A5D38` also sets `#cfd8dd5d` (F40) = F7C (5) on a game or set over, else runs graph 11.
 2. `CurrentRecovery = max(1 - total / (2 x #a50ecfff), 0)` (when `#a50ecfff` is not 0).
-3. **`vigor = min(CurrentVigor + recovery x rest, VigorMax)`**, with `rest` =
-   `/Fatigue/a15d9c95` = 3 when the match-info flag `+0xD5` is set, `/Fatigue/3cd7e708` = 2 when
-   `+0xDC` is set, else `/Fatigue/2aa60eef` = 1 (`PT+0x624/0x628/0x62C`, file 0x7C8..0x7D0;
-   0 means 1). I: 1 after a point, 2 after a game, 3 after a set.
+3. **`vigor = min(#09ff7c93 x rest + CurrentVigor, VigorMax)`** (`fmadds`; the term is `#09ff7c93`
+   S+0xF50, **not** CurrentRecovery F58), with `rest` = `/Fatigue/a15d9c95` = 3 when the set-over flag
+   `+0xD5` is set, `/Fatigue/3cd7e708` = 2 when the ends-changed flag `+0xDC` is set, else
+   `/Fatigue/2aa60eef` = 1 (`PT+0x624/0x628/0x62C`, file 0x7C8..0x7D0; 0 means 1). So rest 1 = an
+   ordinary point, **2 = a change of ends** (not a game end), 3 = a set end (runtime-answers-d R11, C).
+   **In retail the rest multiplier is inert:** FatigueConst (graph 13) sets `#09ff7c93` = 1.0 at match
+   start, so `1.0 x rest >= 1 >= VigorMax` and every recovered point end restores vigor to VigorMax
+   whatever `rest` is (C while F50 stays 1.0; I: no other writer of F50 was found). Game and set ends act
+   through the total bonus (step 1) and `#cfd8dd5d` instead.
 4. `carried = (1 - vigor) x 2 x capacity`; `SumAcceleration = SumPowerfulFactor = 0`.
 
 So **VigorMax is the ceiling of between-point recovery**, not of in-point vigor. Graph `80ce1a10`
@@ -105,7 +113,8 @@ wood graph 280 and the serve window. In code it also gates the sprint: RB sets t
 
 Tuning: capacity and per-point recovery are the FatigueConst / `80ce1a10` graph keys
 (`ts4_analyser_patch.py`); the rest multipliers and the animation cost table are in
-`02_PlayerSettings.yaml` (`/Fatigue/...`).
+`02_PlayerSettings.yaml` (`/Fatigue/...`). The rest multipliers only matter once FatigueConst's
+`#09ff7c93` is lowered below 1.
 
 ## 2b. G8: the charge and the cost of a powerful swing
 

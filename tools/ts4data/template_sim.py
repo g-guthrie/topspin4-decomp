@@ -8,7 +8,7 @@ per (template, scenario, solver blend) and writes a CSV (default work/disc/templ
 
 Columns: see COLUMNS.  Distances in m, speeds in km/h, heights are ball-centre heights above the ground.
 Ball constants (a4, g, radius) are the defaults stored in State.bin (see docs/gameplay/shot-templates.md);
-the net height (91.4 cm) is an assumption.  f4c = 1 runs only the primary solver of the template, f4c = 0
+the net height is the retail NetCurve at the planned crossing (template_sim.c; runtime-answers-c R5).  f4c = 1 runs only the primary solver of the template, f4c = 0
 adds the full secondary stage (Apogee / DropTime offset).
 """
 from __future__ import annotations

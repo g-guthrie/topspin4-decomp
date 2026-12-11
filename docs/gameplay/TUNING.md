@@ -55,7 +55,7 @@ Paths below are relative to `data/gameplay/tunables/Settings/` unless noted.
 | fast-ball flags | PT+0x110..0x12C (65/35/50 frames, 300/200/250 cm) | sample height < 240 cm (script constant) |
 | evaluations | graphs 168, 173-177, 179 (Expressions) | |
 | what a category does to the ball | graph link ports (Fatality, #0698037d, #f2885ba2, ...) | |
-| Fatality clips | AnimationsDB (37 per setup; FH shoulder only) | |
+| Fatality clips | AnimationsDB (37 per setup; FH only; "Shoulder" is a name, not a Height qualifier); entry only from Idle_Baseline, Steps_FH, Backsteps, Sidesteps, Backsteps_FH in the transition matrix (runtime-answers-b R21; `animation_rules.yaml`) | |
 
 
 ## 2. Timing
@@ -79,7 +79,7 @@ Paths below are relative to `data/gameplay/tunables/Settings/` unless noted.
 | late vs early | late about 2x | fault graphs' `easy/hard/easy2/hard2` timing curves |
 | forgiveness of small errors | dead zone 0.15 | the `dz` curve (last two curves of each fault graph) |
 | stat weight | hand stat halves the penalty | strong- vs weak-hand curve pairs |
-| situation penalties | running 300..600 cm at 3..6 m/s to -0.5, full charge -0.15, fast ball -0.6 (input `#1407106c` S+0x770 never written, so inert unless a patch supplies it; OPEN 1.10), fatigue -0.3 | the penalty curves of the control sum |
+| situation penalties | running 300..600 cm at 3..6 m/s to -0.5, full charge -0.15, fast ball -0.6 (input `#1407106c` S+0x770 = the incoming ball speed in km/h, written every non-serve shot by `fn_88695640`, so **live**; runtime-answers-a R1, OPEN 1.10), fatigue -0.3 | the penalty curves of the control sum |
 | per-shot ceiling | `ErrorResolution` Min/Max, **Good row only** (0 / 1 for most shots) | `11_ShotPalette.yaml` `/ShotDef[i]/ShotResolution/ErrorResolution/Good/Min,Max`; the VeryGood/Normal/Bad/VeryBad rows are never selected in retail (OPEN 1.9). Power and aiming scales likewise use `PowerResolution/Good` and `AimingResolution/Good` |
 | net vs out | low contact (< 90..100 cm) goes to the net | net graphs' height ramps |
 | let chance | 0.02 fading to 0 | graph `LetProbability` |
@@ -112,6 +112,7 @@ Regenerate the readable dump after an edit with `python3 tools/ts4data/aim_table
 | drag | template `T` (0.04..0.0525) over ball `a4` = 0.06 (`State` `MainBallState`) |
 | bounce response | template bounce tables `row+0x58..` (ball-physics s6) |
 | court bounds and lines | code and ball block (ball-physics s7) |
+| net height | Settings `ShotResolutionSettings/NetLetSettings/NetCurve` (file 0x28B44; `01_ShotResolutionSettings.yaml`): 86.5 cm at the centre to 97 cm at \|z\| >= 600, sampled at the planned crossing (runtime-answers-c R5; ball-physics s2). Data only |
 
 Surfaces do not change ball physics; a per-surface bounce needs a code hook (surfaces.md).
 
@@ -144,7 +145,7 @@ Surfaces do not change ball physics; a per-surface bounce needs a code hook (sur
 |---|---|---|---|
 | stick dead zone | 0.4 radial | data | input mapper (controls s3) |
 | stick filter | off (EMA τ 0.6 × 10..30 frames if switched on) | data flag | Settings.bin input item byte +0x1E (file 0x2C514 record); weights 10 / 30 / 0.6 beside it |
-| stick → RequiredMove → request | 0 frames | hard-coded call order | `fn_886C15A0` |
+| stick → RequiredMove → request | 0 frames (the InputMapper update runs before the per-instance step inside `fn_886C27F8`, runtime-answers-d R18, C; whether the pad driver `fn_888854B0` polls before it in the same frame is open) | hard-coded call order | `fn_886C15A0` |
 | human reaction wait | 0 | hard-coded (zeroed record, AI-only writer) | `profile+0x1DC`, `fn_886A7AC8` / `fn_886B81E0` |
 | AI reaction wait | 0-15 frames | graph output | positioning graphs 141-145, 147-150, 155 (4th output) |
 | pre-hit freeze | 20 frames latched, release before 10 = stop | data | `04_RepositioningSettings.yaml` `#98294782` (cfg+0xA88), `#5f4a986d` (cfg+0xA8C); power test 0.1 is pool +0x2AC (code) |
@@ -153,7 +154,7 @@ Surfaces do not change ball physics; a per-surface bounce needs a code hook (sur
 | stop | 41-72 frames, 22-153 cm | clip property | Tr_*_To_Stand_Std root tracks |
 | reversal overshoot | 27-142 cm, back past the start after 39-96 frames | clip property | Tr_Jog_*/Tr_Sidesteps_* reversal clips |
 | swing tail | Out window +36 (groundstroke), +38 (volley) frames after contact | clip property | TransitionEvent[1].Position per swing clip |
-| pose cross-fade | linear, duration not found | code + unknown | `fn_886D89E8` (node+0x2C) |
+| pose cross-fade | linear, 30 clip frames (I: 0.5 s at 60 Hz) when the request asks for a blend, else none (runtime-answers-d R16, C) | hard-coded | constant `0x880D139C` (`0x880D0F70 + 0x42C`), read by `fn_886DCFF8` and `fn_886DDED8` |
 | play-rate ramp on transitions | 10 / 15 frames on 4 rules | data | TransitionRuleList Allow Parameters BlendIn/BlendOut |
 | speed override hysteresis | 0.4 | hard-coded | pool +0x118 |
 | Turn hold / Stop wait (planner) | 10 / ≥ 4 frames | hard-coded | `fn_886B8468` P+0x128, state 8 |
@@ -163,7 +164,7 @@ Surfaces do not change ball physics; a per-surface bounce needs a code hook (sur
 | quantity | value(s) | where |
 |---|---|---|
 | swing effort cost per event | Effort Low 4, Medium 10, High 15, Recover -0.1; inside-out +1 | `02_PlayerSettings.yaml` `/Fatigue/AnimationFeedback/Qualifier[k]/RecoveryValue`, `/InsideOut` (0x2BC30..) |
-| between-point rest | 1 (point), 2, 3 (I: game, set) | `/Fatigue/2aa60eef`, `/3cd7e708`, `/a15d9c95` (0x7C8..0x7D0) |
+| between-point rest | 1 (point), 2 (change of ends), 3 (set over) (C, runtime-answers-d R11). Inert in retail: FatigueConst sets the multiplied term `#09ff7c93` = 1.0, so every point end refills vigor to VigorMax; lower `#09ff7c93` first to make the rest values matter. Game and set ends also subtract 5 / 10 from the fatigue total | `/Fatigue/2aa60eef`, `/3cd7e708`, `/a15d9c95` (0x7C8..0x7D0) |
 | capacity, recovery rate, VigorMax | graphs FatigueConst, `80ce1a10` (VigorMax = `lerp(lerp(0.5, 0.65, Stamina), 1, ...)`) | Expressions |
 | this point's cost from the sums | graph FatigueIngame | Expressions |
 | movement threshold | acceleration > 0.02 | code (`g_ts4_script_constants+0x408`) |
@@ -211,12 +212,12 @@ them on in retail. Each entry is **I** until a runtime check (OPEN.md s11) confi
 
 | mechanism | what it would do | why it is off | what enabling it would take |
 |---|---|---|---|
-| Fast-ball penalty and wood ramp on `#7e28dbc0.#1407106c` (S+0x770) | fault graphs: `ramp(40..60 km/h: 0 -> -0.6)` on control, so fast incoming balls are harder; wood graphs 280-282: frame-shot chance up to 0.3 (0.2 down) from 60 to 100 | no code store and no graph output writes S+0x770 (OPEN 1.10); it keeps its State image 0 | a code hook that copies the incoming ball speed in km/h (as the hit-point scorer does into `TrajectoryEvaluationContext.#1407106c` S+0x88C, `fn_88692040`) into S+0x770 before the shot graphs run. Data alone cannot do it |
+| ~~Fast-ball penalty and wood ramp on `#7e28dbc0.#1407106c` (S+0x770)~~ | **Removed: it is switched on.** `fn_88695640` (called by the aim builder at `0x886AE96C`) writes S+0x770 = \|incoming ball velocity\| x 3.6 (km/h) at `0x88695818` on every non-serve shot (runtime-answers-a R1, C); the earlier scan missed the stores because they use displacements 0xFC..0x16C off S+0x66C. The fault graphs' `ramp(40..60 km/h)` and the wood ramp (60..100) see the real speed; on serves the field keeps the previous shot's value (I) | | tune the ramps in the fault and wood graphs (data); TUNING s3 needs the real range of S+0x770 |
 | Unused ShotResolution grades | `VeryGood/Normal/Bad/VeryBad` rows of `PowerResolution`, `AimingResolution`, `ErrorResolution` per shot, and grade factors 1 / 0.5 / 0.25 / 0 in S+0x798/0x79C, would scale power, aim and error by shot quality | the selecting keys S+0x3B4/0x3B8 are only ever set to Good (OPEN 1.9) | write a quality-dependent grade into S+0x3B4/0x3B8 (code), or, as a data-only workaround, copy the wanted values into the Good rows |
 | Timing ability | `BestAbility` curves blended by the TimingAbility graphs | the worst and best curves are identical (timing-and-fatigue s1) | make `.../5ae85f27/BestAbility` differ from `848c2a13` (data only) |
-| Clip Tolerancy arrays | per-clip Up/Down/X/Z tolerances (cm) for the swing clip fit | copied into selector arrays but never read (OPEN 3.6) | a code change in the clip fit `fn_886D3AD8` to use them |
-| AimingConfig `#5ed23100` (+0x94) | a per-config flag, true on the serve configs | no reader (OPEN 1.16) | code that reads it; meaning unknown |
+| Clip Tolerancy X/Z arrays | per-clip XPos/XNeg/ZPos/ZNeg tolerances (cm) | copied into selector arrays but never read (C scan, I; OPEN 3.6). **Up/Down are live:** the swing candidate builder `fn_886C9AC0` admits a clip only when the ball is within `[contact - Down, contact + Up]` (runtime-answers-a R3, C), so they are a data lever for clip availability | X/Z: a code change in the candidate builder or the clip fit `fn_886D3AD8` |
+| AimingConfig `#5ed23100` (+0x94) | a per-config flag, true on the serve configs | no reader: every access path to the records was traced (runtime-answers-a R4, C; OPEN 1.16). Serve-versus-rally config choice is made in code by `fn_88660F70` | code that reads it; meaning unknown |
 | AI stop rule (`fn_886A3DF0`) | the AI stands still when `#2b4b4baa < 0.5` or StopMoving > 0.5 and its frames left are below `#2ac5965a` | every repositioning graph outputs `#2b4b4baa` = 1, StopMoving = 0, `#2ac5965a` = 0 (repositioning.md s3.2) | edit those graph outputs (data only) |
 | PositioningComponents Volley / BaseLine / InsideOut | AI positioning weights | copied to the Final record, never read (repositioning.md s3.4) | code |
 | `DoubleSettings`, `/AISettings/52945bdd/Double` | doubles positioning settings | no code reader; doubles points are code constants (repositioning.md s4) | code, or patch the `.rdata` points |
-| `#be5d458f`, `#aee2d90b`, `#693eedbe` (S+0x768/0x7D0/0x7D8) | inputs of control/aiming graphs | never written; State images 0 / 0 / 1000 (OPEN 1.10) | a code writer; or edit the State image (`data/gameplay/tunables/State/06_PlayerStates.yaml`) to a constant |
+| ~~`#be5d458f`, `#aee2d90b`, `#693eedbe` (S+0x768/0x7D0/0x7D8)~~ | **Removed: written.** `fn_88695640` writes S+0x768 (`*(*(PC+0x4C)+0x24)+0x64`, I: meaning), S+0x7D8 (frames since the bounce, or 1000 with no bounce) on non-serve shots and S+0x7D0 (PoisonedSlices flag, 1.0 / 0.0) on every shot (runtime-answers-a R1, C) | | |

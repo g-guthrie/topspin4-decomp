@@ -344,9 +344,27 @@ void ts4_stick_cartesian(const Ts4Stick *s, const float scale[2], float out[2])
     out[1] = s->y * scale[1];
 }
 
-void ts4_stick_polar(const Ts4Stick *s, const float ar[2], const float pr[2], float out[2])
+float ts4_stick_polar_u(float a, int fx, int fy)
 {
-    float u = s->angle * 0.159154943f + 0.5f; /* g_ts4_script_constants+0x1B8 = 1/(2 pi) */
+    const float pi = 3.14159265f, two_pi = 6.28318531f;
+    if (!fx && !fy) {
+        while (a < 0.0f) a += two_pi;           /* wrap only */
+    } else if (!fx && fy) {
+        a = two_pi - a;                          /* y = -y */
+        while (a < 0.0f) a += two_pi;
+    } else if (fx && !fy) {
+        a = pi - a;                              /* x = -x */
+        while (a < 0.0f) a += two_pi;
+    } else {
+        a += pi;                                 /* x = -x, y = -y */
+        while (a > two_pi) a -= two_pi;
+    }
+    return a * 0.159154943f;                     /* g_ts4_script_constants+0x1B8 = 1/(2 pi) */
+}
+
+void ts4_stick_polar(const Ts4Stick *s, const float ar[2], const float pr[2], int fx, int fy, float out[2])
+{
+    float u = ts4_stick_polar_u(s->angle, fx, fy);
     out[0] = pr[0] + (pr[1] - pr[0]) * s->mag;
     out[1] = ar[0] + (ar[1] - ar[0]) * u;
 }

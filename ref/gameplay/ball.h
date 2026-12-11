@@ -253,6 +253,13 @@ float ball_speed2_bounce(const ball_state *b);     /* fn_888AAA70 */
 float ball_apex_height(const ball_state *b, float tau);   /* fn_888AA968 */
 float ball_net_height(const ball_state *b);        /* fn_888AB308 (local m at x = 0) */
 
+/* Retail net height (cm): ShotResolutionSettings/NetLetSettings/NetCurve (cfg+0x124, Settings file 0x28B44),
+ * 86.5 cm at z = 0 rising to 97 cm at |z| >= 600, linear between keys.  The planner fn_886AE528 samples it with
+ * fn_889C1340 where the planned ground track from -> to crosses x = 0 and puts it in C+0x24 / ball+0x124
+ * (docs/gameplay/runtime-answers-c.md R5, R9).  Use ball_planned_net_cm to fill ball_command.net_height_cm. */
+float ball_net_curve_cm(float z_cm);
+float ball_planned_net_cm(const float from_cm[3], const float to_cm[3]);
+
 /* fn_888AD0E8: flight-time solver dispatch (needs P0, P1, A, T, k set) */
 void ball_solve_tau(ball_state *b, const ball_template *t, const ball_config *cfg, ball_solve *out);
 

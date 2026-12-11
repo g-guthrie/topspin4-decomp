@@ -195,5 +195,8 @@ vector.
 
 * Names of `MoveMode` hashes `0x487570E4` / `0x8999A0BF` / `0x9E51242B` and of action `0x77579282`,
   `0xA396BE25` (a 1-3 word search over 4000 gameplay words found none).
-* Play mode `(world+0x78)+0` values 1/2 (I: practice / match).
-* Runtime check R12 (OPEN s11) now only confirms the action hash in a match.
+* Play mode `(world+0x78)+0` values 1/2 (I: practice / match; runtime-answers-b R20 reads 2 = match from code).
+* Runtime check R12 is settled statically (runtime-answers-d R12, C): Repositioning and its Jog/Rush variants
+  (BehaviorSettings B8-B15) carry ActionRepositioning, so the sprint flag S+0xA2C applies; the shot-preparation
+  behaviours (Steps/Jog/Jog_Volley FH/BH, Smash, B16-B28) carry ActionReceiver, which never sets sprint; ReturnServe
+  and a few others use `0x77579282` (fixed speed, no sprint).

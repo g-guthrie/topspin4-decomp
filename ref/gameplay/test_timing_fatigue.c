@@ -56,6 +56,13 @@ int main(void)
     /* rest 0 means 1; the bonus cannot drive the total negative */
     ts4_fatigue_point_end(&f, 1000.0f, 0.0f);
     CHECK(f.total == 0.0f && near(f.recovery, 1.0f));
+    /* retail: FatigueConst sets #09ff7c93 = 1.0, so an ordinary point (rest 1) already restores VigorMax
+     * and the rest multipliers 2 / 3 are inert (runtime-answers-d R11) */
+    f.recovery_rate = 1.0f;
+    f.vigor_max = 0.6f;
+    f.vigor = 0.1f;
+    ts4_fatigue_point_end(&f, 0.0f, 1.0f);
+    CHECK(near(f.vigor, 0.6f));
     if (fails) return 1;
     printf("timing/fatigue ok\n");
     return 0;

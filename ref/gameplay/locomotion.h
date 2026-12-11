@@ -110,7 +110,8 @@ int lo_matrix_rule(const LoMatrixRow *rows, int nrows, int from_sub, int to_sub)
 float lo_rule_speed(const LoTransitionRule *r, float vivacity);
 
 /* Linear cross-fade weight of the incoming clip after `frames` of a blend of
- * `blend_frames` (I: shape not traced; endpoints from the rule). */
+ * `blend_frames` (fn_886D89E8, linear, C).  The retail blend is a fixed 30 clip frames
+ * (RS_CROSSFADE_FRAMES, runtime-answers-d R16), not a rule or TransitionEvent value. */
 float lo_blend_weight(float frames, float blend_frames);
 
 /* ------------------------------------------------------------ clock */

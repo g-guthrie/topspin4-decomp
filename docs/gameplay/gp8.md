@@ -105,9 +105,14 @@ B+0x70 (word)     = use_a4 ? T.0xA4 : T.0xA0     // use_a4 = match.0x32A && matc
 B+0x12C (float)   = grade_factor(grade_A)                        // fn_8865AC08
 B+0x130 (float)   = grade_factor(grade_B)
 B+0xA0  (word)    = word at (*(rec+4)) + 0x88
-(no-T path: B+0x38..0x4C = six words copied from rec+0x10+offset, B+0x70 = word after)
+(no-T path: B+0x38..0x4C = six words copied from rec+0x10+offset, B+0x70 = the same word as B+0x4C)
 ```
-`S.3B4/0x3B8/0x3BC` are initialised to `Good` by `fn_8867E3A0` and not written elsewhere in code, so in this build the factors are `0.75` unless data/other path changes them.
+*Corrections (runtime-answers-a R14, C):* `T` is the stroke row's `row+0x14` ShotResolution table (0xA0 bytes of
+Power/Aiming/Error grades, then the two ResolutionConfig keys at T+0xA0/T+0xA4). The no-T path is the serve rows:
+it copies serve sub-record (`row+0x10`) `+0x00..+0x10` to B+0x38..0x48 and **the same word, sub+0x14 (the serve's
+ResolutionConfig key), to both B+0x4C and B+0x70**; it is not "the word after". B+0x38..0x4C (S+0x6A4..0x6B8) has
+no reader.
+`S.3B4/0x3B8/0x3BC` are initialised to `Good` by `fn_8867E3A0` and not written elsewhere by a direct store, so in this build the factors are `0.75` unless data/other path changes them. *Correction (runtime-answers-a R2, C):* a started clip can write them through the qualifier-source bindings (`fn_886CE700`), so a Fatality clip that starts before the aim build would give VeryGood (factor 1.0); the in-frame order is open.
 Fields `B+0xAC/0xB0/0xB4/0xE4/0xE8` (= `S+0x718/0x71C/0x720/0x750/0x754`) are NOT written by this function: **`S+0x718` etc. are not part of the grade block output**
 even though they lie inside the `S+0x66C` struct footprint. `fn_88695640` (called from `fn_886AE528 +0x444`) fills other fields of the same block (`B+0x88..0x9C` flags from
 angle tests of the stick vector `S.430/434` against `rec.0x5C+..`, `B+0xF8/0xFC/0x100/0x104/0x16C` speed/time terms) and `fn_886AE528` writes `B+0x184 = fn_881899D8(curve, ball.4)`.

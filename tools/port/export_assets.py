@@ -54,8 +54,10 @@ KNOWN_CORE_ENTRIES = {                 # Core.arc entry hashes, used when the le
 EVENT_RACKET = 0x3B9AD22E              # annotation name hash (docs/gameplay/df.md 3.2)
 PREPARATION = 0x7F6C2523
 STATE_BALL_BLOCK = 0x964               # State.bin: default ball block (docs/gameplay/shot-templates.md section 2)
-BALL_DEFAULTS = {"radius_cm": 4.0, "a4": 0.06, "g": 9.81, "max_bounces": 5, "net_height_cm": 91.4,
-                 "net_height_source": "assumed (ITF centre strap 91.4 cm); not read from game data"}
+BALL_DEFAULTS = {"radius_cm": 4.0, "a4": 0.06, "g": 9.81, "max_bounces": 5, "net_height_cm": 86.5,
+                 "net_height_source": "centre of the retail NetCurve (Settings ShotResolutionSettings/NetLetSettings/"
+                                      "NetCurve, 86.5 cm at z = 0 to 97 cm at |z| >= 600); retail samples the curve at "
+                                      "the planned net crossing (docs/gameplay/runtime-answers-c.md R5)"}
 PARTS = ("havok", "animdb", "gameplay", "meshes", "venues")
 
 

@@ -74,7 +74,11 @@ typedef struct {
 int rs_rush_mode(const RsRushIn *in, const RsRushCfg *cfg);
 
 /* fn_886D89E8, C: cross-fade weight of the incoming animation node,
- * linear elapsed / duration, clamped to [0, 1]; the outgoing node gets 1 - w. */
+ * linear elapsed / duration, clamped to [0, 1]; the outgoing node gets 1 - w.
+ * The retail duration node+0x2C is the code constant 30.0 clip frames (0x880D139C), written by
+ * fn_886D1490 from the node creator fn_886DCFF8 when a previous node exists and request byte
+ * +0x56 is set, else 0 (no blend); docs/gameplay/runtime-answers-d.md R16, C. */
+#define RS_CROSSFADE_FRAMES 30.0f
 float rs_blend_weight(float elapsed, float duration);
 
 /* fn_88644CE8, C: root displacement between phases t1 and t2 of one RTTake.

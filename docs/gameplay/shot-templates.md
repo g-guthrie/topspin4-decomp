@@ -100,7 +100,9 @@ InitialSpeed + InitialSpeed 1 (Smash); `State.bin`: BounceSpeed + BounceSpeed 1.
 ## 5. Simulated shots (`work/disc/template_trajectories.csv`)
 
 For each template one scenario, solver blend f4C = 1 (primary solver only) and f4C = 0 (secondary stage fully applied), spin
-blend 0.5, assumptions: `a4` 0.06, `g` 9.81, radius 4.0 cm, **net 91.4 cm (assumed)**, net-clearance = ball centre above the tape.
+blend 0.5, assumptions: `a4` 0.06, `g` 9.81, radius 4.0 cm, **net 91.4 cm (assumed)**, net-clearance = ball centre above the tape. *Correction (runtime-answers-c
+R5, C):* the retail net height is the Settings NetCurve sampled at the planned crossing, 86.5 cm at the centre to 97 cm
+at |z| ≥ 600 ([ball-physics.md](ball-physics.md) s2); the tools now default to it, the table below still uses 91.4.
 `ground` = baseline to baseline, from x = -12.5 m (0.6 m behind the baseline) at 1.0 m to 11.0 m, cross-court, lands 0.9 m inside the baseline
 (23.8 m); `serve` = from 12.0 m behind the net at 2.7 m to 5.5 m (0.9 m inside the service line); volleys, smash, lob, drop,
 defensive have their own scenario. Headline rows (f4C = 1, median [min-max]):
@@ -163,10 +165,17 @@ net clearance 0.95 / 0.59 / 0.44 m. Since `a4` and radius are only defaults from
 ## 8. Open questions
 
 1. What do the +0x10/+0x14 float blocks, the group (`FlatReturn`) and base hashes, and `w4` of curve20 keys mean?
+   *Partly answered (runtime-answers-a R14, C):* `+0x14` is the ShotResolution table (Power/Aiming/Error grades plus
+   two ResolutionConfig keys) and `+0x10` the serve sub-record whose `+0x14` is the serve's ResolutionConfig key; both
+   are read by `fn_886629C8` ([ball-physics.md](ball-physics.md) s1).
 2. Why do Normal and Lob occur in several copies (surface, hand, court area, difficulty)? Who maps game shot types to rows?
 3. Distribution of the command's `f4C` (secondary-stage weight) and spin blend; they decide whether the Apogee/DropTime
    secondaries are mostly off. Also whether normal shots use the template-planned path (`planned = 1`) or the commanded-speed probe.
-4. Live `a4`, `g`, radius and net height (defaults here: 0.06, 9.81, 4.0 cm; net assumed 91.4 cm).
-5. c40/c58 semantics (the `1 - c40` speed factor, the elevation tilt weight `|5 spin_a|`) are M; validate with a recorded bounce.
+   *Estimated (runtime-answers-c R15, I for the input mix):* ground strokes give PowerfulFactor p5-p95 0.59-1.00
+   (median 0.79), so the secondary weight w = 1 - PF is about 0.2; lobs 0.19-0.41; Finesse serves 0.01.
+4. ~~Live `a4`, `g`, radius and net height~~: settled statically (runtime-answers-c R5): the State.bin image values
+   0.06, 9.81, 4.0 cm stand; the net is NetCurve at the planned crossing (86.5-97 cm), not 91.4 cm.
+5. c40/c58 semantics (the `1 - c40` speed factor, the elevation tilt weight `|5 spin_a|`): the code read is complete and
+   matches `ball.c` / `ball_model.py` (runtime-answers-c R6, C); only the physical intent stays I.
 6. `State.bin`'s BounceSpeed row (target 80 km/h at the bounce; baseline scenario: 144 km/h initial, 0.8 s flight) is not tied to a
    shot class yet.

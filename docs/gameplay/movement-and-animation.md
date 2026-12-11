@@ -127,6 +127,10 @@ record directly, 0x14 higher:
 * Tolerancy (record +0x30..+0x44): `fn_886D3310` copies the six values into per-clip arrays at selector
   +0x40/+0x4C/+0x58/+0x64/+0x70/+0x7C; `fn_886D7638` is a debug live editor of the same values (GameplayInterface
   +0x298..+0x2A8). The consumer of those arrays was not traced. *GE1: no runtime reader found (OPEN 3.6); I: dead data.*
+  *Corrected (runtime-answers-a R3, C):* Up (+0x40) and Down (+0x4C) **are read** by the swing candidate builder
+  `fn_886C9AC0` (`0x886C9B24`/`0x886C9B2C`, one float per clip at `0x886C9C28`/`0x886C9C30`), as the box
+  `[p - Down, p + Up]` around the scaled clip contact point that admits a clip to the candidate list. XPos/XNeg/
+  ZPos/ZNeg (+0x58/+0x64/+0x70/+0x7C) have no reader (C scan; I: dead).
 * AngleClamp Left/Right (record +0x48/+0x4C): `fn_886DAA48` copies them into AnimIface +0x44C/+0x450 when it starts a swing.
 * MaximumOccurency (record +0x54): `fn_886CD880` copies it into a per-clip counter array at selector +0x14C;
   `fn_886C50D0` resets PlayCountStat (+0x88).
@@ -401,10 +405,10 @@ Selection order (I):
 
 G6b status: items 1-5 answered in s6 (1 partly: the Output-key contradiction remains); 6 and 7 still open.
 
-1. **Writers of the SwingSelection.Output keys** (`S+0x3B0..0x3D0`): see s6.1. Open: who, if anyone, raises Power/
-   Control above Good, given that the Fatality clips ask for VeryGood.
+1. ~~Writers of the SwingSelection.Output keys~~ (`S+0x3B0..0x3D0`): settled (runtime-answers-a R2, C). The clip
+   query does not filter on them; a started clip writes its qualifier values back through them (s6.1).
 2. ~~Exclusive flag semantics~~ (s4.1).
-3. ~~Clip Properties readers~~ (s1.1); the consumer of the Tolerancy arrays is still open.
+3. ~~Clip Properties readers~~ (s1.1); Tolerancy Up/Down are read by `fn_886C9AC0` (R3); X/Z have no reader.
 4. ~~Tag cell binding~~ (s3).
 5. **Names of TimingState fields** `S+0xCF0` (3fe3a099) and `S+0xD00` (1490306b): meanings known (s6.3), names not.
 6. **Sector angle rounding**, the Back look-side rule, the vivacity source of the transition speed, the blend curve,
@@ -417,16 +421,23 @@ G6b status: items 1-5 answered in s6 (1 partly: the Output-key contradiction rem
 
 | key | writers |
 |---|---|
-| Timing S+0x3B0, PositionOnCourt S+0x3C8, SwingEffect S+0x3CC | none in code (no store with that base and offset) |
-| Power S+0x3B4, Control S+0x3B8, MoveToNet S+0x3BC | only the init `fn_8867E3A0`, which sets them to Good |
+| Timing S+0x3B0, PositionOnCourt S+0x3C8, SwingEffect S+0x3CC | no direct store; written through bound pointers by `fn_886CE700` when a clip starts (see below) |
+| Power S+0x3B4, Control S+0x3B8, MoveToNet S+0x3BC | the init `fn_8867E3A0` sets them to Good; then the same clip-start write-back (I: the exact bound fields) |
 | SwingType S+0x3D0 | the serve `fn_886723A8` (FH) and the command copy `fn_886B5128` |
 | AnimationSelection SwingType S+0x384 | the planner (ctrl+0x39 FH/BH) |
 | SwingCategory S+0x360 | `fn_886AFDF8`, the swing-category rule walk (controls-and-shot-selection s17) |
 
 `TooLate` is read only by the HUD (`fn_886865D8`) and the serve grade (`fn_886B2638`). `fn_886A9050` is the PC
-constructor, not a PlayerState writer. Contradiction (open): the 74 Fatality clips require Power and Control
-VeryGood, while code only ever stores Good. Either the `qualifier_sources` binding is not used by the swing query
-(the selection reads S+0x360/S+0x380/S+0x384 through the procedures) or a data-driven writer exists.
+constructor, not a PlayerState writer. ~~Contradiction (open)~~ **Settled (runtime-answers-a R2, C):** the
+`qualifier_sources` (swing-animation root+0x34, `{QualifierType, XPath}`) are **outputs**, not query filters.
+`fn_886DC0A8` (once at init, from `fn_886E3A00`) resolves each XPath to a field pointer per InstanceState; the clip
+start `fn_886DAB4C` → `fn_886CEA10` → `fn_886CE700` takes the started clip's qualifier mask for each type and
+**writes** the lowest set value's key through that pointer (`stw` at `0x886CE7B8`, 0 at `0x886CE7C0`). So the
+"no writer" reading above was wrong: the SwingSelection/Output fields (Timing, PositionOnCourt, SwingEffect, Power,
+Control) are written by the clip that starts (I: the bound fields are S+0x3B0..0x3D0; their offsets were not computed
+statically). The Fatality clips are gated only by SwingCategory, the procedures and the fit. I: when a Fatality clip
+starts before the aim build, `fn_886629C8` then sees Power/Control VeryGood (factor 1.0); the in-frame order of the
+clip start and `fn_886AE528 +0x430` is open.
 
 ### 6.2 Fatality (put-away) conditions (V)
 
@@ -494,14 +505,18 @@ by frame.
 
 * `fn_886D89E8` **AnimNode_UpdateBlend** walks the node chain (via +0x34). For each node the weight is
   `w = (clock - node+0x24) / node+0x2C`, clamped to [0, 1]. It is **linear**, and the node before it gets 1 - w (C).
-  The writer of the duration `node+0x2C` was not found. The event-0 Durations of the locomotion clips are 10-19 frames
-  (I: the source).
+  ~~The writer of the duration `node+0x2C` was not found.~~ *Settled (runtime-answers-d R16, C):* `fn_886D1490`
+  (inlined at `0x886D6908..0x886D6958`) writes `node+0x2C = (node+0x18 - node+0x14) x (clip+0x14 - 1)`, and the
+  node creator `fn_886DCFF8` sets `+0x14 = 0`, `+0x18 = 30.0 / (clip+0x14 - 1)` when there is a previous node and
+  request byte +0x56 is set. So **the cross-fade is a fixed 30.0 in clip time** (the code constant at `0x880D139C`),
+  not the TransitionEvent Duration; with no previous node or +0x56 clear the new clip starts with no blend. I: 30
+  animation frames, 0.5 s at 60 Hz.
 * The TransitionSpecialRule `Allow` Parameters `{HighViv, LowViv, BlendInFrameCount, BlendOutFrameCount}` are a
   **play-rate ramp**, not the cross-fade. Over BlendIn frames the rate goes toward the Low/High vivacity coefficient,
   chosen by anim iface +0x3F8 (= Vivacity S+0x9F4). Over BlendOut frames it goes back (C). Only 4 of the 128 rules
   have Parameters (one 10, three 15). The idle-to-locomotion rule 101 has none (D).
 * So "a 15-frame TransitionRuleList blend" applies only to the four rules with Parameters, and it changes speed, not
-  the pose weight. The pose cross-fade duration is open (OPEN s11 R16).
+  the pose weight. The pose cross-fade is 30 clip frames (above, R16).
 
 ### 7.3 Standing starts (D; entry phase I)
 
@@ -510,7 +525,8 @@ by frame.
   start enters the cycle clip at its TransitionEvent[0] window (I: start phase = TE[0].Position).
 * Milestones are counted from the entry frame. Each cell is frames to 5 / 25 / 100 cm. "no fade" is the raw clip.
   "+15 fade" weights frame k's root delta by min(1, k/15), which is the linear cross-fade above with an assumed
-  15-frame duration (I).
+  15-frame duration (I). The retail fade is 30 frames (s7.2, R16), so the "+15 fade" column understates the delay;
+  it has not been recomputed.
 
   | case | clip (row 0) | entry frame | no fade | +15 fade | cycle speed |
   |---|---|---|---|---|---|
@@ -578,7 +594,10 @@ clip's own overshoot. The planner's 10-frame Turn hold (P+0x128) only adds to it
   therefore read as "not busy". Callers: `fn_88688948` (lead = busy + 15), `fn_8868B4E8`, `fn_88691E90`,
   `fn_88699300` (twice), `fn_886AA280`.
 * No input cuts the tail short. The only exit is a matrix transition at an Out event, and no rule reads the stick to
-  open one early (C, within the readers above; a runtime check is listed in OPEN s11 R17).
+  open one early (C, within the readers above). *Settled statically (runtime-answers-b R17, C from data):* every
+  matrix exit of swing sub-groups 0-63, 67-69, 71 and 72 leaves from TransitionEvent 1, the Fatality sub-groups 64-66
+  from event 2, and no rule names an input. Exception: sub-group 70 exits from event 0 (not identified; check its
+  name in `anim_groups` before relying on it). I: no code path outside the matrix replaces a playing swing layer.
 
 ## 8. G8: special swings, the put-away and how movement feeds them
 
@@ -609,13 +628,16 @@ frame = phase x (FrameCount - 1).
 The yaml also lists Slice, volley, smash and clay categories and every Properties value.
 
 * **Fatality** clips are the long ones: about 2.3 s at rate 1 with a 4 m run-in before contact. All 37 are forehand,
-  shoulder height, Power/Control VeryGood, preference 5, group `Swings_FH_Fatality` (allow_speed_coef 0). They have
+  "Shoulder" in the name only (no Height qualifier, R21), Power/Control VeryGood, preference 5, group `Swings_FH_Fatality` (allow_speed_coef 0). They have
   three TransitionEvents: In+Out at phase 0..0.08, In only at about 0.14..0.55, and Out at about 0.8. So the clip is
   normally entered part-way, 9 to 137 frames before contact. The selection horizon (now + 40 frames, `fn_886C9228`)
   makes the useful entries the last 40 frames, over which the root still travels 58-173 cm forward and is moving at
   about 2 cm/frame at contact.
 * Because of the three TransitionEvents, the busy-time function `fn_886CD3C8` reads put-away clips as "not busy"
-  (G9, s7.5). Whether that lets the planner act during a Fatality's follow-through needs a runtime check (OPEN s11).
+  (G9, s7.5). *Settled (runtime-answers-b R22, C + I):* that only misleads the planner's estimates (it plans the
+  recovery as if the swing were over). The animation still cannot leave a Fatality clip before its third
+  TransitionEvent: rows 64-66 of the matrix list 72 locomotion/idle targets, all with rule 114 (SourceEventIndex 2).
+  The follow-through always plays out, 30-58 frames after contact.
 * **Reach** clips (FlatGoodReach / FlatBadReach / SliceGoodReach) carry the player 2.6-3.4 m in the last 40 frames,
   which is how a stretch reaches the ball. Their categories also make the ball worse (controls s18.4).
 
@@ -623,7 +645,7 @@ The yaml also lists Slice, volley, smash and clay categories and every Propertie
 
 | category | planner and fit inputs |
 |---|---|
-| Fatality | no planner state needed. Charge > 0.15, no sticky RB in |z| < 300 cm, a Flat/TopSpin/Lob groundstroke, and a FH shoulder-height Fatality clip that fits the predicted ball (tolerance box [40, 40, 80, -50, 50, -80] cm on all 37; facing clamp [-90, 30], [-90, 45] or [-90, 90]) |
+| Fatality | no planner state needed. Charge > 0.15, no sticky RB in |z| < 300 cm, a Flat/TopSpin/Lob groundstroke, a FH Fatality clip that fits the predicted ball (tolerance box [40, 40, 80, -50, 50, -80] cm on all 37, of which only Up/Down are read, R3; facing clamp [-90, 30], [-90, 45] or [-90, 90]; no Height qualifier, R21), and an allowed entry move set: Idle_Baseline, Steps_FH Front/FrontRight/Stand, Backsteps, Sidesteps or Backsteps_FH, never Jog/Rush/InPositioning (R21) |
 | FlatGoodReach / FlatBadReach | min of the line MinSpeed values S+0xA5C / 0xABC above PT+0x1B0 = 3.5 / PT+0x1B4 = 4.5 m/s (the reach speed the planner needs), timing window for humans |
 | SlowDown effects | planner state 19 (Reach) sets SlowDown S+0x7CC = 1: AutoSwingGood list and immediate queries |
 | FlatReturn / SliceReturn | the fast-ball flags of Planner_Reset (return 65 frames / 300 cm; baseline 50 / 250) |
@@ -638,8 +660,11 @@ From the gates above (C), weighted by the clip data (I):
 1. Too little charge at the walk (power <= 0.15, under 12 frames held): FlatFinesse class, where the Fatality row is dead.
 2. RB held in the central corridor: FlatFollowNet wins.
 3. Slice, drop shot, volley or smash: no Fatality row.
-4. The ball is not at shoulder height on the forehand at contact: no Fatality clip can fit. This is the most likely
-   reason, because a short ball is often taken at waist or knee height.
+4. ~~The ball is not at shoulder height~~ *Corrected (runtime-answers-b R21):* there is no Height qualifier, so height
+   only raises the fit cost. The ball must be on the forehand within the x/z gate and reached within 40 frames.
+4b. The player is still jogging or rushing on the frame the first clip fits: the transition matrix allows no
+   Fatality entry from Jog, Jog_FH/BH, Rush, InPositioning or Volley_Repositioning (R21, C from data). I: this is
+   the most common block; a running-forehand or reach clip wins instead.
 5. First fit wins: the walk tries Fatality first, but the first frame on which any clip in the list fits ends the
    request. If a FlatPower clip fits before a Fatality clip does, the put-away is lost for that shot.
 6. Arriving very early is no help in itself: the clip has to fit at a 9-40 frame entry, which needs the player still

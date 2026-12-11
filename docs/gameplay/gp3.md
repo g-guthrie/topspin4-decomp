@@ -37,7 +37,8 @@ Dive 3689ab7e, FH 9ffd33de, BH fb91f6da, Left da554856, Good ccb6e1ac, Medium c1
 (group `+0x10/+0x14` = its players; in doubles the active group alternates), `+0x1C` input-mapper service
 (`+0xD0` = vector of 0x34-byte per-player input records, `+0x30` = "consumed" byte), `+0x28`/`+0x30` match state,
 `+0x44` flag block, `+0x5C` world `{+0x20 = ball state (0x540 B), +0x24 = ball prediction}`, `+0x68` helper,
-`+0x78` rules `{+0x00 mode: 2 = doubles}`.
+`+0x78` rules `{+0x00 mode: 2 = match}` (*corrected, runtime-answers-b R20, C:* world mode 2 is a match, not
+doubles; doubles is team `+0x2C == 2`).
 Per player: `+0x10` human/active byte, `+0x14` index, `+0x30/+0x34` current/previous swing id, `+0x40` byte
 "input present", `+0x48` instance, `+0x4C` team (`+0x24` team info, `+0x28` team index, `+0x2C` mode, `+0x30` last
 hitter index written here), `+0x74` PlayerState (0x1070 B), `+0x78` anim, `+0x94` component set.

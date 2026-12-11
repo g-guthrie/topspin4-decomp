@@ -215,8 +215,24 @@ int main(int argc, char **argv)
         ts4_stick_cartesian(&st, sc, o);
         CHECK(fabsf(o[0] + 5.0f) < 1e-3f && o[1] == 0.0f);
         float ar[2] = {-3.14159265f, 3.14159265f}, pr[2] = {0, 1};
-        ts4_stick_polar(&st, ar, pr, o);
-        CHECK(fabsf(o[0] - 0.5f) < 1e-4f && fabsf(o[1] + 1.5707964f) < 1e-4f);
+        /* Stick_MovePolar, shipped flags: Angle = atan2(-x, -y) (runtime-answers-d R8); x = -0.5 -> +pi/2 */
+        ts4_stick_polar(&st, ar, pr, TS4_POLAR_MOVE_FLIP_X, TS4_POLAR_MOVE_FLIP_Y, o);
+        CHECK(fabsf(o[0] - 0.5f) < 1e-4f && fabsf(o[1] - 1.5707964f) < 1e-4f);
+        {
+            /* the four main directions against atan2(-x, -y) */
+            static const int16_t dirs[4][2] = {{0, 32767}, {32767, 0}, {0, -32767}, {-32767, 0}};
+            for (int i = 0; i < 4; ++i) {
+                Ts4Stick d = ts4_stick_channel(dirs[i][0], dirs[i][1], 0.4f, 0, 0);
+                ts4_stick_polar(&d, ar, pr, 0, 0, o);
+                float want = atan2f(-(float)dirs[i][0], -(float)dirs[i][1]);
+                float diff = o[1] - want;
+                if (diff > 3.14159265f) diff -= 6.28318531f;
+                if (diff < -3.14159265f) diff += 6.28318531f;
+                CHECK(fabsf(diff) < 1e-4f);
+            }
+        }
+        /* (1, 0) items (Serve/Advanced PolarStick, PolarStick_3): u = (pi - a) / 2pi */
+        CHECK(fabsf(ts4_stick_polar_u(0.5f, 1, 0) - (3.14159265f - 0.5f) * 0.159154943f) < 1e-6f);
     }
 
     /* LT + left stick sideways: forced swing-profile commit */
