@@ -20368,6 +20368,58 @@
       "src/xbox360/q5f2q_world_registered_ctor.cpp": {
         "status": "Matching",
         "source": "xbox360/q5f2q_world_registered_ctor.cpp"
+      },
+      "src/xbox360/sk_pad_map_reset.c": {
+        "status": "Matching",
+        "source": "xbox360/sk_pad_map_reset.c"
+      },
+      "src/xbox360/sk_runtime_fill_record12.c": {
+        "status": "Matching",
+        "source": "xbox360/sk_runtime_fill_record12.c"
+      },
+      "src/xbox360/sk_script_camera_player_area.c": {
+        "status": "Matching",
+        "source": "xbox360/sk_script_camera_player_area.c"
+      },
+      "src/xbox360/sk_script_created_player_unlock_calls.c": {
+        "status": "Matching",
+        "source": "xbox360/sk_script_created_player_unlock_calls.c"
+      },
+      "src/xbox360/sk_script_hud_outfit_reward_calls.c": {
+        "status": "Matching",
+        "source": "xbox360/sk_script_hud_outfit_reward_calls.c"
+      },
+      "src/xbox360/sk_script_init_free_form_camera.c": {
+        "status": "Matching",
+        "source": "xbox360/sk_script_init_free_form_camera.c"
+      },
+      "src/xbox360/sk_script_leaderboard_reward_calls.c": {
+        "status": "Matching",
+        "source": "xbox360/sk_script_leaderboard_reward_calls.c"
+      },
+      "src/xbox360/sk_script_minigame_set_state.c": {
+        "status": "Matching",
+        "source": "xbox360/sk_script_minigame_set_state.c"
+      },
+      "src/xbox360/sk_script_player_created_id_destroy.c": {
+        "status": "Matching",
+        "source": "xbox360/sk_script_player_created_id_destroy.c"
+      },
+      "src/xbox360/sk_script_pro_challenge_read_stats_around_user.c": {
+        "status": "Matching",
+        "source": "xbox360/sk_script_pro_challenge_read_stats_around_user.c"
+      },
+      "src/xbox360/sk_script_tcr_is_user_privilege_set.c": {
+        "status": "Matching",
+        "source": "xbox360/sk_script_tcr_is_user_privilege_set.c"
+      },
+      "src/xbox360/sk_script_title_server_download_player_info.c": {
+        "status": "Matching",
+        "source": "xbox360/sk_script_title_server_download_player_info.c"
+      },
+      "src/xbox360/sk_shot_input_state_update.c": {
+        "status": "Matching",
+        "source": "xbox360/sk_shot_input_state_update.c"
       }
     }
   }

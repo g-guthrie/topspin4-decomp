@@ -53636,6 +53636,93 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"??0Q5f2qRegObj@@QAA@XZ": 104},
     },
+    {
+        "source": "src/xbox360/sk_pad_map_reset.c",
+        "object": "sk_pad_map_reset.obj",
+        "symbols": {"ts4_pad_map_reset_886096C0": 368},
+    },
+    {
+        "source": "src/xbox360/sk_runtime_fill_record12.c",
+        "object": "sk_runtime_fill_record12.obj",
+        "symbols": {"ts4_runtime_fill_record12_8841F080": 84},
+    },
+    {
+        "source": "src/xbox360/sk_script_camera_player_area.c",
+        "object": "sk_script_camera_player_area.obj",
+        "symbols": {
+            "ts4_script_init_player_area_8879B690": 244,
+            "ts4_script_set_main_camera_constraints_8878DD98": 488,
+            "ts4_script_start_smooth_camera_move_887967A0": 496,
+        },
+    },
+    {
+        "source": "src/xbox360/sk_script_created_player_unlock_calls.c",
+        "object": "sk_script_created_player_unlock_calls.obj",
+        "symbols": {
+            "ts4_script_saving_new_created_player_8877C198": 260,
+            "ts4_script_initialize_unlock_list_887A0900": 280,
+            "ts4_script_dlc_discovery_user_88789C50": 308,
+        },
+    },
+    {
+        "source": "src/xbox360/sk_script_hud_outfit_reward_calls.c",
+        "object": "sk_script_hud_outfit_reward_calls.obj",
+        "symbols": {
+            "ts4_script_open_hud_gamercard_in_session_list_88788A48": 304,
+            "ts4_script_top_outfit_save_cloth_type_88796CD8": 424,
+            "ts4_script_sports_gear_save_preset_in_dna_outfit_88796E80": 520,
+            "ts4_script_add_reward_quantity_88798708": 624,
+        },
+    },
+    {
+        "source": "src/xbox360/sk_script_init_free_form_camera.c",
+        "object": "sk_script_init_free_form_camera.obj",
+        "symbols": {"ts4_script_init_free_form_camera_8878A758": 624},
+    },
+    {
+        "source": "src/xbox360/sk_script_leaderboard_reward_calls.c",
+        "object": "sk_script_leaderboard_reward_calls.obj",
+        "symbols": {
+            "ts4_script_add_achievement_887A0808": 248,
+            "ts4_script_title_server_login_88795020": 276,
+            "ts4_script_add_reward_unlock_887AF390": 336,
+            "ts4_script_tsu_set_local_player_in_leaderboard_88783728": 328,
+            "ts4_script_pro_challenge_read_stats_by_rank_in_m_8878ADE0": 380,
+            "ts4_script_pro_challenge_read_stats_by_rank_8878AF60": 380,
+            "ts4_script_move_vertex_887860F0": 416,
+            "ts4_script_tsu_read_stats_by_id_in_leaderboards_8878B450": 428,
+        },
+    },
+    {
+        "source": "src/xbox360/sk_script_minigame_set_state.c",
+        "object": "sk_script_minigame_set_state.obj",
+        "symbols": {"ts4_script_minigame_set_state_887A86F0": 420},
+    },
+    {
+        "source": "src/xbox360/sk_script_player_created_id_destroy.c",
+        "object": "sk_script_player_created_id_destroy.obj",
+        "symbols": {"ts4_script_player_created_id_destroy_88794908": 240},
+    },
+    {
+        "source": "src/xbox360/sk_script_pro_challenge_read_stats_around_user.c",
+        "object": "sk_script_pro_challenge_read_stats_around_user.obj",
+        "symbols": {"ts4_script_pro_challenge_read_stats_around_user_8878AC40": 416},
+    },
+    {
+        "source": "src/xbox360/sk_script_tcr_is_user_privilege_set.c",
+        "object": "sk_script_tcr_is_user_privilege_set.obj",
+        "symbols": {"ts4_script_tcr_is_user_privilege_set_8877E1B8": 376},
+    },
+    {
+        "source": "src/xbox360/sk_script_title_server_download_player_info.c",
+        "object": "sk_script_title_server_download_player_info.obj",
+        "symbols": {"ts4_script_title_server_download_player_info_887926D8": 328},
+    },
+    {
+        "source": "src/xbox360/sk_shot_input_state_update.c",
+        "object": "sk_shot_input_state_update.obj",
+        "symbols": {"ts4_shot_input_state_update_88696020": 336},
+    },
 )
 
 
