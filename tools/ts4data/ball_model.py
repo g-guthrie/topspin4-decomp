@@ -17,6 +17,38 @@ TAU_LO, TAU_HI = 0.1, 5.1
 DT = 1.0 / 60.0
 KMH = 3.6
 
+# ShotResolutionSettings/NetLetSettings/NetCurve (cfg+0x124; Settings.bin file 0x28B44..0x28C00, sha256 55cb175d...;
+# readable in data/gameplay/tunables/Settings/01_ShotResolutionSettings.yaml): net height in cm against the lateral
+# coordinate z in cm, symmetric, linear between keys and clamped beyond +-600.  The planner fn_886AE528 evaluates it
+# through fn_889C1340 at the point where the planned ground track (from -> to) crosses x = 0 and stores the result in
+# ball+0x124 (docs/gameplay/runtime-answers-c.md R5/R9, read from code and data).  It replaces the old 91.4 cm guess.
+NET_CURVE = ((0.0, 86.5), (100.0, 87.8), (200.0, 89.2), (300.0, 91.0), (400.0, 93.6), (500.0, 95.0), (600.0, 97.0))
+
+
+def net_curve_cm(z_cm):
+    """NetCurve(z): net height in cm at lateral position z (cm)."""
+    a = abs(z_cm)
+    if a >= NET_CURVE[-1][0]:
+        return NET_CURVE[-1][1]
+    for (z0, h0), (z1, h1) in zip(NET_CURVE, NET_CURVE[1:]):
+        if a <= z1:
+            return h0 + (h1 - h0) * (a - z0) / (z1 - z0)
+    return NET_CURVE[-1][1]
+
+
+def net_crossing_z(frm, to):
+    """z (same units as the inputs) where the ground track frm -> to meets the net line x = 0 (fn_889C1340 /
+    fn_881896F8, a line intersection, so it extrapolates).  A track parallel to the net returns frm's z."""
+    dx = to[0] - frm[0]
+    if dx == 0.0:
+        return frm[2]
+    return frm[2] + (to[2] - frm[2]) * (0.0 - frm[0]) / dx
+
+
+def planned_net_cm(frm, to):
+    """The retail let/net height of a planned shot from frm to to (world cm): NetCurve at the planned crossing."""
+    return net_curve_cm(net_crossing_z(frm, to))
+
 
 def _eval_value(templates, val, a, b, mode):
     return templates.eval_value(val, a, b, mode)
@@ -25,8 +57,9 @@ def _eval_value(templates, val, a, b, mode):
 class Ball:
     """State of one planned shot (the subset of the 0x540-byte ball block the model needs)."""
 
-    def __init__(self, T, a4=0.06, g=9.81, radius_cm=4.0, net_cm=91.4):
-        self.T, self.a4, self.g, self.radius_cm, self.net_cm = T, a4, g, radius_cm, net_cm
+    def __init__(self, T, a4=0.06, g=9.81, radius_cm=4.0, net_cm=None):
+        """net_cm None (default) = the retail NetCurve height at the planned crossing of P0 -> P1."""
+        self.T, self.a4, self.g, self.radius_cm, self._net_cm = T, a4, g, radius_cm, net_cm
         self.k = T / a4
         self.A = [0.0, 0.0, 0.0]
         self.P0 = [0.0, 0.0, 0.0]
@@ -40,6 +73,16 @@ class Ball:
         self.spin = [0.0, 0.0, 0.0]  # spin_a (vertical), spin_b (lateral), spin_c (along track)
         self.sidespin_neg = False
         self.wood = False
+
+    @property
+    def net_cm(self):
+        if self._net_cm is not None:
+            return self._net_cm
+        return net_curve_cm(net_crossing_z(self.P0, self.P1) * 100.0)
+
+    @net_cm.setter
+    def net_cm(self, v):
+        self._net_cm = v
 
     # ---------------------------------------------------------------- closed forms (fn_888AB558 family)
     def consts(self, tau):
@@ -249,8 +292,12 @@ def _rotate(v, axis, ang):
 
 
 def simulate(row, templates, frm, to, blend=0.5, sec_weight=1.0, mode="step", a4=0.06, g=9.81, radius_cm=4.0,
-             net_cm=91.4, sidespin_neg=False):
-    """Plan and fly one shot of a decoded template row. Returns a flat dict of measurements."""
+             net_cm=None, sidespin_neg=False):
+    """Plan and fly one shot of a decoded template row. Returns a flat dict of measurements.
+
+    net_cm None (default) = NetCurve at the planned crossing (planned_net_cm), as the retail planner does."""
+    if net_cm is None:
+        net_cm = planned_net_cm(frm, to)
     B = Ball(row["T"], a4, g, radius_cm, net_cm)
     B.P0 = [frm[0] * 0.01, frm[1] * 0.01 - radius_cm * 0.01, frm[2] * 0.01]
     B.P1 = [to[0] * 0.01, to[1] * 0.01, to[2] * 0.01]
@@ -286,7 +333,7 @@ def simulate(row, templates, frm, to, blend=0.5, sec_weight=1.0, mode="step", a4
         "arrive_deg": round(math.degrees(math.atan2(-v1[1], hz(v1))), 1),
         "out_deg": round(math.degrees(math.atan2(vout[1], hz(vout))), 1),
         "apex_m": round(ap + radius_cm * 0.01, 3),
-        "net_clear_m": round(nh + radius_cm * 0.01 - net_cm * 0.01, 3),
+        "net_clear_m": round(nh + radius_cm * 0.01 - net_cm * 0.01, 3), "net_cm": round(net_cm, 2),
         "dist_m": round(math.hypot(B.P1[0] - B.P0[0], B.P1[2] - B.P0[2]), 2),
         "spin_a": round(B.spin[0], 4), "spin_b": round(B.spin[1], 4), "spin_c": round(B.spin[2], 4),
         "k": round(B.k, 4), "bounce_speed_loss": round(bc["speed_loss"], 4), "bounce_spin_decay": round(bc["spin_decay"], 4),

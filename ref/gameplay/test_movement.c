@@ -119,8 +119,18 @@ int main(void)
         CHECK(mv_volley_or_bounce(0, 1) && !mv_volley_or_bounce(1, 1) && !mv_volley_or_bounce(0, 0));
         CHECK(mv_human_reach_input(2.0f, 1.0f, 2.8f) == 1.0f && mv_human_reach_input(4.0f, 1.0f, 2.8f) == 100.0f);
         {
-            struct mv_v2 p = {-1000, 0}, b0 = {1000, 0}, b1l = {-1100, -100}, b1r = {-1100, 100};
-            CHECK(mv_inside_out(p, b0, b1l, 0) && !mv_inside_out(p, b0, b1r, 0));
+            /* runtime-answers-c R10: near court, cross-court track; run-around = side changed since launch */
+            struct mv_v2 b0 = {1100, 300}, b1 = {-1000, -300}, launch = {-1100, -100};
+            struct mv_v2 ran = {-1100, -450}, stayed = {-1100, -150};
+            CHECK(mv_inside_out(ran, launch, b0, b1, 0) && !mv_inside_out(stayed, launch, b0, b1, 0));
+        }
+        {
+            /* far court: down the line works, cross-court run-around reads 0 as coded (R10 table) */
+            struct mv_v2 dl0 = {-1100, 300}, dl1 = {1000, 300}, cc0 = {-1100, -300}, cc1 = {1000, 300};
+            struct mv_v2 l_dl = {1100, 200}, n_dl = {1100, 400}, l_cc = {1100, 200}, n_cc = {1100, 450};
+            CHECK(mv_inside_out(n_dl, l_dl, dl0, dl1, 1));
+            CHECK(!mv_inside_out(n_cc, l_cc, cc0, cc1, 1));
+            CHECK(!mv_inside_out(l_dl, l_dl, dl0, dl1, 1));
         }
         {
             struct mv_v2 net, base;

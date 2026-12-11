@@ -194,10 +194,10 @@ PlayerState element. Code anchors that agree: cell 276 -> `0x71C` (let chance, `
 | MatchState | State + 0xC0 | |
 | TeamState | own team | |
 | `E9CA839C` | AI record (D7C700B9) | |
-| ShotComponents | AI + 0x23C (ee0f0a46, FinalShotComponents) | |
-| ServeComponents | AI + 0x1FC (7a5e9f81) | |
-| RepositioningComponents | AI + 0x1E0 (38f589f1) | |
-| PositioningComponents | AI + 0x1D0 (aef32f14) | |
+| ShotComponents | AI + 0x138 (`#a9a83d2d.ShotComponents`) | raw block; not FinalShotComponents +0x23C (runtime-answers-a R19, C: `fn_886B6448` 0x886B64A4..0x886B697C) |
+| ServeComponents | AI + 0xF8 (`#a9a83d2d.ServeComponents`) | raw block; not FinalServeComponents +0x1FC |
+| RepositioningComponents | AI + 0xDC (`#a9a83d2d.RepositioningComponents`) | raw block; not FinalRepositioningComponents +0x1E0 |
+| PositioningComponents | AI + 0xCC (`#a9a83d2d.PositioningComponents`) | raw block; not FinalPositioningComponents +0x1D0. The AI-only copy `fn_886B81E0` moves the raw blocks to the Final ones (ai-inputs s5b) |
 
 ### 3.3 Key PlayerState fields written or read by graphs
 
@@ -214,7 +214,7 @@ PlayerState element. Code anchors that agree: cell 276 -> `0x71C` (let chance, `
 | 0x730 / 0x734 | OutcomeLetIn / OutcomeLetOut (G1b names) | no graph |
 | 0x780..0x794 | WoodUp/WoodDown/WoodSide `AngleDeviation` and `Distance` (G1b names) | the wood graphs' constants (800 / -1, 0.5 / 800, 1000 / 0) |
 | 0x774 | `07902e50` | graphs 241/242/246/247 (curve of PowerfulFactor), serve power graphs |
-| 0x778 | `PowerfulFactor` | power graph of each shot class, then graph 198 |
+| 0x778 | `PowerfulFactor` | power graph of each shot class, then graph 198 (clamp01, runtime-answers-c R15) |
 | 0x7DC | `e4f01642` | graphs `E4F01642` (8) and `46c7bb5f` (7) |
 | 0xD0C | `TimingState.TimingAbility` | BaselineTimingAbility, VolleyTimingAbility, `39cfdeba` |
 | 0xD78 / 0xD88 / 0xD8C | `AimingState` DeepDeviation / Efficiency / OutEfficiency | aiming graph and fault graph of each shot class |
@@ -522,15 +522,17 @@ These are the shot-error model. All classes share one template and differ in the
   share of faults that go into the net.
 - **Power graph** (e.g. 240) maps Power, HandAttributeQuality, inside-out, timing curves and the same
   difficulty terms to a 0..1 factor that scales `lerp(ShotSpecific.#033f32d0.Min, .Max)`. It writes
-  PowerfulFactor (S+0x778). Graph 198 then adds `curve(AimingState.ffd438ab - 6cf4c076)` for the first
-  nine classes.
+  PowerfulFactor (S+0x778). Graph 198 then runs for the first nine classes. Its added term
+  `curve(AimingState.ffd438ab - 6cf4c076)` is always 0 (curve1 is the single key [0, 500, 0, 0]) and curve2
+  is [0, 1, 0, 1], so **graph 198 is clamp01(PowerfulFactor)**, a no-op for PF in [0, 1]; its order relative
+  to the PF read does not matter (runtime-answers-c R15, C).
 - **Aiming graph** (e.g. 190) sets:
   - AimingState Efficiency (S+0xD88), which is quantised to 0.2/0.4/0.6/0.8/1 by a flat-step curve;
   - DeepDeviation (S+0xD78) in cm, from 600 down to 0 against a Random, scaled by efficiency and by
     Long/short aim;
   - ControlValues `8f3a95d8`/`665930ed`.
 - **Wood graphs** (280-282 / 289-291) set the frame-shot chances to
-  `lerp(0, 0.3 (0.2 for down), ramp(#1407106c 60..100))` times the template's `ShotSpecific.WoodUp/Down/Side` *(GE1: no code or graph writes S+0x770, so this term is probably always 0 in retail; OPEN 1.10)*
+  `lerp(0, 0.3 (0.2 for down), ramp(#1407106c 60..100))` times the template's `ShotSpecific.WoodUp/Down/Side` *(GE1 thought no code wrote S+0x770; corrected by runtime-answers-a R1: `fn_88695640` writes the incoming speed in km/h, so this term is live)*
   flag. They also write constants (800 / -1, 0.5 / 800, 1000 / 0).
 - **`07902e50`** (241/242/246/247) is a curve of PowerfulFactor `[0..0.3: 0->0.3 | 0.3..0.5: ->0.6 |
   0.5..1: ->1]`. The serve graphs 255..257 compute it from PressAndHold, Serve, Power and SkillList.
@@ -723,8 +725,10 @@ Still open:
 - **ShotSpecific grade.** `ShotSpecific` (S+0x6BC..) is a copy of one grade
   (VeryGood/Good/Normal/Bad/VeryBad) of `Settings` `761fdece.ShotDef[i].9b182896`. The copy code and the
   grade that selects the row were not traced (section 11, step 4).
-- **Code-written inputs.** The writers of `#1407106c` (S+0x770), `#be5d458f` (0x768), `#693eedbe` (0x7D8),
-  `#aee2d90b` (0x7D0) and `#3c6beee9` (S+0xD84, the serve roll) were not located. `HandAttributeQuality`
+- **Code-written inputs.** *Located (runtime-answers-a R1, C):* `fn_88695640` writes `#1407106c` (S+0x770, the
+  incoming ball speed in km/h), `#be5d458f` (0x768) and `#693eedbe` (0x7D8, frames since the bounce, else 1000) on
+  every non-serve shot, and `#aee2d90b` (0x7D0, PoisonedSlices 1/0) on every shot; `#3c6beee9` (S+0xD84) is set to
+  0 by `fn_886612E0`. `HandAttributeQuality`
   (S+0x74C) has literal stores in `fn_88699xxx`, `fn_886BA254` and `fn_886BD4F0`. Its exact rule (forehand
   or backhand, volley) was not read.
 - **The State.bin template row** (2.4) is not fixed up. Is it ever used?

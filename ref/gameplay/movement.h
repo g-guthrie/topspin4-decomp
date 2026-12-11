@@ -252,9 +252,15 @@ int mv_volley_or_bounce(int first_type_is_baseline, int last_type_is_baseline);
 /* fn_88689068 with PT+0x1B8 set (humans): Reachability fed to the selection score. */
 float mv_human_reach_input(float reach_speed, float best_speed, float margin);
 
-/* fn_886AE528 +0x78..+0x3B4: inside-out decision.  p = hitter (world), b0/b1 = incoming shot hit
- * point and landing target (ball state +0x100/+0x110, world), far = own court tag 0xA2EDA1E7. */
-int mv_inside_out(struct mv_v2 p, struct mv_v2 b0, struct mv_v2 b1, int far);
+/* fn_886AE528 +0x78..+0x3B4: inside-out decision (runtime-answers-c R10, C).  p_now = the player's
+ * world position now (S+0x8E0 through fn_8865EC70), p_launch = his world position when the incoming
+ * shot was launched (S+0xE30, stored tag-mirrored by fn_886B5128 at 0x886B5F38), b0/b1 = incoming
+ * shot hit point and landing target (ball state +0x100/+0x110, world), far = own court tag
+ * 0xA2EDA1E7.  Both positions are mirrored by the tag, the world-space track is crossed with the line
+ * along z through each, and the crossing is mirrored back and compared: 1 when the side of the track
+ * changed between launch and now (the player ran around the ball).  As coded, the far court evaluates
+ * the track at the mirrored x, so far-court cross-court run-arounds read 0 (I: an original bug). */
+int mv_inside_out(struct mv_v2 p_now, struct mv_v2 p_launch, struct mv_v2 b0, struct mv_v2 b1, int far);
 
 /* Repositioning (repositioning.md). */
 /* graph 116 RepositioningPointSingle: points in the court frame of the receiving side. */

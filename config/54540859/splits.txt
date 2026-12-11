@@ -61135,3 +61135,82 @@ src/xbox360/q5f1u_ctrl_slot_events_flush.c:
 src/xbox360/q5f2q_world_registered_ctor.cpp:
 	.pdata      start:0x8812F5E8 end:0x8812F5F0
 	.text       start:0x888DE300 end:0x888DE368
+
+src/xbox360/sk_pad_map_reset.c:
+	.pdata      start:0x88120E68 end:0x88120E70
+	.text       start:0x886096C0 end:0x88609830
+
+src/xbox360/sk_runtime_fill_record12.c:
+	.pdata      start:0x881167F8 end:0x88116800
+	.text       start:0x8841F080 end:0x8841F0D4
+
+src/xbox360/sk_script_camera_player_area.c:
+	.pdata      start:0x88128210 end:0x88128218
+	.pdata      start:0x881285E0 end:0x881285E8
+	.pdata      start:0x881287C8 end:0x881287D0
+	.text       start:0x8878DD98 end:0x8878DF80
+	.text       start:0x887967A0 end:0x88796990
+	.text       start:0x8879B690 end:0x8879B784
+
+src/xbox360/sk_script_created_player_unlock_calls.c:
+	.pdata      start:0x88127948 end:0x88127950
+	.pdata      start:0x88128060 end:0x88128068
+	.pdata      start:0x881289E0 end:0x881289E8
+	.text       start:0x8877C198 end:0x8877C29C
+	.text       start:0x88789C50 end:0x88789D84
+	.text       start:0x887A0900 end:0x887A0A18
+
+src/xbox360/sk_script_hud_outfit_reward_calls.c:
+	.pdata      start:0x88127FD0 end:0x88127FD8
+	.pdata      start:0x88128628 end:0x88128630
+	.pdata      start:0x88128630 end:0x88128638
+	.pdata      start:0x881286D0 end:0x881286D8
+	.text       start:0x88788A48 end:0x88788B78
+	.text       start:0x88796CD8 end:0x88797088
+	.text       start:0x88798708 end:0x88798978
+
+src/xbox360/sk_script_init_free_form_camera.c:
+	.pdata      start:0x881280D0 end:0x881280D8
+	.text       start:0x8878A758 end:0x8878A9C8
+
+src/xbox360/sk_script_leaderboard_reward_calls.c:
+	.pdata      start:0x88127D90 end:0x88127D98
+	.pdata      start:0x88127EC8 end:0x88127ED0
+	.pdata      start:0x881280F8 end:0x88128100
+	.pdata      start:0x88128100 end:0x88128108
+	.pdata      start:0x88128118 end:0x88128120
+	.pdata      start:0x88128520 end:0x88128528
+	.pdata      start:0x881289D8 end:0x881289E0
+	.pdata      start:0x88128EC0 end:0x88128EC8
+	.text       start:0x88783728 end:0x88783870
+	.text       start:0x887860F0 end:0x88786290
+	.text       start:0x8878ADE0 end:0x8878AF5C
+	.text       start:0x8878AF60 end:0x8878B0DC
+	.text       start:0x8878B450 end:0x8878B5FC
+	.text       start:0x88795020 end:0x88795134
+	.text       start:0x887A0808 end:0x887A0900
+	.text       start:0x887AF390 end:0x887AF4E0
+
+src/xbox360/sk_script_minigame_set_state.c:
+	.pdata      start:0x88128CA8 end:0x88128CB0
+	.text       start:0x887A86F0 end:0x887A8894
+
+src/xbox360/sk_script_player_created_id_destroy.c:
+	.pdata      start:0x881284C0 end:0x881284C8
+	.text       start:0x88794908 end:0x887949F8
+
+src/xbox360/sk_script_pro_challenge_read_stats_around_user.c:
+	.pdata      start:0x881280F0 end:0x881280F8
+	.text       start:0x8878AC40 end:0x8878ADE0
+
+src/xbox360/sk_script_tcr_is_user_privilege_set.c:
+	.pdata      start:0x88127AA0 end:0x88127AA8
+	.text       start:0x8877E1B8 end:0x8877E330
+
+src/xbox360/sk_script_title_server_download_player_info.c:
+	.pdata      start:0x881283C8 end:0x881283D0
+	.text       start:0x887926D8 end:0x88792820
+
+src/xbox360/sk_shot_input_state_update.c:
+	.pdata      start:0x881240C0 end:0x881240C8
+	.text       start:0x88696020 end:0x88696170

@@ -243,7 +243,18 @@ def game_tunables(settings, state, ball_defaults, graphs=None):
     from_game = src.startswith("State.bin")
     for key, name in (("radius_cm", "ball.radius_cm"), ("a4", "ball.a4"), ("g", "ball.g"), ("max_bounces", "ball.max_bounces")):
         vals[name] = (float(ball_defaults[key]), None if from_game else "documented default")
-    vals["ball.net_height_cm"] = (float(ball_defaults["net_height_cm"]), "assumed ITF net height, not game data")
+    # NetCurve (cfg+0x124, Settings file 0x28B44: 12 ranges {InStart, InStop, OutStart, OutStop}); the port takes the
+    # centre value; retail samples the curve at the planned crossing z (docs/gameplay/runtime-answers-c.md R5).
+    net = (float(ball_defaults["net_height_cm"]), "NetCurve centre (documented default); retail varies 86.5-97 cm with z")
+    try:
+        for i in range(12):
+            z0, z1, h0, h1 = struct.unpack_from(">4f", settings, 0x28B44 + 16 * i)
+            if z0 == 0.0 and z1 > 0.0 and 50.0 < h0 < 150.0:
+                net = (h0, "NetCurve centre (Settings 0x28B44); retail samples the curve at the planned crossing z")
+                break
+    except struct.error:
+        pass
+    vals["ball.net_height_cm"] = net
     vals["ball.net_restitution"] = (0.2, None)          # pool+0x10C, a code constant (gp4.md 1.4)
     try:
         aim = struct.unpack_from(">2f", settings, 0x158)

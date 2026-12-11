@@ -1,5 +1,5 @@
 /* Family FAM1: Havok reflection class registrations (dynamic initializers of the hk*Class globals).
- * Each function constructs one hkClass object (fn_8841F080 is the hkClass constructor) from its name,
+ * Each function constructs one hkClass object (ts4_runtime_fill_record12_8841F080 is the hkClass constructor) from its name,
  * parent class, object size, enum table, member table and default-values block.
  * The enum table and the defaults block (or member table) are statics of the original translation unit, so
  * the compiler reaches the second one from the enum table's base register. The statics below reproduce that
@@ -44,7 +44,7 @@ typedef struct ts4_hk_class_enum {
 
 /* this, name, parent, object size, interfaces, num interfaces, enums, num enums, members, num members,
  * defaults, attributes, flags */
-extern void fn_8841F080(char *self, const char *name, const char *parent, int object_size, const void *interfaces,
+extern void ts4_runtime_fill_record12_8841F080(char *self, const char *name, const char *parent, int object_size, const void *interfaces,
                         int num_interfaces, const ts4_hk_class_enum *enums, int num_enums, const void *members,
                         int num_members, const void *defaults, const void *attributes, unsigned int flags);
 
@@ -54,7 +54,7 @@ extern void fn_8841F080(char *self, const char *name, const char *parent, int ob
     static const int ts4_hk_defaults_##A[1] = {1};                                                           \
     void ts4_hk_class_register_##A(void)                                                                    \
     {                                                                                                        \
-        fn_8841F080(obj, name, parent, size, 0, 0, enums, ne, members, nm, ts4_hk_defaults_##A, 0, 0);       \
+        ts4_runtime_fill_record12_8841F080(obj, name, parent, size, 0, 0, enums, ne, members, nm, ts4_hk_defaults_##A, 0, 0);       \
     }
 #define TS4_HK_CLASS_REG_DEF_PAD(A, obj, name, parent, size, enums, ne, pad, members, nm)                     \
     TS4_HK_SEG(A) static const ts4_hk_class_enum enums[ne] = {{0, 0, 1, 0, 0}};                                            \
@@ -62,7 +62,7 @@ extern void fn_8841F080(char *self, const char *name, const char *parent, int ob
     static const int ts4_hk_defaults_##A[1] = {1};                                                           \
     void ts4_hk_class_register_##A(void)                                                                    \
     {                                                                                                        \
-        fn_8841F080(obj, name, parent, size, 0, 0, enums, ne, members, nm, ts4_hk_defaults_##A, 0, 0);       \
+        ts4_runtime_fill_record12_8841F080(obj, name, parent, size, 0, 0, enums, ne, members, nm, ts4_hk_defaults_##A, 0, 0);       \
     }
 /* Registration with a static member table after the enum table and no defaults. */
 #define TS4_HK_CLASS_REG_MEM(A, obj, name, parent, size, enums, ne, nm)                                       \
@@ -70,7 +70,7 @@ extern void fn_8841F080(char *self, const char *name, const char *parent, int ob
     static const int ts4_hk_members_##A[1] = {1};                                                            \
     void ts4_hk_class_register_##A(void)                                                                    \
     {                                                                                                        \
-        fn_8841F080(obj, name, parent, size, 0, 0, enums, ne, ts4_hk_members_##A, nm, 0, 0, 0);               \
+        ts4_runtime_fill_record12_8841F080(obj, name, parent, size, 0, 0, enums, ne, ts4_hk_members_##A, nm, 0, 0, 0);               \
     }
 #define TS4_HK_CLASS_REG_MEM_PAD(A, obj, name, parent, size, enums, ne, pad, nm)                              \
     TS4_HK_SEG(A) static const ts4_hk_class_enum enums[ne] = {{0, 0, 1, 0, 0}};                                            \
@@ -78,7 +78,7 @@ extern void fn_8841F080(char *self, const char *name, const char *parent, int ob
     static const int ts4_hk_members_##A[1] = {1};                                                            \
     void ts4_hk_class_register_##A(void)                                                                    \
     {                                                                                                        \
-        fn_8841F080(obj, name, parent, size, 0, 0, enums, ne, ts4_hk_members_##A, nm, 0, 0, 0);               \
+        ts4_runtime_fill_record12_8841F080(obj, name, parent, size, 0, 0, enums, ne, ts4_hk_members_##A, nm, 0, 0, 0);               \
     }
 
 extern char lbl_8803AA14[];

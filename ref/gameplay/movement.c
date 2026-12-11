@@ -415,18 +415,24 @@ float mv_human_reach_input(float reach_speed, float best_speed, float margin)
     return reach_speed - (best_speed + margin) < 0.0f ? best_speed : 100.0f;
 }
 
-int mv_inside_out(struct mv_v2 p, struct mv_v2 b0, struct mv_v2 b1, int far)
+static int io_side(struct mv_v2 q, struct mv_v2 b0, struct mv_v2 dir, int far)
 {
-    struct mv_v2 dir = norm2(sub2(b1, b0)), zdir = {0.0f, 1.0f}, pt;
+    struct mv_v2 zdir = {0.0f, 1.0f}, pt;
     float t1 = 0.0f, t2 = 0.0f, qz;
-    int s1, s2;
-    mv_line_intersect(b0, dir, p, zdir, &pt, &t1, &t2);
-    qz = p.z + t2;                    /* crossing of the line x = p.x */
-    s1 = (far ? -qz : qz) < p.z;      /* mirrored by the own court tag, compared in world */
-    mv_line_intersect(b0, dir, b0, zdir, &pt, &t1, &t2);   /* degenerate: t2 = 0 */
-    qz = b0.z + t2;
-    s2 = (far ? -qz : qz) < b0.z;
-    return s1 != s2;
+    mv_line_intersect(b0, dir, q, zdir, &pt, &t1, &t2);
+    qz = q.z + t2;                    /* crossing of the line x = q.x (q is tag-mirrored) */
+    return (far ? -qz : qz) < q.z;    /* crossing mirrored by the own tag (ts4_if_get_8865E730) */
+}
+
+int mv_inside_out(struct mv_v2 p_now, struct mv_v2 p_launch, struct mv_v2 b0, struct mv_v2 b1, int far)
+{
+    struct mv_v2 dir = norm2(sub2(b1, b0));
+    struct mv_v2 pn = p_now, pl = p_launch;
+    if (far) {                        /* fn_8865EC70 / the stored S+0xE30: x and z negated */
+        pn.x = -pn.x; pn.z = -pn.z;
+        pl.x = -pl.x; pl.z = -pl.z;
+    }
+    return io_side(pn, b0, dir, far) != io_side(pl, b0, dir, far);   /* s1 != s2 */
 }
 
 static float clampf(float v, float lo, float hi) { return v < lo ? lo : v > hi ? hi : v; }

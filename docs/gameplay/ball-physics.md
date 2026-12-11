@@ -60,8 +60,8 @@ record in `State.bin`. The table base is the root typed struct `cfg` at file `0x
 | row+0x04 | `name_hash` | Template family name (crc32: `FlatNormal`, `ServeSlice`, ...). `X.init` (`fn_886707C8`, vtable `0x880F4808` slot 2) looks it up in the controller map `ctrl+0x108` (`fn_8826CC60`) and stores the result in `X+0x08`. This is the aim-table entry. | H lookup, M "aim table" ([shot-to-template.md](shot-to-template.md) section 4) |
 | row+0x08 | `aim_key_group` | Second key, for example `FlatReturn` (0 = none), stored in `X+0x0C`. | H |
 | row+0x0C | `aim_key_base` | Third key (a related row name, or 0), stored in `X+0x10`. | H |
-| row+0x10 | `serve_params_rel` | Serve rows only: a self-relative pointer to a sub-record. It holds 8 floats (`+0x00 = 0.1`, `+0x18` = the serve speed 150/140/190 km/h, `+0x1C` = 0.3..0.5, `+0x14` differs per row and looks like garbage) followed by two `{rel, type}` curve20 elements at `+0x20/+0x28`. These are equal to the row's own `spin_a` lo/hi. No reader found (section 1.1). | H layout, U use (likely unused) |
-| row+0x14 | `stroke_ranges_rel` | Stroke rows only: a pointer to 20 `(lo, hi)` float pairs, for example `(0.2,1)(0.2,1)(0,0.9)(0,0.5)(0,0.3)(0,1)...`. `fn_88662390` stores it as selector `entry+0x10`. No reader found (section 1.1). | H layout, U use (likely unused) |
+| row+0x10 | `serve_resolution_rel` | Serve rows only (stroke rows hold -1): a self-relative pointer to a sub-record. `+0x00..+0x10` are 5 floats (`+0x00 = 0.1`, the rest 0) and **`+0x14` is the serve's ResolutionConfig key** (a crc32 name, not garbage: ServeSpin/ServeFlat Medium/Powerful/Finesse, AdvancedServe). Then come `+0x18` = the serve speed 150/140/190 km/h, `+0x1C` = 0.3..0.5 and two `{rel, type}` curve20 elements at `+0x20/+0x28` (equal to the row's own `spin_a` lo/hi). **Read by `fn_886629C8`** (ShotSpecific_Fill, `0x88662AB0..0x88662B04`): `+0x00..+0x10` → S+0x6A4..0x6B4, `+0x14` → S+0x6B8 and S+0x6DC (ResolutionConfig, which picks the EvaluateList entry `SC+0x100`, OPEN 1.5). `+0x18..+0x2F` and the S+0x6A4..0x6B8 copy have no reader (runtime-answers-a R14). | C (R14) |
+| row+0x14 | `shot_resolution_rel` | Stroke rows only (serve rows hold -1): a pointer to the 0xA0-byte `ShotResolution` table, 5 Power pairs, 5 Aiming quads and 5 Error pairs (one per grade VeryGood..VeryBad; the first pairs `(0.2,1)(0.2,1)(0,0.9)(0,0.5)(0,0.3)` are the Power grades), then the ResolutionConfig key at `+0xA0` and the return-of-serve ResolutionConfig key at `+0xA4`. `fn_88662390` stores it as selector `entry+0x10`; **`fn_886629C8` reads it** (`0x886629DC`): Power pair → S+0x6BC, Aiming quad → S+0x6C4, Error pair → S+0x6D4, key → S+0x6DC (runtime-answers-a R14; OPEN 1.9). | C (R14) |
 | tpl+0x00 | `primary` | Value `{rel, type, kind}`. The kind hash at tpl+0x08 selects the solver (section 3). | H |
 | tpl+0x0C | `secondary` | Value with the secondary kind hash at tpl+0x14. | H |
 | tpl+0x18 / +0x24 / +0x30 | `spin.vertical_a` / `along_c` / `lateral_b` | Each slot is a standard XData array header `{rel, count = 2, capacity = 2}` pointing at two elements `{rel, type}` = (lo, hi). So the "12-byte pointer entries" are array headers. | H |
@@ -69,7 +69,12 @@ record in `State.bin`. The table base is the root typed struct `cfg` at file `0x
 | tpl+0x40 / +0x4C / +0x58 / +0x64 | `bounce.*` | Array headers `{rel, count, capacity}` of curve16 keys: speed loss vs `spin_a`, spin decay vs `spin_a`, outgoing elevation vs incoming elevation (rad), and yaw kick vs `spin_b` (rad). | H |
 | row+0x88 | `id` | Unique row id, the key of the decision-tree leaf ([shot-to-template.md](shot-to-template.md)). | H |
 
-### 1.1 Searches for readers of the row header blocks (G3b; all negative)
+### 1.1 Searches for readers of the row header blocks (G3b; superseded)
+
+**Superseded by runtime-answers-a R14 (C).** Both blocks have a reader, `fn_886629C8` (ShotSpecific_Fill), reached
+through `B+0x10` (row+0x14 resolved by `fn_88662390`) and `B+4` (row, for row+0x10) after the entry pointer is passed as
+an argument from `0x88662BF0` and from the aim builder at `0x886AE958`. The G3b search below lost the pointer at that
+call. Only the serve speed, factor and curves at serve sub-record `+0x18..+0x2F` stay unread. The G3b record follows.
 
 * Register taint over the whole `.text` (ppcdis dump, 2,540,014 instructions): seed `lwz rX, 0xB0(..)` (selected
   entry B), propagate `B+4` (row) and `B+0xC` (selector X); report `row+0x10`, `row+0x14`, `B+0x10`, `X+4`. Zero hits.
@@ -81,8 +86,8 @@ record in `State.bin`. The table base is the root typed struct `cfg` at file `0x
 * All methods of the selector X (vtable `0x880F4808`: `fn_886707C8` init, `fn_886935A0`, `fn_88670CC8`,
   `fn_88693280` court clamp, ...) and of the entry vector owner (vtable `0x880F4420`, `controller+0x88`, built by
   `fn_886715A0`): none touches the blocks.
-* So the serve sub-record and the 20 stroke ranges are loaded but have no reader in `Swing_DLL.xex` (M: an
-  authoring leftover). `Loader_DLL.xex` does not hold the template table (Settings.bin is loaded by Swing), so it was
+* G3b concluded that the serve sub-record and the 20 stroke ranges had no reader in `Swing_DLL.xex`. That is
+  wrong (see the note at the top of this section). `Loader_DLL.xex` does not hold the template table (Settings.bin is loaded by Swing), so it was
   not searched.
 
 **Value types.** `0x33799CCE` is a float. `0xF9F12A60` is a curve20 with 20-byte keys `{x0, x1, y0, slope, y1}`.
@@ -151,8 +156,23 @@ slip).
   live ball keeps the image value). **With `no_sidespin = 1` every bounce and every let-cord touch zeroes `spin_b`
   and `spin_c`**: after the first bounce there is no lateral or along-track drift, only the explicit yaw kick
   (section 6). This also makes the post-bounce sign flip of section 4 invisible in play (M, same caveat).
-* **Net height.** It is `ball+0x124 = C+0x24`, taken from the command; it is not in the ball image. 91.4 cm is the
-  assumption used in the tables.
+* **Net height (C, runtime-answers-c R5/R9).** It is `ball+0x124 = C+0x24`, taken from the command; it is not in the
+  ball image (the image holds 0 at `ball+0x120..0x12C`, CurrentTrajectory/Let). For each shot the planner
+  `fn_886AE528` calls `fn_889C1340(out, ball, cfg+0x124)`: it intersects the planned ground track (`+0x340` from →
+  `+0x350` to, y zeroed) with the net line x = 0 and returns `(x_cross, NetCurve(z_cross), z_cross, 0)`, stored to
+  `ball+0x120` (`0x886AEDFC`, `0x886AEE9C`) and S+0x754 (LetHeight); the command carries it and `fn_886B5128` copies it
+  to the live ball at launch. `cfg+0x124` is `ShotResolutionSettings/NetLetSettings/NetCurve` (Settings file
+  0x28B44, `data/gameplay/tunables/Settings/01_ShotResolutionSettings.yaml`), linear between keys and clamped beyond
+  ±600 cm:
+
+  | \|z\| cm | 0 | 100 | 200 | 300 | 400 | 500 | ≥600 |
+  |---|---|---|---|---|---|---|---|
+  | height cm | 86.5 | 87.8 | 89.2 | 91.0 | 93.6 | 95.0 | 97.0 |
+
+  So the net is 86.5 cm at the centre and about 93.8 cm at the singles sideline (|z| ≈ 411), **not the constant 91.4 cm** the
+  earlier tables assumed. `tools/ts4data/ball_model.py` (`net_curve_cm`, `simulate(net_cm=None)`) now samples the
+  curve at the planned crossing. I (R5 item 5): the planner's own solver probe `fn_889C2678` at `0x886AEE4C` runs
+  before the new value is stored and so probably checks clearance against the previous shot's height.
 
 ## 3. Launch solve (H, validated bit for bit in gp4b section 9; readable port `ball_solve_tau`)
 
@@ -459,6 +479,10 @@ and the real ball are the same model. Because Out/Net balls stop after one sampl
 
 ## 11. Values summary (from the data files; STEP reading unless noted; a4 = 0.06, net 91.4 cm assumed)
 
+These values were computed with the old constant net of 91.4 cm. The retail net is the NetCurve height at the
+crossing (section 2: 86.5 cm at the centre, about 89-91 cm on a cross-court track), so clearances here are 0.5-5 cm
+too small and a few net-raised rows would come out slightly faster. They have not been recomputed.
+
 Primary solver only (f4C = 1), spin blend 0.5. Scenarios are in `tools/ts4data/template_sim.py`; "ground" is a
 cross-court shot over 23.8 m.
 
@@ -512,14 +536,16 @@ reach fan (`S+0x7DC/0x7E0`, `ctrl+0x44C/0x450`), the In shortfall `S+0xD78`, the
 
 1. The curve STEP/RAMP question (G1). The values in section 11 differ strongly for topspin and slice. Section 1 adds
    static evidence against a type-keyed fixup in Swing; a generic loader fixup is not excluded.
-2. Serve sub-record (`row+0x10`) and stroke ranges (`row+0x14`): no reader found after the searches of section 1.1
-   (likely unused).
-3. Runtime confirmation that the live ball keeps the State.bin image (`+0x4C0..0x4E1`), and the net height.
+2. ~~Serve sub-record (`row+0x10`) and stroke ranges (`row+0x14`)~~: **closed**, both read by `fn_886629C8`
+   (section 1; runtime-answers-a R14). Only serve sub-record `+0x18..+0x2F` is unread.
+3. ~~Live ball image and net height~~: **closed statically** (runtime-answers-c R5): the image values of section 2
+   stand, and the net height is NetCurve at the planned crossing (section 2).
 4. Values of the data-driven inputs `S+0xD78`, `S+0xD8C`, `S+0x7DC/0x7E0`, `ctrl+0x44C/0x450`, `S+0x774/0x778`
    (analyser outputs, [analyser-graphs.md](analyser-graphs.md)).
 5. `fn_88693280` / `fn_88693040` (court polygon clip of the In target) and `fn_886935A0` / `fn_8867D150` (Out margin)
    are described, not ported.
-6. A runtime check of the unclamped tilt weight (Xenia ball dump).
+6. ~~A runtime check of the unclamped tilt weight~~: the formula of section 6 was re-read in full and matches
+   `ball.c` and `ball_model.py` step for step (runtime-answers-c R6, C). Only the physical intent stays I.
 
 ## 16. Player modifiers on the ball: traits, coach skills, Risk, power tier (G3b)
 

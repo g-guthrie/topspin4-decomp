@@ -184,8 +184,13 @@ runtime `fn_88910F50` -> `fn_8890E358`:
 3. Optional snapping of the angle to N sectors (runtime +0x24; not used by the shipped items).
 4. **Radial dead zone**: if `mag <= dz * 32767` (const `0x880023EC`) every output is 0. Otherwise
    `m = clamp(mag / 32767, 0, 1)`, `out = (m - dz) / (1 - dz)`, and `(x, y) = out * (x, y) / mag`.
-5. Orientation flags at runtime +0x28/+0x29 (a flip and a pi offset), then
-   `angle * 1/(2 pi)` (`g_ts4_script_constants+0x1B8`).
+5. Orientation flags at runtime +0x28/+0x29, then `angle * 1/(2 pi)` (`g_ts4_script_constants+0x1B8`).
+   *Read in full (runtime-answers-d R8, C):* the flags are item bytes +0x24/+0x25 XOR the
+   `PlayerInputConfigState` FlipX/FlipY (entry +0xC/+0xD, true in all four shipped entries). (0,0) wraps
+   the angle into [0, 2pi); (0,1) `2pi - a`, y negated; (1,0) `pi - a`, x negated; (1,1) `a + pi`, both
+   negated. There is no additive 0.5. `Stick_MovePolar` (bytes 1,1) runs with (0,0), so its Angle over
+   (-pi, pi) is **`atan2(-x, -y)`**; the Serve/Advanced, PolarStick and `PolarStick_3` items (bytes 0,1) run
+   with (1,0).
 6. **Cartesian** item: `X = x * scale[0]`, `Y = y * scale[1]`. **Polar** item: `Power = lerp(power_range, out)`,
    `Angle = lerp(angle_range, normalised angle)`. A running-average filter exists (item word +0x20:
    10 for `Stick_Move`, 1 for the others; M).
@@ -586,8 +591,11 @@ G6b status (details in s17): items 2, 3, 4 answered; 1, 5, 6, 8 still open.
    computes it; code `fn_8867DF68` maps frames-to-ball through the `SwingTimingSelectionList` curves
    (0 = commit 20 frames before arrival). The early/late asymmetry is in the fault graphs
    (`graphs-decoded.md` s11: late about twice early).
-10. **Polar stick angle offset.** The port uses `Angle = atan2(x, y)` (normalised angle + 0.5, which
-    matches the pi/2 tests of `fn_886A3440` and gp2); confirm the +0.5 under Xenia.
+10. **Polar stick angle offset.** ~~The port uses `Angle = atan2(x, y)` (normalised angle + 0.5); confirm
+    the +0.5 under Xenia.~~ *Settled (runtime-answers-d R8, C):* retail has no +0.5; the half turn comes from
+    the FlipX/FlipY flags, and `Stick_MovePolar.Angle = atan2(-x, -y)`. `ts4_stick_polar` now takes the
+    runtime flags and reproduces the orientation step; the earlier port, fed unflipped axes, was off by pi.
+    I: no gameplay code rewrites FlipX/FlipY at runtime (only the engine config reader `fn_88628D48`).
 
 ## 13. Corrections to earlier notes
 
@@ -715,15 +723,18 @@ nothing but the tree's Slice branches, statistics and the HUD.
    (a) line 2 = through `P` along `(0, 0, 1)` (constant `lbl_880FC6B0`), so `t2` is the z offset of
    the point `X` where the track crosses `x = P.x`; `X` is mirrored by the **own** court tag and
    `s1 = X'.z < P.z` (P in world coordinates);
-   (b) line 2 = through `B0` along `(0, 0, 1)`: both lines pass through `B0`, so `t2 = 0` and the
-   test reduces to `s2 = mirror(B0).z < B0.z`, i.e. always false on the near court and
-   `B0.z > 0` (world) on the far court.
-   `InsideOut = (s1 != s2) ? 1.0 : 0.0` and `InsideOutRequested = (s1 != s2)`. On the near court
-   (world = local) LT counts when the ball crosses the player's x at a lower z than the player
-   (I: his left side, the backhand side of a right-hander; handedness is not consulted). On the far
-   court the code compares a local z with a world z, and the second test depends on where the
-   opponent hit from (I: an oversight; R10 in OPEN s11 checks it). Model: `mv_inside_out` in
-   `ref/gameplay/movement.c`.
+   (b) ~~line 2 = through `B0` along `(0, 0, 1)`, degenerate~~. **Corrected (runtime-answers-c R10,
+   C):** at `0x886AE704` the scratch slot `r1+0xB0` is overwritten with **S+0xE30** before the second
+   call. `fn_886B5128` writes S+0xE30 at launch (`0x886B5F38`) for every player of the team that did
+   not hit: the receiver's own position at the moment the incoming shot was launched, mirrored by
+   its tag. So `s2` is the same test as `s1`, run through E30 instead of P.
+   `InsideOut = (s1 != s2) ? 1.0 : 0.0` and `InsideOutRequested = (s1 != s2)`: **LT counts when the
+   ball track's side relative to the player has changed between the incoming launch and now**, i.e.
+   the player has run around the ball (the forehand inside-out set-up); handedness is not consulted.
+   On the far court the world-space track is evaluated at the mirrored x, so the result is exact only
+   for tracks parallel to x: down-the-line run-arounds give 1, but cross-court run-arounds give 0
+   (R10 model; I: an original bug, to confirm at runtime before relying on it). Model:
+   `mv_inside_out(p_now, p_launch, b0, b1, far)` in `ref/gameplay/movement.c`.
 3. **Forced side commit.** Movement planner `fn_886A3440` (called by `fn_886A9E48` and `fn_886B8468`):
    for a human pad player with `Buttons.LT` held, `Stick_MovePolar.Power > 0.2` and the stick angle
    (plus pi on the mirrored court side `0xA2EDA1E7`) within **0.8727 rad (50 deg) of pi/2** (of
@@ -946,7 +957,13 @@ exclusion involves the Volley candidate type.
 **Synthesized auto swing** (state 93E5, C): with no button, the request still enters AFAF when ctrl+0x38 > 0
 and (S+0x5DD and S+0x7C4 > 0.5) or (S+0x5DF and S+0x7C0 > 0.5) or (IsVolley and S+0x5DE and team mode != 2
 and S+0x7BC > 0.5). It raises the Flat (`0xF578057A`) ShotTriggers entries; latched stays 0, so the charge
-stays 0 and the shot is **Flat Finesse** or **FlatVolley**. Meaning of ctrl+0x38 is open (OPEN s3.5).
+stays 0 and the shot is **Flat Finesse** or **FlatVolley**. *Settled (runtime-answers-b R20, C):* ctrl+0x38 is
+the **frames-in-state counter** of the request state machine (record at ctrl+0x2C, frames at +0xC): the tick
+`fn_886BF260` zeroes it on each transition (`0x886BF2F4`) and adds 1 on each later frame (`0x886BF308..0x886BF314`),
+and stroke start `fn_886BCE88` zeroes it (`0x886BD46C`). So the `ctrl+0x38 > 0` gate at `0x886B4244` only means
+"not on the first frame of the state", and it applies to the pressed request as well as the synthesized one.
+The three no-press cases (fast return of serve, fast baseline ball, fast volley in non-team-mode-2) and their
+thresholds are in runtime-answers-b R24.
 
 **The 12-frame auto-commit** (C): when the button is **still held** at 12 frames before contact (PT+0x740;
 serve PT+0x744 = 12) the swing is committed with the current TimingValue, which is the "perfect" timing
@@ -1009,8 +1026,12 @@ The held slot `ts4_mark_table_entries_88662648` raises Flat when S+0xBC8 != -1. 
   charge S+0xE00 (shown continuously), +0xA8 = PF S+0x778, +0xAC IsRisk, +0xAD IsPowerful (set only at
   the planner), +0xA0 stroke id, +0x9C S+0xE60, +0xC8 S+0x674. Timing grade: v = curve(stroke and tier
   table at (ctx+0x6C)+0xB1C; serve +0xB10)(ManualShotTiming); |v| < 0.25 Excellent `0x20E63862`,
-  < 0.75 Good, v < 0 `0x7A6A58AF` (too early, I), else TooLate `0x466A207E`. The meter's flash thresholds
-  live in the UI screens (`Cpp_PS_PowerShot_FadeIn/Out`), not decoded.
+  < 0.75 Good, v < 0 `0x7A6A58AF` (too early, I), else TooLate `0x466A207E`. *Meter states (runtime-answers-d
+  R23, C):* the HUD widget `fn_889097A8` uses the same tier edges as code constants (0.15 at `0x880D0934`, 0.7
+  at `0x880D0938`). 0 < charge < 0.15 plays ControlShot_FadeIn/Loop; 0.15..0.7 shows no icon; >= 0.7 plays
+  PowerShot_FadeIn and seeks PowerShotColoring to `ColorFrame = 41 - trunc((charge - 0.7) x -73.333)` (41 at
+  0.7: red flash and RedDot at alpha 0.5; 63 at 1.0: dot almost opaque). I: that the widget's charge pointer
+  is the +0xA4 value above.
 * **Cost.** Per shot whose row S+0x70C is Flat/Slice/TopSpin Powerful, a serve Powerful or Advanced
   serve (not Lob Powerful), `fn_8865FA70` (from `fn_886B0490` at 0x886B09A0, controller mode 2) adds PF to
   SumPowerfulFactor S+0xF24. FatigueIngame (graph 10) charges 25 per unit of it (20 for a 0.8-PF shot) on
@@ -1037,7 +1058,8 @@ to the net), and power S+0xE00 > 0.15 (`lbl_880D0934`, a code constant, not cfg+
 Fatality clip must fit. AI: also first in its release at difficulty 3-5.
 
 **Clips** (D, `special_swings.yaml`, Men; Women mirror): 37 per setup (74 total), group
-`Swings_FH_Fatality` (subgroups Front, FrontRight, ...), all **FH, Shoulder height**, Power/Control
+`Swings_FH_Fatality` (subgroups Front, FrontRight, ...), all **FH** ("Shoulder" is only in the clip names: there is
+no Height qualifier, runtime-answers-b R21), Power/Control
 VeryGood, preference 5, PositionOnCourt Baseline, allow_speed_coef 0. Compared with the plain classes:
 
 | category | clips | frames | contact frame | shortest entry -> contact | contact -> Out | root travel last 40 f before contact (cm) |
@@ -1074,15 +1096,27 @@ not affect the Fatality condition. FlatGoodReach / FlatBadReach come from the li
 2. **RB held** (sticky PC+0x3D) while in the central corridor |z| < 300 cm: GoToNet blocks it.
 3. **Stroke**: Slice, DropShot, volley and smash use other lists; TopSpin and Lob use FlatPower and can
    put away.
-4. **Clip fit**: only forehand, shoulder-height Fatality clips exist. A short ball taken low (waist,
-   knee) or on the backhand has no Fatality clip, so the walk falls to the next rows.
+4. **Clip fit**: only forehand Fatality clips exist, so a ball on the backhand has no Fatality clip.
+   *Corrected (runtime-answers-b R21, C):* there is **no Height qualifier** on the Fatality clips; a low ball
+   is not excluded outright, it only raises the fit cost (height is in the cost, not a gate; I: within
+   the row-0 query a high-cost Fatality clip still starts if it passes the x/z gate). The fit also needs
+   contact within the 40-frame horizon.
+4b. **Entry gate (new, runtime-answers-b R21, C from data):** the transition matrix lets a Fatality clip
+   start only from Idle_Baseline (sub-group 73), the forehand small steps Steps_FH Front / FrontRight /
+   Stand (90/93/94), Backsteps Back (129), Sidesteps (130-135) or Backsteps_FH Left / FrontLeft
+   (142/143). It never allows one from Jog, Jog_FH/BH, Rush, InPositioning or Volley_Repositioning.
+   I: only the rule-0 entries (dest event 1) line up within the 40-frame horizon, so in practice the
+   player must be taking small forehand steps, some sidesteps or forehand backsteps on the frame the
+   clip starts. A player still jogging or rushing then gets a running-forehand or reach clip instead.
 5. **First fit wins**: the walk runs every frame (autoswing) or once (Normal). If on that frame no
    Fatality clip fits but a FlatFollowNet / FlatPerfect / reach / FlatPower clip does, that clip starts and
    the request leaves the waiting state: the Fatality chance is gone for this shot. Arriving early and
-   holding is therefore not enough; the ball must be at shoulder height on the forehand within the clip's
-   tolerance on the first frame any clip fits.
+   holding is therefore not enough; the ball must be on the forehand within the clip's x/z tolerance, and
+   the player in an allowed entry move set (4b), on the first frame any clip fits.
 6. **The AI** only gets it first at difficulty 3-5; below that it reaches Fatality only through the
    Normal list's row 0.
 
-Whether the qualifier sources (`SwingSelection/Output/Power`, ...) filter clips is open (R2): if they did,
-the Power VeryGood / Control VeryGood keys would be a further gate.
+*Settled (runtime-answers-a R2, C):* the qualifier sources (`SwingSelection/Output/Power`, ...) do **not**
+filter clips. They are outputs: when a clip starts, `fn_886CE700` writes its qualifier values back through the
+pointers bound at init by `fn_886DC0A8`, so Power/Control are not a gate. I: if a Fatality clip starts before the
+aim build, the shot then uses the VeryGood ShotSpecific rows and the factor 1.0.

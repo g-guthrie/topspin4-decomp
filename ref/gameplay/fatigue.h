@@ -24,7 +24,10 @@ void ts4_fatigue_init(Ts4Fatigue *f);
 void ts4_fatigue_add_acceleration(Ts4Fatigue *f, float accel);
 /* After FatigueIngame has written f->cost. */
 void ts4_fatigue_update_vigor(Ts4Fatigue *f);
-/* bonus: controller +0x34 / +0x30 (or 0); rest: /Fatigue multiplier (1, 2 or 3; 0 means 1). */
+/* fn_8866EE48.  bonus: F78 = 10 on a set over, F74 = 5 on a game over (or 0); rest: /Fatigue multiplier
+ * 1 point, 2 change of ends, 3 set over (0 means 1).  vigor = min(recovery_rate (#09ff7c93) x rest + vigor,
+ * vigor_max); with the retail recovery_rate 1.0 (FatigueConst) the rest value has no effect
+ * (docs/gameplay/runtime-answers-d.md R11). */
 void ts4_fatigue_point_end(Ts4Fatigue *f, float bonus, float rest);
 
 #endif

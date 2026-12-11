@@ -1,6 +1,6 @@
 /* Swing_DLL.xex 0x88A6A0B0-0x88AB0840, executable version 0.0.0.3. */
 
-extern int fn_8841F080(unsigned long a0, unsigned long a1, unsigned long a2, unsigned long a3, unsigned long a4, unsigned long a5, unsigned long a6, unsigned long a7, unsigned long a8, unsigned long a9, unsigned long a10, unsigned long a11, unsigned long a12);
+extern int ts4_runtime_fill_record12_8841F080(unsigned long a0, unsigned long a1, unsigned long a2, unsigned long a3, unsigned long a4, unsigned long a5, unsigned long a6, unsigned long a7, unsigned long a8, unsigned long a9, unsigned long a10, unsigned long a11, unsigned long a12);
 extern char lbl_8803EF9C[];
 extern char lbl_8803EFC0[];
 extern char lbl_8803EFFC[];
@@ -232,31 +232,31 @@ extern char lbl_88D08E9C[];
 
 void ts4_init_stub_88A70EE8(void)
 {
-    fn_8841F080((unsigned long)lbl_88CED9A4, (unsigned long)lbl_88042110, 0, 0, 0, 0, (unsigned long)lbl_88064F64, 1, (unsigned long)lbl_88BAF638, 14, (unsigned long)lbl_88064F64+20, 0, 0);
+    ts4_runtime_fill_record12_8841F080((unsigned long)lbl_88CED9A4, (unsigned long)lbl_88042110, 0, 0, 0, 0, (unsigned long)lbl_88064F64, 1, (unsigned long)lbl_88BAF638, 14, (unsigned long)lbl_88064F64+20, 0, 0);
 }
 
 void ts4_init_stub_88A7D470(void)
 {
-    fn_8841F080((unsigned long)lbl_88CF2A8C, (unsigned long)lbl_88042110, 0, 0, 0, 0, (unsigned long)lbl_880670CC, 1, (unsigned long)lbl_88BB9278, 14, (unsigned long)lbl_880670CC+20, 0, 0);
+    ts4_runtime_fill_record12_8841F080((unsigned long)lbl_88CF2A8C, (unsigned long)lbl_88042110, 0, 0, 0, 0, (unsigned long)lbl_880670CC, 1, (unsigned long)lbl_88BB9278, 14, (unsigned long)lbl_880670CC+20, 0, 0);
 }
 
 void ts4_init_stub_88A89F18(void)
 {
-    fn_8841F080((unsigned long)lbl_88CF7D84, (unsigned long)lbl_88042110, 0, 0, 0, 0, (unsigned long)lbl_880690DC, 1, (unsigned long)lbl_88BC3598, 14, (unsigned long)lbl_880690DC+20, 0, 0);
+    ts4_runtime_fill_record12_8841F080((unsigned long)lbl_88CF7D84, (unsigned long)lbl_88042110, 0, 0, 0, 0, (unsigned long)lbl_880690DC, 1, (unsigned long)lbl_88BC3598, 14, (unsigned long)lbl_880690DC+20, 0, 0);
 }
 
 void ts4_init_stub_88A969D8(void)
 {
-    fn_8841F080((unsigned long)lbl_88CFD07C, (unsigned long)lbl_88042110, 0, 0, 0, 0, (unsigned long)lbl_8806B148, 1, (unsigned long)lbl_88BCD7E0, 14, (unsigned long)lbl_8806B148+24, 0, 0);
+    ts4_runtime_fill_record12_8841F080((unsigned long)lbl_88CFD07C, (unsigned long)lbl_88042110, 0, 0, 0, 0, (unsigned long)lbl_8806B148, 1, (unsigned long)lbl_88BCD7E0, 14, (unsigned long)lbl_8806B148+24, 0, 0);
 }
 
 void ts4_init_stub_88AA34A8(void)
 {
-    fn_8841F080((unsigned long)lbl_88D02374, (unsigned long)lbl_88042110, 0, 0, 0, 0, (unsigned long)lbl_8806D300, 1, (unsigned long)lbl_88BD7BE0, 14, (unsigned long)lbl_8806D300+24, 0, 0);
+    ts4_runtime_fill_record12_8841F080((unsigned long)lbl_88D02374, (unsigned long)lbl_88042110, 0, 0, 0, 0, (unsigned long)lbl_8806D300, 1, (unsigned long)lbl_88BD7BE0, 14, (unsigned long)lbl_8806D300+24, 0, 0);
 }
 
 void ts4_init_stub_88AB0138(void)
 {
-    fn_8841F080((unsigned long)lbl_88D0772C, (unsigned long)lbl_88042110, 0, 0, 0, 0, (unsigned long)lbl_88071054, 1, (unsigned long)lbl_88BE2388, 14, (unsigned long)lbl_88071054+20, 0, 0);
+    ts4_runtime_fill_record12_8841F080((unsigned long)lbl_88D0772C, (unsigned long)lbl_88042110, 0, 0, 0, 0, (unsigned long)lbl_88071054, 1, (unsigned long)lbl_88BE2388, 14, (unsigned long)lbl_88071054+20, 0, 0);
 }
 

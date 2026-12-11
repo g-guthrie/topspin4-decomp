@@ -76,7 +76,7 @@ static ball_command ground_command(void)
     memset(&c, 0, sizeof c);
     c.from_cm[0] = -1250.0f; c.from_cm[1] = 100.0f; c.from_cm[2] = 150.0f;
     c.to_cm[0] = 1000.0f; c.to_cm[1] = 0.0f; c.to_cm[2] = -250.0f;
-    c.net_height_cm = 91.4f;
+    c.net_height_cm = ball_planned_net_cm(c.from_cm, c.to_cm);   /* NetCurve at the crossing (R5) */
     c.sec_weight = 1.0f;          /* primary only */
     c.spin_blend = 0.5f;
     c.mode = BALL_MODE_IN;
@@ -98,6 +98,15 @@ static void test_curves(void)
     NEAR(ball_curve20_eval(&c, 0, BALL_CURVE_RAMP), 80, 0);
     d.n = 1; d.k[0].x0 = 0; d.k[0].x1 = 2; d.k[0].y0 = 1; d.k[0].y1 = 3;
     NEAR(ball_curve16_eval(&d, 1), 2, 1e-6f);
+    /* NetCurve (runtime-answers-c R5): 86.5 centre, 97 at and beyond |z| = 600, symmetric, linear */
+    NEAR(ball_net_curve_cm(0.0f), 86.5f, 1e-4f);
+    NEAR(ball_net_curve_cm(-600.0f), 97.0f, 1e-4f);
+    NEAR(ball_net_curve_cm(900.0f), 97.0f, 1e-4f);
+    NEAR(ball_net_curve_cm(411.0f), 93.754f, 1e-3f);
+    {
+        float f[3] = {-1250.0f, 100.0f, 150.0f}, t[3] = {1000.0f, 0.0f, -250.0f};
+        NEAR(ball_planned_net_cm(f, t), ball_net_curve_cm(150.0f - 400.0f * 1250.0f / 2250.0f), 1e-4f);
+    }
     NEAR(ball_curve16_eval(&d, 5), 3, 1e-6f);
 }
 

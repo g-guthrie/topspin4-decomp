@@ -125,15 +125,26 @@ int ts4_button_level(int slot, uint8_t value, int invert);
  * |v| <= dz*32767 gives all zero, otherwise m = min(|v|/32767, 1) and the output
  * magnitude is (m - dz)/(1 - dz) along the raw direction.  Cartesian items multiply
  * x/y by their scale; polar items give Power = lerp(power_range, mag) and
- * Angle = lerp(angle_range, a/(2*pi) + 0.5) where a = atan2(x, y).  Angular snapping and the
- * running-average filter of the runtime are not reproduced (doc s3.2). */
+ * Angle = lerp(angle_range, u) with u from the orientation step of fn_8890E358 (see
+ * ts4_stick_polar).  Angular snapping and the running-average filter of the runtime are not
+ * reproduced (doc s3.2). */
 typedef struct Ts4Stick { float x, y, mag, angle; } Ts4Stick;
 Ts4Stick ts4_stick_channel(int16_t raw_x, int16_t raw_y, float dead_zone, int invert_x, int invert_y);
 /* Cartesian output pair of one item. */
 void ts4_stick_cartesian(const Ts4Stick *s, const float scale[2], float out[2]);
-/* Polar output pair {Power, Angle} of one item. */
+/* Polar output pair {Power, Angle} of one item (fn_88910F50 / fn_8890E358).  a = atan2(x, y);
+ * the runtime flags (rt+0x28, rt+0x29) = (item byte +0x24 ^ FlipX, item byte +0x25 ^ FlipY) of the
+ * PlayerInputConfigState entry pick the orientation step: (0,0) wrap a into [0, 2pi);
+ * (0,1) 2pi - a; (1,0) pi - a (negatives wrapped); (1,1) a + pi (wrapped below 2pi); then
+ * u = a / (2 pi).  There is no +0.5 constant (runtime-answers-d R8, C).  Shipped data: FlipX =
+ * FlipY = 1 and Stick_MovePolar bytes (1, 1), so its runtime flags are TS4_POLAR_MOVE = (0, 0) and
+ * Angle over (-pi, pi) comes out as atan2(-x, -y); the Serve/Advanced, PolarStick and
+ * PolarStick_3 items carry (0, 1) and run with (1, 0). */
+#define TS4_POLAR_MOVE_FLIP_X 0
+#define TS4_POLAR_MOVE_FLIP_Y 0
+float ts4_stick_polar_u(float angle, int rt_flip_x, int rt_flip_y);
 void ts4_stick_polar(const Ts4Stick *s, const float angle_range[2], const float power_range[2],
-                     float out[2]);
+                     int rt_flip_x, int rt_flip_y, float out[2]);
 
 /* fn_886A3440, human pad branch: Buttons.LT held, Stick_MovePolar.Power > 0.2 and the
  * stick angle within 0.8727 rad (50 deg) of pi/2 (of 3*pi/2 when `alt`, a flag at

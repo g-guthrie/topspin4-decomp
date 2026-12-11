@@ -568,10 +568,15 @@ DOMAIN_BINDINGS = {
     0x11453F46: ("MatchState", "match", (), "State+0xC0"),
     0x6C67FB3C: ("TeamState", "team", (), "own team"),
     0xE9CA839C: ("#e9ca839c", "ai", (), "per-player AI decision record"),
-    0x8883D2E1: ("ShotComponents", "ai", (0xEE0F0A46,), "AI.FinalShotComponents"),
-    0x328A2512: ("ServeComponents", "ai", (0x7A5E9F81,), "AI.FinalServeComponents"),
-    0xFCD367BC: ("RepositioningComponents", "ai", (0x38F589F1,), "AI.FinalRepositioningComponents"),
-    0xB8C9A9FA: ("PositioningComponents", "ai", (0xAEF32F14,), "AI.FinalPositioningComponents"),
+    # The component keys bind the raw blocks inside AI.#a9a83d2d (AI+0x138/0xF8/0xDC/0xCC), not the
+    # Final* blocks (AI+0x23C/0x1FC/0x1E0/0x1D0): fn_886B6448 0x886B64A4..0x886B697C; the AI-only copy
+    # fn_886B81E0 moves them to Final* afterwards (docs/gameplay/runtime-answers-a.md R19, C).
+    0x8883D2E1: ("ShotComponents", "ai", (0xA9A83D2D, 0x8883D2E1), "AI.#a9a83d2d.ShotComponents (AI+0x138)"),
+    0x328A2512: ("ServeComponents", "ai", (0xA9A83D2D, 0x328A2512), "AI.#a9a83d2d.ServeComponents (AI+0xF8)"),
+    0xFCD367BC: ("RepositioningComponents", "ai", (0xA9A83D2D, 0xFCD367BC),
+                 "AI.#a9a83d2d.RepositioningComponents (AI+0xDC)"),
+    0xB8C9A9FA: ("PositioningComponents", "ai", (0xA9A83D2D, 0xB8C9A9FA),
+                 "AI.#a9a83d2d.PositioningComponents (AI+0xCC)"),
 }
 
 # Graphs loaded by a literal hash in Swing_DLL: hash -> [(function, call address of fn_8866F028)].

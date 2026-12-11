@@ -271,8 +271,12 @@ Reference C: `ref/gameplay/responsiveness.c`.
   `fn_886E4B70`.
 * So the stick, RequiredMove and the locomotion request are all updated in the **same frame** (0 frames inside the
   player update).
-* Not found: where the InputState update (pad → `Stick_Move`) runs relative to `fn_886C1ED8`, and when the queued
-  steps are consumed by the animation. These decide whether the end-to-end figure is 0 or 1 frame (OPEN s11 R18).
+* ~~Not found: where the InputState update runs relative to `fn_886C1ED8`.~~ *Settled (runtime-answers-d R18, C):*
+  the gameplay engine node's Update `fn_886C27F8` calls the InputMapper Update (`fn_88910F50`, vtable slot 2 of
+  0x880D7608, at `0x886C331C..0x886C332C`) **before** the per-instance step `fn_886C1ED8` (`0x886C3368`), in the same
+  call: 0 frames inside the gameplay module. Still open: whether the Xenon pad driver `fn_888854B0` (another engine
+  module, referenced only from the data table 0x880DF460) polls before `fn_886C27F8` in the same frame (I: probably
+  before), and when the queued steps are consumed by the animation.
 * **`fn_8869C010` Mover_UpdateRequiredMove** (C). `Mover+0x14` → `S+0x9A0` (MoveState). For MoveMode 0x9E51242B
   (stick):
   * v = (Stick_Move.Y, 0, -Stick_Move.X)
@@ -311,8 +315,10 @@ Reference C: `ref/gameplay/responsiveness.c`.
 * Writers:
   * the zeroing constructor `fn_886A7AC8` (pool of 0x2AC-byte records, `fn_8826AE38`)
   * the copy `fn_886B81E0`, whose three callers are all guarded by `!ctx+0x10` (AI only).
-* **Humans: 0 frames.** This is I, strong: no human writer was found, but writers using vector stores were not
-  excluded. Runtime check R19.
+* **Humans: 0 frames.** *Settled statically (runtime-answers-a R19; C for the writers and guards):* a taint scan
+  over 4,971 seeds finds exactly one runtime store to AI-record +0x1DC, the AI-only copy at `0x886B8324`; graphs bind
+  the raw component blocks (AI+0xCC..), not the Final ones, so no graph writes +0x1DC directly. I residual: a slot
+  that was AI-controlled earlier in the session and not reset when a human took it over could keep a stale value.
 * AI: the 4th output of positioning graphs 141-145, 147-150 and 155 (D).
   * Graph 141: curve(x, 1 beyond |x| > 1000-1200) × lerp(15 → 5 by Speed, 10 → 0 by vigor) × curve(#d30f0aca
     250 → 300 maps to 0 → 1), capped at 10 by #21e13815. #d30f0aca = AI record +0x1B4, a distance written in
@@ -408,12 +414,12 @@ a free frame: he leaves the volley clip on whatever direction was latched at N-2
 | radial dead zone | 0.4 | data | input mapper | D (controls s3) |
 | Stick_Move filter | off (would be an EMA, τ 6-18 frames) | data flag 0 | `fn_88910F50`, Settings.bin +0x1E | C + D |
 | stick → RequiredMove → request | 0 frames | code order | `fn_886C15A0` | C |
-| input sampling vs. gameplay step | 0 or 1 frame | code order | not found | open (R18) |
+| input sampling vs. gameplay step | 0 frames inside the module (mapper before step); pad driver order open | code order | `fn_886C27F8` | C / open (R18) |
 | speed override hysteresis | 0.4 | hard-coded | pool+0x118, `lo_override_update` | C |
 | behaviour (Rush) flag | at most every 5 frames | data `7440a9da` | repositioning s3.1 | C + D |
 | Mover velocity | 3-frame mean (planner's view only) | hard-coded | `fn_8866CDC8` | C |
 | root track | one sample about every 4 frames, linear in between | clip data | `fn_88644CE8` | C + D |
-| pose cross-fade | linear, duration unknown | code + unknown | `fn_886D89E8` | C / open (R16) |
+| pose cross-fade | linear, 30 clip frames | hard-coded (0x880D139C) | `fn_886D89E8`, writer `fn_886D1490` | C (R16) |
 | play-rate ramp | 10 or 15 frames on 4 rules | data | TransitionRule Parameters | C + D |
 | start clip entry | the first step is the clip's own acceleration: 2-21 frames to 5 cm | clip data | movement-and-animation s7.3 | D |
 | AI reaction wait | 0-15 frames (human 0) | graph output | `profile+0x1DC` | C + D |

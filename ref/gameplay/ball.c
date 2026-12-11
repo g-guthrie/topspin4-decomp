@@ -317,6 +317,29 @@ float ball_apex_height(const ball_state *b, float tau)
     return b->P0[1] + c.C[1] * (1.0f - expf(-c.k * ts)) + c.Weff[1] * ts;
 }
 
+/* NetCurve (Settings file 0x28B44; data/gameplay/tunables/Settings/01_ShotResolutionSettings.yaml) */
+float ball_net_curve_cm(float z_cm)
+{
+    static const float kz[7] = {0.0f, 100.0f, 200.0f, 300.0f, 400.0f, 500.0f, 600.0f};
+    static const float kh[7] = {86.5f, 87.8f, 89.2f, 91.0f, 93.6f, 95.0f, 97.0f};
+    float a = fabsf(z_cm);
+    int i;
+    if (a >= kz[6]) return kh[6];
+    for (i = 0; i < 6; i++)
+        if (a <= kz[i + 1]) return kh[i] + (kh[i + 1] - kh[i]) * (a - kz[i]) / (kz[i + 1] - kz[i]);
+    return kh[6];
+}
+
+/* fn_889C1340: intersect the planned ground track (y ignored) with the net line x = 0 (fn_881896F8, a line
+ * intersection, so it extrapolates) and evaluate NetCurve at the crossing z.  A track parallel to the net keeps
+ * from's z. */
+float ball_planned_net_cm(const float from_cm[3], const float to_cm[3])
+{
+    float dx = to_cm[0] - from_cm[0];
+    float z = dx != 0.0f ? from_cm[2] + (to_cm[2] - from_cm[2]) * (0.0f - from_cm[0]) / dx : from_cm[2];
+    return ball_net_curve_cm(z);
+}
+
 /* fn_888AB308: height at the net plane x = 0 (bisection on x(t), 4 steps per round, <= 375 rounds) */
 float ball_net_height(const ball_state *b)
 {

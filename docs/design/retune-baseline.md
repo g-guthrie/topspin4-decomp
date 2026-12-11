@@ -6,6 +6,17 @@ propose new values.**
 
 The one-page summary is at the end ([Summary](#summary-the-10-largest-gaps-and-the-10-rules-most-likely-to-feel-bad)).
 
+> **Superseded premises (2026-12-11, docs/gameplay/runtime-answers-a..d.md; this report has not been regenerated).**
+> * `#1407106c` S+0x770 (incoming pace, km/h), `#be5d458f` S+0x768 and `#693eedbe` S+0x7D8 (frames since the bounce)
+>   **are written** on every non-serve shot by `fn_88695640` (R1, C). Every row below that calls them "never
+>   written" or "INERT" (the input table, the situation sweeps, section 9 on returns, gap 1 of the summary) is wrong:
+>   the fast-ball penalty, the wood ramp and the half-volley terms are live in retail.
+> * The net is not a constant 91.4 cm: it is the Settings NetCurve at the planned crossing, 86.5 cm at the centre to
+>   97 cm at |z| >= 600 (R5). The net-clearance columns here use 91.4 cm and `retune_baseline.py fly()` still
+>   defaults to it.
+> * The between-point rest multipliers are inert because `#09ff7c93` = 1.0 (R11); rest 2 is a change of ends.
+> * The pose cross-fade is 30 clip frames, not the 15 assumed in the responsiveness tables (R16).
+
 ## How to reproduce
 
 Every table marked *generated* comes from one script:

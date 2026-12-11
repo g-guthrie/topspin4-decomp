@@ -8,7 +8,10 @@
  * FILE is a raw Settings.bin / State.bin (not committed), ROW_OFFSET the byte offset of the 0x8C-byte row.
  * Coordinates are world cm: x along the court (net at x = 0, hitter at x < 0), y up, z across.
  * Defaults a4 = 0.06, g = 9.81, radius = 4.0 cm are the values stored in the default ball block of State.bin
- * (docs/gameplay/shot-templates.md); net = 91.4 cm is an assumption (centre strap). */
+ * (docs/gameplay/shot-templates.md).  The default net height is the retail NetCurve (Settings
+ * ShotResolutionSettings/NetLetSettings/NetCurve, 86.5 cm at the centre to 97 cm at |z| >= 600) sampled where the
+ * planned ground track crosses x = 0, as fn_886AE528 / fn_889C1340 do (docs/gameplay/runtime-answers-c.md R5/R9).
+ * Pass net_cm to override it. */
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -39,6 +42,18 @@ static float c16(const uint8_t *hdr, float x)
     span = x1 - x0;
     t = x - x0; if (t < 0) t = 0; if (t > span) t = span;
     return y0 + (span != 0 ? t / span : 0) * (y1 - y0);
+}
+
+/* NetCurve keys (|z| cm, height cm); linear between keys, clamped beyond 600. */
+static float net_curve_cm(float z)
+{
+    static const float kz[7] = {0, 100, 200, 300, 400, 500, 600}, kh[7] = {86.5f, 87.8f, 89.2f, 91.0f, 93.6f, 95.0f, 97.0f};
+    float a = fabsf(z);
+    int i;
+    if (a >= kz[6]) return kh[6];
+    for (i = 0; i < 6; i++)
+        if (a <= kz[i + 1]) return kh[i] + (kh[i + 1] - kh[i]) * (a - kz[i]) / (kz[i + 1] - kz[i]);
+    return kh[6];
 }
 
 static float wrap_pi(float a) { while (a > 3.14159265f) a -= 6.28318531f; while (a <= -3.14159265f) a += 6.28318531f; return a; }
@@ -86,7 +101,13 @@ int main(int argc, char **argv)
     B.a4 = argc > 12 ? (float)atof(argv[12]) : 0.06f;
     B.g = argc > 13 ? (float)atof(argv[13]) : 9.81f;
     B.radius_cm = argc > 14 ? (float)atof(argv[14]) : 4.0f;
-    B.net_height_cm = argc > 15 ? (float)atof(argv[15]) : 91.4f;
+    if (argc > 15) {
+        B.net_height_cm = (float)atof(argv[15]);
+    } else {
+        float dxt = B.cmd_to[0] - B.cmd_from[0];
+        float zc = dxt != 0 ? B.cmd_from[2] + (B.cmd_to[2] - B.cmd_from[2]) * (0.0f - B.cmd_from[0]) / dxt : B.cmd_from[2];
+        B.net_height_cm = net_curve_cm(zc);
+    }
     B.planned = 1; B.shot_id = 0x12345678u; B.launch_frame = 0;
     a4 = B.a4; g = B.g;
     rad_m = B.radius_cm * 0.01f; net_m = B.net_height_cm * 0.01f;

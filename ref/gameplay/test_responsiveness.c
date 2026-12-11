@@ -94,6 +94,7 @@ static void test_blend_and_root(void)
     int k;
     CHECK(near(rs_blend_weight(0, 15), 0) && near(rs_blend_weight(7.5f, 15), 0.5f));
     CHECK(near(rs_blend_weight(30, 15), 1) && near(rs_blend_weight(3, 0), 1));
+    CHECK(near(rs_blend_weight(15, RS_CROSSFADE_FRAMES), 0.5f));   /* retail 30-frame fade (R16) */
     rs_root_delta(xz, 3, 0.0f, 1.0f, &dx, &dz);
     CHECK(near(dx, 24) && near(dz, 2));
     rs_root_delta(xz, 3, 0.5f / 3.0f, 1.0f / 3.0f, &dx, &dz);   /* u 0.5 -> 1 */

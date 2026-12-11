@@ -547,7 +547,7 @@ def write_trajectories(dec, path, cmd, modes):
     rows = trajectory_rows(dec, modes)
     hdr = _header(cmd, dec, [
         "Per-shot trajectories from tools/ts4data/ball_model.py (port of ref/gameplay/ball.c), a4 0.06, g 9.81,",
-        "radius 4 cm, net 91.4 cm (assumed), scenarios in tools/ts4data/template_sim.py; f4c 1 = primary only, 0 = full",
+        "radius 4 cm, net = NetCurve at the planned crossing (86.5-97 cm), scenarios in tools/ts4data/template_sim.py; f4c 1 = primary only, 0 = full",
         "secondary; heights are ball-centre heights; net_clear_m = centre height at x = 0 + radius - net.",
     ])
     with open(path, "w", newline="") as fh:

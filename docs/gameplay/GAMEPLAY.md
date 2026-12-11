@@ -177,9 +177,12 @@ the most; the drop shot misses 30-40 % at `|t| = 0.3`. OutcomeNet sends low-cont
   whose x / z error is inside the box; no weights). Swing
   category rules decide Fatality, spectacular volleys and dives (controls s17, movement-and-animation s3).
 * **Fatality (put-away)** (G8, controls s18.7): FlatPower row 0, power > 0.15, no RB in the central
-  corridor |z| < 300 cm, and one of 37 forehand shoulder-height clips (contact 98-159 frames into a
+  corridor |z| < 300 cm, and one of 37 forehand clips (no Height qualifier; contact 98-159 frames into a
   227-frame clip with a ~4 m run-in, enterable 9-137 frames before contact) must fit on the first frame
-  any clip fits; the AI tries it first at difficulty 3-5. Clip stats per category:
+  any clip fits, entered from standing or small forehand steps, sidesteps or backsteps, never from
+  Jog/Rush (runtime-answers-b R21); the AI tries it first at difficulty 3-5. Power/Control are not a
+  clip filter (runtime-answers-a R2), and the follow-through always plays to its third TransitionEvent
+  (R22). Clip stats per category:
   `data/gameplay/special_swings.yaml`.
 
 ## 9. Ratings, skills and fatigue
@@ -193,8 +196,9 @@ the most; the drop shot misses 30-40 % at `|t| = 0.3`. OutcomeNet sends low-cont
 * **Vigor** ([timing-and-fatigue.md](timing-and-fatigue.md) s2): during a rally the movement
   load (acceleration above 0.02) and the animation-event costs feed FatigueIngame;
   `CurrentVigor = max(0, 1 - (carried + cost) / (2 x capacity))`. At the end of each point
-  `vigor = min(vigor + recovery rate x rest, VigorMax)` with rest 1 / 2 / 3 (I: point / game /
-  set). VigorMax = `lerp(lerp(0.5, 0.65, Stamina), 1, ...)`. Vigor feeds the fault graphs,
+  `vigor = min(vigor + #09ff7c93 x rest, VigorMax)` with rest 1 / 2 / 3 = point / change of ends /
+  set (C, runtime-answers-d R11). `#09ff7c93` is 1.0 in retail, so every point end restores vigor to
+  VigorMax and the rest value is inert. VigorMax = `lerp(lerp(0.5, 0.65, Stamina), 1, ...)`. Vigor feeds the fault graphs,
   movement and swing speed, transitions and the serve window, and **below 0.1 the RB sprint is
   refused** (code `fn_8865E430`; sprint otherwise runs at full amplitude 1.0).
 
