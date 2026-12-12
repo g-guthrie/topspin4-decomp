@@ -43,3 +43,18 @@ These are the slowest tests, measured locally in a clean worktree at `0b2a4b1`
 
 ## Iterations
 
+### 1. Parallel C syntax check (kept)
+
+- **Hypothesis.** `test_reconstructed_source_has_valid_c_syntax` is the
+  slowest test and runs one `cc` at a time on a 4-core runner. Running the
+  compiles on all cores should cut most of its time.
+- **Change.** `tests/test_symbol_map.py` compiles every source in a
+  `ThreadPoolExecutor(os.cpu_count())` with the same flags. It collects all
+  failures and reports each failing file with its diagnostics, instead of
+  stopping at the first one.
+- **Still catches failures.** With two broken sources added to a clean
+  worktree (an unused parameter and an undeclared identifier), the test failed
+  and listed both files.
+- **Result** (commit `ab50f16`, runs 48935629395 and 48935634628). Job time
+  went from 113 s to 85 s (88 s and 81 s). The `unittest` step went from
+  97 s to 71 s.
