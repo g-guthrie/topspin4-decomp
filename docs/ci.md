@@ -88,3 +88,35 @@ These are the slowest tests, measured locally in a clean worktree at `0b2a4b1`
   The `unittest` step took 32 s here against 50 s before. The test code did
   not change between the two runs, so that drop is runner-to-runner variance.
   Later iterations are compared against a range of about 43 to 62 s.
+
+### 4. Test modules in parallel processes (kept)
+
+- **Hypothesis.** After iterations 1 and 2, the `unittest` step is mostly
+  emulator tests (`test_fn_equiv_q5f`, `test_fn_equiv`) and the syntax check,
+  all run one after another. Running the 52 modules as separate processes
+  on all cores should overlap them.
+- **Change.** `tools/run_tests.py` runs each `tests/test*.py` as
+  `python3 -m unittest discover -s tests -p <file> -v` in a pool of
+  `os.cpu_count()` processes, with the slowest modules first. It prints each
+  module's output whole and fails if any module fails. It also fails if the
+  modules together ran a different number of tests than one discovery of
+  `tests/` finds (819 on CI). `guard.yml` calls it instead of
+  `python3 -m unittest discover -s tests -v`.
+- **Found on the way.** Run alone, `test_canonical_build` failed to import:
+  `tools/matching.py` imports `ltcg_route` by bare name. That had only
+  worked because an earlier module had put `tools/` on `sys.path`. The test
+  now adds `tools/` to `sys.path` itself.
+- **Still catches failures.** With a failing test module and a module that
+  cannot be imported added to a clean worktree, both were reported and the
+  runner exited 1.
+- **Result** (commit `7250eba`, run 48936699286 with 3 attempts, compared with
+  3 attempts of run 48936570408 from iteration 3, which runs sequentially):
+
+  | | Sequential (iteration 3) | Parallel modules |
+  |---|---|---|
+  | Job wall time | 43, 64, 59 s (median 59 s) | 55, 37, 51 s (median 51 s) |
+  | Test step | 32, 51, 47 s | 42, 26, 41 s |
+
+  The runner's log shows that one process, `test_fn_equiv_q5f` (40.8 s), is
+  the critical path. The syntax check takes 24.8 s and `test_fn_equiv`
+  takes 19.4 s.
