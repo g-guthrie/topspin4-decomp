@@ -1,5 +1,8 @@
 /* 0x883CA810: forwards the on/off state to the handle at q+0x18, then on a falling edge of flag 0x2000 (+0x60) stamps +0x50 with the manager clock and on a rising edge calls fn_883C7508, then stores the flag */
 /* Matched on /O1 plain and LTCG (work/army/ME/v.py chk); the edge tests are written as two full conditions (flag && !on, !flag && on); the target reuses the masked flag for the second test. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#endif
 typedef struct Mgr { int p0, p4; __int64 now; } Mgr;
 extern Mgr *lbl_88B3302C;
 typedef struct Q { char pad[0x18]; void *h; } Q;

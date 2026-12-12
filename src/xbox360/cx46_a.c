@@ -1,4 +1,8 @@
 /* CX46 part a: Pam Display renderer small helpers (0x88720000-0x88740000), plain route, no flags. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#define __declspec(x)
+#endif
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -141,7 +145,7 @@ extern u32 lbl_88D49384;
 extern void fn_8872C7F0(void *self, int a);
 extern void fn_88581AF0(void *p);
 extern void fn_886ED298(void *p);
-extern void ts4_rec134_all_idle_88736B28(void *p);
+extern void ts4_rec134_all_idle_88736B28(); /* defined below with Cx46Vec * */
 extern void ts4_vec134_clear_8821FF40(void *v);
 
 /* 0x8873B758: tear down the frame state, then check the sub-object at +0x54 */

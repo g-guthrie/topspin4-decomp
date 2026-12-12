@@ -1,9 +1,14 @@
 /* Swing_DLL.xex 0x8856A3F8: C-locale mbstowcs (widen bytes to u16, EINVAL on null source)
  * strlen intrinsic converted to int for the count-only path */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define strlen ts4_host_strlen
+#endif
 typedef unsigned int u32;
 typedef unsigned short wchar16;
 unsigned int strlen(const char *s);
+#ifdef _MSC_VER
 #pragma intrinsic(strlen)
+#endif
 extern u32 *ts4_if_call_seq_fn_8856CD88_88567ED8(void);
 extern void fn_8856D2C0(void);
 

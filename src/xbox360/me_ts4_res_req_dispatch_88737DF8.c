@@ -1,4 +1,7 @@
 /* Swing_DLL.xex 0x88737DF8: dispatch a render resource request by state. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef unsigned int u32;
 typedef struct Ts4ResReq { char pad[8]; int handle; u32 slot; char pad2[0x18]; int pending; } Ts4ResReq;
 extern int fn_8872F390(void *);

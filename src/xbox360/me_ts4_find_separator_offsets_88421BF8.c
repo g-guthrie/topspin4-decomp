@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x88421BF8: finds sep in s with strstr (885646F8) and appends each match offset to an int buffer (growing it with 8841C678); *found is set when there is a match. Only the first match is taken unless all is set.
  * /Oc. Read the capacity and the count into locals before the found store; `(int)strlen(sep)` gives the clrrwi. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define strlen ts4_host_strlen
+#endif
 typedef struct IntBuf { int *data; int count; int capFlags; } IntBuf;
 unsigned int strlen(const char *s);
 char *fn_885646F8(const char *s, const char *sub); /* strstr */

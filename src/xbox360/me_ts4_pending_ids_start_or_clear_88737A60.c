@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x88737A60: starts each pending id (fn_88737420) that is non-negative and not already active; on the first that is not, empties the pending vector.
  * /Oc. Pending slot read through the owner (m->pending.first[i]), active end read before begin, compared as end != it. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wsign-compare"
+#endif
 typedef struct IdVec { unsigned int *first; unsigned int *last; unsigned int *end; } IdVec;
 typedef struct Mgr {
     unsigned char p0[0x14];

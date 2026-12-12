@@ -1,5 +1,8 @@
 /* 0x884C0EE8: fsel(v, v, lbl_88001A20) of d->v (+0xc), negated first when c->on and o->flip */
 /* Matched on /Oc plain and LTCG (work/army/ME/v.py chk). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#endif
 #ifdef _MSC_VER
 extern float __fself(float, float, float);
 #pragma intrinsic(__fself)

@@ -1,4 +1,7 @@
 /* Swing_DLL.xex 0x886F3C28: select frame (step + 2) of display layer `layer`, clamped to its last frame, then refresh it. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Ts4U16Vec { unsigned short *first; unsigned short *last; } Ts4U16Vec;
 typedef struct Ts4Layer {
     char pad[0x18];

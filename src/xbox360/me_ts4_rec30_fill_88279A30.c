@@ -1,5 +1,8 @@
 /* 0x88279A30: std::fill of 0x30-byte records (Vec3, 16-byte pair, Vec3) over [first, last) from one value */
 /* Matched on /Oc (agAL). Plain route. Member-wise assignment inline with a Vec3 copy inline per member gives the val+0x10/val+0x20 base registers; plain struct members give 25 off. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#endif
 typedef unsigned __int64 u64;
 typedef struct Vec3 { float x, y, z; } Vec3;
 typedef struct Pair64 { u64 a, b; } Pair64;

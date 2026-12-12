@@ -1,5 +1,8 @@
 /* 0x883FB6B8: reads the current 64-bit stamp (as an int pair) and the rate from the service at +8, returning their errors */
 /* Matched on /O1 plain and LTCG (work/army/ME/v.py chk); stores due (+0x88) = now + (s64)(delay * lbl_88028BDC * rate + lbl_88001978). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#endif
 extern const float lbl_88028BDC;
 extern const float lbl_88001978;
 typedef union Stamp { struct { int a, b; } p; __int64 v; } Stamp;

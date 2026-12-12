@@ -4,6 +4,9 @@
  * ends when the scorer leads by two and has reached the game configuration's target (+0x1D4); the
  * winner (the server) and the receiving side's rotation slot are recorded.
  */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-variable"
+#endif
 #include "/home/user/topspin4-decomp/src/xbox360/rt1_scoring.h"
 
 struct Ts4ServeSide {                  /* stride 8 */

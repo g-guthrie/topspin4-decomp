@@ -1,4 +1,8 @@
 
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memcpy ts4_host_memcpy
+#pragma GCC diagnostic ignored "-Wunused-variable"
+#endif
 typedef unsigned int u32; typedef unsigned char u8;
 typedef struct Ent { float f[22]; u32 w58; void *owner; void *key; u32 w64; } Ent;
 typedef struct EntVec { Ent *begin; Ent *end; u32 pad; Ent *cap; } EntVec;

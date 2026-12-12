@@ -1,7 +1,12 @@
 /* Swing_DLL.xex 0x88262E40: vector<16-byte vector>::resize(n) with a zeroed default element: erase the tail or _Insert_n (ts4_vec4vec_fill_insert_882643C8) at end.
  * /Oc. Same as 88261EA8 but the default is value-initialised (memset to zero: two std through a pointer). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memset ts4_host_memset
+#endif
 void *memset(void *, int, unsigned int);
+#ifdef _MSC_VER
 #pragma intrinsic(memset)
+#endif
 #include "ts4_vector.h"
 typedef struct VecV { __vector4 *first; __vector4 *last; __vector4 *end; } VecV;
 void ts4_vec4vec_fill_insert_882643C8(VecV *v, __vector4 *where, unsigned int count, const __vector4 *val);

@@ -1,8 +1,14 @@
 /* Swing_DLL.xex 0x88941FA0: copy name range and suffixed label into looked-up items
  * lookup fn_889416A8 by (keyA,keyB); sibling of 88941E90 */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memcpy ts4_host_memcpy
+#define strlen ts4_host_strlen
+#endif
 typedef unsigned int u32;
 unsigned int strlen(const char *s);
+#ifdef _MSC_VER
 #pragma intrinsic(strlen)
+#endif
 void *memcpy(void *d, const void *s, unsigned int n);
 
 typedef struct SrcRec {

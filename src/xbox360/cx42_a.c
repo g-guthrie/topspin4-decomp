@@ -1,4 +1,7 @@
 /* CX42: net/lobby, scheduler, front end helpers, Swing_DLL.xex 0x8898xxxx-0x8899xxxx. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wint-to-pointer-cast"
+#endif
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;

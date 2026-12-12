@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x88935D10: Swing_DLL.xex 0x88935D10: Stops the owner (vtable +0x34), shuts down every object in the vector at +0x20 and empties it, deletes and clears the worker (+0x44) and helper (+0x40), zeroes the pending count and active flag, trims the vector at +0x10.
  * /Oc. Loop end re-read via o->objs.last, begin via v. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Obj Obj;
 typedef struct ObjVtbl {
     void (*destroy)(Obj *self, int flags);   /* 0x00 */

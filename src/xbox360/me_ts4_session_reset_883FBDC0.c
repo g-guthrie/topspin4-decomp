@@ -1,5 +1,8 @@
 /* 0x883FBDC0: resets each 0x20-byte entry of the table at +0x10, the inner block at +0x20, zeroes the 40-byte state at +0x58 and the stamp at +0x88, then notifies the callback at +0x98 with event 4 */
 /* Matched on /O1 plain only (work/army/ME/v.py chk); the inner reset is an inline helper with its own if (r) return r; return 0; which gives the outer cmpwi cr6. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#endif
 typedef struct St { unsigned char a, b; char p2[2]; float level; __int64 c, d, e; int f, g; } St;
 typedef struct Sub { int w[6]; } Sub;
 typedef struct In { int p0, p4; Sub a; Sub b; } In;

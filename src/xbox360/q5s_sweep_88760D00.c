@@ -2,6 +2,9 @@
  * on it and release the slot (88220D90); then fn_882261F0 on the pool.
  * Byte-exact form found by tools/perm_auto.py --targeted from drafts/me_88760D00_nearmiss_agAX.c (Q5S sweep, 2026-11-24): the alias local(s) of the parameter change which symbol the indexed access goes through (regalloc.md C1/R2).
  * See work/specs/Q5S/sweep_88760D00.json for route and flags. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wsign-compare"
+#endif
 typedef struct E8C { char b[0x8c]; } E8C;
 typedef struct Ts4IdVec { unsigned *first; unsigned *last; } Ts4IdVec;
 typedef struct Ts4Pool8c { char pad[0x10]; Ts4IdVec used; char pad2[8]; E8C *first; E8C *last; } Ts4Pool8c;

@@ -4,7 +4,9 @@ extern const __vector4 lbl_880F3200;   /* bias */
 extern const __vector4 lbl_880F3210;   /* scale */
 typedef struct Ts4ColorTable { char pad[0x4c]; unsigned int packed[16]; } Ts4ColorTable;
 __vector4 __vsldoi(__vector4 a, __vector4 b, int imm);
+#ifdef _MSC_VER
 #pragma intrinsic(__vsldoi)
+#endif
 void ts4_unpack_color_table_886EB188(Ts4ColorTable *t, __vector4 *out)
 {
     int i;

@@ -1,5 +1,10 @@
 /* Swing_DLL.xex 0x88912E70: Swing_DLL.xex 0x88912E70: Detaches and deletes the first count objects (+0x24) of the vector at +0x28 and empties it, empties the 64-bit key vector at +0x3C, unregisters the hub reference at +0x1C from its listener (vtable +0x58), clears the active flag and trims the vector at +0x10.
  * /Oc. Hub test in the caller (signed int field), removal in an inline taking &o->hub so the field is reloaded through r4. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#define __int64 long long
+#pragma GCC diagnostic ignored "-Wint-to-pointer-cast"
+#endif
 typedef struct Obj Obj;
 typedef struct ObjVtbl {
     void (*destroy)(Obj *self, int flags);   /* 0x00 */

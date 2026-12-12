@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x882196D8: Destroys [first, last) of 0x2C-byte records: empties each record's byte vector at +0xC and frees its buffer (ts4_destroy_owned_object).
  * /Oc. Same template as 88166108 (inline clear on &rec->data, direct first test). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct ByteVec { char *first; char *last; } ByteVec;
 typedef struct Record {
     unsigned char pad[0xc];

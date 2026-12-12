@@ -1,5 +1,8 @@
 /* 0x8826E190: std::vector of 32-byte items (4 doublewords, 16-byte aligned storage) reallocating insert, no flag; lbl_88D45B38 allocator path (ts4_node_alloc_for_owner_88613570, align 16). Same grow path as 0x882670D0. */
 /* Matched on /Oc plain and LTCG (work/army/ME/v.py chk); __int64 w[4] gives the unrolled ld/std copy. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#endif
 typedef struct Item { __int64 w[4]; } Item;
 typedef struct Vec { Item *begin; Item *end; Item *cap; } Vec;
 extern void *lbl_88D45B38;

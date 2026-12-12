@@ -1,6 +1,9 @@
 /* 0x8866AAF8 (hand match): whether the indexed entry's step counter has reached the context's limit.
  * While the state is active this is gated by either the side flag (for a foreign index) or the
  * current name hash not being the excluded one. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct State { char p[0xa8]; int current; char p2[0x328 - 0xac]; unsigned char locked; char p3; unsigned char active; } State;
 typedef struct Side { char p[0x9a]; unsigned char enabled; } Side;
 typedef struct Name { unsigned int hash; } Name;

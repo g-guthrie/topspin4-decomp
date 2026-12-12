@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x883EB800: reads an 'hmht' section: a u16 count, a 0x18-byte lookup object (vtable lbl_880391A0) set up by
  * fn_883E4DC0, then count 0x38-byte entries (vtable lbl_880398D4), each preceded by an ' mht' header and read by fn_883E9328. agAD: /O1. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#endif
 typedef struct Hdr { unsigned int magic; unsigned int tag; } Hdr;
 typedef struct Ctx { int pad; void *heap; } Ctx;
 typedef struct Lookup { const void *vt; int pad4; int a, b, c, d; } Lookup;

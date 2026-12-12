@@ -1,5 +1,9 @@
 /* 0x882908C0: unless the gate callback refuses, allocates a resource (0x28 header, plus 0x340 when blob flag 1 is set, plus the blob header), zeroes the header, copies the blob header after it, copies the blob payload into a second allocation and attaches it */
 /* Matched on /O1 plain and LTCG (work/army/ME/v.py chk); the header size is read into a local before the inline header zeroing; returns the attach result, or 0 on failure. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#define memcpy ts4_host_memcpy
+#endif
 typedef int (*Gate)(void);
 extern Gate lbl_88D452DC;
 typedef struct Blob { unsigned int flags; unsigned int hdr; unsigned int size; } Blob;

@@ -1,6 +1,9 @@
 /* 0x886D7430: plays a named cue variant: looks the cue group up by name, loads its idx-th 40-byte
  * variant into the player, then returns one of the resulting candidates: the first one when asked, else
  * a random one. Returns 0 when the group or variant is missing or no candidate results. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-variable"
+#endif
 typedef struct Variant { char p[0x28]; } Variant;
 typedef struct Group { int offset; unsigned int count; } Group;
 typedef struct Catalog { char p[0x70]; char groups[4]; } Catalog;

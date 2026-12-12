@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x8825FE68: clear() on a vector<12-byte> (element assign + range destroy) */
 /* Matched by agL (STL/template family mining) with fn_check on the plain and LTCG routes, b135. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct Elem12 { u8 bytes[12]; } Elem12;

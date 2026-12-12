@@ -1,5 +1,8 @@
 /* 0x88617608: add an item to the owned u32 vector unless the contains vcall (slot 14) already finds its key; returns 1 when added */
 /* Matched on /Oc (agAL). Plain route; a result local set in the added branch keeps the 0 in r29. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wpointer-to-int-cast"
+#endif
 typedef unsigned int u32;
 typedef struct Item { u32 kind; u32 key; } Item;
 typedef struct Reg Reg;

@@ -1,10 +1,16 @@
 /* Swing_DLL.xex 0x888412B0: join the two name fields, widen, and store up to 64 wide characters
  * bounded copy as do/break/while; strlen intrinsic converted to int for the strncat room */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memcpy ts4_host_memcpy
+#define strlen ts4_host_strlen
+#endif
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 unsigned int strlen(const char *s);
+#ifdef _MSC_VER
 #pragma intrinsic(strlen)
+#endif
 void *memcpy(void *d, const void *s, unsigned int n);
 
 typedef struct WideStr {

@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x881C2218: script string == C string: the lengths must match (the header length 12 bytes before the characters vs strlen, 0 for null), then a counted compare (885630C0) must return 0.
  * /Oc. `text ? (int)strlen(text) : 0` gives the clrrwi; the header length is read through an inline accessor. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define strlen ts4_host_strlen
+#endif
 typedef struct StrHeader { int length; int reserved[2]; } StrHeader;
 typedef struct ScriptString { char *chars; } ScriptString;
 unsigned int strlen(const char *s);

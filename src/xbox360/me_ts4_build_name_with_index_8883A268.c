@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x8883A268: interns literal lbl_880E1518 followed by the decimal index: itoa into a 16-byte buffer, bounded copy of the literal into a 124-byte buffer, strncat the number, then 88608590(0, buf) into *out.
  * /Oc. Set the literal and buffer pointers after the itoa call; `124 - (int)strlen(buf)` gives the clrrwi. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define strlen ts4_host_strlen
+#endif
 unsigned int strlen(const char *s);
 char *ts4_crt_itoa_8856BD18(int val, char *buf, int radix);
 char *ts4_crt_strncat_88564EF0(char *dst, const char *src, unsigned int count);

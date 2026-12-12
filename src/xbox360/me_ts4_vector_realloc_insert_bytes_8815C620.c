@@ -1,5 +1,8 @@
 /* 0x8815C620: std::vector<unsigned char> reallocating insert of n copies of *val: memmove _Ucopy (fn_88562DC0), memset fill; direct allocator 0x88150878. */
 /* Matched on /Oc (work/army/ME/v.py chk); model 0x8817F4E8. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memset ts4_host_memset
+#endif
 typedef unsigned char Item;
 typedef struct Vec { Item *begin; Item *end; Item *cap; } Vec;
 Item *ts4_if_call_seq_u32_lbl_88D45B38_88150878(void *alloc, unsigned n);

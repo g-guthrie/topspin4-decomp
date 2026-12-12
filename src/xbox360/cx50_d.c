@@ -1,5 +1,8 @@
 /* CX50: byte-stream reader/writer helpers, Swing_DLL.xex 0x889C6280.
    Stream object: +0 buffer (word 0 = size), +8 read/write position. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wint-to-pointer-cast"
+#endif
 #if defined(__clang__)
 #pragma clang diagnostic ignored "-Wint-to-pointer-cast"
 #pragma clang diagnostic ignored "-Wint-to-void-pointer-cast"

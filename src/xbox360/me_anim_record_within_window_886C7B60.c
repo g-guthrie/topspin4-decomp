@@ -1,4 +1,7 @@
 /* 0x886C7B60 (hand match, LTCG route): is the keyed record time within the layer blend window. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-variable"
+#endif
 typedef struct Rec { unsigned key; float f4; } Rec;
 typedef struct In8 { char p[0x14]; float f14; } In8;
 typedef struct Sub { int f0; int f4; In8 *f8; } Sub;

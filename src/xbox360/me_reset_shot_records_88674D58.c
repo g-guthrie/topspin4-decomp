@@ -1,6 +1,9 @@
 /* 0x88674D58 (hand match): reset the per-shot records: every 0x1070-byte record's timer goes
  * back to its default, the two running counters are cleared, and both flags of every
  * 16-byte marker entry are cleared. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Shot { char p[0xf80]; float timer; char p2[0x1070 - 0xf84]; } Shot;
 typedef struct ShotTab { volatile int offset; unsigned int count; } ShotTab;
 typedef struct Marker { char p[0xc]; unsigned char active; unsigned char hit; char p2[2]; } Marker;

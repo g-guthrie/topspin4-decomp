@@ -2,6 +2,9 @@
  * are appended to a temporary vector, the declaration is created through the device (lbl_88D45AD4->+0x24, +0x84) and the result,
  * stride 0x18 and count 0x15 are stored in the output. Identical bodies: 0x88224728, 0x887322A8, 0x887323F8.
  * Source: drafts/me_88224728_nearmiss_agBI.c (Q5S sweep, 2026-11-24); see work/specs/Q5S/sweep_88224728.json for route and flags. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#endif
 typedef unsigned int u32; typedef unsigned short u16; typedef unsigned char u8;
 typedef struct { u16 stream, off; u32 fmt; u8 method, usage, idx; } Ts4VertexElement;
 typedef struct { u32 w[3]; } Ts4VertexElementWords;

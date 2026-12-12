@@ -1,5 +1,8 @@
 /* 0x884A2100: Pooled deleting destructor of a 4-byte-element pool buffer: frees the storage (kind 0x17) unless externally owned; with flags bit 0 returns the header to the kind-2 per-thread free list, or through fn_8841A3F8 when the list is full; returns the header. */
 /* Matched on /Oc (agAH). Shared inline per-buffer free helper plus the list_full/list_push free-list helpers from me_ts4_release_buf_and_pool_obj_8841C428.c (Pool2 list at +0x48). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 extern unsigned int lbl_88CACF08;
 void *KeTlsGetValue(unsigned int index);
 void fn_8841A590(void *allocator, void *object, unsigned int size, int kind);

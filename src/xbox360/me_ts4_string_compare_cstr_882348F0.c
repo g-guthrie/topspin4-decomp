@@ -1,6 +1,12 @@
 /* Swing_DLL.xex 0x882348F0: std::string-style compare({first,last}, const char *): memcmp of the shorter length, then the length order.
  * Leaf; memcmp/strlen intrinsics, std::min by reference (stack slots). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memcmp ts4_host_memcmp
+#define strlen ts4_host_strlen
+#endif
+#ifdef _MSC_VER
 #pragma intrinsic(memcmp, strlen)
+#endif
 int memcmp(const void *, const void *, unsigned int);
 unsigned int strlen(const char *);
 typedef struct String { char *first; char *last; } String;

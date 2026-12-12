@@ -1,5 +1,8 @@
 /* 0x88263380: std::vector<0x20-byte item of two __vector4> emplace_back with no construct: grow step inlined when end == cap (member-wise vector copy gives the lvx128/stvx128 pairs), direct allocator ts4_if_call_seq_u32_lbl_88D45B38_88267070; returns the new last item. */
 /* Matched on /Oc plain and LTCG (work/army/ME/v.py chk); grow is __forceinline (plain __inline is not inlined with vector members); a struct assignment gives ld/std. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 #include "vx1_vector.h"
 typedef struct Item { __vector4 a; __vector4 b; } Item;
 typedef struct Vec { Item *begin; Item *end; Item *cap; } Vec;

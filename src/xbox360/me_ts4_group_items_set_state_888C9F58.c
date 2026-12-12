@@ -1,5 +1,8 @@
 /* 0x888C9F58: under the manager lock (o->ctx->mgr+0x5c vslots 1/2), finds group 0xC0BA51F5 and, for each of its items of kind 100, calls ts4_set_state_4_8887C9A8 when on == 1, else fn_8887CA38. */
 
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-variable"
+#endif
 typedef unsigned int u32; typedef unsigned char u8;
 typedef struct Lock Lock;
 typedef struct { void *s0; void (*lock)(Lock *); void (*unlock)(Lock *); } LockVt;

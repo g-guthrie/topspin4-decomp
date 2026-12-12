@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x8894EE70: forwards the global data handle lbl_88C6B410 by hash 0xC853BC87 into *out; unless the result is
  * null, writes a, b and the string lbl_880D371C to fields 0xAB2046F8, 0x32291742, 0x35991C25 and copies flag 0xB01F4F95 from lbl_880D0529. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wpointer-to-int-cast"
+#endif
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef struct Out { u32 f0, f4, f8; } Out;

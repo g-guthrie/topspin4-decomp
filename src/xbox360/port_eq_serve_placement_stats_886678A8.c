@@ -10,6 +10,9 @@
  * (self-relative array at stats+0x5C, stride 0x134, counters +0xBC..+0xD0; bucket names inferred).
  * Dead locals op1_pad* and q0_0 only steer MSVC's operand numbering (docs/agents/matching-tips.md, agG).
  */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-variable"
+#endif
 #include "rt1_scoring.h"
 
 #define TS4_COURT_DEUCE 0x23BAED9Eu

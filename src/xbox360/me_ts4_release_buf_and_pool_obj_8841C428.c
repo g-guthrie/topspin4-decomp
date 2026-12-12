@@ -1,5 +1,9 @@
 /* Swing_DLL.xex 0x8841C428: releases the owned buffer of a handle (ts4_if_get_u32_0xc_8841A820 on the thread allocator) and returns
  * the per-thread lbl_88CAD338 object to the kind-3 free list (overflow through fn_8841A3F8). agO: from 88472858; plain and LTCG. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#pragma GCC diagnostic ignored "-Wint-to-pointer-cast"
+#endif
 typedef unsigned int u32;
 extern u32 lbl_88CACF08;
 extern u32 lbl_88CAD338;

@@ -1,5 +1,8 @@
 /* 0x88523EE8: finds the entry with key in the table at +0xc of o and selects it */
 /* Matched on /Oc plain and LTCG (work/army/ME/v.py chk). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#endif
 typedef struct { unsigned short key; char p[6]; } E;
 typedef struct { char p[2]; unsigned char n; char q[3]; E e[1]; } Sub;
 typedef struct { char p[0xc]; Sub sub; } O;

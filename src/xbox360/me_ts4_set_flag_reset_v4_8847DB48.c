@@ -1,5 +1,8 @@
 /* 0x8847DB48: stores c at +0xa2 and !c at +0xb6, then fills p->t->v (signed pointer test) with lbl_88001A20 */
 /* Matched on /Oc LTCG only (work/army/ME/v.py chk). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wpointer-to-int-cast"
+#endif
 extern const float lbl_88001A20;
 typedef struct { float v[4]; } V4;
 typedef struct { char pad[0x1c]; V4 *v; } T;

@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x886393F0: erase first 24-byte element with matching key from the vector at +0x78 */
 /* Matched by agL (STL/template family mining) with fn_check on the plain and LTCG routes, b135. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef unsigned int u32;
 typedef struct Elem { void *owned; u32 pad[4]; u32 key; } Elem;
 typedef struct Vec { Elem *first; Elem *last; } Vec;

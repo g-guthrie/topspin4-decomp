@@ -1,6 +1,9 @@
 /* Top Spin 4 (Xbox 360, Swing_DLL.xex) 0x88723CF0: constructor: base init (0x88721F10), vtable lbl_880F26E0, a zeroed word at +0x38, one id slot at
  * +0x44, type hash 0xB270EBED, and the global self pointer lbl_88D45AC8.
  * Source: drafts/me_88723CF0_nearmiss_hk.c (Q5S sweep, 2026-11-24); see work/specs/Q5S/sweep_88723CF0.json for route and flags. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wpointer-to-int-cast"
+#endif
 typedef unsigned int u32;
 typedef struct Ts4IdSlot { int a; int id; int b; } Ts4IdSlot;
 typedef struct Ts4RModC {

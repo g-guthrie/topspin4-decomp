@@ -1,5 +1,9 @@
 /* Swing_DLL.xex 0x8861B800: splits a path into components at separators (88605B58 / 88605AB8) and appends each one, NUL-terminated in a 256-byte stack buffer, to the pool (88280110).
  * /Oc. Two function-scope 256-byte buffers (frame 0x290); the last component's length is `(int)strlen(path) - start` (the clrrwi). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memcpy ts4_host_memcpy
+#define strlen ts4_host_strlen
+#endif
 typedef struct Pool Pool;
 unsigned int strlen(const char *s);
 void *memcpy(void *dst, const void *src, unsigned int n);

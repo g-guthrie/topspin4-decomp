@@ -1,5 +1,9 @@
 /* Swing_DLL.xex 0x8890DDA8: Swing_DLL.xex 0x8890DDA8: Unless the entry has a non-empty name: zeroes the three counters at +0x8, empties the byte vector at +0x38 and resets the index at +0x14 (finalize, empty its two 64-bit vectors).
  * /Oc. Inline index_reset on &o->index. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#define __int64 long long
+#endif
 typedef struct ByteVec { char *first; char *last; char *end; } ByteVec;
 typedef struct KeyVec { unsigned __int64 *first; unsigned __int64 *last; unsigned __int64 *end; } KeyVec;
 typedef struct Object { int f[3]; } Object;

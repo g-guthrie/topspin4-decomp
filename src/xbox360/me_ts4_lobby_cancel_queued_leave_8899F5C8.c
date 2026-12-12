@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x8899F5C8: if a leave action (lbl_88C6C940) is queued for the lobby's pad in the action queue (lbl_88D45A0C), remove it, clear hosting and post event 0xA0BDE62E: on state+0x20c in mode 1, on the remote slot (+0xd8) in mode 2, otherwise on state+0x1a4.
  * /Oc. Event posts go through EventSlot pointers; the remote field is compared signed (cmpwi), so it is an int handle cast at the store, like 8899F520. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wint-to-pointer-cast"
+#endif
 typedef struct EventSlot { unsigned char f0; unsigned char pending; unsigned char pad[2]; unsigned int hash; unsigned int value; } EventSlot;
 typedef struct SessionState { char pad[0x1a4]; EventSlot leaveEvent; char pad2[0x20c - 0x1b0]; EventSlot hostLeaveEvent; } SessionState;
 typedef struct SessionContext { char pad[0x3c]; SessionState *state; } SessionContext;

@@ -1,5 +1,8 @@
 /* 0x8842CEF8: same as 8842CE08 with the id cached in lbl_88B3D1DC */
 /* Matched on /O1 (agAH). /O1, 8842CE08 template. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#endif
 typedef struct Ref { void *a; void *b; } Ref;
 extern const char lbl_88040B78[];
 extern const char lbl_88040B80[];

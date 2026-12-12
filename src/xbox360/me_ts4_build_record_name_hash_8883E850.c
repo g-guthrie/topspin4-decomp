@@ -1,9 +1,14 @@
 /* Swing_DLL.xex 0x8883E850: hash prefix + record name (fallback key 0x68FDB418) + suffix, returned through a hidden pointer
  * bounded copy as do/break/while with the cursor set after the lookups; strncat room is 0x7C - (int)strlen(buf) */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define strlen ts4_host_strlen
+#endif
 typedef unsigned char u8;
 typedef unsigned int u32;
 unsigned int strlen(const char *s);
+#ifdef _MSC_VER
 #pragma intrinsic(strlen)
+#endif
 
 typedef struct RelStr { int off; } RelStr; /* self-relative, -1 = none */
 typedef struct NameRecord { u8 pad[8]; RelStr name; } NameRecord;

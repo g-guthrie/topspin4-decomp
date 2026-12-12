@@ -1,5 +1,9 @@
 /* Swing_DLL.xex 0x8825DE40: Swing_DLL.xex 0x8825DE40: Deletes the counted array at +0x1C40 (0x28-byte elements, count at [-1]): destroys the elements back to front (clear both byte vectors, free +0x1C then +0x10), frees the block and zeroes the pointer and count.
  * /Oc. Hand-written vector delete[]; the array field is an int (cmpwi). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#pragma GCC diagnostic ignored "-Wint-to-pointer-cast"
+#endif
 typedef struct ByteVec { char *first; char *last; char *end; } ByteVec;
 typedef struct Elem { char pad[0x10]; ByteVec a; ByteVec b; } Elem;
 typedef struct Owner { char pad[0x1c40]; int elems; int count; } Owner;
