@@ -187,6 +187,13 @@ All five apply in order to a clean `546a082` (checked with `git apply --check` i
 | 0004 gpu ring re-init + draw-every + debug | `ec45b85a…` | (a) Resets the command-processor read and write indices on its own thread when Swing re-initialises the ring buffer (before: PM4 overflow, garbage draws). (b) `REX_DRAW_EVERY` / `REX_DRAW_WINDOW` frame skipping, keyed on swap packets (§5.4). (c) Debug: `REX_FRAME_TRACE`, `REX_SKIP_DRAWS` (§5.5). |
 | 0005 gpu debug gamma/swap log | `0daff80d…` | Debug: `REX_GAMMA_LOG`, `REX_PWL_SWAP`, `REX_SWAP_LOG` (§5.5). No effect unless set. |
 
+Two more patches come from the macOS/browser work tree (`ts4-web-build/rexglue-sdk`, `git diff` against `92b0d1fb` = 0001–0005 applied on `546a082a`). Each was checked with `git apply --check` in a fresh worktree at `92b0d1fb`, 0007 first and then 0008. 0006 (§8.5) is separate and is not needed for them.
+
+| Patch | sha256 | Size | What and why |
+|---|---|---|---|
+| 0007 runtime bugfixes | `e5037613…3268010d` | 31,707 B | Shader cache: rewind before reading the header (append mode opens at EOF on macOS), and keep only valid pipeline records. GPU command queue: mutex + atomic flag, wake on enqueue. Shutdown: stop the vsync thread before the command processor. POSIX threading: WaitMultiple timeout, Mutant::Release lock, zero-timeout poll. Audio worker: shutdown on handle 0, release the semaphore only once the driver is ready, no 500 ms sleep, error instead of assert. SDL audio: free the slot and release the semaphore even when `PutAudioStreamData` fails. Clock frequency 1e9 on Linux. Placeholder pipelines: track `placeholder_submission`, no early break in deferred destroy. **Open concerns:** `IssueDraw` now skips every draw that would use a placeholder pipeline (objects can be missing or flicker while shaders compile), and a failed real pipeline is retried every time (possible stutter). |
+| 0008 web-port plumbing | `27ce9ff0…334b5e399` | 18,913 B | Emscripten/wasm build support: `REX_PLATFORM_EMSCRIPTEN`/`REX_ARCH_WASM`, wasm FPSCR shadow, wasm `setFromMask` and intrinsics, guest memory as one arena with a `rex_addr_delta[256]` remap, disc reads over HTTP Range (`rex_web_disc_read`), no SDL/MNK input on web, MMIO stubs. No effect on native builds. |
+
 ### 4.3 Runtime settings that matter
 
 | Setting | Why |
