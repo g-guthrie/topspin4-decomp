@@ -309,9 +309,9 @@ Unverified points:
 | 0x886E6F30 | Verlet integrate | matched earlier (`me_ts4_verlet_integrate_886E6F30.c`) |
 | 0x886E6D88 | Skin anchors | see §6 |
 | 0x886E6728 | Update body world and inverse matrices | see §6 |
-| 0x886E6BE8 | Anchor pull | earlier near-miss draft |
+| 0x886E6BE8 | Anchor pull | earlier near-miss draft (`drafts/me_886E6BE8_nearmiss.c`, 97 off) |
 | 0x886E6898 | Distance-constraint pass (4× unrolled) | see §6 |
-| 0x886E6470 | Ellipsoid collision | matched earlier |
+| 0x886E6470 | Ellipsoid collision | earlier near-miss draft (`drafts/me_886E6470_nearmiss.c`, 165 off) |
 | 0x886E6420 | Welds | matched earlier |
 | 0x886E6FA0 | Reset particles to anchors | matched earlier |
 | 0x886E7270 / 0x886E7798 / 0x886E7110 | Normals / tangents / VB write | 7798 and 7110 matched earlier |

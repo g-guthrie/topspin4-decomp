@@ -149,5 +149,29 @@
   "best_source": "src/xbox360/drafts/me_8866E318_nearmiss.c",
   "state": "open: 36 off (round 5 draft src/xbox360/drafts/q5s_move_8866E318_nearmiss.c)",
   "tried": "Constants decoded (g_ts4_script_constants +0x140/+0x3ac/+0x2c4/+0x3fc/+0x2c0/+0x400/+0x2bc, lbl_880C8F9C, radius scale lbl_8814B45C). Target re-reads z_max/z_min after storing them (no store forwarding); not reproduced. Round 4. Round 5 (q5s move): named globals in place of literals; volatile re-read of z_min/z_max reproduces the reloads but not operand order/FPR numbering; per-branch stores and a local struct copy worse; perm_auto 900s best 36."
+ },
+ {
+  "addr": "0x886C73B8",
+  "queue": "anim/racket",
+  "status": "nearmiss",
+  "name": "rm2_racket_handle_debug_check_886C73B8",
+  "best_source": "src/xbox360/drafts/rm2_886C73B8_nearmiss.c",
+  "notes": "30 off: VMX pre-call load scheduling/vector register order; tried decl order, use-site xor/splat (worse 40-53), lvlx addressing, perm_auto --targeted 700s (best 30)."
+ },
+ {
+  "addr": "0x886C5230",
+  "queue": "anim/racket",
+  "status": "nearmiss",
+  "name": "rm2_record_position_entry_886C5230",
+  "best_source": "src/xbox360/drafts/rm2_886C5230_nearmiss.c",
+  "notes": "44 off, 0xB8 vs 0xC0: root+0x60/+0x6C hoisted out of branches in ours; type loaded before db in original; tried 8 variants (work/rm2/c5230*.c)."
+ },
+ {
+  "addr": "0x88758A00",
+  "name": "rm1_mesh_create_from_record_88758A00",
+  "queue": "renderer",
+  "best_source": "src/xbox360/drafts/rm1_mesh_create_nearmiss.cpp",
+  "state": "open: 4 off at +0xE0",
+  "tried": "C++ self-relative structs, separate a1/unsigned ok, named locals for sphere/centre/mgr/key fixed all other diffs. Remaining: unaligned float3 load order (target lvrx128 v63 then lvlx128 v62; ours lvlx first). Tried hi/lo statement swaps, single-expression __vor(__lvlx,__vsldoi(__lvrx,__lvrx,4)), __vor operand swap, __lvrx(p+12,0): all 4 off. perm_auto 300s 331 candidates best 4. Next: XMLoadFloat3-style helper from an XDK-like header, or a struct float3 copy into a local before the load."
  }
 ]

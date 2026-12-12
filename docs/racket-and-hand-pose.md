@@ -135,11 +135,14 @@ Not investigated in this pass (the task was redirected to code matching). Open: 
 | Address | Size | Name / state | Role |
 |---|---|---|---|
 | 0x88645200 | 0x8C | `ts4_find_name_index_88645200` (matched) | bone index of `B_Racket_Handle` |
-| 0x886C73B8 | 0x148 | open | racket-handle model position check |
+| 0x886C73B8 | 0x148 | near-miss, 30 off: `src/xbox360/drafts/rm2_886C73B8_nearmiss.c` | racket-handle model position check |
 | 0x88648998 | 0x6B0 | open | mirror set-up: partner map, sign masks, special bones, prop list |
-| 0x8864AC98 | 0x170 | open | caller of 0x88648998 (animation component init) |
+| 0x8864AC98 | 0x170 | `ts4_anim_component_init_mirror_8864AC98` (matched, `src/xbox360/rm2_racket_anim_init.c`) | animation component init: finds service 0x642C8847, resolves skeleton node 0x681BDB25 and runs mirror set-up 0x88648998, then the xdata node 0x5E725030 via 0x8864A848 |
 | 0x88647668 | 0x9C | matched | creates `hkaAnimatedSkeleton`, threshold 0.05 |
 | 0x886480B0 | 0x4DC | open | model-space bone adjust (hkaPose, IK-like) [I] |
-| 0x886CB670 | 0x108 | see `src/xbox360/drafts/` | TakeList find by (id, setup tag), Women -> Men fallback |
+| 0x886CB670 | 0x108 | near-miss, about 64 off (existing `src/xbox360/drafts/me_886CB670_nearmiss.cpp`) | TakeList find by (id, setup tag), Women -> Men fallback |
 | 0x886E0780 | 0x168 | open | same lookup, then plays the record |
+| 0x886C5230 | 0xC0 | near-miss, 44 off: `src/xbox360/drafts/rm2_886C5230_nearmiss.c` | animation record -> ExtractPositionList entry |
 | 0x887F3D98 | 0x8FC | engine | builds `hkaAnimatedSkeleton` + controls for a node |
+
+Matching was checked with `TS4_MATCHING_DIR=$PWD/work/matching-b324 python3 tools/fn_check.py <src> <sym>=<addr>`. Already matched by others and used here: 0x88645200, 0x88647668, 0x88647708, 0x886459A8, 0x88649C88, 0x88648590, 0x8864A848, 0x886C8438, 0x88644990.
