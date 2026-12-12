@@ -2,6 +2,10 @@
  * pointer (0 if absent). Find uses r->slots.* and the remove a separate SlotArray *a, so the count is reloaded.
  * Byte-exact form found by tools/perm_auto.py --targeted from drafts/me_88475BF8_nearmiss.c (Q5S sweep, 2026-11-24): the `rpadN` locals are OP1 symbol-numbering pads (docs/agents/regalloc.md, family `pad`).
  * See work/specs/Q5S/sweep_88475BF8.json for route and flags. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#pragma GCC diagnostic ignored "-Wunused-variable"
+#endif
 typedef struct Value { unsigned __int64 bits; } Value;
 typedef struct Slot { unsigned int key; unsigned int pad; Value value; } Slot;
 typedef struct SlotArray { Slot *data; int count; } SlotArray;

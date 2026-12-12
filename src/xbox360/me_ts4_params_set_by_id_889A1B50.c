@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x889A1B50: Stores value into the int field selected by a 0x1000xxxx parameter id (8 ids); unknown ids are ignored.
  * /Oc. Case order follows the target's block order (agAE rule); the first argument is unused. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#endif
 typedef struct Params {
     unsigned char pad[0x5c];
     int p5c, p60, p64, p68;   /* 0x5c..0x68 */

@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x88803090: Swing_DLL.xex 0x88803090: Shuts down and deletes every object in the vector at +0x90 (indexed, re-reading the slot after the shutdown call), empties the vector and zeroes the count at +0x9C.
  * /Oc. Iterator and index advance together; slot read through v->first[i] twice. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Obj Obj;
 typedef struct ObjVtbl {
     void (*destroy)(Obj *self, int flags);   /* 0x00 */

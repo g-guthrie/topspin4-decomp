@@ -1,5 +1,9 @@
 /* Swing_DLL.xex 0x8899FA00: slot taken/released: adjust used/free counters at session state+0x27c, write label lbl_880D1DF8 (taken) or lbl_880D1E00 into the 16-byte entry label, post event 0xA0BDE62E on the state+0x1bc event slot.
  * /Oc. Counters read into locals, adjusted, then stored; the event post goes through an EventSlot pointer (same layout as fam2_session_event.c) so the state reload reuses r11. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memcpy ts4_host_memcpy
+#define strlen ts4_host_strlen
+#endif
 typedef struct EventSlot { unsigned char f0; unsigned char pending; unsigned char pad[2]; unsigned int hash; unsigned int value; } EventSlot;
 typedef struct SlotCounters { char pad[0x48]; int used; int free; } SlotCounters;
 typedef struct SessionState {

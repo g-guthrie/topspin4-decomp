@@ -1,6 +1,9 @@
 /* 0x8864A3B0 (hand match): removes an entry from the owner's list at offset 0x1c and, when it was
  * present and is not null, destroys its owned sub-objects (fields 0x1c and 0x10) and then runs the
  * standard cleanup. Sibling 0x8864AE08 does the same for the list at offset 0x28. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Entry Entry;
 typedef struct Vec { Entry **first; Entry **last; } Vec;
 typedef struct VVec { Entry **first; Entry **volatile last; } VVec;

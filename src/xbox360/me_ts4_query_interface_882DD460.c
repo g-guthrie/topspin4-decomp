@@ -1,10 +1,15 @@
 /* 0x882DD460: COM-style QueryInterface: clears *out, accepts the IIDs lbl_88007DCC and lbl_88007DAC (inline 16-byte memcmp) */
 /* Matched on /O1 plain and LTCG (work/army/ME/v.py chk); stores this and AddRefs (slot 1) on a hit, else returns E_NOINTERFACE (0x80004002). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memcmp ts4_host_memcmp
+#endif
 typedef struct Guid { unsigned char b[16]; } Guid;
 extern const Guid lbl_88007DCC;
 extern const Guid lbl_88007DAC;
 int memcmp(const void *a, const void *b, unsigned n);
+#ifdef _MSC_VER
 #pragma intrinsic(memcmp)
+#endif
 typedef struct U U;
 typedef struct UVt { void *qi; unsigned (*addref)(U *u); } UVt;
 struct U { UVt *vt; };

@@ -2,7 +2,9 @@
    3-float stack temporary (stvewx store + struct return copy) before the refined-rsqrt length. */
 #include "vx1_vector.h"
 __vector4 __vsldoi(__vector4 a, __vector4 b, int imm);
+#ifdef _MSC_VER
 #pragma intrinsic(__vsldoi)
+#endif
 typedef struct F3 { float x, y, z; } F3;
 typedef struct Sphere { char p[0x10]; F3 *center; float *radius; } Sphere;   /* center/radius are shared refs */
 static __inline __vector4 load3(const F3 *p)

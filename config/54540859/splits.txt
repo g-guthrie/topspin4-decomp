@@ -61214,3 +61214,35 @@ src/xbox360/sk_script_title_server_download_player_info.c:
 src/xbox360/sk_shot_input_state_update.c:
 	.pdata      start:0x881240C0 end:0x881240C8
 	.text       start:0x88696020 end:0x88696170
+
+src/xbox360/asw_clip_counters_886CD880.c:
+	.pdata      start:0x88124C80 end:0x88124C88
+	.text       start:0x886CD880 end:0x886CDA68
+
+src/xbox360/asw_reaction_event_886AA280.c:
+	.pdata      start:0x881245D0 end:0x881245D8
+	.text       start:0x886AA280 end:0x886AA55C
+
+src/xbox360/asw_swing_candidates_886C9228.c:
+	.pdata      start:0x88124B30 end:0x88124B38
+	.text       start:0x886C9228 end:0x886C93B0
+
+src/xbox360/rm1_mesh_palette.cpp:
+	.pdata      start:0x881260D0 end:0x881260D8
+	.text       start:0x88714790 end:0x88714904
+
+src/xbox360/rm2_racket_anim_init.c:
+	.pdata      start:0x88122B70 end:0x88122B78
+	.text       start:0x8864AC98 end:0x8864AE08
+
+src/xbox360/rm3_cloth_unbind_all.c:
+	.pdata      start:0x88125480 end:0x88125488
+	.text       start:0x886EAB58 end:0x886EABC0
+
+src/xbox360/rm3_xdata_services_ctor.c:
+	.pdata      start:0x88125420 end:0x88125428
+	.text       start:0x886E9A38 end:0x886E9B64
+
+src/xbox360/rm3_xdata_strings_ctor.c:
+	.pdata      start:0x88125440 end:0x88125448
+	.text       start:0x886E9DC8 end:0x886E9E5C

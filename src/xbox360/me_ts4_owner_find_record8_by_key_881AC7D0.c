@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x881AC7D0: find 8-byte record by key in the self-relative table at +0xc */
 /* Matched by agL (STL/template family mining) with fn_check on the plain and LTCG routes, b135. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef unsigned int u32;
 typedef struct Rec8 { u32 key; u32 value; } Rec8;
 typedef struct Table8 { int data_offset; int count; } Table8;

@@ -1,6 +1,12 @@
 /* Swing_DLL.xex 0x8816BA20: Equality of a {first,last} string and *p (a c_str pointer) through the inline compare of 882348F0.
  * Leaf; returns compare == 0 as a byte. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memcmp ts4_host_memcmp
+#define strlen ts4_host_strlen
+#endif
+#ifdef _MSC_VER
 #pragma intrinsic(memcmp, strlen)
+#endif
 int memcmp(const void *, const void *, unsigned int);
 unsigned int strlen(const char *);
 typedef struct String { char *first; char *last; } String;

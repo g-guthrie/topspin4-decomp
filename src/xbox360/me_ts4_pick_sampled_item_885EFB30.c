@@ -1,5 +1,8 @@
 /* 0x885EFB30: Samples item index of the array into a temporary pointer buffer (count entries, step span/count from start) through fn_885EED10 using keyA or keyB (+4/+8, chosen by +0xc), and returns entry pick of the result or 0; the temporary buffer is freed (kind 0x17). */
 /* Matched on /Oc (agAH). Key choice written override == 0 ? keyA : keyB; floats take r4/r5 slots in the callee call. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 extern unsigned int lbl_88CACF08;
 void *KeTlsGetValue(unsigned int index);
 void fn_8841A590(void *allocator, void *object, unsigned int size, int kind);

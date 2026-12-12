@@ -1,5 +1,8 @@
 /* 0x88266B10: std::vector of 32-byte items holding two __vector4 (lvx128/stvx128 copies), direct allocator 0x88267070,
  * the same _Insert_n grow path as 0x88262090. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __declspec(x)
+#endif
 typedef struct __declspec(passinreg) __vector4 { float v[4]; } __vector4;
 typedef struct Item { __vector4 a, b; } Item;
 static __inline void copy2(Item *d, const Item *s) { d->a = s->a; d->b = s->b; }

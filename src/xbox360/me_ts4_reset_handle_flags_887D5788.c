@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x887D5788: takes a 16-byte key by value, forwards its Out part by hash 0xA0A68EC0 into out, sets field 0x735BAF9F
  * to 0, field 0x3358E903 to 1 and clears flag 0xB01F4F95 (via ts4_handle_set_str_field_8861CE00 with 0xFE11D138 and lbl_880E6F3C); returns out. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wpointer-to-int-cast"
+#endif
 typedef unsigned int u32;
 typedef unsigned long long u64;
 typedef unsigned char u8;

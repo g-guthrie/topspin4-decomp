@@ -4,7 +4,10 @@
  * ends when the scorer leads by two and has reached the game configuration's target (+0x1D4); the
  * winner (the server) and the receiving side's rotation slot are recorded.
  */
-#include "/home/user/topspin4-decomp/src/xbox360/rt1_scoring.h"
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-variable"
+#endif
+#include "rt1_scoring.h"
 
 struct Ts4ServeSide {                  /* stride 8 */
     int rotation;                      /* +0x00 serve-rotation slot */
@@ -16,7 +19,7 @@ struct Ts4ServeBlock {                 /* B44 +0x48 */
     int server;                        /* +0x0C */
 };
 struct Ts4ServeB44View { ts4_u8 pad_00[0x48]; struct Ts4ServeBlock serve; /* +0x48 */ };
-#include "/home/user/topspin4-decomp/src/xbox360/vx1_vector.h"
+#include "vx1_vector.h"
 
 static struct Ts4ServeSide *ts4_serve_side(struct Ts4ServeBlock *b, int i)
 {

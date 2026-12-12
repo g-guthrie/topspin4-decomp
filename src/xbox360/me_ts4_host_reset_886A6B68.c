@@ -3,6 +3,9 @@
    flushes the sink, releases the element pools, then zeroes the cached pointers and empties both
    byte vectors (vector::clear inlined as a self-erase with memmove fn_88562DC0).
    Store order of the zeroing block was fitted to the LTCG scheduler. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-variable"
+#endif
 typedef unsigned int U32;
 typedef unsigned char U8;
 extern void *fn_88562DC0(void *dst, void *src, U32 n);

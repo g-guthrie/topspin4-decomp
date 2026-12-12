@@ -1,9 +1,14 @@
 /* 0x88670178 (hand match). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-variable"
+#endif
 #include "vx1_vector.h"
 typedef struct Obj { char p[0x5a0]; __vector4 *f5a0; __vector4 *f5a4; } Obj;
 typedef struct Self { char p[0x88]; Obj *f88; } Self;
 double fabs(double);
+#ifdef _MSC_VER
 #pragma intrinsic(fabs)
+#endif
 extern const float lbl_880C960C;
 #define DX (b.v[0] - a.v[0])
 #define DZ (b.v[2] - a.v[2])

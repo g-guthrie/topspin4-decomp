@@ -1,5 +1,8 @@
 /* 0x88234AB0: std::vector<8-byte scalar, align 8> reallocating insert with an allocator member at +8: memmove _Ucopy, fill_n without null checks; free via 0x886131F0 or fn_885651F8. */
 /* Matched on /Oc plain and LTCG (work/army/ME/v.py chk); scalar memmove _Ucopy (fn_88562DC0) returning early on an empty range (model 0x8826B718). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#endif
 typedef struct Item { __int64 v; } Item;
 extern void *lbl_88D45B38;
 void *ts4_node_alloc_for_owner_88613570(void *alloc, unsigned size, unsigned align, void *owner);

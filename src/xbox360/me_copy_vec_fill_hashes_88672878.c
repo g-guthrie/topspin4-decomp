@@ -1,4 +1,7 @@
 /* 0x88672878 (hand match). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-variable"
+#endif
 #include "vx1_vector.h"
 typedef unsigned int u32;
 typedef struct Item { u32 a; u32 hash; } Item;

@@ -1,6 +1,9 @@
 /* 0x886CA530 (hand match): finds the entry of kind 0x2DB2D90F whose id is the current selection, then
  * advances (wrapping) to the next entry of that kind, selects its id and raises the changed flag.
  * The table's offset is re-read at every use in the target; a volatile field reproduces that. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Entry { char p[0x60]; unsigned int kind; char p2[0x84 - 0x64]; unsigned int id; char p3[0x8c - 0x88]; } Entry;
 typedef struct Rel { volatile int offset; unsigned int count; } Rel;
 typedef struct Data { char p[0x50]; Rel entries; } Data;

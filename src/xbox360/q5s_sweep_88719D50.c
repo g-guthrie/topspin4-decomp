@@ -4,6 +4,9 @@
  * Byte-exact form found by tools/perm_auto.py --targeted from drafts/me_88719D50_nearmiss_agBI.c (Q5S sweep, 2026-11-24): four chained alias locals of the parameter (symbol numbering) and a block-local `first`; plain route only (the unit
  * reads __imp_VdGlobalDevice, which the LTCG check link cannot resolve).
  * See work/specs/Q5S/sweep_88719D50.json for route and flags. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wint-to-pointer-cast"
+#endif
 typedef unsigned int u32; typedef unsigned char u8;
 typedef struct GpuRes { char p0[8]; u32 fence; } GpuRes;
 extern char **__imp_VdGlobalDevice;

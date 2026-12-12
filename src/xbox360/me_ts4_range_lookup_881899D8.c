@@ -1,4 +1,7 @@
 /* Swing_DLL.xex 0x881899D8: piecewise-linear lookup in a self-relative range list. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 struct Ts4Range { float x0; float x1; float y0; float y1; };
 struct Ts4RangeList { int offset; int count; };
 static const float kZero = 0.0f;

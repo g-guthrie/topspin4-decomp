@@ -1,9 +1,14 @@
 /* Swing_DLL.xex 0x889414F0: find the first empty 0xC0-byte slot in the entry keyed (keyA,keyB)
  * entry search as an inline returning the entry; slot loop pointer then takes r31 */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define strlen ts4_host_strlen
+#endif
 typedef unsigned char u8;
 typedef unsigned int u32;
 unsigned int strlen(const char *s);
+#ifdef _MSC_VER
 #pragma intrinsic(strlen)
+#endif
 
 typedef struct Hdr { int off; int cnt; } Hdr;
 typedef struct SlotC0 { char name[0xC0]; } SlotC0;

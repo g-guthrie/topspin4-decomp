@@ -1,3 +1,6 @@
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef unsigned int u32;
 typedef unsigned char u8;
 #define INL static __forceinline

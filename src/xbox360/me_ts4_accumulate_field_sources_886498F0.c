@@ -1,4 +1,7 @@
 /* 0x886498F0: resets the accumulator vector (+0x50) and weight (+0x60), sums one vector per 0x1c-byte source entry (lattice gradient pair for sources at or above the event threshold, else a scaled record lookup), then scales acc.z and the weight by 1.0 (mode 1) or the +0x1c factor. LTCG route, /Ob1. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#endif
 #include "vx1_vector.h"
 typedef unsigned int u32; typedef unsigned char u8;
 extern const float g_ts4_event_value;

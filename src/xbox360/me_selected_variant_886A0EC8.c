@@ -1,6 +1,9 @@
 /* 0x886A0EC8 (hand match): the variant for the owner's current selection. Looks up the group whose
  * key matches the selection's group key, then the variant inside it whose key matches the
  * selection's variant key; each lookup falls back to the first element when nothing matches. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Rel { int offset; int count; } Rel;
 typedef struct Variant { char p[0x3c]; unsigned int key; char p2[0x5c - 0x40]; } Variant;
 typedef struct Group { Rel variants; char p[4]; unsigned int key; } Group;

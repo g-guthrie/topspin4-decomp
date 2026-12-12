@@ -1,5 +1,8 @@
 /* 0x886C84F0 (hand match): returns the handle of the span that contains the entry's index in its
  * table, or the global default handle when no span does. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Handle { unsigned int v; } Handle;
 typedef struct Span { Handle handle; short start; unsigned short length; char p[0x18 - 8]; } Span;
 typedef struct Spans { int offset; unsigned int count; } Spans;

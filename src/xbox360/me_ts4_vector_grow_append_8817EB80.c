@@ -1,5 +1,8 @@
 /* 0x8817EB80: std::vector<0x10-byte item> grow path for a single insert at the end (text item: out-of-line ucopy ts4_uninit_copy_text_88181740, unchecked construct ts4_if_call_seq_u32_off0_88181618, destroy frees word 0 of each item); direct allocator ts4_if_call_seq_u32_lbl_88D45B38_8827A758. */
 /* Matched on /Oc plain and LTCG (work/army/ME/v.py chk); _Insert_n with n = 1 and at_end = 1 inlined (model 0x882116A0). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wint-to-pointer-cast"
+#endif
 typedef struct Item { int w[4]; } Item;
 typedef struct Vec { Item *begin; Item *end; Item *cap; } Vec;
 Item *ts4_if_call_seq_u32_lbl_88D45B38_8827A758(void *alloc, unsigned n);

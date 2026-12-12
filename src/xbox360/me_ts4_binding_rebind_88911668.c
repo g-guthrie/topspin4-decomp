@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x88911668: Swing_DLL.xex 0x88911668: Rebinds unless the binding is ready and already bound to the same target and source: stores state/target/source/table, rebuilds the layout from the source descriptor (weights resize 88158B28, two maps 8817A4F0), resizes the slot vector to desc->slots and refills the lookup (8890E810).
  * /Oc. Bool helpers written as if/return 1/return 0 (gives li 1; beq; li 0) and Dinkumware resize template. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct FVec { float *first; float *last; float *end; } FVec;
 typedef struct PVec { void **first; void **last; void **end; } PVec;
 typedef struct Map { int w[3]; } Map;

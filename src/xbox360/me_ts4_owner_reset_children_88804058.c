@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x88804058: Swing_DLL.xex 0x88804058: Between the owner's begin/end reset calls (vtable +0x28/+0x2C): detaches (vtable +0xC) and deletes every child in the vector at +0x20, empties it, zeroes the count and empties the 0x20C-byte text vector at +0x30.
  * /Oc. Text elements are copied with ts4_byte_string_assign_881A52D8 in the counted copy loop. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Owner Owner;
 typedef struct Obj Obj;
 typedef struct ObjVtbl {

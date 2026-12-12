@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x88624EE0: Swing_DLL.xex 0x88624EE0: Restarts a text stream: finalizes it, clears the counter, reloads (8861BBA0), dispatches the queue, empties the text buffer; returns 1 if the counter is still zero.
  * /Oc only. The '+ 0' in the return is needed for the target's addi r11,r11,0 (cntlzw test). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct ByteVec { char *first; char *last; char *end; } ByteVec;
 typedef struct TextBuf {
     char data[0x800];

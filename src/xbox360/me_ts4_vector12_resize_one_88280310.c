@@ -1,7 +1,12 @@
 /* Swing_DLL.xex 0x88280310: vector<12-byte item>::resize(1) with a zeroed default: erase down to one element or _Insert_n (ts4_triplevec_b_fill_insert_88163390) at end.
  * /Oc. The default is zeroed with memset (std + stw through a pointer, the value-initialised T()); same resize template as 88280428. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memset ts4_host_memset
+#endif
 void *memset(void *, int, unsigned int);
+#ifdef _MSC_VER
 #pragma intrinsic(memset)
+#endif
 typedef struct Item12 { unsigned int a, b, c; } Item12;
 typedef struct Vec12 { Item12 *first; Item12 *last; Item12 *end; } Vec12;
 void ts4_triplevec_b_fill_insert_88163390(Vec12 *v, Item12 *where, unsigned int count, const Item12 *val);

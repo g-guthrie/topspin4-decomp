@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x8835A848: one pitch-LFO step: waveform by shape (table lbl_88B3A4B0, triangle, square), pitch -= depth*amount*w>>23,
  * amount ramps to 0x10000, phase wraps at 0x100, marks the voice dirty. agAE: /Oc. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#endif
 typedef struct Lfo { unsigned char rate; unsigned char depth; unsigned char shape; unsigned char ramp; } Lfo;
 typedef struct LfoDesc { char pad[0x2c]; Lfo lfo; } LfoDesc;
 typedef struct Voice {

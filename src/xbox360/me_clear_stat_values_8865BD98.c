@@ -1,5 +1,8 @@
 /* 0x8865BD98 (hand match): clear the four accumulated values of every 0x1c-byte entry in the
  * object's self-relative stats table. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wsign-compare"
+#endif
 typedef struct Stat { char p[0xc]; float v[4]; } Stat;
 typedef struct Table { int offset; int count; } Table;
 typedef struct Obj { char p[0x30]; Table *stats; } Obj;

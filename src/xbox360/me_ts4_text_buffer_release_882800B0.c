@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x882800B0: Releases a text buffer: empties its heap byte vector (+0x800), points +0x80C back at itself, clears the first text byte, then frees the heap block.
  * /Oc. The free test must read through the 'ByteVec *h' local (or an inline taking it); the direct field read is hoisted above the stores. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct ByteVec { char *first; char *last; } ByteVec;
 typedef struct Buffer {
     unsigned char text[0x800];   /* 0x000 */

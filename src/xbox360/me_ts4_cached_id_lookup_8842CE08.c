@@ -1,5 +1,8 @@
 /* 0x8842CE08: resolves the name lbl_88040B78 under src, caches its id in lbl_88B3D1D4 once, then looks up lbl_88040B80 below it and passes the node, *src and arg to fn_8842B568 */
 /* Matched on /O1 (agAH). /O1; siblings 8842CE80 and 8842CEF8 differ only in the cache label. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#endif
 typedef struct Ref { void *a; void *b; } Ref;
 extern const char lbl_88040B78[];
 extern const char lbl_88040B80[];

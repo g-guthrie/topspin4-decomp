@@ -1,5 +1,8 @@
 /* 0x883E67E0: when the object at +0x10 has a key (slot 9), finds its entry in the lbl_88CAC9A8 table (slot 5, then slot 3); 0x21 if missing */
 /* Matched on /O1 plain and LTCG (work/army/ME/v.py chk); first reference copies the 64-bit value at t+0x18 into the entry, claims an empty owner, and bumps the count; pair of 0x883E68B0. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#endif
 typedef unsigned __int64 Pos;
 typedef struct E { char pad[0x10]; Pos pos; int count; void *owner; } E;
 typedef struct X X;

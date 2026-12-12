@@ -1,5 +1,8 @@
 /* 0x883E2C90: stops the node through fn_883E1608, and for the current item (+0x28) clears flag 0x200 and fires event 7 on the sink (+0x20) for kind-3 entries or for kind-0 entries without data when config flag bit 0 is set; then clears current/active and releases the resource at +0x30 */
 /* Matched on /O1 plain and LTCG (work/army/ME/v.py chk); the entry index comes from the parent at +0x54, or from the node itself. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wpointer-to-int-cast"
+#endif
 typedef struct Cfg { char pad[0x80AC]; unsigned int flags; } Cfg;
 extern Cfg *lbl_88CAC988;
 typedef struct Ent { int kind; int p4; void *p8; char pc[8]; int arg; } Ent;

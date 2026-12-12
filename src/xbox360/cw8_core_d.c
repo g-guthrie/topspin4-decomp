@@ -1,4 +1,7 @@
 /* CW8 part d: log helper, scoped hook, global field swaps. Built with /Oc. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Waddress"
+#endif
 #if defined(__clang__)
 #pragma clang diagnostic ignored "-Wtautological-pointer-compare"
 #endif

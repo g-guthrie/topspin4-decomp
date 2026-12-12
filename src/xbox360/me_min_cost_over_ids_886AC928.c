@@ -1,6 +1,9 @@
 /* 0x886AC928 (hand match): for each id in the relative-offset id table, selects it and queries a cost;
  * returns the smallest cost that is not -1 (or -1 when none).
  * The table's offset is re-read at every use in the target; a volatile field reproduces that. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Rel { volatile int offset; unsigned int count; } Rel;
 typedef struct Data { char p[0x5b0]; Rel ids; } Data;
 typedef struct Sel { char p[0x380]; int id; } Sel;

@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x888C2E58: Swing_DLL.xex 0x888C2E58: Detaches and deletes every object in the vector at +0x268 and empties it; if a voice is active, releases its channel descriptor from the global mixer (lbl_88D4592C->+0x2C, vtable +0x24), stops and deletes the voice; closes the channel at +0x8 and clears the voice state.
  * /Oc. Mixer pointer read before the descriptor call, its vtable after: separate desc local. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Obj Obj;
 typedef struct ObjVtbl {
     void (*destroy)(Obj *self, int flags);   /* 0x00 */

@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x8815D388: uninitialized_fill_n over 48-byte entries {matrix key (88159180), name string, value string, flag}.
  * /Oc. String init stores end through a pointer to the end slot (plain stores schedule the second string's zeros end-first). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Str { char *first; char *last; char *end; } Str;
 typedef struct FVec { float *first; float *last; float *end; } FVec;
 typedef struct Mat { unsigned int w; unsigned int h; FVec v; } Mat;

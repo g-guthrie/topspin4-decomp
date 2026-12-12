@@ -1,6 +1,11 @@
 /* 0x8877B1F0: ask service 0x8C5A4922 for its record and report whether its two 100-byte blocks differ. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memcmp ts4_host_memcmp
+#endif
 int memcmp(const void *a, const void *b, unsigned n);
+#ifdef _MSC_VER
 #pragma intrinsic(memcmp)
+#endif
 typedef struct SvcRel { int rel; unsigned count; } SvcRel;
 typedef struct SvcRecord { char pad[0x1a4]; SvcRel data; } SvcRecord;
 typedef struct Svc { struct SvcVt *vt; } Svc;

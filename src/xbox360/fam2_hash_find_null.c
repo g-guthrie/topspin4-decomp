@@ -2,6 +2,9 @@
  * ts4_hash_find_881AB900 inlined for a constant HASH on the table held by lbl_88D458F0:
  * find the bucket node via fn_881518D0, resolve it with fn_8892E7A0 and
  * return the record's +0x14 payload, or 0 when absent. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wpointer-to-int-cast"
+#endif
 #ifndef _MSC_VER
 #define __forceinline inline
 #endif

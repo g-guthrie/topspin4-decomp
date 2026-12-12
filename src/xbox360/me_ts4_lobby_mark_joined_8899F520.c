@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x8899F520: lobby joined: store the session id (desc+0x42c), set joined, clear the name and the info ready byte, copy the id to the host member in mode 1, post event 0x7FAFB4B6 on the state+0x80 event slot.
  * /Oc. The host field is compared signed (cmpwi), so it is an int handle cast to Member*; the id store precedes the joined store in source. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wint-to-pointer-cast"
+#endif
 typedef struct EventSlot { unsigned char f0; unsigned char pending; unsigned char pad[2]; unsigned int hash; unsigned int value; } EventSlot;
 typedef struct SessionState { char pad[0x80]; EventSlot event; } SessionState;
 typedef struct SessionContext { char pad[0x3c]; SessionState *state; } SessionContext;

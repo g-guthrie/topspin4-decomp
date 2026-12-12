@@ -1,5 +1,8 @@
 /* 0x884C51D0: Inserts node into the global index under its name (vt slot 7), adds item to the global registry (slot 3), and notifies the listener with item->handle and node (slot 3). */
 /* Matched on /Oc (agAH). Three vcalls through globals. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#endif
 typedef struct Node Node;
 typedef struct Item { char p0[0xc]; void *handle; } Item;
 typedef struct Index Index;

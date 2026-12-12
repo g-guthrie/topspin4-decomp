@@ -1,10 +1,15 @@
 /* Swing_DLL.xex 0x8857E4E0: validate flags/text, check the text (8857C8D8), then route it to the direct or buffered writer
  * /O1 CRT-area; ANSI_STRING init as length = (u16)strlen then maximumLength = length */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define strlen ts4_host_strlen
+#endif
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 unsigned int strlen(const char *s);
+#ifdef _MSC_VER
 #pragma intrinsic(strlen)
+#endif
 
 typedef struct AnsiString {
     u16 length;

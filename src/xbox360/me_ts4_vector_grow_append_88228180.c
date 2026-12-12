@@ -1,5 +1,8 @@
 /* 0x88228180: std::vector<0x40-byte item> grow step without an insert (allocate max(2*size, size+1), copy [begin, where), end = new prefix end; POD copy); allocator member at +8 (ts4_node_alloc_for_owner_88613570; free via 0x886131F0 or fn_885651F8). */
 /* Matched on /Oc plain and LTCG (work/army/ME/v.py chk); PREFIX form of the grow-append template (model 0x882289F8). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#endif
 typedef struct Item { __int64 w[8]; } Item;
 typedef struct Alloc { void *h; } Alloc;
 typedef struct Vec { Item *begin; Item *end; Alloc alloc; Item *cap; } Vec;

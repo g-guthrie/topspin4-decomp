@@ -1,5 +1,8 @@
 /* 0x885E94D8: 16-bit-header variant of 8841C5E8: reallocates to newCap elements of elemSize, copies the u16 count, frees the old storage unless bit 15 of the u16 capacity word is set (mask 0x3FFF), and keeps only bit 14 of the old capacity word. */
 /* Matched on /Oc (agAH). Allocator locals before both calls; unsigned short capacity word gives clrrwi 15 + cmplwi. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memcpy ts4_host_memcpy
+#endif
 extern unsigned int lbl_88CACF08;
 void *KeTlsGetValue(unsigned int index);
 void fn_8841A590(void *allocator, void *object, unsigned int size, int kind);

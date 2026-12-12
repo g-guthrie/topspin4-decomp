@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x887F7170: Swing_DLL.xex 0x887F7170: Shuts down and deletes every object in the vector at +0x30, empties it and the byte vector at +0x3C, and zeroes the count at +0x1C.
  * /Oc. Counted index loop as 887F72B8, then two forceinline cw4 clears. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Obj Obj;
 typedef struct ObjVtbl {
     void (*destroy)(Obj *self, int flags);   /* 0x00 */

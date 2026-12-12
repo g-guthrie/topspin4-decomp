@@ -1,5 +1,8 @@
 /* 0x884E19D8: Destructor body: sets vtable lbl_8808D2E0, releases the owned object at +0x18 (fn_88472858 with flag 1), frees every 20-byte blob in the array at +0xc and then the array itself (kind 0x17, unless externally owned), and resets the base vtable lbl_8803A308. */
 /* Matched on /Oc (agAH). Element count read into a local before the free loop (count-down subic. loop). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 extern unsigned int lbl_88CACF08;
 void *KeTlsGetValue(unsigned int index);
 void fn_8841A590(void *allocator, void *object, unsigned int size, int kind);

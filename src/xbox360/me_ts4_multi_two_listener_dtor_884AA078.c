@@ -1,5 +1,8 @@
 /* 0x884AA078: Destructor body of a multi-base object with two listeners (+0x28, +0x2c) in its +0x20 sub-object: sets five vtables, clears both listener slots in every slot of the owner at +0x24 (null-checked base cast per call), frees the word list at +0x30 (kind 0x17), resets both listener vtables and runs ts4_destroy_multi2_884B6FF8. */
 /* Matched on /Oc (agAH). Base-cast null checks written as small inline helpers with if/return (a ternary at the call site is if-converted and hoisted). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 extern unsigned int lbl_88CACF08;
 void *KeTlsGetValue(unsigned int index);
 void fn_8841A590(void *allocator, void *object, unsigned int size, int kind);

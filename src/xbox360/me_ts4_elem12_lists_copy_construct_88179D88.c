@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x88179D88: copy constructor of {vector<12-byte>; vector<8-byte pair> x2; flags}: three inlined vector copy constructors, then the flags word.
  * /Oc. The vector copies must be __forceinline (the pair copy is expanded twice); end zero store through the end-slot pointer. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Elem12 { unsigned int a; unsigned int b; unsigned int c; } Elem12;
 typedef struct Elem12Vec { Elem12 *first; Elem12 *last; Elem12 *end; } Elem12Vec;
 typedef struct Pair8 { unsigned int a; unsigned int b; } Pair8;

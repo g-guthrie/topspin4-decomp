@@ -1,5 +1,8 @@
 /* 0x8825DFE0: Releases the 0x44-byte slot index of the pool (ts4_release_three_88753388) when the index is non-negative, not on the free list at +0x14..+0x18, and the slot is not pinned (+0xd). */
 /* Matched on /Oc (agAH). End pointer read into a local first and compared as end != it (loads +0x18 before +0x14). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Slot44 { char pad[0xd]; unsigned char pinned; char pade[0x44 - 0xe]; } Slot44;
 void ts4_release_three_88753388(Slot44 *s);
 typedef struct SlotPool {

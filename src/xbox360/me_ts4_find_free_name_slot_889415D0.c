@@ -1,9 +1,14 @@
 /* Swing_DLL.xex 0x889415D0: find the first empty 0x84-byte name slot of the entry keyed (keyA,keyB)
  * found/break result local keeps r28; strlen intrinsic converted to unsigned int */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define strlen ts4_host_strlen
+#endif
 typedef unsigned char u8;
 typedef unsigned int u32;
 unsigned int strlen(const char *s);
+#ifdef _MSC_VER
 #pragma intrinsic(strlen)
+#endif
 
 typedef struct Hdr { int off; int cnt; } Hdr;
 typedef struct Slot84 { char name[0x84]; } Slot84;

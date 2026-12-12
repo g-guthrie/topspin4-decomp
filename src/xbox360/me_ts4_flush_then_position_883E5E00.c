@@ -1,5 +1,8 @@
 /* 0x883E5E00: clears the u64 out; in modes 1-3 calls the source slot-6 flush, then stores the target slot-11 u64 position */
 /* Matched on /O1 (agAH). The target vtable is read into a local before the flush call. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#endif
 typedef struct Tgt Tgt;
 typedef struct TgtVt { void *f[11]; unsigned __int64 (*position)(Tgt *t); } TgtVt;
 struct Tgt { TgtVt *vt; };

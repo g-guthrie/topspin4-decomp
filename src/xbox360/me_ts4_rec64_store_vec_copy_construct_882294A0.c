@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x882294A0: copy constructor of an allocator-handle vector<64-byte element of eight 64-bit words> (16-byte aligned) {first; last; {alloc; end}}.
  * /Oc. Store-vector copy-ctor template (as 88235D80); 8-byte members give the ldu/stdu copy. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#endif
 typedef struct Rec64 { unsigned __int64 q[8]; } Rec64;
 typedef struct Rec64Store { unsigned int alloc; Rec64 *end; } Rec64Store;
 typedef struct Rec64AVec { Rec64 *first; Rec64 *last; Rec64Store store; } Rec64AVec;

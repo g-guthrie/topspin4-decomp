@@ -1,8 +1,13 @@
 /* 0x8864D0A0 (hand match): (re)starts the object under a name: closes a live handle, re-initialises,
  * resets the 16-byte address block to family 2 / port 1000, copies the name and opens the handle. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memset ts4_host_memset
+#endif
 char *strcpy(char *, const char *);
 void *memset(void *, int, unsigned int);
+#ifdef _MSC_VER
 #pragma intrinsic(strcpy, memset)
+#endif
 typedef struct Addr { short family; unsigned short port; int a, b, c; } Addr;
 typedef struct Obj { void *handle; int active; char p[0x84 - 8]; Addr addr; char p2[0x1b0 - 0x94]; char name[1]; } Obj;
 void ts4_if_call_seq_u32_off0_8864BC08(Obj *o);

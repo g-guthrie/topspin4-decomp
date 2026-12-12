@@ -1,4 +1,7 @@
 /* 0x888F56E0: commit a pending state change (next != cur, or flag dirty): special-case state 0x1DCA7285, clear dirty, shift prev<-cur<-next, recompute (agAY). Plain /Oc; flag is tested as an int handle (cmpwi). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wpointer-to-int-cast"
+#endif
 typedef unsigned char u8;
 typedef struct Flag { u8 pad[0xc]; u8 dirty; } Flag;
 typedef struct St {
