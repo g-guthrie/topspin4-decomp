@@ -4,7 +4,7 @@
  * at RulesInfo +0x00) it saves each side's game-point flag as "previous" and sets the flag for the
  * side that is one point from the game target (+0x1D4 of the game configuration) and ahead.
  */
-#include "/home/user/topspin4-decomp/src/xbox360/rt1_scoring.h"
+#include "rt1_scoring.h"
 
 struct Ts4GamePointFlag {              /* stride 0x10 */
     int active;                        /* +0x00 */

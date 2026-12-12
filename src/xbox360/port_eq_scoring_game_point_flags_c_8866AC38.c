@@ -7,7 +7,7 @@
 #ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
 #pragma GCC diagnostic ignored "-Wunused-variable"
 #endif
-#include "/home/user/topspin4-decomp/src/xbox360/rt1_scoring.h"
+#include "rt1_scoring.h"
 
 struct Ts4GamePointFlag {              /* stride 0x10 */
     int active;                        /* +0x00 */
