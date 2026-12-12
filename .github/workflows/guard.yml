@@ -25,4 +25,5 @@ jobs:
       - run: python3 tools/validate_decomp_dev_report.py
       - run: python3 tools/validate_link_status.py
       - run: python3 -m pip install unicorn==2.1.4
-      - run: python3 -m unittest discover -s tests -v
+      # Same tests as `python3 -m unittest discover -s tests -v`, one process per module on all cores.
+      - run: python3 tools/run_tests.py

@@ -74,3 +74,17 @@ These are the slowest tests, measured locally in a clean worktree at `0b2a4b1`
 - **Result** (commit `7d77d29`, runs 48935810600 and 48935815219). Job time
   went from 85 s to 62.5 s (66 s and 59 s). The `unittest` step went from
   71 s to 50 s.
+
+### 3. One run per push (kept)
+
+- **Hypothesis.** Every push to the PR branch started two identical runs
+  (`push` and `pull_request`). Running only on `pull_request` (plus pushes to
+  `main` and by hand) halves the runner time per push. A `concurrency` group
+  with `cancel-in-progress` stops runs that a newer push has superseded.
+- **Still catches failures.** The same job runs the same steps on every PR
+  push and on `main`. Only pushes to branches without a PR no longer run it.
+- **Result** (commit `ea9806a`, run 48936570408). There is one run per push
+  now. Job time was 43 s, and runner time per push went from 125 s to 43 s.
+  The `unittest` step took 32 s here against 50 s before. The test code did
+  not change between the two runs, so that drop is runner-to-runner variance.
+  Later iterations are compared against a range of about 43 to 62 s.
