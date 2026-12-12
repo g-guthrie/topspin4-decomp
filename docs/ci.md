@@ -144,3 +144,21 @@ These are the slowest tests, measured locally in a clean worktree at `0b2a4b1`
   memory and code hooks of `tools/fn_equiv.py`. Making it faster means
   changing the checker under test, not the test, so that was left alone.
   The syntax check is next at 20.1 s.
+
+### 6. Cache pip downloads (reverted)
+
+- **Hypothesis.** `pip install unicorn==2.1.4` downloads the wheel on every
+  run (1 to 5 s). The setup-python pip cache should cut that.
+- **Change.** `cache: pip` with `cache-dependency-path: .github/workflows/guard.yml`.
+- **Result** (commit `6ba60f7`, run 48937902877 with 3 attempts; the
+  first attempt filled the cache):
+
+  | Step | Without cache (`b11825c`) | With cache |
+  |---|---|---|
+  | setup-python | 0, 0, 0 s | 1, 2, 2 s |
+  | pip install | 5, 1, 4 s | 1, 1, 2 s |
+  | Sum | 5, 1, 4 s (mean 3.3 s) | 2, 3, 4 s (mean 3.0 s) |
+
+  The cache restore costs about as much as the download it saves. The
+  whole-job times (31, 53, 51 s) were set by test-step variance (19 to 40 s).
+  There was no measurable gain, so the change was reverted.
