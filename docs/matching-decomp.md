@@ -58,3 +58,38 @@ A function can advance through these states:
 4. **Matching** — the target compiler output is compared against the original object and meets the declared objdiff threshold.
 
 Only stage 4 contributes to decomp.dev-style matching progress. The project now has stable Swing splits and a full-scope objdiff report, so it is technically ready to prepare a decomp.dev submission. Registration still requires a public GitHub repository and a completed default-branch workflow containing a report artifact.
+
+## Per-function flag exceptions seen in the StreamyUnkle fork
+
+The StreamyUnkle fork (PR #11, git ref `pr11`, commit
+`faf709ba838a2579e1a25881414a0378d6ea4cf9`) compiles every unit with the base
+flags `/O2 /Oi` and records nine per-file exceptions in
+`config/54540859/match.json` (`compiler_flag_exceptions`). The table maps each
+file to its function addresses through the fork's
+`config/54540859/splits.txt` `.text` ranges and `symbols.txt`. The last column
+gives main's state at `579ac00` (`tools/matching.py` `MATCHING_UNITS`;
+identical for these units to `78cba43`, the b323 build).
+
+| Fork file | Fork extra flags | Function (address, size) | Main |
+|---|---|---|---|
+| `src/xbox360/tsu_per_round_stats.c` | `/GS-` | `tsu_replace_search_results_with_per_round_stats` 0x8877F818, 340 B | matched, same file and flags |
+| `src/xbox360/tsu_debug_ind_dec_lobby_timer.c` | `/GS-` | `tsu_debug_ind_dec_lobby_timer` 0x88787CE8, 292 B | matched, same file and flags |
+| `src/xbox360/tsu_init_friends_leaderboard.c` | `/GS- /GR- /EHs-c-` | `tsu_init_friends_leaderboard` 0x8878B600, 544 B | matched, same file and flags |
+| `src/xbox360/tsu_read_stats_around_user.c` | `/GS- /GR- /EHs-c-` | `tsu_read_stats_around_user` 0x8878B820, 640 B | matched, same file and flags |
+| `src/xbox360/tsu_read_stats_by_rank.c` | `/GS- /GR- /EHs-c-` | `tsu_read_stats_by_rank` 0x8878BAA0, 584 B | matched, same file and flags |
+| `src/xbox360/tsu_update_created_player_stats.c` | `/GS-` | `tsu_update_created_player_stats` 0x8878BCE8, 52 B | matched, same file and flags |
+| `src/xbox360/tsu_update_player_rank.c` | `/GS-` | `tsu_update_player_rank` 0x8878BD20, 176 B | matched, same file and flags |
+| `src/xbox360/matched/remaining_20261025/0x8857B180/drafts/input_set_state_8857b180.c` | `/O1` | `fn_8857B180` 0x8857B180, 200 B | matched as `ts4_if_call_seq_u32_off0_8857B180` in `src/xbox360/d3b_o1_000.c`, also `/O1` |
+| `src/xbox360/matched/remaining_20261025/0x8890D5F0/drafts/variant.c` | `/TP` | `fn_8890D5F0` 0x8890D5F0, 208 B | matched as `ts4_pad_axis_value_8890D5F0` in `src/xbox360/q5s_input_axis.c` with the base flags only (compiled as C) |
+
+Notes:
+
+- The seven `tsu_*` exceptions are not fork discoveries. The files are
+  byte-identical in both trees, and main's flags date from commits `dd09ea7` and
+  `f4518fe` (2026-08-15), before the fork's merge base `553f783`.
+- `/O1` for 0x8857B180 agrees independently: main found the same flag.
+- `/TP` for 0x8890D5F0 is not required. Main's C source matches the same 208
+  bytes without it, so the fork's need for C++ mode came from how its source
+  was written, not from the original build.
+- All nine addresses are already matched in main. The fork adds no new
+  flag-exception address.
