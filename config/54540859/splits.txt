@@ -61246,3 +61246,7 @@ src/xbox360/rm3_xdata_services_ctor.c:
 src/xbox360/rm3_xdata_strings_ctor.c:
 	.pdata      start:0x88125440 end:0x88125448
 	.text       start:0x886E9DC8 end:0x886E9E5C
+
+src/xbox360/fnd_hand_layer_update_886D6AD0.c:
+	.pdata      start:0x88124F20 end:0x88124F28
+	.text       start:0x886D6AD0 end:0x886D6BD8

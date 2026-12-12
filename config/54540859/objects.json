@@ -20452,6 +20452,10 @@
       "src/xbox360/rm3_xdata_strings_ctor.c": {
         "status": "Matching",
         "source": "xbox360/rm3_xdata_strings_ctor.c"
+      },
+      "src/xbox360/fnd_hand_layer_update_886D6AD0.c": {
+        "status": "Matching",
+        "source": "xbox360/fnd_hand_layer_update_886D6AD0.c"
       }
     }
   }

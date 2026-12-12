@@ -35627,3 +35627,4 @@ ts4_anim_component_init_mirror_8864AC98 = .text:0x8864AC98; // type:function siz
 rm3_cloth_unbind_all_886EAB58 = .text:0x886EAB58; // type:function size:0x68
 rm3_xdata_services_ctor_886E9A38 = .text:0x886E9A38; // type:function size:0x12C
 rm3_xdata_strings_ctor_886E9DC8 = .text:0x886E9DC8; // type:function size:0x94
+ts4_hand_layer_update_886D6AD0 = .text:0x886D6AD0; // type:function size:0x108

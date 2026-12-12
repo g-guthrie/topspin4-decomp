@@ -42597,15 +42597,16 @@
     {"source":"src/xbox360/asw_reaction_event_886AA280.c","symbol":"ts4_reaction_event_886AA280","text_range":"0x886AA280-0x886AA55C","pdata_range":"0x881245D0-0x881245D8","matched_code_bytes":732,"function_match_percent":100.0},
     {"source":"src/xbox360/asw_swing_candidates_886C9228.c","symbol":"ts4_swing_collect_candidates_886C9228","text_range":"0x886C9228-0x886C93B0","pdata_range":"0x88124B30-0x88124B38","matched_code_bytes":392,"function_match_percent":100.0},
     {"source":"src/xbox360/rm3_xdata_services_ctor.c","symbol":"rm3_xdata_services_ctor_886E9A38","text_range":"0x886E9A38-0x886E9B64","pdata_range":"0x88125420-0x88125428","matched_code_bytes":300,"function_match_percent":100.0},
-    {"source":"src/xbox360/rm3_xdata_strings_ctor.c","symbol":"rm3_xdata_strings_ctor_886E9DC8","text_range":"0x886E9DC8-0x886E9E5C","pdata_range":"0x88125440-0x88125448","matched_code_bytes":148,"function_match_percent":100.0}
+    {"source":"src/xbox360/rm3_xdata_strings_ctor.c","symbol":"rm3_xdata_strings_ctor_886E9DC8","text_range":"0x886E9DC8-0x886E9E5C","pdata_range":"0x88125440-0x88125448","matched_code_bytes":148,"function_match_percent":100.0},
+    {"source":"src/xbox360/fnd_hand_layer_update_886D6AD0.c","symbol":"ts4_hand_layer_update_886D6AD0","text_range":"0x886D6AD0-0x886D6BD8","pdata_range":"0x88124F20-0x88124F28","matched_code_bytes":264,"function_match_percent":100.0}
   ],
-  "matched_code_bytes": 3920032,
+  "matched_code_bytes": 3920296,
   "module_total_code_bytes": 10154020,
-  "module_matched_code_percent": 38.605713,
+  "module_matched_code_percent": 38.608315,
   "module_total_functions": 46733,
-  "module_matched_functions": 35557,
-  "module_matched_functions_percent": 76.08542,
-  "module_total_units": 28076,
-  "module_complete_units": 5108,
-  "note": "The canonical whole-module report verifies all thirty-five thousand five hundred fifty-seven functions at 100%; functions with .pdata also have relocation-aware matching sections. Progress reports code bytes only; source units are provisional measurement units until original object boundaries are independently proven."
+  "module_matched_functions": 35558,
+  "module_matched_functions_percent": 76.08756,
+  "module_total_units": 28078,
+  "module_complete_units": 5109,
+  "note": "The canonical whole-module report verifies all thirty-five thousand five hundred fifty-eight functions at 100%; functions with .pdata also have relocation-aware matching sections. Progress reports code bytes only; source units are provisional measurement units until original object boundaries are independently proven."
 }

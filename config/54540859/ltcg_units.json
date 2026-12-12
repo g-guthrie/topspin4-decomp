@@ -19937,5 +19937,23 @@
   "symbols": {
    "rm3_xdata_strings_ctor_886E9DC8": 148
   }
+ },
+ {
+  "source": "src/xbox360/fnd_hand_layer_update_886D6AD0.c",
+  "object": "fnd_hand_layer_update_886D6AD0.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/fnd_ctx_active_node_886C48C8.c",
+   "flags(/Ob1):src/xbox360/w8b_886c4760.c",
+   "flags(/Ob1):src/xbox360/w7a_g.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "ts4_hand_layer_update_886D6AD0": 264
+  }
  }
 ]

@@ -343,5 +343,29 @@
   "best_source": "src/xbox360/drafts/alc_886629C8_nearmiss.c",
   "state": "4 off on the LTCG route (gp8_grade_tables.c, gp8_timing_grade.c, pp1 primer; was 8 on the plain route): +0x70 arg setup before the first factor stfs, +0x15C key load above the empty-list beq",
   "tried": "Float temporaries for the two factors (72-75 off), hoisted key local in 8 loop shapes (6-22 off), perm_auto LTCG 900 s (628 candidates) best 4."
+ },
+ {
+  "addr": "0x886C48C8",
+  "name": "fn_886C48C8 (planner active-node finder)",
+  "queue": "gameplay",
+  "best_source": "src/xbox360/drafts/fnd_886C48C8_nearmiss.c",
+  "state": "41 off (0xa0 vs 0xa4), LTCG + pp1 primer: target table-selects on (t - start) compared directly with the zero; ours compiles the select over (a - b) with an extra fsubs. Same open class as 0x886C4970/0x886C5770/0x886C6EE8 (table select with zero from g_ts4_event_value).",
+  "tried": "(a>=z)?b:a, (a-z>=z)?b:a, min(a,b) helper, inline bool helper, extern const zero defined in the link: all but min() give branches."
+ },
+ {
+  "addr": "0x88645C58",
+  "name": "fn_88645C58 (FigMatrixList writer: skin[i] = bind[i] * pose[i])",
+  "queue": "gameplay",
+  "best_source": "src/xbox360/drafts/fnd_88645C58_nearmiss.c",
+  "state": "74 off (0x15c vs 0x158), plain and LTCG: loop shape (biased pointer walk + subic. down-counter, unfolded skeleton sub-object base).",
+  "tried": "index loop, cached count, pointer walk, af1_mat_set vs struct copy, in-place mul helper (6 variants, 74-86 off)."
+ },
+ {
+  "addr": "0x886CDFD8",
+  "name": "fn_886CDFD8 (AnimIface Global from Animation)",
+  "queue": "gameplay",
+  "best_source": "src/xbox360/drafts/fnd_886CDFD8_nearmiss.c",
+  "state": "19 off, LTCG + pp1 primer: instruction scheduling only (negate lfs vs addi order; Rotation w store position).",
+  "tried": "6 negate lane orders, 4 make store orders, in-place vx1_vec_set_*, float locals, raw lvlx/vrlimi."
  }
 ]
