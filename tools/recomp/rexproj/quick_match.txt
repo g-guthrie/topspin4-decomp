@@ -7,16 +7,12 @@
 # Same boot prefix as nav_pg.txt; then every menu press is gated on the RUI scene name
 # ([[[[[0x88D45A60]+0x1B0]+0x6C]+0x50]+0x60], frontend-map.md s1.1) and followed by ~90 swaps
 # so WaitForTexturePacks/ChangeScene can finish. max= lets the script carry on if a name differs.
-200 START
-+8 -
-+40 START
-+8 -
-+40 START
-+8 -
-+40 START
-+8 -
-+40 START
-+8 -
+# START pulses during the first ~370 swaps can stall the Loader hand-off (seen on the Mac native
+# build at swap 373 and in Chrome), so let the intro settle first.
+800 START
++10 -
++100 START
++10 -
 wait u32 0x88D45B1C != 0 max=3000
 # The Loader pulses above can all land before Swing's start screen listens (run m2 stalled on
 # S4StartScreen), so press START again once the scene is up.
