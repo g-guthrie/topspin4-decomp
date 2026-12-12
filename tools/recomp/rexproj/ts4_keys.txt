@@ -1,0 +1,46 @@
+# Top Spin 4 keyboard bindings (keyboard-first input, tools/recomp/rexproj/src/ts4_keymap.h).
+# Copy next to the ts4 executable (working directory) or point TS4_KEYS at it.
+# Format: <pad control> = <key>, <key>, ...    ("none" = unbound). Key names: A-Z, 0-9, F1-F24,
+# Space Enter Escape Tab Backspace Shift Ctrl Alt Up Down Left Right Semicolon Quote Comma Period
+# Slash Backslash BracketLeft BracketRight Minus Equal Backquote Numpad0-9 ...; DOM codes such as
+# KeyW, Digit1, ArrowUp, ShiftLeft are accepted too (browser build).
+# Game meaning of each control: data/gameplay/input_map.yaml, docs/gameplay/controls-and-shot-selection.md.
+
+# Left stick: player movement, and shot aim while a shot is charging (aim depth = stick power).
+lstick_up    = W
+lstick_down  = S
+lstick_left  = A
+lstick_right = D
+# Hold to move/aim at walk_power instead of full deflection (short/precise aim, walking).
+walk         = Shift
+walk_power   = 0.5        # what the game sees after its 0.4 radial dead zone (0..1)
+dead_zone    = 0.4        # the game's left-stick dead zone (input_map.yaml); used to compensate
+socd         = last       # both opposite keys held: last | neutral | first
+
+# Shots: hold to charge power (Finesse < 11 frames, Medium < 52.5, Powerful >= 52.5), release to hit.
+a = J, Enter              # Flat; also menu confirm; classic serve toss (flat)
+b = K, Backspace          # Topspin; also menu back
+x = L                     # Slice (with Risk = drop shot / drop volley)
+y = I                     # Lob
+rt = Space, O             # Risk (@Risk)
+lt = U                    # Risk + inside-out request
+rb = E                    # Rush / go to net, fast reposition, serve and volley
+lb = Q                    # Speed swing / baseline reposition
+
+# Right stick: advanced serve gestures (flick), other right-stick uses.
+rstick_up    = Up
+rstick_down  = Down
+rstick_left  = Left
+rstick_right = Right
+
+start = Escape, P         # pause / Press START
+back  = Tab               # Hawk-Eye challenge
+ls    = none
+rs    = none              # shot editor reset (debug)
+
+# D-pad: unbound by default. Title Update 1 reads the left-stick channel from "any" (stick or
+# D-pad), so binding the D-pad to other keys would also move the player.
+dpad_up    = none
+dpad_down  = none
+dpad_left  = none
+dpad_right = none

@@ -12,6 +12,7 @@ What stays here is the format knowledge that work produced. It applies to the re
 | [presentation-and-audio.md](presentation-and-audio.md) | FMOD event and bank formats, TV camera, cutscene catalogue |
 | [players.md](players.md) | character models, outfits, animation clips |
 | [clip-map.md](clip-map.md) | animation record to clip links |
+| [input-and-latency.md](input-and-latency.md) | native runtime: keyboard-first input layer, press-to-action latency audit |
 
 Sections of these notes that describe `port/web` viewers or `port/core` describe removed code.
 The decoders and exporters are in `tools/port/` and `tools/ts4_*.py`.
