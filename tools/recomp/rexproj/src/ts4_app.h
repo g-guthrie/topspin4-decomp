@@ -17,6 +17,7 @@
 //   TS4_KBD=0                keep ReXGlue's default input (SDL + MnK) instead of the keyboard-first
 //                            driver (ts4_kbd_driver.h: TS4_KEYS, TS4_INPUT_LOG, TS4_KEY_SCRIPT, ...)
 //   TS4_SWAP_LOG=file.csv    host time (us, same clock as TS4_INPUT_LOG) of every VdSwap seen
+//   TS4_QUICK_MATCH=1        boot straight into a match (ts4_quickmatch.h)
 //   TS4_POLL_WATCH=file      watch list (TS4_WATCH format) evaluated on the guest thread inside
 //                            every keyboard-pad poll -> TS4_POLL_WATCH_OUT (default
 //                            <TS4_SHOT_DIR>/pollwatch.csv): exact per-poll game state
@@ -41,6 +42,7 @@
 #include <rex/ui/presenter.h>
 
 #include "ts4_kbd_driver.h"
+#include "ts4_quickmatch.h"
 #include "ts4_script.h"
 
 class Ts4App : public rex::ReXApp {
@@ -81,6 +83,7 @@ class Ts4App : public rex::ReXApp {
     StartFrameThread();
     StartKeyScript();
     StartPollWatch();
+    StartQuickMatch();
     const char* iso = std::getenv("TS4_ISO");
     if (!iso || !*iso) return;
     auto* fs = runtime()->file_system();
@@ -191,6 +194,19 @@ class Ts4App : public rex::ReXApp {
       if (ff) std::fclose(ff);
       if (sf) std::fclose(sf);
     });
+  }
+
+  // TS4_QUICK_MATCH (ts4_quickmatch.h): boot straight into a match. Chained after TS4_POLL_WATCH.
+  void StartQuickMatch() {
+    auto* kb = ts4::ActiveKeyboard();
+    if (!kb) return;
+    auto qm = std::make_shared<ts4::QuickMatch>();
+    if (!qm->Init(runtime()->memory(), runtime()->function_dispatcher())) return;
+    auto prev = kb->on_poll;
+    kb->on_poll = [qm, prev](const ts4kb::Pad& p) {
+      if (prev) prev(p);
+      qm->OnPoll();
+    };
   }
 
   void StartPollWatch() {
