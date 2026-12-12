@@ -22,10 +22,10 @@ a = J, Enter              # Flat; also menu confirm; classic serve toss (flat)
 b = K, Backspace          # Topspin; also menu back
 x = L                     # Slice (with Risk = drop shot / drop volley)
 y = I                     # Lob
-rt = Space, O             # Risk (@Risk)
-lt = U                    # Risk + inside-out request
+rt = Space, O             # Drop-shot modifier (@Risk; only changes Slice: Space+L = drop shot)
+lt = U                    # Inside-out modifier (LT + J/K/L)
 rb = E                    # Rush / go to net, fast reposition, serve and volley
-lb = Q                    # Speed swing / baseline reposition
+lb = Q                    # Manual: unused. Code raises speed-swing / baseline-reposition requests (effect unconfirmed)
 
 # Right stick: advanced serve gestures (flick), other right-stick uses.
 rstick_up    = Up
