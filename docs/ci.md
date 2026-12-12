@@ -162,3 +162,68 @@ These are the slowest tests, measured locally in a clean worktree at `0b2a4b1`
   The cache restore costs about as much as the download it saves. The
   whole-job times (31, 53, 51 s) were set by test-step variance (19 to 40 s).
   There was no measurable gain, so the change was reverted.
+
+## Result
+
+The green run on `04f3961` (run 48938193428) took **31 s** of job time, and
+its test step took 22 s. The baseline was 113 s of job time per run, with two
+runs per push (226 s of runner time). Because single runs vary a lot, the
+3-attempt medians are a fairer comparison:
+
+| State | Runs per push | Job wall time | Runner time per push |
+|---|---|---|---|
+| Baseline `0b2a4b1` | 2 | 112 to 114 s | about 226 s |
+| After iteration 2 (`7d77d29`) | 2 | 59 to 66 s | about 125 s |
+| After iteration 3 (`ea9806a`) | 1 | 43, 64, 59 s | 43 to 64 s |
+| After iteration 5 (`b11825c`) | 1 | 42, 48, 39 s | 39 to 48 s |
+| Final (`04f3961`) | 1 | 31 s | 31 s |
+
+All 819 tests still run, with the same 3 skips as the baseline
+(PyYAML, the Loader toolchain and a local Havok class file).
+
+**Not tried or left alone.**
+
+- Merging `progress.yml` into `guard.yml` would not help: `progress.yml` runs
+  only on pushes to `main` and by hand, never on PRs.
+- The remaining critical path is one emulator test (`StrideTests`, about
+  20 to 25 s on CI), described in iteration 5.
+
+## Host syntax check: per-file warning pragmas
+
+The strict check (`cc -std=c11 -Wall -Wextra -Werror -fsyntax-only` on every
+`src/xbox360/*.c`) passes now. Most fixes declare things for the host only,
+inside `#ifndef _MSC_VER` or `#ifdef _MSC_VER`:
+
+- `__forceinline`, `__int64` and `__declspec` spellings;
+- `ts4_host_*` renames of CRT functions that the sources declare with 32-bit
+  size types;
+- guards around `#pragma intrinsic`;
+- a `__debugbreak` declaration.
+
+In 127 matched sources the remaining warnings come from the 64-bit host
+(ILP32 pointer and int casts), or from statements kept verbatim because they
+are part of the match. Those files turn off only the named warnings, with
+`#pragma GCC diagnostic ignored` inside `#ifndef _MSC_VER`, so MSVC never sees
+the pragma. For 335 of the 336 edited files, the MSVC (`cl` 16.00.10224.00)
+`/EP` token stream is identical before and after the edit. `cx46_a.c` had a
+prototype corrected, and its object is identical apart from the numbering of
+internal `$M`/`$T` labels.
+
+These are the files with pragmas, grouped by the warnings they turn off:
+
+- `-Wunused-parameter` (38): `me_ts4_bitset_test_8843CA08.c`, `me_ts4_buffer_size_from_count_88480FB8.c`, `me_ts4_cached_id_lookup_8842CE08.c`, `me_ts4_cached_id_lookup_8842CE80.c`, `me_ts4_cached_id_lookup_8842CEF8.c`, `me_ts4_chunk_list_free_88593688.c`, `me_ts4_clear_u16_slot_88522300.c`, `me_ts4_copy_rows16_at_882DE5F8.c`, `me_ts4_extract_quoted_string_8834E3A8.c`, `me_ts4_find_key_select_c_88523EE8.c`, `me_ts4_first_nonnull_chain_885ED270.c`, `me_ts4_float_table_upper_index_885188F8.c`, `me_ts4_format_value_138_88344248.c`, `me_ts4_forward_u32_to_88319C40_8836B5D0.c`, `me_ts4_frames_per_block_885B42B0.c`, `me_ts4_fsel_clamp_signed_884C0EE8.c`, `me_ts4_get_list_records_882DDD58.c`, `me_ts4_loader_find_entry_88329D20.c`, `me_ts4_lower_bound_u16_885450F0.c`, `me_ts4_mb_to_wide_88582530.c`, `me_ts4_mirrored_side_factor_884C0E78.c`, `me_ts4_named_field_fill_neg1_88434530.c`, `me_ts4_open_handle_118_8836D120.c`, `me_ts4_pair_set_add_88468370.c`, `me_ts4_params_set_by_id_889A1B50.c`, `me_ts4_read_hmht_section_883EB800.c`, `me_ts4_read_hnlt_section_883EB9F8.c`, `me_ts4_register_node_item_884C51D0.c`, `me_ts4_release_three_ids_885223F0.c`, `me_ts4_resolve_request_88954A38.c`, `me_ts4_scaled_flip_or_table_884C1A80.c`, `me_ts4_set_byte_by_hash_888B1780.c`, `me_ts4_vcallC_lbl8_deref_884667D8.c`, `me_ts4_vector_realloc_insert_inline_buf_88235140.c`, `me_ts4_voice_pitch_lfo_step_8835A848.c`, `q5s_sweep_88224728.c`, `q5s_sweep_887322A8.c`, `q5s_sweep_887323F8.c`
+- `-Wpointer-to-int-cast` (26): `cx50_g.c`, `fam2_hash_find_null.c`, `me_ts4_add_if_absent_88617608.c`, `me_ts4_ctor_register_current_88636DC8.c`, `me_ts4_current_owner_u64_885E9460.c`, `me_ts4_driver_start_anim_888C3BE8.c`, `me_ts4_make_checked_handle_8894EE70.c`, `me_ts4_node_last_top_ancestor_886C3B20.c`, `me_ts4_owner_teardown_887F2C48.c`, `me_ts4_plugin_desc_init_88360D38.c`, `me_ts4_plugin_desc_init_883651A0.c`, `me_ts4_plugin_desc_init_883687E8.c`, `me_ts4_plugin_desc_init_8836B2E8.c`, `me_ts4_plugin_desc_init_88373888.c`, `me_ts4_plugin_desc_init_88382FB0.c`, `me_ts4_publish_mode_888C8B30.c`, `me_ts4_reset_handle_flags_887D5788.c`, `me_ts4_set_flag_reset_v4_8847DB48.c`, `me_ts4_set_flag_reset_v4_88481F60.c`, `me_ts4_state_commit_next_888F56E0.c`, `me_ts4_stats_reset_8899E740.c`, `me_ts4_stop_current_883E2C90.c`, `me_ts4_stream_copy_element_882DDA00.c`, `me_ts4_track_list_max_end_8846C0F8.c`, `q5s_sweep_88723CF0.c`, `q5s_sweep_888AF478.c`
+- `-Wint-to-pointer-cast` (21): `cx42_a.c`, `cx50_d.c`, `cx50_h.c`, `cx50_j.c`, `me_renderer_frame_tick_8876CF38.c`, `me_ts4_bind_source_883E8410.c`, `me_ts4_clear_key_slot_a8_883C6D88.c`, `me_ts4_cursor_out_of_range_886603C0.c`, `me_ts4_effective_gain_883CC968.c`, `me_ts4_elem_array_delete_8825DE40.c`, `me_ts4_game_reset_session_88728350.c`, `me_ts4_lobby_cancel_queued_leave_8899F5C8.c`, `me_ts4_lobby_mark_joined_8899F520.c`, `me_ts4_owner_release_all_88912E70.c`, `me_ts4_release_buf_and_pool_obj_8841C428.c`, `me_ts4_release_handle_and_10_buffers_88152340.c`, `me_ts4_release_handle_and_5_buffers_881522C8.c`, `me_ts4_selfrel_byte96_888AF448.c`, `me_ts4_vector_grow_append_88161E88.c`, `me_ts4_vector_grow_append_8817EB80.c`, `q5s_sweep_88719D50.c`
+- `-Wunused-variable` (15): `me_anim_record_within_window_886C7B60.c`, `me_copy_vec_fill_hashes_88672878.c`, `me_play_cue_variant_886D7430.c`, `me_render_ent_register_88708CE8.c`, `me_segment_intersect_xz_88670178.c`, `me_ts4_group_items_set_state_888C9F58.c`, `me_ts4_host_reset_886A6B68.c`, `op1pad_q5f1k_cont_hash_rehash32.c`, `port_eq_scoring_game_point_flags_b_8866A930.c`, `port_eq_scoring_game_point_flags_c_8866AC38.c`, `port_eq_scoring_server_and_ends_88676AF0.c`, `port_eq_serve_placement_stats_886678A8.c`, `port_vmx_serve_hud_speed_886696F8.c`, `q5s_sweep_883EA1F8.c`, `q5s_sweep_88475BF8.c`
+- `-Wint-to-pointer-cast`, `-Wunused-parameter` (7): `cx42_b.c`, `cx42_c.c`, `cx42_e.c`, `me_ts4_chain_set_882E0F78.c`, `me_ts4_chain_set_882E1048.c`, `me_ts4_chain_set_882E1118.c`, `me_ts4_chain_set_array_882E0F18.c`
+- `-Wint-to-pointer-cast`, `-Wpointer-to-int-cast` (4): `cx50_m.c`, `me_ts4_aligned_alloc_hdr_8841A850.c`, `me_ts4_reset_contexts_8839CA60.c`, `w2a_a.c`
+- `-Wsign-compare` (4): `me_clear_stat_values_8865BD98.c`, `me_release_all_entries_88662320.c`, `me_ts4_pending_ids_start_or_clear_88737A60.c`, `q5s_sweep_88760D00.c`
+- `-Waddress` (3): `cl2_d.c`, `cw8_core_d.c`, `me_ts4_write_strings_and_kids_883DCD98.c`
+- `-Wunused-but-set-variable` (2): `port_eq_scoring_serve_add_point_8865C818.c`, `port_eq_scoring_tiebreak_server_and_ends_88677D90.c`
+- `-Wint-to-pointer-cast`, `-Wpointer-to-int-cast`, `-Wunused-parameter` (1): `cx42_d.c`
+- `-Wcast-function-type` (1): `cl2_e.c`
+- `-Wmisleading-indentation` (1): `me_append_value_pairs_886D2A08.c`
+- `-Wunused-value` (1): `me_ts4_find_item_path_load_883F99F8.c`
+- `-Wincompatible-pointer-types` (1): `me_ts4_match_state_teardown_886B0F18.c`
+- `-Wint-conversion` (1): `me_ts4_owner_bind_source_slot_886BCDA8.c`
+- `-Wparentheses` (1): `me_ts4_read_into_buffer_884DF498.c`
