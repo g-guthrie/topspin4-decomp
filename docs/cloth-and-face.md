@@ -305,12 +305,12 @@ Unverified points:
 
 | Address | Proposed role | Status at writing |
 |---|---|---|
-| 0x886E75E8 | `Cloth_Step` (two substeps) | see §6 |
+| 0x886E75E8 | `Cloth_Step` (two substeps) | matched, `rm3_cloth_step_886E75E8` (§6) |
 | 0x886E6F30 | Verlet integrate | matched earlier (`me_ts4_verlet_integrate_886E6F30.c`) |
-| 0x886E6D88 | Skin anchors | see §6 |
-| 0x886E6728 | Update body world and inverse matrices | see §6 |
+| 0x886E6D88 | Skin anchors | near-miss, 88 off (§6) |
+| 0x886E6728 | Update body world and inverse matrices | near-miss, 36 off (§6) |
 | 0x886E6BE8 | Anchor pull | earlier near-miss draft (`drafts/me_886E6BE8_nearmiss.c`, 97 off) |
-| 0x886E6898 | Distance-constraint pass (4× unrolled) | see §6 |
+| 0x886E6898 | Distance-constraint pass (4× unrolled) | near-miss, 67 off (§6) |
 | 0x886E6470 | Ellipsoid collision | earlier near-miss draft (`drafts/me_886E6470_nearmiss.c`, 165 off) |
 | 0x886E6420 | Welds | matched earlier |
 | 0x886E6FA0 | Reset particles to anchors | matched earlier |
@@ -322,5 +322,37 @@ Unverified points:
 
 ## 6. Matching results
 
-See the hand-in report of this session; specs are in `work/specs/Q5K/rm3_*.json` and sources in
-`src/xbox360/rm3_*.c`.
+Byte-exact matches (single-function checker, MSVC 16.00.10224, `/Oc`; `TS4_MATCHING_DIR=work/matching-latest`).
+Specs are `work/specs/Q5K/rm3_*.json`; each spec's context/include list is the command that matched.
+
+| Address | Size | Symbol | Source | Route |
+|---|---|---|---|---|
+| 0x886E75E8 | 0x150 | `rm3_cloth_step_886E75E8` (Cloth_Step) | `src/xbox360/rm3_cloth_step.c` | LTCG, stand-ins for the 4 unmatched solvers (`rm3_ctx_cloth_step.c`, `flags(/Ob1)`) |
+| 0x886EAB58 | 0x68 | `rm3_cloth_unbind_all_886EAB58` | `src/xbox360/rm3_cloth_unbind_all.c` | plain (also matches LTCG) |
+| 0x886E9DC8 | 0x94 | `rm3_xdata_strings_ctor_886E9DC8` | `src/xbox360/rm3_xdata_strings_ctor.c` | LTCG |
+| 0x886E9A38 | 0x12C | `rm3_xdata_services_ctor_886E9A38` | `src/xbox360/rm3_xdata_services_ctor.c` | LTCG |
+
+Cloth_Step notes: the callers' register use is what the link sees, so the step matches once its callees keep
+r3 (the four leaf solvers) and the body update clobbers it (it calls memcpy and the inverse). The key search
+`ts4_find_u32_88165170` must be linked without its body: with `q5s_nm_find_keyword.c` in the link the caller keeps
+the list end in r8 instead of r30 (2 instructions off). Replace the stand-ins with the real sources once the
+solvers match.
+
+Near misses (best source in `src/xbox360/drafts/`, entries in `docs/agents/q5/escalate.json`):
+
+| Address | Size | Proposed name | Draft | Off | Blocker |
+|---|---|---|---|---|---|
+| 0x886E6D88 | 0x1A4 | skin anchors | `rm3_cloth_skin_anchors_nearmiss.c` | 88 | VMX load order and v32-v63 allocation |
+| 0x886E6728 | 0x170 | update body world/inverse | `rm3_cloth_bodies_nearmiss.c` | 36 | loop-head schedule |
+| 0x886E6898 | 0x34C | distance-constraint pass | `rm3_cloth_constraints_nearmiss.c` | 67 | schedule of unrolled copies 3-4 |
+| 0x886E9BC8 | 0x128 | cloth instance constructor | `rm3_cloth_ctor_nearmiss.c` | 45 | table count load hoisted over field stores (alias info) |
+| 0x886E9EE0 | 0x230 | join part strips into one u16 index buffer | `rm3_strip_index_build_nearmiss.c` | 131 | global load hoisted out of loop (alias info) |
+
+The constraint layout from the draft: link = `{u32 a, u32 b, float bias, float rest}` (16 bytes), particle =
+`pos` at +0x00, inverse mass at +0x3C, 64 bytes; `f = rest*rsqrte(|d|^2) - bias`. The strip builder adds 2
+stitch indices before a strip when the running count is even and 1 when odd (repeat of the previous index),
+which keeps the winding of the next strip; the buffer is rounded up to 16 indices.
+
+Not attempted: 0x886E96C0 (processor bind, 0x374), 0x886E8AF0 (morph rebuild, 0x8B4), 0x886EABC0 (command
+dispatch, 0x4BC), 0x886E7270 (normals, 0x308), 0x886E94E0 (release, inline vector erase), 0x886EA110,
+0x886EA398, 0x886E8640, 0x886E8838, 0x886E7A28, and the face-side code.
