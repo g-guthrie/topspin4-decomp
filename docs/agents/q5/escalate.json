@@ -173,5 +173,175 @@
   "best_source": "src/xbox360/drafts/rm1_mesh_create_nearmiss.cpp",
   "state": "open: 4 off at +0xE0",
   "tried": "C++ self-relative structs, separate a1/unsigned ok, named locals for sphere/centre/mgr/key fixed all other diffs. Remaining: unaligned float3 load order (target lvrx128 v63 then lvlx128 v62; ours lvlx first). Tried hi/lo statement swaps, single-expression __vor(__lvlx,__vsldoi(__lvrx,__lvrx,4)), __vor operand swap, __lvrx(p+12,0): all 4 off. perm_auto 300s 331 candidates best 4. Next: XMLoadFloat3-style helper from an XDK-like header, or a struct float3 copy into a local before the load."
+ },
+ {
+  "addr": "0x886E6D88",
+  "name": "rm3_cloth_skin_anchors_886E6D88",
+  "queue": "cloth",
+  "best_source": "src/xbox360/drafts/rm3_cloth_skin_anchors_nearmiss.c",
+  "state": "open: 88 off (LTCG /Oc)",
+  "tried": "per-row expressions with fp_contract(off) (91), matrix-by-value helper (100), perm_auto 600s 425 candidates -> 88. Blocker: original loads all rows of palette matrices 0-2 first, products in r0,r1,r3,r2 order, matrix 3 accumulated with vmaddfp128 in v32-v63."
+ },
+ {
+  "addr": "0x886E6728",
+  "name": "rm3_cloth_update_bodies_886E6728",
+  "queue": "cloth",
+  "best_source": "src/xbox360/drafts/rm3_cloth_bodies_nearmiss.c",
+  "state": "open: 36 off (LTCG /Oc)",
+  "tried": "row expressions, XMMatrixMultiply-style helper (by value / out pointer), bone rows as locals, direct palette indexing; inverse needs the pointer-returning prototype (fn_881C4B58(out, &det, M64 by value)). perm_auto 900s 477 candidates 37 -> 36. Blocker: loop-head schedule (&world before bone index, indexed lvx of palette row 0)."
+ },
+ {
+  "addr": "0x886E6898",
+  "name": "rm3_cloth_solve_links_886E6898",
+  "queue": "cloth",
+  "best_source": "src/xbox360/drafts/rm3_cloth_constraints_nearmiss.c",
+  "state": "open: 67 off, 0x344 vs 0x34C (LTCG /Oc)",
+  "tried": "pa local (195), reloaded a->pos (67), reuse d, add+mul vs madd, operand orders; perm_auto 900s 545 candidates no gain. Compiler unrolls 4x; copies 1-2 and the remainder match, copies 3-4 schedule pb load late and stay in v0-v31 (original: v35-v40, vmaddfp128)."
+ },
+ {
+  "addr": "0x886E9BC8",
+  "name": "rm3_cloth_ctor_886E9BC8",
+  "queue": "cloth",
+  "best_source": "src/xbox360/drafts/rm3_cloth_ctor_nearmiss.c",
+  "state": "open: 45 off (LTCG /Oc, context sm2_misc_l.c)",
+  "tried": "loops (not unrolled), explicit field stores in 6 orders, pointer-typed fields, table defined in the link. Blocker: original hoists the inlined ts4_push_stack_886E6238 count load above the last 22 field stores (knows self does not alias lbl_88D42948)."
+ },
+ {
+  "addr": "0x886E9EE0",
+  "name": "rm3_strip_index_build_886E9EE0",
+  "queue": "cloth",
+  "best_source": "src/xbox360/drafts/rm3_strip_index_build_nearmiss.c",
+  "state": "open: 131 off, 0x228 vs 0x230 (LTCG /Oc, contexts cx13_core_a.c, flags(/Ob1):fk_020.c)",
+  "tried": "parity forms (only `count & 1 ? 1 : 2` gives the cntlzw form), vector sub-struct, owner local vs in-loop, inline accessors. Blocker: original hoists the lbl_88D45AD4 load out of the sizing loop past the self->count stores and reloads parts->begin at the loop head."
+ },
+ {
+  "addr": "0x886A9050",
+  "name": "fn_886A9050 (player-controller ctor)",
+  "queue": "swing",
+  "best_source": "src/xbox360/drafts/asw_886A9050_nearmiss.c",
+  "state": "open: 79 off, size 0x5d8 matches (LTCG /Oc)",
+  "tried": "17 sub-object inits written out, pair grouping (238), forceinline pair helper (238), loop form (365, 0x440), statement orders (79/153). Blocker: scheduling of the sub base / sub+0x14 addi relative to the zero stores in the unrolled sub-object init."
+ },
+ {
+  "addr": "0x886C9AC0",
+  "name": "fn_886C9AC0 (swing clip reach boxes)",
+  "queue": "swing",
+  "best_source": "src/xbox360/drafts/asw_886C9AC0_nearmiss.cpp",
+  "state": "open: 256 off, 0x430 vs 0x448 (LTCG /Oc, context flags(/Ob1):fam5_h_cpp_000.cpp; check command in header)",
+  "tried": "QAAXKK member prototype, pts[8] + block-scoped scale vectors fix the 0x260 frame. Blocker: register allocation/spills in the 5-deep loop nest (original: &self->items in r28, self r16, 12 in r15)."
+ },
+ {
+  "addr": "0x886C72E0",
+  "name": "ts4_swan_layer_scale_886C72E0",
+  "queue": "swing",
+  "best_source": "src/xbox360/drafts/asw_886C72E0_nearmiss.c",
+  "state": "open: 26 off, 0xd0 vs 0xd4 (LTCG /Oc); supersedes q5k1_swan_886c72e0_nearmiss.c (39)",
+  "tried": "13 source variants (26..40), perm_auto --targeted 1500s no gain. Blocker: self/p non-volatile swap, dead fmr f13,f1 in the division branch, *out load before self->f1c in else branch."
+ },
+ {
+  "addr": "0x886BCE88",
+  "name": "fn_886BCE88 (swing setup, VolleySpectacular S+0x388)",
+  "queue": "swing",
+  "best_source": "",
+  "state": "open: not attempted (0x808, heavily LTCG-inlined)",
+  "tried": "Read disassembly only. Callees: fn_886B81E0, fn_886BA768, ts4_loop_call_seq_u32_off2c_8890E988, ga3_has_entry_above_half_8868F0D8, fn_886A84C0, ts4_if_call_seq_u32_off1c_88678468, ts4_memset, vcalls +0x18/+0x24/+0x30."
+ },
+ {
+  "addr": "0x886D89E8",
+  "name": "ts4_anim_node_update_blend_886D89E8 (AnimNode_UpdateBlend)",
+  "best_source": "src/xbox360/drafts/anb_886D89E8_nearmiss.c",
+  "state": "nearmiss: 280 off, aligned ~53 (LTCG /Oc); perm best 274",
+  "tried": "Recursive and loop forms (identical); extern zero instead of file-static kZero (316 off); out[0]/out[1] store swap; fmadds operand orders; dead-int pads; perm_auto --ltcg 17 min. Blocker: the 0.0f select constant is rematerialized from its own pool base (extra saved GPR r20, f29 reload after ts4_advance_clip_time_886CBFF8) and the blend-out weight lands in f29 not f28. This is a register-allocation limit, not a missing type."
+ },
+ {
+  "addr": "0x886DCFF8",
+  "name": "fn_886DCFF8 (anim layer push / node create)",
+  "best_source": "",
+  "state": "open: not attempted (0x4DC)",
+  "tried": "Read disassembly only. It allocates an 0x84-byte node from the pool at +0xD4 and sets +0x18 = 30/(F-1). It contains a 16-byte vector copy (lvx128/stvx128). Callees: fn_886CB670, ts4_anim_layer_index_886C66C0, ts4_find_record_by_key_886C7150, ts4_r2_swing_ring_release_entry_886DC9C0, ts4_u32_vec_push_back_881898E8, fn_886DC8B0, fn_886D6820."
+ },
+ {
+  "addr": "0x886E08E8",
+  "name": "ts4_anim_choose_move_clip_886E08E8",
+  "best_source": "src/xbox360/drafts/anb_886E08E8_nearmiss.c",
+  "state": "nearmiss: 165 off, aligned ~60 (LTCG /Oc)",
+  "tried": "Forced-first test as a cross-TU context function; rec add order variants. Blocker: the target reloads sys->flags and m->cand_first where the candidate CSEs them. Six callees are unmatched: fn_886D2528, fn_886DD4D8, fn_886CD668, fn_886D85B0, fn_886E0440, fn_886E0328."
+ },
+ {
+  "addr": "0x886DC0A8",
+  "name": "ts4_anim_bind_clip_slots_886DC0A8",
+  "best_source": "src/xbox360/drafts/anb_886DC0A8_nearmiss.c",
+  "state": "nearmiss: 125 off, aligned ~59 (LTCG /Oc --auto-context)",
+  "tried": "Relptr pointer helpers (these fixed the row and table-index materialization); set placement before or inside the call; any-key init placement; dropping the n!=0 guard (worse). Blocker: scheduling of the self->def load and the set relptr add order. perm_auto not run because the machine was overloaded (load ~23 on 4 CPUs)."
+ },
+ {
+  "addr": "0x886DAA48",
+  "name": "ts4_swing_try_select_entry_886DAA48",
+  "best_source": "src/xbox360/drafts/anb_886DAA48_nearmiss.c",
+  "state": "nearmiss: 42 off, aligned ~34 (plain /Oc); perm best 42",
+  "tried": "/O1, /Os, /Ox; slot accessor and store helper inlines; slot>=0 compare; perm_auto --targeted. Blocker: idx/max_frames register swap and the reload of self->owner->state. Callee fn_886D9958 (0x160) is unmatched. fn_886DAB4C is not a function: it is the bl ts4_player_select_entry site at +0x17C."
+ },
+ {
+  "addr": "0x8864A770",
+  "name": "ts4_anim_worker_setup_8864A770",
+  "best_source": "src/xbox360/drafts/anb_8864A770_nearmiss.c",
+  "state": "nearmiss: 3 off (plain /Oc); perm best 3 (492 candidates)",
+  "tried": "C and C++ RelPtr member helpers taking &extract_positions: they reproduce the addi+lwz 0 but lose the clrrwi re-read (42 off). Blocker: the relptr materialization idiom. Callee fn_88649348 (0x330) is unmatched."
+ },
+ {
+  "addr": "0x886750D0",
+  "name": "ts4_reward_tracker_init_886750D0",
+  "queue": "gameplay",
+  "best_source": "src/xbox360/drafts/alc_886750D0_nearmiss.c",
+  "state": "3 off at +0x460 (plain fn_check): loop-2 element address (players+offset)+i*0x1070, ours (offset+i*0x1070)+players",
+  "tried": "D2G best source rebased on matched callee names; 7 loop-2 address forms x 3 loop-1 forms (index form, base local, u32/int casts, explicit induction variable, sizeof stride): forms that flip loop 2 also flip loop 1 (7 off); perm_auto --targeted 900 s (915 candidates) best 3. Reason to park: named compiler reassociation behaviour, needs a new source idea (e.g. a shared inline rel-array accessor with a different expression tree), not more permutations."
+ },
+ {
+  "addr": "0x8867E3A0",
+  "name": "ts4_swing_select_init_8867E3A0",
+  "queue": "gameplay",
+  "best_source": "src/xbox360/drafts/alc_8867E3A0_nearmiss.c",
+  "state": "155 off (LTCG /Oc, contexts d3a_fvec_resize /Ob1, fk6_000, pp1 primer): 8x-unrolled random-fill loop, copies 2..8 load the next player/world before the current stfs in the target, after it in ours",
+  "tried": "6 rng-step statement orders, float temp / data-pointer locals, __restrict on data/rng/self, explicit reload-before-store (loop body then exact but first load moves to the preheader: 227 off). Open idea: the generator step as a separately compiled /GL function (the world's RNG method) inlined by the link instead of a same-TU inline."
+ },
+ {
+  "addr": "0x886865D8",
+  "name": "ts4_hud_update_player_shot_886865D8",
+  "queue": "gameplay",
+  "best_source": "src/xbox360/drafts/alc_886865D8_nearmiss.c",
+  "state": "7 off at +0x114 with ts4_if_get_u32_off0_8867BB18 opaque (pp1 primer only); 154 off with its matched source fam5_nm4_000.c as /GL context",
+  "tried": "Target keeps ctx in r4 across the 8867BB18 call (link knows the callee preserves r4) but reloads self->ctx afterwards (link did not treat the callee as memory-pure). Our link with the fam5 context does both, so the r27 save set shrinks. Tried callee context as /Ob1, /Ob0, /Od, /Oc-, nogl, C++ /EHsc, address-taken; sign-test helper forms; 5 forms for the a+2pi fadds operand order; perm_auto 1200 s (521 candidates) best 7. Same blocker as 0x88661B60: needs a checker/link setup that reproduces 'register-aware but not mod-ref-aware' callee info, or another source form of 8867BB18."
+ },
+ {
+  "addr": "0x88691E90",
+  "name": "ts4_move_mode_speed_validity_88691E90",
+  "queue": "gameplay",
+  "best_source": "src/xbox360/drafts/alc_88691E90_nearmiss.c",
+  "state": "8 off at +0x18 (LTCG /Oc with stand-in context w4a_f.c for the unmatched callee 0x88660940): r27/r28 swap mover/pred, clrrwi copy of pred->begin",
+  "tried": "Blocked on in-scope callee 0x88660940 (cursor init, unmatched; caller uses its r3 return and keeps f12/f13 across it). Static named zero + fself table selects, literal 0.6f/1.0f into the primed pool, cursor init returning the cursor, declaration orders, 5 accessor forms for the clrrwi copy; perm_auto 1200 s (526 candidates) best 8. Re-check once 0x88660940 matches."
+ },
+ {
+  "addr": "0x88688948",
+  "name": "Planner_ModeValid (fn_88688948)",
+  "queue": "gameplay",
+  "best_source": "src/xbox360/drafts/gp3_movement.c",
+  "state": "open: semantic draft only (not compiled against the target)",
+  "tried": "Not attempted byte-exact: in-scope callee 0x886887C0 (mode validity, 0x184, VMX vector length with rsqrte refinement + two ts4_table2d_eval_8826D278 lookups) is unmatched and is called by this function; match 0x886887C0 first."
+ },
+ {
+  "addr": "0x88661B60",
+  "name": "ts4_shot_timing_reset_88661B60",
+  "queue": "gameplay",
+  "best_source": "src/xbox360/drafts/q5s_shot_88661b60_nearmiss.c",
+  "state": "78 off (LTCG, auto-context) once <math.h> is replaced by the fabs intrinsic (the draft as committed does not compile with the Xbox compiler: no CRT headers)",
+  "tried": "Re-measured only. Blocker (1) in the draft header is the same callee-purity effect seen on 0x886865D8 (target reloads after the 886600E0 call while keeping r4 live); worth solving once for both."
+ },
+ {
+  "addr": "0x886629C8",
+  "name": "ts4_shot_specific_fill_886629C8",
+  "queue": "gameplay",
+  "best_source": "src/xbox360/drafts/alc_886629C8_nearmiss.c",
+  "state": "4 off on the LTCG route (gp8_grade_tables.c, gp8_timing_grade.c, pp1 primer; was 8 on the plain route): +0x70 arg setup before the first factor stfs, +0x15C key load above the empty-list beq",
+  "tried": "Float temporaries for the two factors (72-75 off), hoisted key local in 8 loop shapes (6-22 off), perm_auto LTCG 900 s (628 candidates) best 4."
  }
 ]

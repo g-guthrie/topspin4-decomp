@@ -53723,6 +53723,22 @@ MATCHING_UNITS = (
         "object": "sk_shot_input_state_update.obj",
         "symbols": {"ts4_shot_input_state_update_88696020": 336},
     },
+    {
+        "source": "src/xbox360/rm1_mesh_palette.cpp",
+        "object": "rm1_mesh_palette.obj",
+        "symbols": {"rm1_mesh_read_bone_palette_88714790": 372},
+    },
+    {
+        "source": "src/xbox360/rm2_racket_anim_init.c",
+        "object": "rm2_racket_anim_init.obj",
+        "symbols": {"ts4_anim_component_init_mirror_8864AC98": 368},
+    },
+    {
+        "source": "src/xbox360/rm3_cloth_unbind_all.c",
+        "object": "rm3_cloth_unbind_all.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"rm3_cloth_unbind_all_886EAB58": 104},
+    },
 )
 
 
