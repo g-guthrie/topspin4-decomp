@@ -115,10 +115,13 @@ def decode_attr(fmt, raw):
 
 
 class Group:
-    def __init__(self, name, prim, indices):
+    def __init__(self, name, prim, indices, material_id=0, lod=0, skip=0):
         self.name = name
         self.prim = prim
         self.indices = indices
+        self.material_id = material_id      # group+0x1C: 1-based sub-material, 0 = single material
+        self.lod = lod                      # group+0x28: LOD level, 0 = highest detail
+        self.skip = skip                    # group+0x2C: 1 = never drawn
 
     def triangles(self):
         """Return a flat triangle list (degenerate and primitive-restart triangles removed)."""
@@ -187,7 +190,8 @@ def parse_mesh(d, s):
         g = gdata + 0x38 * gi
         idata, icount = array(d, g)
         indices = list(struct.unpack_from(">%dH" % icount, d, idata))
-        m.groups.append(Group(cstr(d, ptr(d, g + 0x20)), cstr(d, ptr(d, g + 0x24)), indices))
+        mid, lod = struct.unpack_from(">I", d, g + 0x1C)[0], struct.unpack_from(">I", d, g + 0x28)[0]
+        m.groups.append(Group(cstr(d, ptr(d, g + 0x20)), cstr(d, ptr(d, g + 0x24)), indices, mid, lod, d[g + 0x2C]))
     bp = ptr(d, s + 0x20)
     if bp is not None:
         bdata, bcount = array(d, bp)
@@ -210,12 +214,15 @@ XDT_ELEMENTS = [
     "Hierarchy", "Command", "Camera", "Child", "Light", "SRP", "WorldSRP", "Scale", "Rot", "Pos", "Anim",
     "BBox", "Min", "Max", "Center", "Group", "Geometry", "UserProperties", "ShaderLODList", "ShaderLOD",
     "Particle_View", "ExportHeader", "Lights",
+    # resolved from venue Hierarchy files (crc32 of the name, work/disc/names/strings.txt)
+    "Dummy", "LightTarget", "LightList", "Compass", "ClipBox", "Plane", "LODList", "LOD", "DMorphList", "DMorph",
 ]
 XDT_ATTRS = [
     "Name", "Mesh", "Material", "X", "Y", "Z", "RestoreAtEnd", "LowPriority", "ScaleEnable", "RotEnable",
     "PosEnable", "LODLevel", "LODLevelCount", "Distance1", "Distance2", "Distance3", "Distance4", "Distance5",
     "Distance6", "Distance7", "FullLODs", "AlwaysVisible", "ShaderLOD", "MaterialDefault", "MaterialLow",
     "Version", "Date", "UserName", "ComputerName", "MaxFilePath", "MaxFileName",
+    "Weight", "LifeTime", "AlphaPriority", "ZPriority",
 ]
 XDT_NAMES = {zlib.crc32(n.encode()): n for n in XDT_ELEMENTS + XDT_ATTRS}
 XDT_ELEMENT_HASHES = {zlib.crc32(n.encode()) for n in XDT_ELEMENTS}
@@ -322,6 +329,12 @@ def srp_row_matrix(sc, ro, po):
     ry = [cy, 0, -sy, 0, 0, 1, 0, 0, sy, 0, cy, 0, 0, 0, 0, 1]
     rz = [cz, sz, 0, 0, -sz, cz, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
     r = mat4_mul(mat4_mul(rz, rx), ry)
+    # The game's Euler angles turn the other way: the rotation is the transpose of the D3DX matrix.
+    # Checked on ParisBercy, whose stands Tribu_EXXXX_00 (x = +1890 cm, yaw -90 deg) and Tribu_NEXXX_00
+    # (yaw -45 deg) only land behind the east baseline / in the north-east corner, at the edge of the
+    # floor mesh, with the transpose; the D3DX form folds them across the court.  Yaw 0 and pi (most
+    # placements) are unaffected.
+    r = [r[0], r[4], r[8], 0, r[1], r[5], r[9], 0, r[2], r[6], r[10], 0, 0, 0, 0, 1]
     s = [sc[0], 0, 0, 0, 0, sc[1], 0, 0, 0, 0, sc[2], 0, 0, 0, 0, 1]
     t = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, po[0], po[1], po[2], 1]
     return mat4_mul(mat4_mul(s, r), t)
@@ -355,7 +368,7 @@ SAMPLER_NAMES = [
     "ShadowDepthMapPlayer", "ShadowDepthMapEnvir", "FluidMap", "WrinkleMap", "WrinkleMaskMap", "DropMap",
     "SpecularMap", "LightMap", "AmbientMap", "ModMap", "ReflecMap", "FilterRelfectMap", "AlbedoMap",
     "DynLightmap", "StatLightmap", "AmbientBottomMap", "DisplaceMap", "SphericalEnvMap", "ShinynessMap",
-    "ProjectedEnvLightMap2", "DiffuseMap2", "BumpMap2", "OpacityMap", "SpecMap",
+    "ProjectedEnvLightMap2", "DiffuseMap2", "BumpMap2", "OpacityMap", "SpecMap", "JitterTexture",
 ]
 SAMPLER_BY_HASH = {zlib.crc32(n.encode()): n for n in SAMPLER_NAMES}
 
@@ -384,7 +397,7 @@ def _parse_single_material(d, o):
     m = Material(cstr(d, ptr(d, o + 0x60)))
     elems, count = array(d, o + 0x48)
     for k in range(count):
-        e = elems + 0x5C * k
+        e = elems + 0x58 * k          # 0x58-byte slots (was 0x5C: only slot 0 decoded right)
         h = u32(d, e + 12)
         name = cstr(d, e + 16) if d[e + 16] else ""
         m.textures.append((SAMPLER_BY_HASH.get(h, "0x%08x" % h), name))
@@ -396,8 +409,8 @@ def parse_packed_materials(d):
 
     Root: array descriptor at 0x14 of ``{rel, type}`` 8-byte entries.  Type 0x44F681FD is a single
     material: 0x70 byte header whose +0x48 descriptor points at texture slots (0x5C bytes
-    each: 12 bytes sampler-state descriptor, u32 crc32(sampler name), 76 byte NUL padded texture
-    name) and whose +0x60 pointer names the material.  Type 0x64621D6E is a multi-material:
+    each: 12 bytes sampler-state descriptor, u32 crc32(sampler name), 64 byte NUL padded texture
+    name, f32 (-1.0), u32) and whose +0x60 pointer names the material.  Type 0x64621D6E is a multi-material:
     ``{rel, count, cap}`` of single materials (stride 0x70) at +0x00 and the container name
     pointer at +0x0C.
     """
