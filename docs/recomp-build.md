@@ -35,8 +35,9 @@ have not been driven yet (§6).
 | Main menu (scene `S4MainMenu`) reached by script | **done** | `f2/frame_002500.png` (sha256 `d9311320…`), `f2/script.csv`, `f2/watch.csv` |
 | Scripted pad from a file, gated on game state (`wait`/`idle` lines) | done | §5.2, `tools/recomp/rexproj/nav_pg.txt` |
 | Per-swap game-state log (ball, players, timing, power, outcome, scene name) | done; the ball and player chains read live values on the practice ground | §5.3, `f2/watch.csv` |
-| Main menu → exhibition → player and venue select → match | not yet | §6 |
-| Serve and rally | not yet | §6 |
+| Main menu → exhibition → player and venue select → match | **done (RC3)** | §8, `../../rc3/run/m7/` |
+| Serve and rally | **done (RC3)**: scripted human serves and returns, rallies of up to 6 shots | §8 |
+| Guest file access log (every open and read, per scene) | **done (RC3)** | §8.5, `work/recomp/rc3/file_access.csv` |
 
 Frames are 1280×720 captures of the guest output image (`Presenter::CaptureGuestOutput`), taken inside the
 process.
@@ -462,3 +463,214 @@ Nothing generated or from the game is in the repo.
 
 `rc2/run/headless.sh`, `drive.sh` and `run.sh` are older copies with this machine's paths hard-coded. Use
 the repo's `tools/recomp/rexproj/headless.sh`.
+
+## 8. RC3: menus to a match, serve and rally, file access (2026-12-12)
+
+**Milestone reached: a headless, scripted run goes boot → practice ground → main menu → Game Modes →
+Exhibition → Single → AssignPad → PlayerSelect (Federer vs CPU Nadal) → AI difficulty → venue (Rod Laver
+Arena) → game settings → S4Loading → S4InGameIntro → S4InGameMatch, then plays points: the human player
+serves, the CPU returns, and the scripted human returns again.** No binary was rebuilt for this: the RC2
+`ts4` and module libraries are used as they are. The only new native code is an env-gated file log in the
+runtime library (patch 0006, §8.5), loaded from a separate directory.
+
+Evidence is under `work/recomp/rc3/` (git-ignored). The reference run is `run/m7` (try 1, 11,000 swaps,
+590 s wall time, `REX_DRAW_EVERY=10`).
+
+| Milestone | Swap (m7) | Evidence (`work/recomp/rc3/run/m7/`) | sha256 |
+|---|---:|---|---|
+| Practice ground | 918 | `frame_000993.png` | `e77d4f0f…d5399f16` |
+| `S4MainMenu` | 1104 | `frame_001264.png` | `ab0d012c…d71d6158` |
+| AssignPad (`S4ExhibitionAssignPad`) | 1590 | `frame_001714.png` | `02a60395…98d3e2bf` |
+| PlayerSelect (Federer, CPU Nadal) | 1890 | `frame_002254.png` | `76d077f9…59f1bb0e` |
+| Venue select (Rod Laver Arena, hard) | 2492 | `frame_002614.png` | `7e0535f2…0ed78003` |
+| Game settings (classic, 3 sets, 3 games) | 2792 | `frame_002854.png` | `66895c1e…67da4db9` |
+| Match intro (`S4InGameIntro`) | 3295 | `frame_003514.png` | `4ad10313…f5a91df6` |
+| In match (`S4InGameMatch`): serve, timing feedback "TOO SOON" | 3740 / 5134 | `frame_005134.png` | `8af5b1e8…cd1c5147` |
+| Rally, human shot charging (power ring) | 5404, 5434 | `frame_005404.png`, `frame_005434.png` | `270b4995…15e327bd`, `19a7306d…dc7551fd` |
+| Points and shots per point | – | `points.csv`, `shots.csv` (tools/recomp/rally_summary.py) | |
+| Per-swap game state | – | `watch.csv` (`tools/recomp/rexproj/watch_rally.txt`) | `18f36dbb…1b5d4886` |
+| Video of the whole run (366 captures, 6 fps, 61 s) | – | `../../rc3_m7_full.mp4` | `376360fb…8cf90e6e` |
+
+Full hashes: `frames_sha256_all.txt` in the run directory (all 366 captures, taken before pruning the
+directory to 100 frames).
+
+### 8.1 Commands
+
+```sh
+# once per boot of the host (see 8.4): lavapipe maps every device-memory allocation separately
+sysctl -w vm.max_map_count=1048576
+
+# runtime library with patch 0006 (file log), kept apart from work/recomp/rexsdk (other runs use it)
+git -C work/recomp/ref/rexglue-sdk apply ../../../../tools/recomp/patches/rexglue/0006-rc3-file-access-log.patch
+ninja -C work/recomp/rexbuild -j2 librexruntime.so            # 10 s: one TU and the link
+mkdir -p work/recomp/rc3/lib && cp work/recomp/ref/rexglue-sdk/out/linux-amd64/librexruntime.so work/recomp/rc3/lib/
+
+# input script: menu path + 80 serve/return cycles
+python3 tools/recomp/rexproj/gen_rally.py tools/recomp/rexproj/nav_match.txt work/recomp/rc3/nav_m7.txt
+
+# run (watchdog + retries; m7 passed on the first try)
+TS4_LIB_PREPEND=$PWD/work/recomp/rc3/lib REX_FILE_LOG_NAME=files_raw.csv TS4_SCRIPT_LOG_NAME=script.csv \
+TS4_ISO="$PWD/orig/54540859/disc_archive/Top Spin 4 (World) (En,Fr,De,Es,It).iso" \
+TS4_INPUT_SCRIPT=$PWD/work/recomp/rc3/nav_m7.txt TS4_WATCH=$PWD/tools/recomp/rexproj/watch_rally.txt \
+TS4_SHOT_EVERY=30 TS4_SHOT_RETRY_MS=0 TS4_EXIT_AT_SWAP=11000 REX_DRAW_EVERY=10 STALL_BT=1 \
+tools/recomp/rexproj/run_match.sh work/recomp/rc3/run/m7 3000 4
+
+# results
+python3 tools/recomp/rally_summary.py work/recomp/rc3/run/m7/watch.csv --shots work/recomp/rc3/run/m7/shots.csv
+python3 tools/recomp/file_access.py work/recomp/rc3/run/m7/files_raw.csv work/recomp/rc3/run/m7/watch.csv \
+  work/recomp/rc3/fa_m7 --iso "orig/54540859/disc_archive/Top Spin 4 (World) (En,Fr,De,Es,It).iso" \
+  --inventory work/disc/inventory
+ffmpeg -framerate 6 -pattern_type glob -i 'work/recomp/rc3/run/m7/frame_*.png' -c:v libx264 \
+  -pix_fmt yuv420p -crf 26 work/recomp/rc3/rc3_m7_full.mp4                 # ffmpeg 6.1.1
+```
+
+Tools: the RC2 binaries (`work/recomp/rc2/rex/build/ts4`, unchanged since 2026-11-14), Mesa lavapipe
+25.2.8, ffmpeg 6.1.1, Python 3 standard library.
+
+### 8.2 The menu path, as it runs
+
+`tools/recomp/rexproj/nav_match.txt` gates every press on the RUI scene name (frontend-map.md 1.1) and
+leaves about 90 swaps after each scene change. Every `wait` in m7 was satisfied; none timed out.
+
+| Scene (m7 swap) | Presses | Notes |
+|---|---|---|
+| S4Loading (484) → S4StartScreen (800) | START | The Loader START pulses can all land before Swing listens; the script presses START again once the start screen is up |
+| SPopupSave, S4PlayerLoadingIndicator → S4PG_InGame (918) | START once the practice-ground frame counter passes 120 | as RC2 |
+| S4MainMenu (1104) | A | Game Modes |
+| S4MainMenuSubOffline (1352) | A | Exhibition |
+| S4MainMenuSubExhibition (1471) | A | Single |
+| S4ExhibitionAssignPad (1590) | A, A | **two** presses, not three: the second already opens PlayerSelect |
+| S4ExhibitionPlayerSelect (1890) | A, A | P1 (cursor on Federer), then the CPU opponent (Nadal). A save popup flashes on entry |
+| S4ExhibitionAIDifficulty (2342) | A | default difficulty |
+| S4ExhibitionVenueSelect (2492) | A | Rod Laver Arena |
+| S4ExhibitionConfig (2792) | A | classic scoring, 3 sets, 3 games per set, no super tie-break |
+| S4Loading (2943) → S4InGameIntro (3295) | A, A, A | the presses skip the player presentations |
+| S4InGameMatch (3740) | serve/rally cycles (8.3) | |
+
+The direct ChangePart(InGame) route was not needed.
+
+### 8.3 Serve and rally
+
+There is no AI-vs-AI option in the exhibition configuration screen (frontend-map.md 3.3 already
+suspected it), so the human side is scripted. The input script cannot branch, so
+`tools/recomp/rexproj/gen_rally.py` writes cycles that use a timeout as the "we serve" branch:
+
+```
+wait f32 <players[1] S+0xE00 power> > 0 max=300   # the CPU swings (power is set at its shot, cleared ~12 swaps later)
++35 A                                             # hold A (Flat); serve = toss on hold, hit on release
++70 -                                             # in a rally the game fires a held shot itself 12 frames before contact
+wait f32 <players[1] S+0xE00 power> == 0 max=200
+```
+
+Observed (watch_rally.txt, m5-m7; I = interpretation):
+
+- `S+0x5D8` (players[0]) is 1 while the human is about to serve (the serve phase), 0 otherwise.
+- Power `S+0xE00` rises while A is held: 0.35 after about 30 swaps, 0.465 after 40, 0.81 after 70; it
+  is cleared after the shot. The shot outcome hash `S+0x714` reads `0xCA68AAEC` (In) after shots that
+  landed.
+- Match state word `[inst0+0x30]+0x318`: `0x029EAAF4` during the serve phase, `0x02083CFD` while the ball is
+  in play, then `0x4F8D4E29` or `0x85E3E155` when the point ends (I: two kinds of point end; not named).
+- The ball chain (`ball+0x40` position, `+0x4F0` velocity) reads (0,0,0) before the toss and live values
+  in play. Positions are world cm: |x| about 1,190 at the baselines, y up to about 285 at the serve.
+- The HUD shows the timing feedback ("TOO SOON", "TOO LATE") and the power ring for the human's shots.
+
+m7 points (`points.csv`; a "shot" is a sign change of ball x velocity while live, so serve faults count
+as extra serves):
+
+| Point | Server | Shots | Hitters |
+|---:|---|---:|---|
+| 1 | p0 (human, Federer) | 3 | p0 p0 p1 |
+| 2 | p0 | 6 | p0 p1 p0 p1 p0 p1 |
+| 3 | p0 | 4 | p0 p1 p0 p1 |
+| 4 | p0 | 4 | p0 p0 p1 p0 |
+| 5 | p1 (CPU, Nadal) | 3 | p1 p0 p1 |
+| 6 | p1 | 4 | p1 p1 p0 p1 |
+| 7 | p1 | 3 | p1 p0 p1 |
+
+The last capture (swap 10924) shows the scoreboard at NAD 1 game, 40-0 in game 2: the CPU won all seven
+points. The human's returns are timed blindly (35 + 70 swaps after the CPU's hit), so most are "too
+soon"/"too late"; a better driver would aim the press at the ball's predicted arrival
+(`ball_pos`, `ball_vel` and the gp4b ball model) instead.
+
+**Watch sampling.** `watch.csv` has 2,288 rows for 11,000 swaps: the frame thread polls the swap counter
+every millisecond, and with `REX_DRAW_EVERY=10` skipped swaps pass faster than that, so rows are a
+sample (about one row every few swaps, denser around drawn frames). Script `wait` lines are evaluated on
+every pad poll and are not affected.
+
+### 8.4 What blocked, and the workarounds
+
+| Problem | Cause | Workaround |
+|---|---|---|
+| m1: `LLVM ERROR: Unable to allocate section memory!` at swap 4990, in the match. m3: the GPU thread spun in lavapipe pipeline creation (re-faulting inside Xenia's exception handler) and every swap stopped at 4850 | **vm.max_map_count (65,530) exhausted.** At the hang the process had 65,532 mappings, 62,980 of them `/memfd:allocation`: lavapipe maps each Vulkan device-memory allocation separately, and the match allocates far more than the menus (2,450 mappings at the main menu) | `sysctl -w vm.max_map_count=1048576` before a run that reaches a match. Runs m5-m7 then passed the match load |
+| m2, m4, m6 (try 1): the boot stops on a blank `S4StartScreen`; file reads stop (the last read is the same 32 KB of Global.arc at offset 119,085,056 in passing and failing runs) and the scene never changes | not found; nondeterministic (4 of 7 boots passed). It happens before the START press, so it is not input | `run_match.sh` kills a try that is still on S4StartScreen at swap 2,600 (or whose swap count stops for 180 s) and retries; `STALL_BT=1` saves a gdb backtrace of all threads |
+| Watchdog | `pgrep -f` matched the `timeout` wrapper, not ts4 | `run_match.sh` matches only processes named `ts4` whose command line has this run's log path |
+| **In-match rendering is incomplete** | with the gameplay camera the court surface, the players and the stands render black (FSI path); the net, the HUD, the ball and the shadow/position markers render. The practice ground and the intro's crowd render. Run `w3` (`REX_DRAW_WINDOW=3`, the last 3 of every 10 swaps drawn) looks the same, so draw skipping is not the cause. Its replay camera after a point (`w3/frame_004500.png`, sha256 `c12a253d…821e7816`) renders the crowd, boards and umpire chair but the player as a black silhouette (I: a lighting input of the in-match shaders, such as a shadow map, exposure or light-probe texture, is black or not resolved) | not solved; see 8.6 |
+
+### 8.5 File access log (for pre-packed browser assets)
+
+Patch `tools/recomp/patches/rexglue/0006-rc3-file-access-log.patch` (sha256 `541a4e17…6b992b0995`) adds
+`REX_FILE_LOG=<csv>` to `NtCreateFile`/`NtOpenFile` (one `O` line per successful open: swap, handle,
+device path, size) and `NtReadFile` (one `R` line per read: swap, handle, path, offset, requested and
+returned bytes). Nothing changes unless the variable is set; the line is flushed per call (about 3,100 reads
+in a full run, no visible timing change). `tools/recomp/file_access.py` joins it with the scene from
+`watch.csv` and, given the ISO, maps every read inside a `.arc` to the archive members it covers (each FAT
+is read straight from the image; member names from `work/disc/inventory/*.tsv` where known).
+
+Outputs (m7, boot to swap 11,000, two points into game 2):
+
+| File | Contents |
+|---|---|
+| `work/recomp/rc3/file_access.csv` | one row per distinct read: path, offset, size, first swap, scene, count, the .arc members it covers (2,514 rows) |
+| `work/recomp/rc3/file_summary.csv` | per file: size, opens, reads, bytes read, distinct bytes, merged ranges, first/last swap, scenes |
+| `work/recomp/rc3/scene_summary.csv` | per scene: reads, bytes, files |
+| `work/recomp/rc3/arc_members.csv` | per .arc member touched: hash, name, offset, size, first swap, scene, bytes covered (3,621 members) |
+
+Totals: 27 files opened, 25 read (the other two are the `Harddisk0` partition and cache probes), 3,142
+reads, 222.1 MB read, **201.6 MB distinct** out of a 7.84 GB image.
+
+| Scene at the read | Reads | Bytes | Files |
+|---|---:|---:|---:|
+| (no scene: Loader, boot) | 708 | 87,431,941 | 18 |
+| S4Loading (practice ground and match loads) | 879 | 86,168,690 | 10 |
+| S4PlayerLoadingIndicator | 267 | 28,328,910 | 4 |
+| S4InGameMatch | 976 | 9,967,616 | 2 |
+| S4ExhibitionVenueSelect | 144 | 4,718,592 | 1 |
+| S4ExhibitionPlayerSelect | 109 | 3,571,712 | 1 |
+| S4InGameIntro | 25 | 804,000 | 2 |
+| SPopupSave | 21 | 688,128 | 1 |
+| S4ExhibitionAIDifficulty | 13 | 425,984 | 1 |
+
+Per file (bytes distinct / file size):
+
+- **read whole**: Core.arc 36,997,962 (all 1,250 members), PracticeGroundPart.arc 26,235,289,
+  Melbourne.arc 42,943,781 (the venue, 691 members), Baked_Federer0.arc 13,066,727 and Baked_Nadal0.arc
+  11,623,860 (one per player picked), Media\XUI\Attract_1280x720.wmv 40,014,382 (the attract movie,
+  Loader), PressStartTrack.xwb 6,002,688, PressStart.xzp 928,447, 2KSPORTS_MOVIE_1280x720.wmv
+  1,426,596, and the small Loader files (Legals wmv, Common.xzp, Startup.xzp, DroidSans-Bold.ttf,
+  PressStartActivation.xwb, PressStartValidation.xwb, Locale\Eng\...\Loading.png);
+- **partly read**: Global.arc 12.6 MB of 128.9 MB (613 of 4,174 members), CutScenes.arc 6.5 MB of
+  478.9 MB (30 of 2,093), GlobalMem.arc 0.39 of 1.6 MB, PlayerCreator_Male.arc 0.42 of 14.3 MB,
+  PlayerCreator_Common/Female/Female_Texture/Male_Texture.arc 0.13-0.23 MB each (headers, I),
+  Media\Sounds\Crowd_Huge_Full_Streamed.fsb, Crowd_Huge_Full_Streamed_2.fsb and Music.fsb (streamed,
+  0.2-0.6 MB so far).
+
+Not in the log: the three XEX modules (the host loads them from `rc2/rex/game`, not through
+`NtReadFile`; the game also reads the CORETECH section from its loaded image) and anything a longer
+match, another venue or player, or other modes would load. A browser asset pack for this exact path is
+the files above; other venues and players add their own `<Venue>.arc` and `Baked_<Player>N.arc`.
+
+### 8.6 Next
+
+1. **In-match rendering.** Draw skipping is ruled out (run `w3`). Next: `REX_FRAME_TRACE` of one match
+   frame (which render targets and resolves feed the player and court draws), checks C1-C9 of
+   renderer-map.md on that frame, and a try of the default render-target path on a real GPU (4.3).
+2. **Start-screen stall.** Take `STALL_BT=1` backtraces of a failing boot and compare the loader threads
+   (PamReadThread, the module manager) with a passing one.
+3. **Better rally driver.** Trigger the human's press on predicted ball arrival, and log the watch on the
+   guest thread every swap (the frame thread samples).
+4. Toward the browser: see the RC3 report (own audio → own renderer/D3D hook → Emscripten/WebGPU).
+
+Files added or changed in the repo for RC3: `tools/recomp/rexproj/nav_match.txt`, `watch_rally.txt`,
+`gen_rally.py`, `run_match.sh`, `headless.sh` (`TS4_LIB_PREPEND`), `tools/recomp/file_access.py`,
+`tools/recomp/rally_summary.py`, `tools/recomp/patches/rexglue/0006-rc3-file-access-log.patch`, and this
+section.

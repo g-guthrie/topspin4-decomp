@@ -1,0 +1,73 @@
+# Boot -> practice ground -> main menu -> exhibition (single, human vs CPU) -> match (RC3).
+# Same boot prefix as nav_pg.txt; then every menu press is gated on the RUI scene name
+# ([[[[[0x88D45A60]+0x1B0]+0x6C]+0x50]+0x60], frontend-map.md s1.1) and followed by ~90 swaps
+# so WaitForTexturePacks/ChangeScene can finish. max= lets the script carry on if a name differs.
+200 START
++8 -
++40 START
++8 -
++40 START
++8 -
++40 START
++8 -
++40 START
++8 -
+wait u32 0x88D45B1C != 0 max=3000
+# The Loader pulses above can all land before Swing's start screen listens (run m2 stalled on
+# S4StartScreen), so press START again once the scene is up.
+wait str [[[[[0x88D45A60]+0x1B0]+0x6C]+0x50]+0x60] == S4StartScreen max=3000
++60 START
++8 -
+wait str [[[[[0x88D45A60]+0x1B0]+0x6C]+0x50]+0x60] == S4PG_InGame max=3000
+wait u32 [[[[0x88D45B00]+0x78]]+0x30]+0x310 > 120 max=4000
++30 START
++8 -
+idle NtReadFile 150 max=3000
+wait str [[[[[0x88D45A60]+0x1B0]+0x6C]+0x50]+0x60] == S4MainMenu max=1500
+# Main menu: GameModes (curSel 0)
++90 A
++8 -
+wait str [[[[[0x88D45A60]+0x1B0]+0x6C]+0x50]+0x60] == S4MainMenuSubOffline max=600
+# Exhibition (first item)
++90 A
++8 -
+wait str [[[[[0x88D45A60]+0x1B0]+0x6C]+0x50]+0x60] == S4MainMenuSubExhibition max=600
+# Single (first item)
++90 A
++8 -
+wait str [[[[[0x88D45A60]+0x1B0]+0x6C]+0x50]+0x60] == S4ExhibitionAssignPad max=900
+idle NtReadFile 60 max=600
+# AssignPad: two presses (move the master pad to the left side, lock). Runs m1/m3 showed that the
+# second press already opens PlayerSelect.
++90 A
++8 -
++90 A
++8 -
+wait str [[[[[0x88D45A60]+0x1B0]+0x6C]+0x50]+0x60] == S4ExhibitionPlayerSelect max=900
+idle NtReadFile 90 max=900
+# PlayerSelect: P1, then the CPU opponent (two presses; the second opens AIDifficulty)
++90 A
++8 -
+idle NtReadFile 60 max=600
++60 A
++8 -
+wait str [[[[[0x88D45A60]+0x1B0]+0x6C]+0x50]+0x60] == S4ExhibitionAIDifficulty max=900
++90 A
++8 -
+wait str [[[[[0x88D45A60]+0x1B0]+0x6C]+0x50]+0x60] == S4ExhibitionVenueSelect max=900
+idle NtReadFile 60 max=600
++90 A
++8 -
+wait str [[[[[0x88D45A60]+0x1B0]+0x6C]+0x50]+0x60] == S4ExhibitionConfig max=900
++90 A
++8 -
+# Match load: S4Loading, then the InGame part. A skips the player presentations of the intro.
+wait str [[[[[0x88D45A60]+0x1B0]+0x6C]+0x50]+0x60] == S4InGameIntro max=6000
++200 A
++8 -
++100 A
++8 -
++100 A
++8 -
+wait str [[[[[0x88D45A60]+0x1B0]+0x6C]+0x50]+0x60] == S4InGameMatch max=3000
+# Serve and rally lines follow (appended by gen_rally.py, or end here).

@@ -1,0 +1,73 @@
+diff --git a/src/kernel/xboxkrnl/xboxkrnl_io.cpp b/src/kernel/xboxkrnl/xboxkrnl_io.cpp
+index cce4f65..704cb7c 100644
+--- a/src/kernel/xboxkrnl/xboxkrnl_io.cpp
++++ b/src/kernel/xboxkrnl/xboxkrnl_io.cpp
+@@ -29,6 +29,34 @@
+ #include <rex/system/xtypes.h>
+ #include <rex/thread/mutex.h>
+ 
++#include <cstdio>
++#include <cstdlib>
++#include <mutex>
++#include <rex/import_trace.h>
++
++// RC3: REX_FILE_LOG=<file.csv> appends one line per successful open and per read:
++//   O,<swap>,<handle>,<path>,<size>        R,<swap>,<handle>,<path>,<offset>,<requested>,<read>
++// <swap> is the VdSwap count. No effect unless the variable is set.
++namespace {
++std::FILE* Rc3FileLog() {
++  static std::FILE* f = [] {
++    const char* p = std::getenv("REX_FILE_LOG");
++    std::FILE* out = p ? std::fopen(p, "w") : nullptr;
++    if (out) std::fprintf(out, "op,swap,handle,path,offset_or_size,requested,read\n");
++    return out;
++  }();
++  return f;
++}
++std::mutex& Rc3FileLogMutex() {
++  static std::mutex m;
++  return m;
++}
++std::string Rc3FilePath(rex::system::XFile* file) {
++  auto* dev = file->device();
++  return (dev ? dev->mount_path() : std::string()) + "\\" + file->path();
++}
++}  // namespace
++
+ namespace rex::kernel::xboxkrnl {
+ using namespace rex::system;
+ 
+@@ -168,6 +196,14 @@ u32 NtCreateFile_entry(mapped_u32 handle_out, u32 desired_access,
+   }
+ 
+   *handle_out = handle;
++  if (XSUCCEEDED(result) && file && Rc3FileLog()) {
++    std::lock_guard lock(Rc3FileLogMutex());
++    uint64_t size = vfs_file && vfs_file->entry() ? vfs_file->entry()->size() : 0;
++    std::fprintf(Rc3FileLog(), "O,%llu,0x%X,%s,%llu,,\n",
++                 (unsigned long long)rex::trace::GetImportCount("__imp__VdSwap"), (uint32_t)handle,
++                 Rc3FilePath(file.get()).c_str(), (unsigned long long)size);
++    std::fflush(Rc3FileLog());
++  }
+   if (XFAILED(result)) {
+     REXKRNL_IMPORT_FAIL("NtCreateFile", "path='{}' -> {:#x}", target_path, result);
+   } else {
+@@ -213,9 +249,18 @@ u32 NtReadFile_entry(u32 file_handle, u32 event_handle, mapped_void apc_routine_
+     if (true || file->is_synchronous()) {
+       // Synchronous.
+       uint32_t bytes_read = 0;
++      uint64_t rc3_offset = byte_offset_ptr ? static_cast<uint64_t>(*byte_offset_ptr) : file->position();
+       result = file->Read(buffer.guest_address(), buffer_length,
+                           byte_offset_ptr ? static_cast<uint64_t>(*byte_offset_ptr) : -1,
+                           &bytes_read, apc_context.guest_address());
++      if (Rc3FileLog()) {
++        std::lock_guard lock(Rc3FileLogMutex());
++        std::fprintf(Rc3FileLog(), "R,%llu,0x%X,%s,%llu,%u,%u\n",
++                     (unsigned long long)rex::trace::GetImportCount("__imp__VdSwap"),
++                     (uint32_t)file_handle, Rc3FilePath(file.get()).c_str(),
++                     (unsigned long long)rc3_offset, (uint32_t)buffer_length, bytes_read);
++        std::fflush(Rc3FileLog());
++      }
+       if (io_status_block) {
+         io_status_block->status = result;
+         io_status_block->information = bytes_read;
