@@ -120,3 +120,27 @@ These are the slowest tests, measured locally in a clean worktree at `0b2a4b1`
   The runner's log shows that one process, `test_fn_equiv_q5f` (40.8 s), is
   the critical path. The syntax check takes 24.8 s and `test_fn_equiv`
   takes 19.4 s.
+
+### 5. Split the emulator modules (kept)
+
+- **Hypothesis.** With modules in parallel, one process (all of
+  `test_fn_equiv_q5f`, 40.8 s) is the critical path. If the two slowest
+  single tests get processes of their own and start first, and the rest of
+  `test_fn_equiv_q5f` and `test_fn_equiv` is cut into 4 and 3 slices of test
+  ids, the critical path should drop to the slowest single test.
+- **Change.** `SLOW_TESTS` and `SPLIT` in `tools/run_tests.py` set this up.
+  The total test count is still checked against discovery (819).
+- **Result** (commit `b11825c`, run 48937557660 with 3 attempts):
+
+  | | Iteration 4 | Split |
+  |---|---|---|
+  | Job wall time | 55, 37, 51 s (median 51 s) | 42, 48, 39 s (median 42 s) |
+  | Test step | 42, 26, 41 s | 27, 39, 20 s |
+
+  The critical path is now one test,
+  `StrideTests.test_loop_is_covered_and_requested_trials_recorded`, at
+  25.6 s. Under cProfile it makes 559 emulator runs and 3.5 million
+  Python-hooked basic blocks, and almost all of its time is in the unicorn
+  memory and code hooks of `tools/fn_equiv.py`. Making it faster means
+  changing the checker under test, not the test, so that was left alone.
+  The syntax check is next at 20.1 s.
