@@ -103,9 +103,17 @@ class KeyboardDriver final : public rex::input::InputDriver,
       if (tap_rt_) p.rt = 255;
     }
     tap_buttons_ = 0, tap_lt_ = tap_rt_ = false;
+    if (on_poll) {
+      // Before the packet number, so an edit counts as a state change. Menus read XInput
+      // keystrokes, so an edited button state is also queued as keystroke events.
+      ts4kb::Pad before = p;
+      on_poll(p);
+      bool edited = p != before;
+      if (edited || hook_edited_) QueueKeystrokes(p);  // the press, then its release
+      hook_edited_ = edited;
+    }
     if (p != last_) last_ = p, packet_++;
     if (log_) Log("poll", active ? "" : "inactive", p);
-    if (on_poll) on_poll(p);
     if (out) {
       std::memset(out, 0, sizeof(*out));
       out->packet_number = packet_;
@@ -192,10 +200,12 @@ class KeyboardDriver final : public rex::input::InputDriver,
 
   // Called on the guest thread inside every poll (after the state is computed), e.g. to log guest
   // memory at the exact moment the game reads the pad (TS4_POLL_WATCH in ts4_app.h).
-  std::function<void(const ts4kb::Pad&)> on_poll;
+  std::function<void(ts4kb::Pad&)> on_poll;  // may edit the state the game sees
 
  private:
   static constexpr auto kDevice = static_cast<rex::input::DeviceId>(0x54534B00);  // 'TSK'
+
+  bool hook_edited_ = false;
 
   void Key(uint16_t vk, bool down, const char* kind, int64_t queued_us = -1) {
     if (vk > 255) return;

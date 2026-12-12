@@ -203,9 +203,9 @@ class Ts4App : public rex::ReXApp {
     auto qm = std::make_shared<ts4::QuickMatch>();
     if (!qm->Init(runtime()->memory(), runtime()->function_dispatcher())) return;
     auto prev = kb->on_poll;
-    kb->on_poll = [qm, prev](const ts4kb::Pad& p) {
+    kb->on_poll = [qm, prev](ts4kb::Pad& p) {
+      qm->OnPoll(p);  // may add START, so the poll watch below logs what the game sees
       if (prev) prev(p);
-      qm->OnPoll();
     };
   }
 
