@@ -58,3 +58,19 @@ These are the slowest tests, measured locally in a clean worktree at `0b2a4b1`
 - **Result** (commit `ab50f16`, runs 48935629395 and 48935634628). Job time
   went from 113 s to 85 s (88 s and 81 s). The `unittest` step went from
   97 s to 71 s.
+
+### 2. Index the Loader seed file once (kept)
+
+- **Hypothesis.** `test_loader_target.test_every_unit_has_a_source_split_and_seed_names`
+  runs one multiline regex over the whole `symbols.seed.txt` for each of
+  9,704 symbols, and copies `splits.txt` for each of 573 units. Building the
+  set of seed names and split headers once should make it take well under a
+  second.
+- **Change.** The test builds both sets first and then checks every unit and
+  every name against them (the per-unit `subTest` is kept).
+- **Still catches failures.** Removing one seed line or one split header
+  makes the old and the new checks fail alike. Locally the test went from
+  21.1 s to 0.07 s.
+- **Result** (commit `7d77d29`, runs 48935810600 and 48935815219). Job time
+  went from 85 s to 62.5 s (66 s and 59 s). The `unittest` step went from
+  71 s to 50 s.

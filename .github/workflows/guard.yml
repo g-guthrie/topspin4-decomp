@@ -1,8 +1,17 @@
 name: repository-guard
 
 on:
-  push:
+  # One run per change: pull requests (every push to a PR branch) and pushes to main.
+  # A push to a PR branch used to start a second, identical run.
   pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# A newer push to the same PR (or to main) cancels the run that is still going.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
