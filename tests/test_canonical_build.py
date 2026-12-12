@@ -1,8 +1,12 @@
 import json
+import sys
 import unittest
 from pathlib import Path
 
-from tools.matching import compiler_output_arg
+# tools/matching.py imports its sibling modules (ltcg_route, icf_alias) by bare name.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+
+from tools.matching import compiler_output_arg  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[1]

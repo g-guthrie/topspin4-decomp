@@ -630,6 +630,12 @@ def pick_lod0(mesh):
             k = n // nl
             sets = [list(range(i * k, (i + 1) * k)) for i in range(nl)]
             best = max(sets, key=lambda s: sum(len(mesh.groups[i].indices) for i in s))
+            # LOD sets draw the same vertices at different densities. Sets over disjoint
+            # vertices are separate parts (e.g. a shirt's torso and sleeves): keep them all.
+            verts = [set(v for i in s for v in mesh.groups[i].indices if v != 0xFFFF) for s in sets]
+            vb = verts[sets.index(best)]
+            if any(len(v & vb) < 0.5 * len(v) for v in verts if v is not vb):
+                continue
             mesh.lod_size = k
             return [(i, mesh.groups[i]) for i in best]
     mesh.lod_size = n

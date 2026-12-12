@@ -1,5 +1,8 @@
 /* 0x8864AE08 (hand match): removes an entry from the owner's list and, when it was present and is not
  * null, releases it (detach, then the standard cleanup). Sibling 0x8864A3B0 does the same for another list. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Entry Entry;
 typedef struct Vec { Entry **first; Entry **last; } Vec;
 typedef struct VVec { Entry **first; Entry **volatile last; } VVec;

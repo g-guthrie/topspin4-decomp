@@ -1,6 +1,10 @@
 /* 0x886D2A08 (hand match): creates one named object through the owner's factory and appends a
  * (value, object) pair to the owner's list for every value in the source block. The object takes its
  * name from the source block, or the empty string when the block has none. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#pragma GCC diagnostic ignored "-Wmisleading-indentation"
+#endif
 typedef struct Named { char p[8]; int state; } Named;
 typedef struct Pair { int value; Named *object; } Pair;
 typedef struct Vec { void *first; Pair *end; Pair *cap; } Vec;

@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x886F33C8: Swing_DLL.xex 0x886F33C8: Releases (vtable +8) every 0x2C-byte entry at +0x44 and erases them (88226E30), sets state 1 and flushes the owner (vtable +0x38/+0x4C), detaches and deletes every child in the vector at +0x24, empties it and zeroes the count at +0x34.
  * /Oc. Both loops: end via the owner field, begin via the vector local. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Owner Owner;
 typedef struct Entry Entry;
 typedef struct EntryVtbl { void *slots[2]; void (*release)(Entry *self); /* 0x08 */ } EntryVtbl;

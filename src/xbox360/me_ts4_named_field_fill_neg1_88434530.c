@@ -1,5 +1,8 @@
 /* 0x88434530: Looks up the named field lbl_88043BF4 on src (ts4_if_call_seq_u32_off4_88428890) and fills its 8 ints with -1; the first argument is unused. */
 /* Matched on /Oc (agAH). Same Ref accessor pattern as 8842BC60; plain index loop gives the stwu/bdnz fill. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#endif
 typedef struct Ref { void *a; void *b; } Ref;
 extern const char lbl_88043BF4[];
 extern Ref *ts4_if_call_seq_u32_off4_88428890(Ref *out, void *src, const char *name);

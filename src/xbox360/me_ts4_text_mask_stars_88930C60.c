@@ -1,5 +1,9 @@
 /* Swing_DLL.xex 0x88930C60: masks a string in place: zero the whole string with ts4_memset, then copy "********" (8 stars) over its start.
  * /Oc. The mask is built byte by byte on the stack (a string initializer gives a copy instead). Both lengths are `(int)strlen`. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memcpy ts4_host_memcpy
+#define strlen ts4_host_strlen
+#endif
 unsigned int strlen(const char *s);
 void *ts4_memset(void *dst, int c, unsigned int n);
 void *memcpy(void *dst, const void *src, unsigned int n);

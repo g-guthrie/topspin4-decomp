@@ -1,5 +1,9 @@
 /* 0x88178590: std::vector<0x60-byte item> grow path for a single insert at the end (POD copy; the item is 16-byte aligned, so the copy is an inline ldu/stdu loop instead of memcpy); direct allocator ts4_if_call_seq_u32_lbl_88D45B38_88178B78. */
 /* Matched on /Oc plain and LTCG (work/army/ME/v.py chk); _Insert_n with n = 1 and at_end = 1 inlined (model 0x882116A0). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#define __declspec(x)
+#endif
 typedef __declspec(align(16)) struct Item { __int64 q[12]; } Item;
 typedef struct Vec { Item *begin; Item *end; Item *cap; } Vec;
 Item *ts4_if_call_seq_u32_lbl_88D45B38_88178B78(void *alloc, unsigned n);

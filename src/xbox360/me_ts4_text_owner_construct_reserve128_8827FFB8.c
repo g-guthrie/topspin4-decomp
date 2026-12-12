@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x8827FFB8: constructor: zero the u32 vector at +0x800, clear the 0x800-byte text, store self at +0x80C, reserve 128 slots (heap allocator inlined).
  * /Oc. The vector init stores end through a pointer to the end slot (fixes the +0x804/+0x808 order and keeps first reloaded); allocate and reserve are __forceinline. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct UVec { unsigned int *first; unsigned int *last; unsigned int *end; } UVec;
 typedef struct Owner { char text[0x800]; UVec items; struct Owner *self; } Owner;
 extern void *lbl_88D45B38;

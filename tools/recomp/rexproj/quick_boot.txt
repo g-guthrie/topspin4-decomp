@@ -1,0 +1,16 @@
+# Boot-to-match key script (TS4_KEY_SCRIPT, with TS4_QUICK_MATCH=1, ts4_quickmatch.h).
+# The Loader's intro and its "Press START" screen need START (Escape) before Swing loads; after that
+# no input is needed: the quick-match hook switches straight to Part InGame from the first menu scene.
+200 k:Escape
++8 -
++40 k:Escape
++8 -
++40 k:Escape
++8 -
++40 k:Escape
++8 -
++40 k:Escape
++8 -
++50 k:Escape
++8 -
+wait u32 0x88D45B1C != 0 max=3000

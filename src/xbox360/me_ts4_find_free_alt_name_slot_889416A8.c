@@ -1,9 +1,14 @@
 /* Swing_DLL.xex 0x889416A8: find the first empty 0x84-byte slot in the +0x18 array of the entry keyed (keyA,keyB)
  * sibling of 889415D0 (+0x0C array) */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define strlen ts4_host_strlen
+#endif
 typedef unsigned char u8;
 typedef unsigned int u32;
 unsigned int strlen(const char *s);
+#ifdef _MSC_VER
 #pragma intrinsic(strlen)
+#endif
 
 typedef struct Hdr { int off; int cnt; } Hdr;
 typedef struct Slot84 { char name[0x84]; } Slot84;

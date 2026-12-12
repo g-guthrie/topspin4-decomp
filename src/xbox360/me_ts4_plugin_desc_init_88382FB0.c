@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x88382FB0: fills a static 0xAC-byte plugin descriptor (name label, version 0x10100, kind, flags, callback thunks)
  * and returns it; same template as 88359310. agAE: /Oc. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wpointer-to-int-cast"
+#endif
 typedef struct PluginDesc { unsigned int w[43]; } PluginDesc;
 extern PluginDesc lbl_88B36E98;
 void *ts4_memset(void *p, int v, unsigned int n);

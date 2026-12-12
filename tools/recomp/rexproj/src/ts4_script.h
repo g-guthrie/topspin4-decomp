@@ -3,7 +3,8 @@
 // Input script (TS4_INPUT_SCRIPT), one state per line, held until the next line:
 //   <frame> <buttons> [lt=N] [rt=N] [lx=N] [ly=N] [rx=N] [ry=N]
 //   frame   VdSwap count at which the state starts; "+N" = N frames after the previous line
-//   buttons '-' or names joined by '+': A B X Y START BACK UP DOWN LEFT RIGHT LB RB LS RS
+//   buttons '-' or names joined by '+': A B X Y START BACK UP DOWN LEFT RIGHT LB RB LS RS;
+//           keyboard keys as k:<Name> (k:W, k:Space, k:Shift; key scripts only, TS4_KEY_SCRIPT)
 //   lt/rt 0..255, sticks -32768..32767. '#' starts a comment.
 // Example: press START for 10 frames at frame 900, then A twice:
 //   900 START
@@ -48,6 +49,8 @@
 #include <rex/logging.h>
 #include <rex/system/xmemory.h>
 
+#include "ts4_keymap.h"
+
 namespace ts4 {
 using namespace rex;
 
@@ -55,10 +58,12 @@ struct PadState {
   uint16_t buttons = 0;
   uint8_t lt = 0, rt = 0;
   int16_t lx = 0, ly = 0, rx = 0, ry = 0;
+  uint64_t keys[4] = {};  // keyboard keys held (key scripts, TS4_KEY_SCRIPT): bit = Windows VK
   bool operator==(const PadState& o) const {
     return buttons == o.buttons && lt == o.lt && rt == o.rt && lx == o.lx && ly == o.ly &&
-           rx == o.rx && ry == o.ry;
+           rx == o.rx && ry == o.ry && !std::memcmp(keys, o.keys, sizeof(keys));
   }
+  bool Key(unsigned vk) const { return (keys[vk >> 6] >> (vk & 63)) & 1; }
 };
 
 struct ButtonName {
@@ -192,6 +197,12 @@ class InputScript {
         std::string b;
         while (std::getline(bs, b, '+')) {
           bool ok = false;
+          if (b.rfind("k:", 0) == 0) {  // keyboard key, for TS4_KEY_SCRIPT
+            if (uint8_t vk = ts4kb::VkFromName(b.substr(2)))
+              ev.state.keys[vk >> 6] |= uint64_t(1) << (vk & 63), ok = true;
+            if (!ok) REXLOG_WARN("[ts4] input script line {}: unknown key '{}'", lineno, b);
+            continue;
+          }
           for (auto& k : kButtons)
             if (b == k.name) ev.state.buttons |= k.mask, ok = true;
           if (!ok) REXLOG_WARN("[ts4] input script line {}: unknown button '{}'", lineno, b);

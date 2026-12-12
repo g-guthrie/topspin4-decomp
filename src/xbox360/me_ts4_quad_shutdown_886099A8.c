@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x886099A8: Swing_DLL.xex 0x886099A8: Stops the four owned objects (88607938 on the first two, 886078B0 on the last two), empties the byte vectors at +0x10/+0x1C, then deletes all four objects.
  * /Oc. Inline obj_delete and forceinline cw4 clears. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Obj Obj;
 typedef struct ObjVtbl { void (*destroy)(Obj *self, int flags); } ObjVtbl;
 struct Obj { const ObjVtbl *vt; };

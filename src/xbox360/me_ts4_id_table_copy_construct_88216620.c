@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x88216620: copy constructor: u32 vector (memmove copy) followed by 100- and 512-byte arrays copied with memcpy.
  * /Oc. Vector part as 88166C58; the memmove guard is written last == first for the cmplw order. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memcpy ts4_host_memcpy
+#endif
 typedef struct U32Vec { unsigned int *first; unsigned int *last; unsigned int *end; } U32Vec;
 typedef struct IdTable { U32Vec ids; unsigned char head[100]; unsigned char body[512]; } IdTable;
 unsigned int *ts4_if_call_seq_u32_lbl_88D45B38_88162340(unsigned int **owner, unsigned int n);

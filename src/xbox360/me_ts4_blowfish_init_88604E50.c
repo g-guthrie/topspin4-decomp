@@ -5,6 +5,9 @@
  * fn_88604C90 does not clobber r3), which only happens when the callee is compiled in the same unit.
  * 0x88604C90: Blowfish block encryption. ctx = {P[18], S[4][256]} (32-bit words); 16 Feistel rounds with F(x) = ((S0[a] + S1[b]) ^ S2[c]) + S3[d]; the halves are passed by pointer and written back in place. The round loop must use an int counter (a short counter is not unrolled by 4) and F must be __forceinline.
  */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 #define N 16
 typedef struct BlowfishCtx { unsigned long P[16 + 2]; unsigned long S[4][256]; } BlowfishCtx;
 static __forceinline unsigned long F(BlowfishCtx *ctx, unsigned long x)

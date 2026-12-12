@@ -1,3 +1,6 @@
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 #include "vx1_vector.h"
 /* 0x886964C0: drains the pending-command queue. Each queued entry (state 1) is consumed in order:
  * two named commands toggle the active flag and reset the limit, one resets only the limit, and one

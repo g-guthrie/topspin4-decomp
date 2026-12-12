@@ -1,5 +1,9 @@
 /* Swing_DLL.xex 0x8816CAA0: string::assign(const char *s): when s fits in the current size it overwrites the start and erases the rest (881505A8); otherwise it overwrites the whole current contents and appends the remainder (8816C930).
  * /Oc. `s + (int)strlen(s)` gives the clrrwi. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memcpy ts4_host_memcpy
+#define strlen ts4_host_strlen
+#endif
 typedef struct Text { char *p; char *last; char *end; } Text;
 unsigned int strlen(const char *s);
 void *memcpy(void *dst, const void *src, unsigned int n);

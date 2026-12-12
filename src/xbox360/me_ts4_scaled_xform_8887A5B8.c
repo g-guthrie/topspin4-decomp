@@ -1,4 +1,7 @@
 
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memcpy ts4_host_memcpy
+#endif
 typedef struct Mtx { float m[12]; float t[3]; float w; } Mtx;
 typedef struct Node { char pad[0xe0]; char xf[4]; } Node;
 typedef struct O { char pad[0x10]; float scale; } O;

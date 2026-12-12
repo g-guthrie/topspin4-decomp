@@ -2,6 +2,9 @@
  * CL2 part e: callback-pointer functions (if (g_cb) g_cb(...) gives clrrwi before mtctr).
  * Swing_DLL.xex, Xbox 360, cl.exe 16.00.10224.00, plain route, no flags.
  */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wcast-function-type"
+#endif
 #if defined(__clang__)
 #pragma clang diagnostic ignored "-Wcast-function-type-mismatch"
 #endif

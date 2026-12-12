@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x881A6D80: vector<64-byte element of eight 64-bit words>::reserve(n): allocate (ts4_if_call_seq_u32_lbl_88D45B38_881A6B90), struct-copy each element (ldu/stdu loop), release the old block.
  * /Oc. 8-byte member type gives the ld/std copy; runtime-count reserve template. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#endif
 typedef struct Elem64 { unsigned __int64 q[8]; } Elem;
 typedef struct ElemVec { Elem *first; Elem *last; Elem *end; } ElemVec;
 Elem *ts4_if_call_seq_u32_lbl_88D45B38_881A6B90(Elem **owner, unsigned int n);

@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x88624F68: Swing_DLL.xex 0x88624F68: Resets a text stream: finalizes it, empties the 0x800-byte text buffer and its vector, zeroes the counters, sets the flag, re-inits the buffer (882800B0), frees the owned object.
  * /Oc and /O1. Inline buf_reset over the cw4 copy_bytes clear. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct ByteVec { char *first; char *last; char *end; } ByteVec;
 typedef struct TextBuf {
     char data[0x800];

@@ -1,5 +1,8 @@
 /* 0x8843B590: Destructor body of a five-vtable object: sets vtables +0..+0x14, releases every refcounted object in the list at +0x30 (deleting dtor with flag 1 when its count reaches 0), frees the list storage (kind 0x17) unless externally owned, then resets the five vtables to the base set. */
 /* Matched on /Oc (agAH). Elements are not null-tested; per-buffer free helper __forceinline. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 extern unsigned int lbl_88CACF08;
 void *KeTlsGetValue(unsigned int index);
 void fn_8841A590(void *allocator, void *object, unsigned int size, int kind);

@@ -1,9 +1,14 @@
 /* Swing_DLL.xex 0x8886A998: build prefix + upcase(kind tag + item name + suffix) as a returned string
  * assign in if/else (a ?: argument schedules &name late); self-relative name read through a RelStr pointer */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define strlen ts4_host_strlen
+#endif
 typedef unsigned char u8;
 typedef unsigned int u32;
 unsigned int strlen(const char *s);
+#ifdef _MSC_VER
 #pragma intrinsic(strlen)
+#endif
 
 typedef struct Text { char *p; char *last; char *end; } Text;
 typedef struct RelStr { int off; } RelStr; /* self-relative, -1 = none */

@@ -1,5 +1,8 @@
 /* 0x88235140: std::vector<16-byte item> reallocating insert on a fixed inline-buffer allocator (4 items at +8, cap at +0x48): allocate returns the buffer, nothing is freed. */
 /* Matched on /Oc (work/army/ME/v.py chk); the 0x88283980 grow path with an inline allocate(). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#endif
 typedef struct Item { int w[4]; } Item;
 typedef struct Alloc { Item buf[4]; } Alloc;
 typedef struct Vec { Item *begin; Item *end; Alloc alloc; Item *cap; } Vec;

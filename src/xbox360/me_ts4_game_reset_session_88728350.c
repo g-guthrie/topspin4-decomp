@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x88728350: Swing_DLL.xex 0x88728350: On the global game (lbl_88D45AD4): clears the pending flag, resets the sub-block at +0xEC (8825DE40), dispatches and clears the handle at +0x1D24 (object at handle-4), empties the byte vector at +0x15650.
  * /Oc. The handle is an int (cmpwi); access it through a Sub *s local so +0xEC stays in r31. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wint-to-pointer-cast"
+#endif
 typedef struct ByteVec { char *first; char *last; char *end; } ByteVec;
 typedef struct Sub {
     char pad0[0x1fc - 0xec];

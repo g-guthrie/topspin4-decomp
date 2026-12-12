@@ -2,6 +2,10 @@
    me_886B4D00_nearmiss.cpp): clears the nine 0x44-byte slots and the track, resets and releases the owned
    sub-objects (virtual deleting destructor slot 0 with flag 1), frees the two event queues, then empties the
    32-byte and 16-byte record vectors (inlined vector::clear) and finalizes the trailing object. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#pragma GCC diagnostic ignored "-Wincompatible-pointer-types"
+#endif
 #include "ts4_vector.h"
 typedef unsigned char U8;
 typedef struct Obj Obj;

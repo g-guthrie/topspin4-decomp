@@ -1,5 +1,8 @@
 /* 0x885223F0: Releases each of the three u16 ids at the start of s that is not 0xFFFF through the releaser vtable slot 5 (id, arg) and marks it 0xFFFF; returns the address s + 0x20. The first argument is unused. */
 /* Matched on /Oc (agAH). Count-down loop over a pointer to the ids (bne on subic.). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#endif
 typedef struct Releaser Releaser;
 typedef struct ReleaserVtbl { void *slot0[5]; void (*release)(Releaser *r, unsigned short id, void *arg); } ReleaserVtbl;
 struct Releaser { ReleaserVtbl *vtable; };

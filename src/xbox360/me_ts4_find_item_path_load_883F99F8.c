@@ -1,5 +1,8 @@
 /* 0x883F99F8: sibling of 883DA1C8 over the embedded list at +0x20: skips a leading '/', matches the first component, forwards the rest to slot 3 or returns the item and optionally loads it (883D9CA0); 0x25 bad args, 0x5B not found */
 /* Matched on /O1 plain and LTCG (agV, v.py chk). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-value"
+#endif
 typedef struct Link { struct Link *next; struct Link *prev; } Link;
 typedef struct Kids { int p0; Link head; } Kids;
 typedef struct Item Item;

@@ -8,7 +8,7 @@ typedef struct Self { char p[0x12]; unsigned char b12; char p2[5]; float f18; ch
 void fn_882694D0(Node *n, int on);
 float ts4_swing_rate_886D62F8(Self *s);
 void ts4_swan_update_held_elems_886D8078(void *sub, float *pair);
-void fn_886D6AD0(void *sub, float *pair);
+void ts4_hand_layer_update_886D6AD0(void *sub, float *pair);
 void fn_88649A90(Node *n, void *p);
 void ts4_if_call_seq_fn_886465A0_88648590(Node *n, Own *o, void *x);
 void ts4_refresh_timing_pair_886D8928(Self *s)
@@ -22,7 +22,7 @@ void ts4_refresh_timing_pair_886D8928(Self *s)
         if (v > 0.0f) w = v - lead; else w = v;
         pair[0] = v; pair[1] = w;
         ts4_swan_update_held_elems_886D8078(s->f74, pair);
-        fn_886D6AD0(s->f58, pair);
+        ts4_hand_layer_update_886D6AD0(s->f58, pair);
         fn_88649A90(s->f2c, s->f2c->f70);
         ts4_if_call_seq_fn_886465A0_88648590(s->f2c, s->f20->f10->f48, s->f20->f14);
     }

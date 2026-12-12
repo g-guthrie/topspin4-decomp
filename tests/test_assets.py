@@ -459,7 +459,7 @@ class XdtTests(unittest.TestCase):
         v = (1.0, 0.0, 0.0)                         # row vector times matrix
         out = [sum(v[k] * m[4 * k + c] for k in range(3)) for c in range(3)]
         self.assertAlmostEqual(out[0], 0.0, places=6)
-        self.assertAlmostEqual(out[2], -1.0, places=6)  # D3DX left-handed yaw: +x -> -z
+        self.assertAlmostEqual(out[2], 1.0, places=6)  # game yaw is the transpose of D3DX: +x -> +z (ParisBercy stands)
 
 
 class MaterialTests(unittest.TestCase):

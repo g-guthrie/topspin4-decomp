@@ -1,6 +1,9 @@
 /* 0x886A76F8 (hand match): advances the owner's sequence by the state's rate (negated for one named
  * kind) and records whether the current step changed. The advance is forced when asked, or when the
  * state has a pending target and the amount is under the script threshold. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Step { char p[0x60]; } Step;
 typedef struct Steps { int offset; } Steps;
 typedef struct Seq { char p[0x20]; Steps *steps; Step *current; } Seq;

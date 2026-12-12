@@ -1,5 +1,8 @@
 /* 0x88468D78: Pooled deleting destructor of two word lists with u16 count/capacity headers (+0x8 then +0x0; bit 15 = not owned, mask 0x3FFF): frees each (kind 0x17); with flags bit 0 returns the object to the kind-2 free list; returns the object. */
 /* Matched on /Oc (agAH). Per-buffer inline free helper plus list_full/list_push (pool list at +0x38 + 8*kind). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 extern unsigned int lbl_88CACF08;
 void *KeTlsGetValue(unsigned int index);
 void fn_8841A590(void *allocator, void *object, unsigned int size, int kind);

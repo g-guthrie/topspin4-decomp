@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x88236708: operator+(const char *s, const FixedString &b) for the 256-byte inline-buffer string: empty result, buffer view for strlen(s) + size(b) + 1 (881A5210), terminate, append s then b (8816CF48).
  * /Oc. The inline store is copied from an uninitialised local (the target memcpys 0x100 bytes from the stack). `(int)strlen(s)` gives the clrrwi. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define strlen ts4_host_strlen
+#endif
 typedef struct FixedStore { char bytes[0x100]; } FixedStore;
 typedef struct FixedString { char *first; char *last; FixedStore store; char *end; } FixedString;
 unsigned int strlen(const char *s);

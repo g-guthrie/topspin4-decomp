@@ -5,6 +5,9 @@
  * Remaining: the target does not CSE repeated pc->state / self->pc loads (two lwz 0x74 in one case, a reload of self->pc
  * plus "mr"/"clrrwi rX,rX,0" copies), which looks like accessors inlined across modules by LTCG after CSE; ours shares them. */
 /* Swing_DLL.xex 0x88697E98: evaluate one player behaviour condition, selected by its name hash. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef unsigned char ts4_u8;
 typedef unsigned int ts4_u32;
 

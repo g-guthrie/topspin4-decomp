@@ -4,7 +4,8 @@
 #   TS4_ISO=/path/to/TopSpin4.iso tools/recomp/rexproj/headless.sh OUTDIR MAX_SECONDS [ts4 args]
 #
 # Optional env: TS4_INPUT_SCRIPT, TS4_SCRIPT_LOG, TS4_SHOT_EVERY, TS4_SHOT_RETRY_MS, TS4_WATCH,
-# TS4_EXIT_AT_SWAP, TS4_DUMP_PHYS, REX_DRAW_EVERY, REX_DRAW_WINDOW (see docs/recomp-build.md).
+# TS4_EXIT_AT_SWAP, TS4_DUMP_PHYS, REX_DRAW_EVERY, REX_DRAW_WINDOW, TS4_LIB_PREPEND, REX_FILE_LOG
+# (see docs/recomp-build.md).
 # TS4_WORK defaults to <repo>/work/recomp. TS4_RT_PATH (default fsi) picks the Vulkan render
 # target path: the default host-render-target path gives all-black Swing frames on lavapipe.
 set -u
@@ -14,7 +15,8 @@ WORK="$(cd "$WORK" && pwd)"
 OUT="$1"; SECS="$2"; shift 2
 mkdir -p "$OUT"; OUT="$(cd "$OUT" && pwd)"
 : "${TS4_ISO:?set TS4_ISO to the disc image}"
-export LD_LIBRARY_PATH=$WORK/rexsdk/lib:$WORK/rc2/rex/build
+# TS4_LIB_PREPEND: a directory searched first (RC3: the runtime with patch 0006, REX_FILE_LOG).
+export LD_LIBRARY_PATH=${TS4_LIB_PREPEND:+$TS4_LIB_PREPEND:}$WORK/rexsdk/lib:$WORK/rc2/rex/build
 export SDL_VIDEODRIVER=offscreen SDL_AUDIO_DRIVER=dummy
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-$(mktemp -d)}"
 export VK_ICD_FILENAMES=${VK_ICD_FILENAMES:-/usr/share/vulkan/icd.d/lvp_icd.json}

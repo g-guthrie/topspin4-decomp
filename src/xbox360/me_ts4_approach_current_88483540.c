@@ -2,7 +2,9 @@
 /* Matched on /Oc (agAH). Unset sentinel read into a local once; fabs via the intrinsic on double with a float cast. */
 extern const float lbl_88001A6C;
 double fabs(double);
+#ifdef _MSC_VER
 #pragma intrinsic(fabs)
+#endif
 typedef struct Approach { char pad[0x18]; float target; char pad1c[4]; float current; float snap; } Approach;
 float fn_88483540(Approach *a)
 {

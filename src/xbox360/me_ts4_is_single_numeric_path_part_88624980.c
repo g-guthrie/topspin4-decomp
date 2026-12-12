@@ -1,8 +1,13 @@
 /* Swing_DLL.xex 0x88624980: true when the path splits into one all-digit component; then posts three script lines
  * pool destructor: last=first, text[0]=0, self=p, free(first); isdigit gets (unsigned char) */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define strlen ts4_host_strlen
+#endif
 typedef unsigned int u32;
 unsigned int strlen(const char *s);
+#ifdef _MSC_VER
 #pragma intrinsic(strlen)
+#endif
 
 typedef struct NameVec { char **first; char **last; char **end; } NameVec;
 typedef struct Pool { char text[0x800]; NameVec items; struct Pool *self; } Pool;

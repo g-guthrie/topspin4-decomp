@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x8825E4F0: Swing_DLL.xex 0x8825E4F0: Releases the four refs at +0x48/+0x4C/+0x40/+0x44, runs 8825DFE0 for each 0x44-byte record index, then clears the store at +0x4: erases the records (8825E0D8 + 8825E428) and empties its two byte vectors.
  * /Oc. Inline store_clear on &o->store; the second byte vector through a ByteVec *v local (gives the equal-path store and the r30 base). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct ByteVec { char *first; char *last; char *end; } ByteVec;
 typedef struct Rec44 { char data[0x44]; } Rec44;
 typedef struct RecVec { Rec44 *first; Rec44 *last; Rec44 *end; } RecVec;

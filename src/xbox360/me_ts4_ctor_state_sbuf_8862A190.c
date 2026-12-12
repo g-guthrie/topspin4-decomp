@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x8862A190: constructor; base fn_8861B128, clears the state block at +0x24, sets the vtable, constructs the members
  * at +0x2c and +0x80. agO from agL's 3-off draft: the forceinline state_init keeps the target store order; plain and LTCG. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 extern char lbl_880F83C0[];
 void fn_8861B128(void *self);
 void ts4_call_seq_fn_88617D88_8892AFF0(void *member);

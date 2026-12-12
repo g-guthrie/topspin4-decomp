@@ -23,15 +23,21 @@ def main() -> int:
         (ROOT / "config" / "54540859" / "objects.json").read_text()
     )["swing"]["objects"]
 
-    sources = [unit["source"] for unit in MATCHING_UNITS]
+    # The build links the plain matching units plus the LTCG-route units
+    # (config/54540859/ltcg_units.json); objects.json and progress cover both.
+    ltcg_units = json.loads(
+        (ROOT / "config" / "54540859" / "ltcg_units.json").read_text()
+    )
+    units = list(MATCHING_UNITS) + ltcg_units
+    sources = [unit["source"] for unit in units]
     symbols = {
         symbol: size
-        for unit in MATCHING_UNITS
+        for unit in units
         for symbol, size in unit["symbols"].items()
     }
     if len(sources) != len(set(sources)):
         fail("canonical matching metadata contains a duplicate source")
-    if len(symbols) != sum(len(unit["symbols"]) for unit in MATCHING_UNITS):
+    if len(symbols) != sum(len(unit["symbols"]) for unit in units):
         fail("canonical matching metadata contains a duplicate symbol")
     if set(sources) != set(objects):
         fail("canonical matching sources differ from objects.json")
@@ -56,8 +62,9 @@ def main() -> int:
         for key, expected in expected_forced.items():
             if not isinstance(forced.get(key), int) or forced[key] > expected:
                 fail(f"forced link snapshot {key} is {forced.get(key)!r}, exceeds {expected}")
-        if forced["map_matching_public_functions"] != forced["input_matching_functions"]:
-            fail("forced link snapshot map count differs from its input count")
+        reached = forced["map_matching_public_functions"] + forced.get("map_matching_static_functions", 0)
+        if reached != forced["input_matching_functions"]:
+            fail("forced link snapshot map public+static count differs from its input count")
     else:
         for key, expected in expected_forced.items():
             if key == "map_matching_public_functions":
@@ -71,7 +78,7 @@ def main() -> int:
                 fail(f"forced link probe {key} is {forced.get(key)!r}, expected {expected}")
 
     base_sources = status["input_sources"]
-    by_source = {unit["source"]: unit for unit in MATCHING_UNITS}
+    by_source = {unit["source"]: unit for unit in units}
     if not base_sources or any(source not in by_source for source in base_sources):
         fail("base link probe contains an unknown or empty source set")
     base_symbols = {

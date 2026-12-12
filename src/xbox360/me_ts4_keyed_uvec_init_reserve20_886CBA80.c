@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x886CBA80: stores the key at +0x18, reserves 20 u32 slots in the vector at +4 (heap allocator via ts4_if_call_seq_fn_88883CD0_8860D250/ts4_node_alloc_for_owner_88613570, memmove, ts4_destroy_owned_object) and resets the value at +0x10 to g_ts4_event_value.
  * /Oc. allocate and reserve must be __forceinline (the allocator is expanded twice). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct UVec { unsigned int *first; unsigned int *last; unsigned int *end; } UVec;
 typedef struct Owner { unsigned int f0; UVec items; float value; unsigned int f14; unsigned int key; } Owner;
 extern void *lbl_88D45B38;

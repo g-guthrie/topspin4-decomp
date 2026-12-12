@@ -338,6 +338,11 @@ def target_sites(code: bytes, start: int, relocs: list[Reloc]) -> list[Site]:
         if r.kind in (REL24, REL14):
             sites.append(Site(index * 4, r.kind, branch_target(word, start + index * 4)))
         elif r.kind == ADDR32:
+            # Jump-table words rebuilt by the patched Jeff split are zero with a relocation to a
+            # local label `$LN<address>`: take the entry's address from the label name.
+            label = re.fullmatch(r"\$LN([0-9A-Fa-f]{8})", r.symbol or "")
+            if word == 0 and label:
+                word = int(label.group(1), 16)
             sites.append(Site(index * 4, ADDR32, word))
         elif r.kind == REFHI:
             highs.append((index, r.symbol, (word & 0xFFFF) << 16, (word >> 21) & 31))

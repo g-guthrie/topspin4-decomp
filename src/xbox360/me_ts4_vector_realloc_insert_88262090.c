@@ -1,5 +1,8 @@
 /* 0x88262090: std::vector 16-byte VMX128 items (__vector4, lvx128/stvx128 copies), direct allocator 0x882624C8, the same _Insert_n grow path as 0x8817A2A0. */
 /* Matched on /Oc (work/army/ME fn_check via the b134 build). The newcap sum uses an inline ternary to reproduce the operand order. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __declspec(x)
+#endif
 typedef struct __declspec(passinreg) __vector4 { float v[4]; } __vector4;
 typedef __vector4 Item;
 typedef struct Vec { Item *begin; Item *end; Item *cap; } Vec;

@@ -17,12 +17,17 @@ class LoaderTargetTests(unittest.TestCase):
         self.summary = json.loads((CONFIG / "match.json").read_text())
 
     def test_every_unit_has_a_source_split_and_seed_names(self):
+        # Index once instead of searching the whole files per unit and per name:
+        # a split header is a full line "<source>:" followed by a newline, and a seed
+        # name is the text before " = .text:0x" at the start of a line.
+        split_headers = set(self.splits.split("\n")[:-1])
+        seed_names = set(re.findall(r"(?m)^(.*?) = \.text:0x", self.seed))
         for unit in self.units:
             with self.subTest(source=unit["source"]):
                 self.assertTrue((ROOT / unit["source"]).is_file())
-                self.assertIn(f"\n{unit['source']}:\n", "\n" + self.splits)
-                for name in unit["symbols"]:
-                    self.assertRegex(self.seed, rf"(?m)^{re.escape(name)} = \.text:0x")
+                self.assertIn(f"{unit['source']}:", split_headers)
+                missing = [name for name in unit["symbols"] if name not in seed_names]
+                self.assertEqual(missing, [], "names missing from symbols.seed.txt")
 
     def test_summary_agrees_with_the_unit_table(self):
         symbols = {n: s for u in self.units for n, s in u["symbols"].items()}

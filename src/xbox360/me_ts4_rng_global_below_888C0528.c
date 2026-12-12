@@ -1,4 +1,7 @@
 /* Swing_DLL.xex 0x888C0528: random integer in [0, n) from the generator in the game globals (xorshift + LCG *69069, as ts4_rng_range_8861E598); 0 when n is 0. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#endif
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef unsigned __int64 u64;

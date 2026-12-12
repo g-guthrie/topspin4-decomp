@@ -75,7 +75,7 @@ typedef struct {
 } oggpack_buffer;
 
 /* FMOD codec memory hooks (context first). */
-void *fn_8836CBE8(void *ctx, long size);
+void *ts4_alloc_count_500_8836CBE8(void *ctx, long size);
 void *ts4_realloc_count_500_8836CCD8(void *ctx, void *ptr, long size);
 void ts4_if_get_u32_off500_8836CD70(void *ctx, void *ptr);
 

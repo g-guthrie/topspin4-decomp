@@ -324,14 +324,20 @@ def decode_texture(tex, buf):
     bw, bpb = BLOCK_INFO[tex.format]
     wb, hb = -(-tex.width // bw), -(-tex.height // bw)
     start = tex.data_start + tex.base
+    endian = tex.endian
+    if tex.format == K_8_8_8_8 and endian == 2:
+        # 8in32-swapped A8R8G8B8 is BGRA in memory after the swap; the raw big-endian dword is already
+        # A R G B, which is what decode_linear reads (checked on Melbourne Groun_Lines_00_2D_Di: the line
+        # mask lands in alpha, not blue)
+        endian = 0
     if tex.tiled:
         awb, ahb = (wb + 31) & ~31, (hb + 31) & ~31
         raw = buf[start:start + awb * ahb * bpb]
-        raw = endian_swap(raw, tex.endian)
+        raw = endian_swap(raw, endian)
         lin = untile(raw, wb, hb, bpb)
     else:
         stride = max(wb, (tex.pitch * 32) // bw)          # linear surfaces: pitch is in 32 texel units
-        raw = endian_swap(buf[start:start + stride * hb * bpb], tex.endian)
+        raw = endian_swap(buf[start:start + stride * hb * bpb], endian)
         if stride != wb:
             lin = b"".join(raw[y * stride * bpb:y * stride * bpb + wb * bpb] for y in range(hb))
         else:

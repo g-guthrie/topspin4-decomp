@@ -1,4 +1,8 @@
 /* CX50: nested-vector key search, Swing_DLL.xex 0x889C70A0. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#pragma GCC diagnostic ignored "-Wint-to-pointer-cast"
+#endif
 #if defined(__clang__)
 #pragma clang diagnostic ignored "-Wint-to-pointer-cast"
 #pragma clang diagnostic ignored "-Wpointer-to-int-cast"

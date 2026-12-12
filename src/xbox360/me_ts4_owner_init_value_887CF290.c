@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x887CF290: Swing_DLL.xex 0x887CF290: Zeroes the four-word block at +0x8, empties the byte vector at +0x18, stores the value at +0x4 and clears the three flag bytes.
  * /Oc and /O1. Dead 'addi r11,r3,8' = unrolled inline zero loop over &o->sub. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct ByteVec { char *first; char *last; char *end; } ByteVec;
 typedef struct Sub { int w[4]; } Sub;
 typedef struct Owner {

@@ -1,5 +1,8 @@
 /* 0x885E9568: 16-bit-header variant of 8841C678: doubles the capacity (or 1 when empty), copies the u16 count of elemSize elements, frees the old storage unless bit 15 of the u16 capacity word is set, keeps bit 14. */
 /* Matched on /Oc (agAH). Same as 8841C678 with unsigned short count/capacity; memcpy size count * elemSize here. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memcpy ts4_host_memcpy
+#endif
 extern unsigned int lbl_88CACF08;
 void *KeTlsGetValue(unsigned int index);
 void fn_8841A590(void *allocator, void *object, unsigned int size, int kind);

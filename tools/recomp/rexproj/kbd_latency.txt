@@ -1,0 +1,43 @@
+# Keyboard latency probe (TS4_KEY_SCRIPT, docs/port/input-and-latency.md). Boots to the practice
+# ground with Escape (= START) pulses, waits until the practice-ground instance ticks, then
+# presses keys at known swaps. Each press is logged in TS4_INPUT_LOG (UI-thread delivery and every
+# guest poll) and its effect per swap in the watch log (watch_input.txt).
+200 k:Escape
++8 -
++40 k:Escape
++8 -
++40 k:Escape
++8 -
++40 k:Escape
++8 -
++40 k:Escape
++8 -
+# One more START tap for the press-start screen. The driver latches it until the game's next
+# keystroke poll, which comes after a 150-200 swap loading gap (swap 535 in k2, 597 in k3).
++50 k:Escape
++8 -
+wait u32 0x88D45B1C != 0 max=3000
+wait u32 [[[[0x88D45B00]+0x78]]+0x30]+0x310 > 120 max=4000
++150 -
+# T1 move right (D), 40 swaps
++0 k:D
++40 -
+# T2 flat shot button (J), held 30 swaps
++60 k:J
++30 -
+# T3 walk up (Shift+W), 40 swaps
++60 k:Shift+k:W
++40 -
+# T4 SOCD: A then A+D (last wins -> right), 20 + 20 swaps
++60 k:A
++20 k:A+k:D
++20 -
+# T5 short tap J (2 swaps) and Space (risk) held with it
++60 k:J+k:Space
++2 -
+# T6 move left (A), 40 swaps; T7 lob (I) 10 swaps
++60 k:A
++40 -
++60 k:I
++10 -
++120 -

@@ -11,6 +11,9 @@
  * Rotation slots: server side ((n + 1) % 8 >= 4) % d, other side (n % 4 >= 2) % d, d = doubles ? 2 : 1.
  * There is no real call here (only __savegprlr_29/__restgprlr_29). Dead locals op1_pad* steer operand numbering.
  */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
+#endif
 #include "rt1_scoring.h"
 
 #define TS4_COURT_DEUCE 0x23BAED9Eu

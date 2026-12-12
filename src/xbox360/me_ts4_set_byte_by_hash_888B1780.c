@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x888B1780: unless the data handle at lbl_88D45964->+0x74 is null, forwards it by hash 0xDCCF9CD0, copies
  * value into the 1-byte field 0xF40CCD04 and copies flag 0xB01F4F95 from lbl_880CB15E (self unused). agO: LTCG only. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#endif
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef struct Out { u32 f0, f4, f8; } Out;

@@ -1,4 +1,7 @@
 /* CX50: constructors, Swing_DLL.xex 0x889C7180 and 0x889C53E0. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wpointer-to-int-cast"
+#endif
 #if defined(__clang__)
 #pragma clang diagnostic ignored "-Wint-to-pointer-cast"
 #pragma clang diagnostic ignored "-Wint-to-void-pointer-cast"

@@ -4,7 +4,7 @@
  * tie-break): ends change every 6 points, court alternates every point, the server changes every
  * 2 points after the first, and each side's rotation slot follows the 4-point cycle.
  */
-#include "/home/user/topspin4-decomp/src/xbox360/rt1_scoring.h"
+#include "rt1_scoring.h"
 
 #define TS4_COURT_DEUCE 0x23BAED9Eu
 #define TS4_COURT_AD    0xD826E563u

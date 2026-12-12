@@ -1,5 +1,8 @@
 /* 0x883CC968: reads the source level (vtable slot 0x44 of +0x138), scales it by fn_883C95B8 unless flag 8 is set, by the owner modifier gain, and by the two factors at +0x30/+0x34 */
 /* Matched on /O1 plain only (work/army/ME/v.py chk); the owner at +0x70 is tested with cmpwi, so it is typed as an int handle and cast. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wint-to-pointer-cast"
+#endif
 typedef struct S S;
 typedef struct SVt { void *f[17]; int (*get)(S *s, float *out); } SVt;
 struct S { SVt *vt; };

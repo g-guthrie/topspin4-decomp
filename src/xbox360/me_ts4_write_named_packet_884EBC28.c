@@ -1,5 +1,8 @@
 /* 0x884EBC28: Serialises a packet: opens a writer over a temporary pool byte buffer, writes tag byte 0x90, the two ints lbl_88C2688C and lbl_88C26888, and the string lbl_8808D470 as a u16 length (clamped to 0xFFFF) plus bytes; then opens a second writer on target and writes the buffer length and contents. Destroys both writers, frees the buffer (kind 0x17) and returns 0. */
 /* Matched on /Oc (agAH). The u16 length goes to the _b writer as unsigned short (clrlwi 16); the _a sibling is the signed overload. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 extern unsigned int lbl_88CACF08;
 void *KeTlsGetValue(unsigned int index);
 void fn_8841A590(void *allocator, void *object, unsigned int size, int kind);

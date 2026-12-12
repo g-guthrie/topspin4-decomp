@@ -1,5 +1,8 @@
 /* 0x8841AAC8: Pooled deleting destructor of a word buffer: if it has storage and is not externally owned, frees count words (kind 0x17); with flags bit 0 returns the header to the kind-2 per-thread free list (fn_8841A3F8 when full); returns the header. */
 /* Matched on /Oc (agAH). Free size uses the count field, read with the data pointer into locals before KeTlsGetValue; list_full/list_push helpers as in 8841C428. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 extern unsigned int lbl_88CACF08;
 void *KeTlsGetValue(unsigned int index);
 void fn_8841A590(void *allocator, void *object, unsigned int size, int kind);

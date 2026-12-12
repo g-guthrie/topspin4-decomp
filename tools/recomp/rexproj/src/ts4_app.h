@@ -14,6 +14,13 @@
 //   TS4_FRAME_LOG=file.csv   swap count and wall time per second (frame rate measurement)
 //   TS4_EXIT_AT_SWAP=n       hard-exit after n VdSwap calls
 //   TS4_DUMP_PHYS=addr:size  dump a guest physical range next to each capture (phys_<swap>.bin)
+//   TS4_KBD=0                keep ReXGlue's default input (SDL + MnK) instead of the keyboard-first
+//                            driver (ts4_kbd_driver.h: TS4_KEYS, TS4_INPUT_LOG, TS4_KEY_SCRIPT, ...)
+//   TS4_SWAP_LOG=file.csv    host time (us, same clock as TS4_INPUT_LOG) of every VdSwap seen
+//   TS4_QUICK_MATCH=1        boot straight into a match (ts4_quickmatch.h)
+//   TS4_POLL_WATCH=file      watch list (TS4_WATCH format) evaluated on the guest thread inside
+//                            every keyboard-pad poll -> TS4_POLL_WATCH_OUT (default
+//                            <TS4_SHOT_DIR>/pollwatch.csv): exact per-poll game state
 
 #pragma once
 
@@ -34,6 +41,8 @@
 #include <rex/system/xmemory.h>
 #include <rex/ui/presenter.h>
 
+#include "ts4_kbd_driver.h"
+#include "ts4_quickmatch.h"
 #include "ts4_script.h"
 
 class Ts4App : public rex::ReXApp {
@@ -48,6 +57,7 @@ class Ts4App : public rex::ReXApp {
     stop_.store(true);
     if (dumper_.joinable()) dumper_.join();
     if (frame_thread_.joinable()) frame_thread_.join();
+    if (key_thread_.joinable()) key_thread_.join();
   }
 
  protected:
@@ -58,6 +68,12 @@ class Ts4App : public rex::ReXApp {
         return ts4::CreateScriptInputSystem(path);
       };
       REXLOG_INFO("[ts4] scripted input from {}", path);
+    } else if (!(std::getenv("TS4_KBD") && std::string(std::getenv("TS4_KBD")) == "0")) {
+      bool always = std::getenv("TS4_KEY_SCRIPT") || std::getenv("TS4_KBD_ALWAYS_ACTIVE");
+      config.input_factory = [always](bool) -> std::unique_ptr<rex::system::IInputSystem> {
+        return ts4::CreateKeyboardFirstInputSystem(always);
+      };
+      REXLOG_INFO("[ts4] keyboard-first input (SDL pads + keyboard pad)");
     }
   }
 
@@ -65,6 +81,9 @@ class Ts4App : public rex::ReXApp {
     ts4::ScriptMemory() = runtime()->memory();
     StartImportDumper();
     StartFrameThread();
+    StartKeyScript();
+    StartPollWatch();
+    StartQuickMatch();
     const char* iso = std::getenv("TS4_ISO");
     if (!iso || !*iso) return;
     auto* fs = runtime()->file_system();
@@ -115,8 +134,9 @@ class Ts4App : public rex::ReXApp {
     const char* shot_dir = std::getenv("TS4_SHOT_DIR");
     const char* watch = std::getenv("TS4_WATCH");
     const char* frame_log = std::getenv("TS4_FRAME_LOG");
+    const char* swap_log = std::getenv("TS4_SWAP_LOG");
     long exit_at = EnvLong("TS4_EXIT_AT_SWAP", 0);
-    if (!shot_dir && !watch && !frame_log && !exit_at) return;
+    if (!shot_dir && !watch && !frame_log && !exit_at && !swap_log) return;
     long every = EnvLong("TS4_SHOT_EVERY", 30);
     std::string watch_out = std::getenv("TS4_WATCH_OUT")       ? std::getenv("TS4_WATCH_OUT")
                             : shot_dir                         ? std::string(shot_dir) + "/watch.csv"
@@ -130,11 +150,13 @@ class Ts4App : public rex::ReXApp {
       }
       FILE* ff = frame_log ? std::fopen(frame_log, "w") : nullptr;
       if (ff) std::fprintf(ff, "t_ms,swaps\n");
+      FILE* sf = swap_log ? std::fopen(swap_log, "w") : nullptr;
+      if (sf) std::fprintf(sf, "swap,t_us\n");
       auto t0 = std::chrono::steady_clock::now();
       auto last_log = t0;
       uint64_t last = 0, last_shot = 0;
       while (!stop_.load()) {
-        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        std::this_thread::sleep_for(std::chrono::microseconds(sf ? 200 : 1000));
         uint64_t n = rex::trace::GetImportCount("__imp__VdSwap");
         auto now = std::chrono::steady_clock::now();
         if (ff && now - last_log >= std::chrono::seconds(1)) {
@@ -146,6 +168,10 @@ class Ts4App : public rex::ReXApp {
         }
         if (n == last) continue;
         last = n;
+        if (sf) {
+          std::fprintf(sf, "%llu,%lld\n", (unsigned long long)n, (long long)ts4::NowUs());
+          if (n % 60 == 0) std::fflush(sf);
+        }
         if (wf) {
           wl.WriteRow(wf, n, runtime()->memory());
           if (n % 30 == 0) std::fflush(wf);
@@ -156,6 +182,7 @@ class Ts4App : public rex::ReXApp {
           DumpGuestRange(std::string(shot_dir), n);
         }
         if (exit_at && n >= uint64_t(exit_at)) {
+          if (sf) std::fclose(sf);
           if (wf) std::fclose(wf);
           if (ff) std::fclose(ff);
           DumpImports("exit_at_swap");
@@ -165,6 +192,80 @@ class Ts4App : public rex::ReXApp {
       }
       if (wf) std::fclose(wf);
       if (ff) std::fclose(ff);
+      if (sf) std::fclose(sf);
+    });
+  }
+
+  // TS4_QUICK_MATCH (ts4_quickmatch.h): boot straight into a match. Chained after TS4_POLL_WATCH.
+  void StartQuickMatch() {
+    auto* kb = ts4::ActiveKeyboard();
+    if (!kb) return;
+    auto qm = std::make_shared<ts4::QuickMatch>();
+    if (!qm->Init(runtime()->memory(), runtime()->function_dispatcher())) return;
+    auto prev = kb->on_poll;
+    kb->on_poll = [qm, prev](ts4kb::Pad& p) {
+      qm->OnPoll(p);  // may add START, so the poll watch below logs what the game sees
+      if (prev) prev(p);
+    };
+  }
+
+  void StartPollWatch() {
+    const char* watch = std::getenv("TS4_POLL_WATCH");
+    auto* kb = ts4::ActiveKeyboard();
+    if (!watch || !kb) return;
+    auto wl = std::make_shared<ts4::WatchList>();
+    if (!wl->Load(watch)) return;
+    std::string out = std::getenv("TS4_POLL_WATCH_OUT") ? std::getenv("TS4_POLL_WATCH_OUT")
+                      : std::getenv("TS4_SHOT_DIR") ? std::string(std::getenv("TS4_SHOT_DIR")) + "/pollwatch.csv"
+                                                    : std::string("pollwatch.csv");
+    FILE* f = std::fopen(out.c_str(), "w");
+    if (!f) return;
+    std::fprintf(f, "t_us,tid,buttons,lx,");
+    wl->WriteHeader(f);
+    auto* mem = runtime()->memory();
+    kb->on_poll = [wl, f, mem](const ts4kb::Pad& p) {
+      std::fprintf(f, "%lld,%ld,0x%04X,%d,", (long long)ts4::NowUs(), (long)syscall(SYS_gettid),
+                   p.buttons, p.lx);
+      wl->WriteRow(f, ts4::SwapCount(), mem);
+      static int n = 0;
+      if (++n % 30 == 0) std::fflush(f);
+    };
+  }
+
+  // TS4_KEY_SCRIPT: keyboard presses injected through the UI thread at chosen swaps (or when a
+  // wait/idle line clears), so a headless run exercises the same path a real key press takes:
+  // UI thread -> keyboard driver key state -> XamInputGetState -> game.
+  void StartKeyScript() {
+    const char* path = std::getenv("TS4_KEY_SCRIPT");
+    if (!path || key_thread_.joinable()) return;
+    std::string p = path;
+    long delay_us = EnvLong("TS4_KEY_SCRIPT_DELAY_US", 0);
+    key_thread_ = std::thread([this, p, delay_us] {
+      ts4::InputScript script;
+      if (!script.Load(p)) {
+        REXLOG_ERROR("[ts4] cannot read key script {}", p);
+        return;
+      }
+      if (const char* lp = std::getenv("TS4_SCRIPT_LOG"))
+        if (FILE* f = std::fopen(lp, "w")) std::fprintf(f, "swap,line,result\n"), script.SetLog(f);
+      REXLOG_INFO("[ts4] key script {}: {} lines", p, script.size());
+      ts4::PadState prev;
+      uint64_t last = ~uint64_t(0);
+      while (!stop_.load()) {
+        std::this_thread::sleep_for(std::chrono::microseconds(200));
+        uint64_t n = ts4::SwapCount();
+        if (n == last) continue;
+        last = n;
+        if (delay_us > 0) std::this_thread::sleep_for(std::chrono::microseconds(delay_us));
+        ts4::PadState st = script.Step(
+            n, [](const std::string& name) { return rex::trace::GetImportCount(name.c_str()); },
+            runtime()->memory());
+        auto* kb = ts4::ActiveKeyboard();
+        if (!kb) continue;
+        for (unsigned vk = 1; vk < 256; vk++)
+          if (st.Key(vk) != prev.Key(vk)) kb->InjectKey(uint8_t(vk), st.Key(vk));
+        prev = st;
+      }
     });
   }
 
@@ -229,4 +330,5 @@ class Ts4App : public rex::ReXApp {
   std::atomic<bool> stop_{false};
   std::thread dumper_;
   std::thread frame_thread_;
+  std::thread key_thread_;
 };

@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x88889240: constructor; base fn_8862AD78, vtable, clears the state words/flags at +0x14dc..+0x14f0, sets the
  * inner vtable at +0x14f4 and initialises the critical section at +0x14f8. agO: the void **pv store keeps the target order. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 extern char lbl_880DF260[];
 extern char lbl_880D1F0C[];
 void fn_8862AD78(void *self);

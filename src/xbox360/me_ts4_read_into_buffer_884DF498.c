@@ -1,5 +1,9 @@
 /* 0x884DF498: Reads up to maxLen bytes through fn_884DF2D0 into a temporary pool byte buffer (reserved to maxLen when positive), copies the result to dst and returns its length; returns -1 if the read fails or the result is longer than maxLen. The temporary storage is freed (kind 0x17) on both paths. */
 /* Matched on /Oc (agAH). Clamp written as ((unsigned)n >> 31) - 1 & n (a ternary or n >= 0 test folds away under the n > 0 guard); buffer free __forceinline. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#pragma GCC diagnostic ignored "-Wparentheses"
+#endif
 extern unsigned int lbl_88CACF08;
 void *KeTlsGetValue(unsigned int index);
 void fn_8841A590(void *allocator, void *object, unsigned int size, int kind);

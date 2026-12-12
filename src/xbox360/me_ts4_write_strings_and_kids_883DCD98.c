@@ -1,5 +1,8 @@
 /* 0x883DCD98: writes the lengths+1 of three names, the optional extension (slot 1, error returned), every child of the embedded list at +0x2C (errors ignored), the table size and a fourth name via fn_8832EDB0 */
 /* Matched on /O1 plain and LTCG (agV, v.py chk). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Waddress"
+#endif
 typedef struct Link { struct Link *next; struct Link *prev; } Link;
 typedef struct Kids { int p0; Link head; } Kids;
 typedef struct W W;

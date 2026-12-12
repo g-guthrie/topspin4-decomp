@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x886DFC80: binds the owner to a source (+4) and its block at source->base + 0x330 (+8), then reserves 64 __vector4 slots (16-byte aligned heap allocation, lvx/stvx copy).
  * /Oc. Same forceinline allocate/reserve as 8890EBB8 with alignment 16. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 #include "vx1_vector.h"
 typedef struct V4Vec { __vector4 *first; __vector4 *last; __vector4 *end; } V4Vec;
 typedef struct Source { unsigned char p0[0x14]; unsigned char *base; } Source;

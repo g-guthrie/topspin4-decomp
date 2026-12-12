@@ -2,7 +2,9 @@
  * with floor((float)sqrt(n)) as the search bound. agAE: plain /O2 (base flags); /Oc drops the divide traps and /O1 rotates the loop. */
 double floor(double x);
 double sqrt(double x);
+#ifdef _MSC_VER
 #pragma intrinsic(sqrt)
+#endif
 void fn_883C00E0(int n, int *facbuf)
 {
     int p = 4;

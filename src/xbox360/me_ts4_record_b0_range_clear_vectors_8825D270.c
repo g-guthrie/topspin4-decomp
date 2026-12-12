@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x8825D270: Swing_DLL.xex 0x8825D270: For each 0xB0-byte record in [first, last), empties its three byte vectors (+0x50, +0x34, +0x18, reverse member order).
  * /Oc. cw4 copy_bytes forceinline clear, as 882196D8. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct ByteVec { char *first; char *last; } ByteVec;
 typedef struct Record {
     unsigned char pad[0x18];

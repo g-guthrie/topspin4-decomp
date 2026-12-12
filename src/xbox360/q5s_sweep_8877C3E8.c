@@ -1,6 +1,9 @@
 /* Top Spin 4 (Xbox 360, Swing_DLL.xex) 0x8877C3E8: script native: argument 0 as a number, converted to u32; returns whether the global set
  * (lbl_88D45B1C, range +0x2c0..+0x2c4) contains it (find through 0x88165170).
  * Source: drafts/me_8877C3E8_nearmiss_agAZ.c (Q5S sweep, 2026-11-24); see work/specs/Q5S/sweep_8877C3E8.json for route and flags. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef unsigned int u32;
 typedef unsigned char u8;
 #define INL static __forceinline

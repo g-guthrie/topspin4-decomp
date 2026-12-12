@@ -1,5 +1,8 @@
 /* 0x886F1D90: Maps kind to a bucket index through the global kind table (-1 if absent), then returns the first 0xA0-byte record in that bucket whose u64 id matches, or 0. */
 /* Matched on /Oc (agAH). Cache the bucket end in a local assigned before the loop. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#endif
 typedef struct KeyIndex { unsigned int key; int index; } KeyIndex;
 typedef struct KeyVec { KeyIndex *begin; KeyIndex *end; } KeyVec;
 typedef struct Tables { char p0[0x28]; KeyVec *kinds; } Tables;

@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x886A6E98: Swing_DLL.xex 0x886A6E98: Releases the entries at +0x88, then walks the host vector at +0x78 back to front: pushes each host's id and the host itself back onto the pool's two free stacks (around a host reset, 886A6B68); empties the vector and commits the pool (vtable +8).
  * /Oc. Reverse loop *(it - 1) then it--; inline stack_push; last via o, first via v. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct PtrStack { void **base; char pad4[0x14 - 4]; void **top; } PtrStack;   /* 0x18, grows down */
 typedef struct Pool { const struct PoolVtbl *vt; PtrStack ids; PtrStack hosts; } Pool;
 typedef struct PoolVtbl { void *slots[2]; void (*commit)(Pool *self); /* 0x08 */ } PoolVtbl;

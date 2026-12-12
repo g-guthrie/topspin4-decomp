@@ -1,5 +1,8 @@
 /* 0x884AD988: Pooled deleting destructor: frees the 4-byte-element array at +0x4 (kind 0x17) unless externally owned; with flags bit 0 and a non-null object returns the object to the kind-2 per-thread free list, or through fn_8841A3F8 when the list is full; returns the object. */
 /* Matched on /Oc (agAH). Per-buffer inline free helper plus list_full/list_push (free list at pool +0x38 + 8*kind). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 extern unsigned int lbl_88CACF08;
 void *KeTlsGetValue(unsigned int index);
 void fn_8841A590(void *allocator, void *object, unsigned int size, int kind);

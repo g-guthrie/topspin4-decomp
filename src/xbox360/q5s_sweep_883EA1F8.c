@@ -2,6 +2,9 @@
  * resources and frees each block's data and the block array. Flags /O1.
  * Byte-exact form found by tools/perm_auto.py --targeted from drafts/me_883EA1F8_nearmiss.c (Q5S sweep, 2026-11-24): the `rpadN` locals are OP1 symbol-numbering pads (docs/agents/regalloc.md, family `pad`); the alias local(s) of the parameter change which symbol the indexed access goes through (regalloc.md C1/R2).
  * See work/specs/Q5S/sweep_883EA1F8.json for route and flags. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-variable"
+#endif
 typedef struct Mgr { int p0; void *heap; } Mgr;
 extern Mgr *lbl_88B3302C;
 extern char lbl_88039A20[];

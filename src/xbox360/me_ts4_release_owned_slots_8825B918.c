@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x8825B918: Swing_DLL.xex 0x8825B918: Unless busy: for every id in the vector at +0x12C that is in use in the global slot pool (not negative, not on the free list), releases the 0x44-byte slot (88753388) and returns the id to the free list (8825E900); then empties the vector and resets the list at +0x150.
  * /Oc. Signed count and index (int i, n) give the base-first lwzx operand order; free-list end cached, end != it. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Slot44 { char data[0x44]; } Slot44;
 typedef struct IntVec { int *first; int *last; int *end; } IntVec;
 typedef struct SlotPool {
