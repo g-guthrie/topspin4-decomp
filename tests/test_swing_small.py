@@ -1,0 +1,19 @@
+"""Host behavior checks independent of Xbox object matching."""
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+
+class SwingSmallTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("cc"), "needs a C compiler")
+    def test_field_writes_and_header_lengths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            exe = Path(tmp) / "check"
+            for name in ("bytes_after_header", "render_state_dirty_pairs"):
+                with self.subTest(name=name):
+                    src = Path(__file__).parent / "c" / (name + ".c")
+                    subprocess.run(["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
+                                    str(src), "-o", str(exe)], check=True)
+                    subprocess.run([str(exe)], check=True)
