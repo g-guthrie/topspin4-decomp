@@ -61381,3 +61381,68 @@ src/xbox360/vmx_impulse.c:
 	.text       start:0x884794E0 end:0x88479558
 	.text       start:0x8847ABE0 end:0x8847AC48
 	.text       start:0x88485BD8 end:0x88485C40
+
+src/xbox360/shared_buynode_88594848.cpp:
+	.pdata      start:0x8811DF60 end:0x8811DF68
+	.text       start:0x88594848 end:0x8859493C
+
+src/xbox360/shared_buynode_block_88594740.cpp:
+	.pdata      start:0x8811DF58 end:0x8811DF60
+	.pdata      start:0x8811E310 end:0x8811E318
+	.text       start:0x88594740 end:0x88594844
+	.text       start:0x8859D728 end:0x8859D82C
+
+src/xbox360/shared_com_misc_885993D8.cpp:
+	.pdata      start:0x8811E160 end:0x8811E168
+	.pdata      start:0x8811E578 end:0x8811E580
+	.pdata      start:0x8811E788 end:0x8811E790
+	.pdata      start:0x8811EAB0 end:0x8811EAB8
+	.text       start:0x885993D8 end:0x8859945C
+	.text       start:0x885A58F0 end:0x885A597C
+	.text       start:0x885A9F80 end:0x885AA004
+	.text       start:0x885B5A40 end:0x885B5ACC
+
+src/xbox360/shared_crt_o1_8857B010.c:
+	.pdata      start:0x8811D4C0 end:0x8811D4C8
+	.text       start:0x8857B010 end:0x8857B044
+
+src/xbox360/shared_hr_normalize_885AA560.c:
+	.text       start:0x885AA560 end:0x885AA5F0
+
+src/xbox360/shared_o1_get_ref_8828B1F8.c:
+	.pdata      start:0x881100F0 end:0x881100F8
+	.text       start:0x8828B1F8 end:0x8828B22C
+
+src/xbox360/shared_phys_alloc_o1_8857B048.c:
+	.pdata      start:0x8811D4C8 end:0x8811D4D0
+	.text       start:0x8857B048 end:0x8857B0CC
+
+src/xbox360/shared_qi_88593E40.cpp:
+	.pdata      start:0x8811DEE8 end:0x8811DEF0
+	.text       start:0x88593E40 end:0x88593EC0
+
+src/xbox360/shared_read_rect_o1_882BF220.c:
+	.pdata      start:0x88110C50 end:0x88110C58
+	.text       start:0x882BF220 end:0x882BF2BC
+
+src/xbox360/shared_request_post_thunks_885B7AC0.c:
+	.pdata      start:0x8811EC30 end:0x8811EC38
+	.pdata      start:0x8811EC38 end:0x8811EC40
+	.text       start:0x885B7AC0 end:0x885B7B74
+	.text       start:0x885B7B78 end:0x885B7C2C
+
+src/xbox360/shared_select_blit_o1_882AC548.c:
+	.text       start:0x882AC548 end:0x882AC684
+	.text       start:0x882AC688 end:0x882AC7C4
+
+src/xbox360/shared_texture_copy_882D10E0.c:
+	.pdata      start:0x88110FE8 end:0x88110FF0
+	.text       start:0x882D10E0 end:0x882D11D4
+
+src/xbox360/shared_time_fields_o1_88582C40.c:
+	.pdata      start:0x8811D870 end:0x8811D878
+	.text       start:0x88582C40 end:0x88582CC8
+
+src/xbox360/shared_xmsg_io_o1_8857A228.c:
+	.pdata      start:0x8811D418 end:0x8811D420
+	.text       start:0x8857A228 end:0x8857A2A0

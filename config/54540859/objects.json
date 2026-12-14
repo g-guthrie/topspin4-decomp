@@ -20528,6 +20528,62 @@
       "src/xbox360/vmx_impulse.c": {
         "status": "Matching",
         "source": "xbox360/vmx_impulse.c"
+      },
+      "src/xbox360/shared_buynode_88594848.cpp": {
+        "status": "Matching",
+        "source": "xbox360/shared_buynode_88594848.cpp"
+      },
+      "src/xbox360/shared_buynode_block_88594740.cpp": {
+        "status": "Matching",
+        "source": "xbox360/shared_buynode_block_88594740.cpp"
+      },
+      "src/xbox360/shared_com_misc_885993D8.cpp": {
+        "status": "Matching",
+        "source": "xbox360/shared_com_misc_885993D8.cpp"
+      },
+      "src/xbox360/shared_crt_o1_8857B010.c": {
+        "status": "Matching",
+        "source": "xbox360/shared_crt_o1_8857B010.c"
+      },
+      "src/xbox360/shared_hr_normalize_885AA560.c": {
+        "status": "Matching",
+        "source": "xbox360/shared_hr_normalize_885AA560.c"
+      },
+      "src/xbox360/shared_o1_get_ref_8828B1F8.c": {
+        "status": "Matching",
+        "source": "xbox360/shared_o1_get_ref_8828B1F8.c"
+      },
+      "src/xbox360/shared_phys_alloc_o1_8857B048.c": {
+        "status": "Matching",
+        "source": "xbox360/shared_phys_alloc_o1_8857B048.c"
+      },
+      "src/xbox360/shared_qi_88593E40.cpp": {
+        "status": "Matching",
+        "source": "xbox360/shared_qi_88593E40.cpp"
+      },
+      "src/xbox360/shared_read_rect_o1_882BF220.c": {
+        "status": "Matching",
+        "source": "xbox360/shared_read_rect_o1_882BF220.c"
+      },
+      "src/xbox360/shared_request_post_thunks_885B7AC0.c": {
+        "status": "Matching",
+        "source": "xbox360/shared_request_post_thunks_885B7AC0.c"
+      },
+      "src/xbox360/shared_select_blit_o1_882AC548.c": {
+        "status": "Matching",
+        "source": "xbox360/shared_select_blit_o1_882AC548.c"
+      },
+      "src/xbox360/shared_texture_copy_882D10E0.c": {
+        "status": "Matching",
+        "source": "xbox360/shared_texture_copy_882D10E0.c"
+      },
+      "src/xbox360/shared_time_fields_o1_88582C40.c": {
+        "status": "Matching",
+        "source": "xbox360/shared_time_fields_o1_88582C40.c"
+      },
+      "src/xbox360/shared_xmsg_io_o1_8857A228.c": {
+        "status": "Matching",
+        "source": "xbox360/shared_xmsg_io_o1_8857A228.c"
       }
     }
   }
