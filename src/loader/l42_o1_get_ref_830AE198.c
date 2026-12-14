@@ -25,6 +25,7 @@ void *ts4l_get_ref_830AE198(char *dev)
     return r;
 }
 
+#ifndef TS4_SWING_SHARED
 void *ts4l_get_ref_830AE250(char *dev)
 {
     void *r = *(void **)(dev + 0x18);
@@ -104,4 +105,5 @@ void ts4l_get_ref_out_830C2178(char *dev, void **out)
         fn_830AF140(r);
     *out = r;
 }
+#endif
 

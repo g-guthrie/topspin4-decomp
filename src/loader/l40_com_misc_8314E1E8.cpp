@@ -26,6 +26,7 @@ struct L40Src {
 };
 struct L40Info { char pad[0xbc]; int a; int b; };
 
+#ifndef TS4_SWING_SHARED
 extern "C" int ts4l_get_info_8314E1E8(L40Info *o, int *out)
 {
     if (o == 0) return 0x80070057;
@@ -36,6 +37,7 @@ extern "C" int ts4l_get_info_8314E1E8(L40Info *o, int *out)
     ((L40Src *)o)->s48()->s9(out);
     return 0;
 }
+#endif
 
 struct L40Dev {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
@@ -113,6 +115,7 @@ struct L40G {
 };
 extern "C" L40G *lbl_835312C4;
 
+#ifndef TS4_SWING_SHARED
 extern "C" void ts4l_notify_8314E408(int a, int b)
 {
     if (lbl_835312C4 != 0) {
@@ -120,6 +123,7 @@ extern "C" void ts4l_notify_8314E408(int a, int b)
         lbl_835312C4->s48()->s5(a, z == 0 ? b : 0);
     }
 }
+#endif
 
 extern "C" long _InterlockedDecrement(volatile long *value);
 #ifdef _MSC_VER
@@ -130,6 +134,7 @@ struct L40Ref { char pad0[4]; L40Peer *peer; char pad1[8]; long refs; };
 extern "C" void fn_83145F40(L40Ref *);
 extern "C" void fn_83120540(L40Ref *);
 
+#ifndef TS4_SWING_SHARED
 extern "C" long ts4l_release_83146030(L40Ref *o)
 {
     long c = _InterlockedDecrement(&o->refs);
@@ -141,6 +146,7 @@ extern "C" long ts4l_release_83146030(L40Ref *o)
     }
     return c;
 }
+#endif
 
 struct L40Rel3 {
     virtual void s0(); virtual void s1(); virtual void s2();
@@ -157,6 +163,7 @@ extern "C" void ts4l_pool_free_8316F200(void *);
 extern "C" void fn_8316F0A8(void *);
 extern "C" void ts4l_pool_free_83183080(void *);
 
+#ifndef TS4_SWING_SHARED
 extern "C" long ts4l_release_83170F60(L40Rel3 *o)
 {
     long c = _InterlockedDecrement((volatile long *)((char *)o + 4));
@@ -176,11 +183,13 @@ extern "C" long ts4l_release_83183418(L40Rel14 *o)
     }
     return c;
 }
+#endif
 
 struct L40Item2 { virtual void s0(); virtual void s1(); virtual void s2(int); };
 struct L40Node3 { L40Item2 *item; L40Node3 *next; };
 struct L40Locked { char pad[0x70]; L40Lock lk; char pad2[0x22c - 0x74]; L40Node3 *head; };
 
+#ifndef TS4_SWING_SHARED
 extern "C" void ts4l_notify_all_8316FF48(L40Locked *o, int a)
 {
     L40Node3 *n, *cur;
@@ -200,6 +209,7 @@ extern "C" void ts4l_notify_all_8316FF48(L40Locked *o, int a)
     }
     o->lk.Leave();
 }
+#endif
 
 struct L40Res2 { virtual void s0(); virtual void s1(); virtual void *s2(); };
 struct L40Prov {
@@ -217,6 +227,7 @@ struct L40Prov {
 };
 extern "C" void ts4l_interlocked_830AAAC0(void *);
 
+#ifndef TS4_SWING_SHARED
 extern "C" int ts4l_get_resource_8314DE00(L40Prov *p, void **out)
 {
     L40Res2 *r;
@@ -244,12 +255,14 @@ extern "C" void ts4l_notify_8314E490(int a)
         lbl_835312C4->s48()->s8();
     }
 }
+#endif
 
 struct L40Cb { virtual void s0(); virtual void s1(); };
 struct L40Swap { char pad[0x10]; void *p10; };
 extern "C" int fn_8314F8D8(L40Swap *, L40Cb **, int);
 extern "C" L40Cb *lbl_835312BC;
 
+#ifndef TS4_SWING_SHARED
 extern "C" int ts4l_swap_callback_83150518(L40Swap *o)
 {
     L40Cb *tmp;
@@ -263,6 +276,7 @@ extern "C" int ts4l_swap_callback_83150518(L40Swap *o)
     lbl_835312BC = tmp;
     return 0;
 }
+#endif
 
 struct L40Lk2 { char pad[0x1c]; L40Lock lk; char pad2[0x48 - 0x20]; void *cs; char pad3[0x180 - 0x4c]; int v180; };
 extern "C" int fn_8319E918(void *, int, int, int *);

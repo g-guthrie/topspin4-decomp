@@ -1,0 +1,11 @@
+/* Swing bindings for the shared l40_com_misc_8314E1E8 implementation. */
+#define TS4_SWING_SHARED 1
+#define fn_8319E918 fn_885B6398
+#define fn_83180D18 fn_885A53F0
+#define ts4l_call_seq_RtlEnterCriticalSection_831808E8 ts4_call_seq_RtlEnterCriticalSection_885A5138
+#define ts4l_locked_op_83181908 ts4_locked_op_885A58F0
+#define ts4l_if_call_seq_RtlEnterCriticalSection_8319DBA0 ts4_if_call_seq_RtlEnterCriticalSection_885B5880
+#define ts4l_broadcast_8319DDB8 ts4_broadcast_885B5A40
+#define ts4l_set_current_831759A8 ts4_set_current_885993D8
+#define ts4l_visit_all_83188540 ts4_visit_all_885A9F80
+#include "../loader/l40_com_misc_8314E1E8.cpp"

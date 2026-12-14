@@ -2,6 +2,7 @@
 typedef unsigned long u32;
 extern int ts4l_import_XMsgStartIORequest_83516BB8(u32 id, u32 msg, u32 overlapped, void *buf, u32 size);
 extern int fn_8340F0C0(void);
+#ifndef TS4_SWING_SHARED
 u32 ts4l_xmsg_io_8340B2B0(u32 a, u32 b, u32 overlapped)
 {
     u32 buf[2];
@@ -17,6 +18,7 @@ u32 ts4l_xmsg_io_8340B2B0(u32 a, u32 b, u32 overlapped)
     }
     return 0x3e5;
 }
+#endif
 
 u32 ts4l_xmsg_io_8340B238(u32 a, u32 b, u32 overlapped)
 {

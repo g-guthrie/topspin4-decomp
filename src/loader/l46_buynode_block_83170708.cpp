@@ -61,6 +61,7 @@ extern "C" L46BNode *ts4l_pool_get_block_83170708(L46BPool *s)
     return r;
 }
 
+#ifndef TS4_SWING_SHARED
 extern "C" L46BNode *ts4l_pool_get_block_83173E20(L46BPool *s)
 {
     int grow;
@@ -183,6 +184,7 @@ extern "C" L46BNode *ts4l_pool_get_block_8317C168(L46BPool *s)
     }
     return r;
 }
+#endif
 
 struct L46CNode { void *pad; L46CNode *next; void *pad2; };
 struct L46CBlk { L46CBlk *chain; L46CNode nodes[8]; };

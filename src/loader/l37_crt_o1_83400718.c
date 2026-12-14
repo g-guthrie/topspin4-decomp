@@ -8,6 +8,7 @@ extern long long ts4l_import_KeQueryPerformanceFrequency_83517418(void);
 extern u32 fn_83415B08(u32, u32);
 extern int fn_8346C650(void *);
 
+#ifndef TS4_SWING_SHARED
 int ts4l_tag_le_1000000_83400718(char *p)
 {
     return (int)(*(u32 *)(p + 4) & 0xff000000u) <= 0x1000000;
@@ -104,6 +105,7 @@ char *ts4l_copy_bounded_83400EE0(char *d, char *end, char *s, int n)
         d[i] = s[i];
     return d + n;
 }
+#endif
 
 int ts4l_query_frequency_8340BD08(long long *p)
 {
@@ -111,6 +113,7 @@ int ts4l_query_frequency_8340BD08(long long *p)
     return 1;
 }
 
+#ifndef TS4_SWING_SHARED
 int ts4l_is_c0_8340CE58(u32 a, u32 b)
 {
     return fn_83415B08(a, (unsigned char)b) == 0xc0 ? 0xc0 : 0;
@@ -150,3 +153,4 @@ void ts4l_widen_u8x4_8346D150(u8 *in, u16 *out)
     for (i = 0; i < 4; i++)
         *out++ = *in++;
 }
+#endif

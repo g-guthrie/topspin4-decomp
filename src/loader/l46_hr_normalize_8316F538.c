@@ -30,6 +30,7 @@ void ts4l_hr_normalize_8316F538(long *p)
     *p = hr;
 }
 
+#ifndef TS4_SWING_SHARED
 void ts4l_hr_normalize_83175078(long *p)
 {
     long hr;
@@ -122,3 +123,4 @@ void ts4l_hr_normalize_83189000(long *p)
     }
     *p = hr;
 }
+#endif

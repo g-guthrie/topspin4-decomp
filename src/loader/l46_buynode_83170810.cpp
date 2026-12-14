@@ -59,6 +59,7 @@ extern "C" L46Node *ts4l_pool_get_node_83170810(L46Pool *s)
     return r;
 }
 
+#ifndef TS4_SWING_SHARED
 extern "C" L46Node *ts4l_pool_get_node_83170908(L46Pool *s)
 {
     int grow;
@@ -448,3 +449,4 @@ extern "C" L46Node *ts4l_pool_get_node_8318A010(L46Pool *s)
     }
     return r;
 }
+#endif
