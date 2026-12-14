@@ -26,19 +26,6 @@ void ts4_each_item_889C28B0(struct W2aItems *s)
         fn_889C2818(s, *p);
 }
 
-struct W2aVec6 { char pad[0x30]; char *p30; char pad2[0x1c]; unsigned *begin; unsigned *end; };
-/* Swing_DLL.xex 0x886C5160 */
-void ts4_set_owner_ptrs_886C5160(struct W2aVec6 *s)
-{
-    unsigned n = ((char *)s->end - (char *)s->begin) >> 2;
-    char *dst = *(char **)((char *)s + 0x34) + 0x110;
-    unsigned i;
-    for (i = 0; i < n; i++) {
-        char *item = *(char **)((char *)s->begin + i * 4);
-        *(char **)(item + 0xc4) = dst;
-    }
-}
-
 struct W2aSub { char pad[0x24]; unsigned v24; unsigned v28; };
 struct W2a5C28 { char pad[4]; void *p4; void *p8; char pad2[0x14]; unsigned v20; char pad3[0xc]; struct W2aSub *p30; struct W2aSub *p34; };
 extern void ts4_clear_three_vectors_886C3658(void *a);

@@ -9,7 +9,7 @@ extern void ts4_xml_report_default_888A4278(d9_xml_parser *parser, const struct 
 #ifdef _MSC_VER
 __declspec(noinline)
 #endif
-int ts4_xml_do_ignore_section_888A4460(d9_xml_parser *parser, const struct ts4_xml_encoding *enc,
+static int ts4_xml_do_ignore_section_888A4460(d9_xml_parser *parser, const struct ts4_xml_encoding *enc,
                                        const char **start_ptr, const char *end, const char **next_ptr)
 {
     const char *next;

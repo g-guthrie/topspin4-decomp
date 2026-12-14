@@ -3,16 +3,16 @@
  * insert 0x881617C8. Plain route, /Oc.
  * Codegen notes: the temporary's text pointer stays in a register up to its release (r23) only when the compiler
  * knows nothing after the constructor writes it: the string constructor is declared __declspec(noalias) (as in
- * q5s_nmo25_nm_script_text_arg.cpp) and std::fill 0x88178080 is visible as a COMDAT inline copy (it only reads
- * its value argument). Without either the pointer is reloaded from the stack (92 off). This file must not be
- * linked with q5s_cont_r10_string_fill.c. */
+ * q5s_nmo25_nm_script_text_arg.cpp) and std::fill 0x88178080 is visible as a local helper (it only reads
+ * its value argument). Without either the pointer is reloaded from the stack (92 off). The external definition
+ * belongs to q5s_cont_r10_string_fill.c. */
 typedef unsigned int u32;
 #ifdef _MSC_VER
 #define Q5F1H_NOALIAS __declspec(noalias)
-#define Q5F1H_COMDAT __inline
+#define Q5F1H_LOCAL static __inline
 #else
 #define Q5F1H_NOALIAS
-#define Q5F1H_COMDAT static inline
+#define Q5F1H_LOCAL static inline
 #define __forceinline inline
 #endif
 typedef struct Q5f1hText { char *first; char *last; char *capacity; } Q5f1hText;
@@ -54,7 +54,7 @@ static __forceinline void q5f1h_text_assign(Q5f1hText *self, const Q5f1hText *ot
             ts4_string_append_range_8816C930(self, from, to);
     }
 }
-Q5F1H_COMDAT void ts4_string_fill_range_88178080(Q5f1hText *first, Q5f1hText *last, const Q5f1hText *value)
+Q5F1H_LOCAL void ts4_string_fill_range_88178080(Q5f1hText *first, Q5f1hText *last, const Q5f1hText *value)
 {
     for (; first != last; ++first)
         q5f1h_text_assign(first, value);
