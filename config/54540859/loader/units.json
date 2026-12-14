@@ -15598,6 +15598,89 @@
         "ts4l_call_seq_fn_833E1598_833E1728": 44,
         "ts4l_call_seq_ts4_get_u32_lbl_8354BA9C_83413808_83415CD0": 56
       }
+    },
+    {
+      "source": "src/loader/medium12_000.c",
+      "flags": [],
+      "symbols": {
+        "ts4l_loop_get_u32_off14_83445028": 452
+      }
+    },
+    {
+      "source": "src/loader/medium12_o1_000.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_if_call_seq_ts4_fn_831FA288_831BB458": 560,
+        "ts4l_if_call_seq_ts4l_call_seq_u32_off1c_8326B2D8_83252488": 560,
+        "ts4l_if_call_seq_ts4l_if_call_seq_u32_off0_8332DD50_83285288": 1080
+      }
+    },
+    {
+      "source": "src/loader/vector12_000.c",
+      "flags": [],
+      "symbols": {
+        "ts4l_fn_830E31D0": 24,
+        "ts4l_fn_830E31E8": 24,
+        "ts4l_fn_830E3250": 24,
+        "ts4l_fn_830E3268": 36,
+        "ts4l_fn_830E3290": 40,
+        "ts4l_fn_830E33A8": 16,
+        "ts4l_fn_830F6AD8": 24,
+        "ts4l_fn_8311B2B0": 24,
+        "ts4l_fn_83122D58": 24,
+        "ts4l_if_call_seq_u8_off8c_83492620": 168
+      }
+    },
+    {
+      "source": "src/loader/vector12_o1_000.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_addr_lbl_830871B0_830B4A30": 44,
+        "ts4l_fn_830E33D0": 16,
+        "ts4l_fn_830E3DA0": 20,
+        "ts4l_fn_830E3DB8": 16,
+        "ts4l_fn_830E5390": 144,
+        "ts4l_fn_830E5550": 224,
+        "ts4l_fn_830E5B58": 84,
+        "ts4l_fn_830E5BB8": 24,
+        "ts4l_fn_830E8330": 24,
+        "ts4l_fn_830E8348": 112,
+        "ts4l_addr_lbl_83000A10_830E83B8": 76,
+        "ts4l_fn_830EA698": 132,
+        "ts4l_addr_lbl_83000A10_830EBD20": 104,
+        "ts4l_fn_830EBD88": 80,
+        "ts4l_fn_830EDDE0": 228,
+        "ts4l_fn_830EDEC8": 228,
+        "ts4l_fn_830F0E90": 232,
+        "ts4l_get_830F1390": 268,
+        "ts4l_fn_830F1EC0": 292,
+        "ts4l_fn_830F42A8": 292,
+        "ts4l_fn_830F6C30": 56,
+        "ts4l_fn_83100FA0": 180,
+        "ts4l_fn_8311B3D8": 104,
+        "ts4l_fn_8311B440": 108,
+        "ts4l_fn_83122DE8": 116,
+        "ts4l_fn_83122FF0": 52,
+        "ts4l_fn_83163938": 60,
+        "ts4l_fn_83163978": 28,
+        "ts4l_fn_8341C078": 96,
+        "fn_8346E100": 128
+      }
+    },
+    {
+      "source": "src/loader/vector12_vmx_000.c",
+      "flags": [
+        "/QVMXReserve"
+      ],
+      "symbols": {
+        "ts4l_call_seq_fn_834D4310_834D5BE0": 120,
+        "ts4l_call_seq_fn_834D4310_834D6430": 112,
+        "ts4l_call_seq_fn_834D4310_834D6C78": 120
+      }
     }
   ]
 }

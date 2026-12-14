@@ -9583,3 +9583,63 @@ src/loader/scan12_o1_000.c:
 	.text       start:0x832A15E8 end:0x832A1680
 	.text       start:0x833E1728 end:0x833E1758
 	.text       start:0x83415CD0 end:0x83415D08
+
+src/loader/medium12_000.c:
+	.pdata      start:0x83099218 end:0x83099220
+	.text       start:0x83445028 end:0x834451F0
+
+src/loader/medium12_o1_000.c:
+	.pdata      start:0x830912D0 end:0x830912D8
+	.pdata      start:0x83093640 end:0x83093648
+	.pdata      start:0x83093F50 end:0x83093F58
+	.text       start:0x831BB458 end:0x831BB688
+	.text       start:0x83252488 end:0x832526B8
+	.text       start:0x83285288 end:0x832856C0
+
+src/loader/vector12_000.c:
+	.pdata      start:0x8309ABB8 end:0x8309ABC0
+	.text       start:0x830E31D0 end:0x830E3200
+	.text       start:0x830E3250 end:0x830E32B8
+	.text       start:0x830E33A8 end:0x830E33B8
+	.text       start:0x830F6AD8 end:0x830F6AF0
+	.text       start:0x8311B2B0 end:0x8311B2C8
+	.text       start:0x83122D58 end:0x83122D70
+	.text       start:0x83492620 end:0x834926C8
+
+src/loader/vector12_o1_000.c:
+	.pdata      start:0x8308B788 end:0x8308B790
+	.pdata      start:0x8308B7A0 end:0x8308B7A8
+	.pdata      start:0x8308B7D0 end:0x8308B7D8
+	.pdata      start:0x8308B840 end:0x8308B848
+	.pdata      start:0x8308BD60 end:0x8308BD68
+	.text       start:0x830B4A30 end:0x830B4A60
+	.text       start:0x830E33D0 end:0x830E33E0
+	.text       start:0x830E3DA0 end:0x830E3DC8
+	.text       start:0x830E5390 end:0x830E5420
+	.text       start:0x830E5550 end:0x830E5630
+	.text       start:0x830E5B58 end:0x830E5BB0
+	.text       start:0x830E5BB8 end:0x830E5BD0
+	.text       start:0x830E8330 end:0x830E8408
+	.text       start:0x830EA698 end:0x830EA720
+	.text       start:0x830EBD20 end:0x830EBDD8
+	.text       start:0x830EDDE0 end:0x830EDFB0
+	.text       start:0x830F0E90 end:0x830F0F78
+	.text       start:0x830F1390 end:0x830F14A0
+	.text       start:0x830F1EC0 end:0x830F1FE8
+	.text       start:0x830F42A8 end:0x830F43D0
+	.text       start:0x830F6C30 end:0x830F6C68
+	.text       start:0x83100FA0 end:0x83101058
+	.text       start:0x8311B3D8 end:0x8311B4B0
+	.text       start:0x83122DE8 end:0x83122E60
+	.text       start:0x83122FF0 end:0x83123028
+	.text       start:0x83163938 end:0x83163998
+	.text       start:0x8341C078 end:0x8341C0D8
+	.text       start:0x8346E100 end:0x8346E180
+
+src/loader/vector12_vmx_000.c:
+	.pdata      start:0x8309AF28 end:0x8309AF30
+	.pdata      start:0x8309AF48 end:0x8309AF50
+	.pdata      start:0x8309AF68 end:0x8309AF70
+	.text       start:0x834D5BE0 end:0x834D5C58
+	.text       start:0x834D6430 end:0x834D64A0
+	.text       start:0x834D6C78 end:0x834D6CF0
