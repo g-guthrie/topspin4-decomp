@@ -61465,3 +61465,68 @@ src/xbox360/read_resource_887EF9B0.c:
 src/xbox360/vector_copy_8847E770.c:
 	.pdata      start:0x88119130 end:0x88119138
 	.text       start:0x8847E770 end:0x8847E828
+
+src/xbox360/vector12_o1_000.c:
+	.pdata      start:0x88110880 end:0x88110888
+	.pdata      start:0x881108A8 end:0x881108B0
+	.pdata      start:0x881108D8 end:0x881108E0
+	.pdata      start:0x881108E0 end:0x881108E8
+	.text       start:0x882ABE00 end:0x882ABE80
+	.text       start:0x882ABFF0 end:0x882AC038
+	.text       start:0x882AC068 end:0x882AC0DC
+	.text       start:0x882AC0E0 end:0x882AC154
+	.text       start:0x882AC3D0 end:0x882AC470
+	.text       start:0x882AD050 end:0x882AD09C
+	.text       start:0x882AD0A0 end:0x882AD108
+
+src/xbox360/vector12_vmx_000.c:
+	.pdata      start:0x881160C8 end:0x881160D0
+	.pdata      start:0x88116300 end:0x88116308
+	.pdata      start:0x88116308 end:0x88116310
+	.pdata      start:0x88116878 end:0x88116880
+	.pdata      start:0x88116880 end:0x88116888
+	.pdata      start:0x88117170 end:0x88117178
+	.pdata      start:0x88117730 end:0x88117738
+	.pdata      start:0x88118C68 end:0x88118C70
+	.pdata      start:0x88118C70 end:0x88118C78
+	.pdata      start:0x88118EA8 end:0x88118EB0
+	.pdata      start:0x881191C8 end:0x881191D0
+	.pdata      start:0x88119918 end:0x88119920
+	.pdata      start:0x88119EF8 end:0x88119F00
+	.pdata      start:0x8811B2D0 end:0x8811B2D8
+	.pdata      start:0x8811BEB8 end:0x8811BEC0
+	.text       start:0x884089E0 end:0x88408AA0
+	.text       start:0x88412378 end:0x884123DC
+	.text       start:0x88412AA0 end:0x88412B2C
+	.text       start:0x88412B30 end:0x88412BC4
+	.text       start:0x88420868 end:0x884208C4
+	.text       start:0x884208C8 end:0x88420914
+	.text       start:0x884256D0 end:0x8842570C
+	.text       start:0x88433AC8 end:0x88433B48
+	.text       start:0x88437E80 end:0x88437ED8
+	.text       start:0x8843A790 end:0x8843A7DC
+	.text       start:0x8843DD38 end:0x8843DDA0
+	.text       start:0x88445EA8 end:0x88445F14
+	.text       start:0x88446B48 end:0x88446B84
+	.text       start:0x8844BF38 end:0x8844BFA4
+	.text       start:0x88465B98 end:0x88465C04
+	.text       start:0x88473BF8 end:0x88473D58
+	.text       start:0x884754A8 end:0x884754E0
+	.text       start:0x884790C8 end:0x88479124
+	.text       start:0x88479178 end:0x884791C0
+	.text       start:0x88479200 end:0x88479234
+	.text       start:0x8847FA78 end:0x8847FB10
+	.text       start:0x8847FBE8 end:0x8847FC24
+	.text       start:0x884969E8 end:0x88496A60
+	.text       start:0x884A86D8 end:0x884A8748
+	.text       start:0x884E3490 end:0x884E3510
+	.text       start:0x885026A0 end:0x885026C4
+	.text       start:0x8850B6B0 end:0x8850B754
+	.text       start:0x88521C80 end:0x88521CB4
+	.text       start:0x88532078 end:0x885320E0
+	.text       start:0x88535800 end:0x88535874
+	.text       start:0x88545070 end:0x885450DC
+	.text       start:0x88550868 end:0x885508CC
+	.text       start:0x885575A8 end:0x885575E8
+	.text       start:0x88561420 end:0x885614B0
+	.text       start:0x889D4FA0 end:0x889D4FBC

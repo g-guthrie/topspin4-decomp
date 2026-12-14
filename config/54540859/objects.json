@@ -20604,6 +20604,14 @@
       "src/xbox360/vector_copy_8847E770.c": {
         "status": "Matching",
         "source": "xbox360/vector_copy_8847E770.c"
+      },
+      "src/xbox360/vector12_o1_000.c": {
+        "status": "Matching",
+        "source": "xbox360/vector12_o1_000.c"
+      },
+      "src/xbox360/vector12_vmx_000.c": {
+        "status": "Matching",
+        "source": "xbox360/vector12_vmx_000.c"
       }
     }
   }

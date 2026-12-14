@@ -1,6 +1,6 @@
 # Matching build
 
-The first five thousand one hundred forty-six matching measurement units reproduce all 3,930,804 code bytes across thirty-five thousand six hundred seventy-six functions exactly.
+The first five thousand one hundred forty-eight matching measurement units reproduce all 3,935,276 code bytes across thirty-five thousand seven hundred nineteen functions exactly.
 
 ## Local prerequisites
 
@@ -33,7 +33,7 @@ The command verifies the XEX hash, runs Jeff, compiles all source units, generat
 
 ## Measurement boundary
 
-The match is 3,930,804 of 10,154,020 Swing code bytes (`38.71180000%`) and thirty-five thousand six hundred seventy-six of 46,733 objdiff functions (`76.3400650%`). The decomp-framework report has five thousand one hundred forty-six complete-source units among 28153 total units.
+The match is 3,935,276 of 10,154,020 Swing code bytes (`38.75584400%`) and thirty-five thousand seven hundred nineteen of 46,733 objdiff functions (`76.4320760%`). The decomp-framework report has five thousand one hundred forty-eight complete-source units among 28192 total units.
 
 Where a function has an accompanying eight-byte `.pdata` range, it is also a
 100% relocation-aware objdiff match. Leaf functions without an exception record
