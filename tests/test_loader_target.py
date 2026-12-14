@@ -2,6 +2,9 @@
 
 import json
 import re
+import shutil
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -56,6 +59,14 @@ class LauncherTargetTests(ModuleChecks, unittest.TestCase):
 class LoaderTargetTests(ModuleChecks, unittest.TestCase):
     directory = "loader"
     module = "Loader_DLL.xex"
+
+    @unittest.skipUnless(shutil.which("cc"), "needs a C compiler")
+    def test_strided_xy_transform(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = Path(tmp) / "transform"
+            subprocess.run(["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
+                            str(ROOT / "tests/c/transform_xy.c"), "-o", str(binary)], check=True)
+            subprocess.run([str(binary)], check=True)
 
     def test_loader_bootstrap_seed_is_present(self):
         self.assertIn("text_metadata_83517E14 = .text:0x83517E14;", self.seed)

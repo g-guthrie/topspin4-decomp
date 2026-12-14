@@ -15681,6 +15681,16 @@
         "ts4l_call_seq_fn_834D4310_834D6430": 112,
         "ts4l_call_seq_fn_834D4310_834D6C78": 120
       }
+    },
+    {
+      "source": "src/loader/transform_xy_830E8D68.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_scale_columns_830E5350": 64,
+        "ts4l_transform_xy_830E8D68": 124
+      }
     }
   ]
 }

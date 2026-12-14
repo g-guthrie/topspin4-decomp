@@ -10364,3 +10364,5 @@ fn_8346E100 = .text:0x8346E100; // type:function size:0x80
 ts4l_call_seq_fn_834D4310_834D5BE0 = .text:0x834D5BE0; // type:function size:0x78
 ts4l_call_seq_fn_834D4310_834D6430 = .text:0x834D6430; // type:function size:0x70
 ts4l_call_seq_fn_834D4310_834D6C78 = .text:0x834D6C78; // type:function size:0x78
+ts4l_scale_columns_830E5350 = .text:0x830E5350; // type:function size:0x40
+ts4l_transform_xy_830E8D68 = .text:0x830E8D68; // type:function size:0x7C
