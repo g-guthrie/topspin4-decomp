@@ -61553,3 +61553,9 @@ src/xbox360/copy_state_883CBF10.c:
 src/xbox360/large13_000.c:
 	.pdata      start:0x88126F90 end:0x88126F98
 	.text       start:0x88751100 end:0x88751458
+
+src/xbox360/audio_pair14.c:
+	.pdata      start:0x8811E2B0 end:0x8811E2B8
+	.pdata      start:0x8811E2F0 end:0x8811E2F8
+	.text       start:0x8859C988 end:0x8859CA2C
+	.text       start:0x8859D2C8 end:0x8859D398

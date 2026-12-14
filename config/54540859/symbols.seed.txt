@@ -35800,3 +35800,5 @@ fn_88425AF8 = .text:0x88425AF8; // type:function size:0x3C
 fn_88466A58 = .text:0x88466A58; // type:function size:0x20
 fn_883CBF10 = .text:0x883CBF10; // type:function size:0x1D4
 ts4_if_get_u32_off0_88751100 = .text:0x88751100; // type:function size:0x358
+ts4_get_chunk_8859C988 = .text:0x8859C988; // type:function size:0xA4
+ts4_get_counts_8859D2C8 = .text:0x8859D2C8; // type:function size:0xD0

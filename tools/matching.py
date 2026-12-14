@@ -54136,6 +54136,15 @@ MATCHING_UNITS = (
         "object": "large13_000.obj",
         "symbols": {"ts4_if_get_u32_off0_88751100": 856},
     },
+    {
+        "source": "src/xbox360/audio_pair14.c",
+        "object": "audio_pair14.obj",
+        "extra_flags": ["/O1"],
+        "symbols": {
+            "ts4_get_chunk_8859C988": 164,
+            "ts4_get_counts_8859D2C8": 208,
+        },
+    },
 )
 
 
