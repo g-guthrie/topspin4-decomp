@@ -61446,3 +61446,22 @@ src/xbox360/shared_time_fields_o1_88582C40.c:
 src/xbox360/shared_xmsg_io_o1_8857A228.c:
 	.pdata      start:0x8811D418 end:0x8811D420
 	.text       start:0x8857A228 end:0x8857A2A0
+
+src/xbox360/item30_copy_882799A8.cpp:
+	.text       start:0x882799A8 end:0x88279A30
+
+src/xbox360/item44_pop_heap_88186D48.c:
+	.pdata      start:0x881091A0 end:0x881091A8
+	.text       start:0x88186D48 end:0x88186DDC
+
+src/xbox360/tracker_owner_dtor_889A3C20.cpp:
+	.pdata      start:0x881332A0 end:0x881332A8
+	.text       start:0x889A3C20 end:0x889A3CEC
+
+src/xbox360/read_resource_887EF9B0.c:
+	.pdata      start:0x8812A048 end:0x8812A050
+	.text       start:0x887EF9B0 end:0x887EFAE4
+
+src/xbox360/vector_copy_8847E770.c:
+	.pdata      start:0x88119130 end:0x88119138
+	.text       start:0x8847E770 end:0x8847E828

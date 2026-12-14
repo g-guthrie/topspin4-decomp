@@ -20584,6 +20584,26 @@
       "src/xbox360/shared_xmsg_io_o1_8857A228.c": {
         "status": "Matching",
         "source": "xbox360/shared_xmsg_io_o1_8857A228.c"
+      },
+      "src/xbox360/item30_copy_882799A8.cpp": {
+        "status": "Matching",
+        "source": "xbox360/item30_copy_882799A8.cpp"
+      },
+      "src/xbox360/item44_pop_heap_88186D48.c": {
+        "status": "Matching",
+        "source": "xbox360/item44_pop_heap_88186D48.c"
+      },
+      "src/xbox360/tracker_owner_dtor_889A3C20.cpp": {
+        "status": "Matching",
+        "source": "xbox360/tracker_owner_dtor_889A3C20.cpp"
+      },
+      "src/xbox360/read_resource_887EF9B0.c": {
+        "status": "Matching",
+        "source": "xbox360/read_resource_887EF9B0.c"
+      },
+      "src/xbox360/vector_copy_8847E770.c": {
+        "status": "Matching",
+        "source": "xbox360/vector_copy_8847E770.c"
       }
     }
   }
