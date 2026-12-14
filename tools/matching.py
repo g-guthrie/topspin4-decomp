@@ -54098,6 +54098,29 @@ def verify_report(report: dict) -> None:
             )
 
 
+def build_plain_units(units, rebuilt_dir, compiler, wrapper, jobs):
+    def build_one(unit):
+        source = unit["source"]
+        rebuilt = rebuilt_dir / unit["object"]
+        output_arg = compiler_output_arg(rebuilt)
+        run(
+            [
+                str(wrapper),
+                str(compiler),
+                "/nologo",
+                "/c",
+                "/O2",
+                "/Oi",
+                *unit.get("extra_flags", []),
+                output_arg,
+                source,
+            ]
+        )
+        return source, rebuilt
+
+    return ltcg_route.build_objects(units, build_one, jobs)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--xex", type=Path, default=ROOT / "orig" / VERSION / MODULE)
@@ -54151,26 +54174,7 @@ def main() -> int:
     write_jeff_config(jeff_config, xex, symbols, splits, quick)
     run([str(jeff), "xex", "split", str(jeff_config), str(split_dir)])
 
-    def build_one(unit):
-        source = unit["source"]
-        rebuilt = rebuilt_dir / unit["object"]
-        output_arg = compiler_output_arg(rebuilt)
-        run(
-            [
-                str(wrapper),
-                str(compiler),
-                "/nologo",
-                "/c",
-                "/O2",
-                "/Oi",
-                *unit.get("extra_flags", []),
-                output_arg,
-                source,
-            ]
-        )
-        return source, rebuilt
-
-    rebuilt_by_source = ltcg_route.build_objects(MATCHING_UNITS, build_one, args.jobs)
+    rebuilt_by_source = build_plain_units(MATCHING_UNITS, rebuilt_dir, compiler, wrapper, args.jobs)
     # Before the LTCG units: a bad alias file stops the build here, not 40 minutes in.
     icf_alias.patch_rebuilt(list(rebuilt_by_source.values()), symbols)
     rebuilt_by_source.update(ltcg_route.build(args, rebuilt_dir, split_dir, symbols, xex))

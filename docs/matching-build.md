@@ -114,3 +114,27 @@ patched Jeff 0.3.5 and objdiff-cli 3.7.1:
   offset inside the function. Set `TS4_MATCHING_DIR` to use the split and
   symbols of an alternate `tools/matching.py --work-dir`.
 
+
+## Fast checks between full builds
+
+For ordinary units already in a current Jeff split, pass the source paths
+to the batch checker. Include all affected files when changing a header.
+For example, from the repository root with local tools installed and the
+flat image from `tools/flatten_pe.py` available, run
+
+```sh
+python3 tools/check_batch.py --jobs 4 --work-dir work/matching \
+  --pe work/exact-crosscheck/Swing_DLL.flat.pe \
+  src/xbox360/vmx_geometry.c src/xbox360/vmx_impulse.c
+```
+
+The checker recompiles the requested sources with the matching flags in
+temporary storage. It checks each declared function against the pinned
+image and split, including relocation targets and exception metadata.
+A strict extent failure may require inspecting split alignment. It leaves
+the published report and the original rebuilt objects untouched.
+
+Use `tools/fn_check.py` for new code without a split and
+`tools/ltcg_precheck.py` for affected link-time units. Refresh the split
+after changes to names, ranges, or relocation rules. The full build and
+whole-project checks remain necessary for publishing results.
