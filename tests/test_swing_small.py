@@ -19,3 +19,12 @@ class SwingSmallTests(unittest.TestCase):
                     subprocess.run(["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
                                     str(src), "-o", str(exe)], check=True)
                     subprocess.run([str(exe)], check=True)
+
+    @unittest.skipUnless(shutil.which("c++"), "needs a C++ compiler")
+    def test_scaled_virtual_calls(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            exe = Path(tmp) / "check"
+            src = Path(__file__).parent / "c" / "vmx_scaled_dispatch.cpp"
+            subprocess.run(["c++", "-std=c++11", "-O2", "-Wall", "-Wextra", "-Werror",
+                            str(src), "-o", str(exe)], check=True)
+            subprocess.run([str(exe)], check=True)
