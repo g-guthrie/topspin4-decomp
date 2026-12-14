@@ -286,3 +286,7 @@ src/default/boot_forward_20.c:
 	.text       start:0x82025A08 end:0x82025A10
 	.text       start:0x82028330 end:0x82028338
 	.text       start:0x820291D8 end:0x820291E0
+
+src/default/symbolic_link_21.c:
+	.pdata      start:0x820038B8 end:0x820038C0
+	.text       start:0x82024AA0 end:0x82024B18

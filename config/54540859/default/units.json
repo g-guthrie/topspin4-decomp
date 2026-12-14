@@ -461,6 +461,15 @@
         "fn_82028330": 4,
         "fn_820291D8": 4
       }
+    },
+    {
+      "source": "src/default/symbolic_link_21.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_82024AA0": 120
+      }
     }
   ]
 }

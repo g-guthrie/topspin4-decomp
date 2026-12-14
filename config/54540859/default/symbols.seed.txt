@@ -145,3 +145,4 @@ fn_820259C0 = .text:0x820259C0; // type:function size:0x8
 fn_82025A08 = .text:0x82025A08; // type:function size:0x4
 fn_82028330 = .text:0x82028330; // type:function size:0x4
 fn_820291D8 = .text:0x820291D8; // type:function size:0x4
+fn_82024AA0 = .text:0x82024AA0; // type:function size:0x78
