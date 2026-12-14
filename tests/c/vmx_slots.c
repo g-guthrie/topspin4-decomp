@@ -2,6 +2,7 @@
 #include <string.h>
 #include "../../src/xbox360/vmx_slot_access.c"
 #include "../../src/xbox360/vmx_clear.c"
+#include "../../src/xbox360/vmx_parameters.c"
 
 int main(void)
 {
@@ -67,5 +68,18 @@ int main(void)
     memset(expected, 0, 7 * sizeof(Vec));
     expected[6].v[3] = src[1].v[0];
     assert(memcmp(out, expected, sizeof out) == 0);
+    Params2 pair = {0};
+    Params3 triple = {0};
+    ts4_set_params_884E5828(&pair, 1, 2, 77, src + 1, src);
+    assert(pair.tag == 77 && pair.x == 1 && pair.y == 2);
+    assert(!memcmp(pair.data + 6, src, 2 * sizeof(Vec)));
+    ts4_set_params_884E4B98(&triple, 3, 1, 2, 99, src + 2, src, src + 1);
+    assert(triple.tag == 99 && triple.x == 1 && triple.y == 2 && triple.z == 3);
+    assert(!memcmp(triple.data + 6, src, 3 * sizeof(Vec)));
+    ts4_pack_columns_884E5248(out, src, src + 2, src + 1, src + 3);
+    assert(!memcmp(out + 6, src, 4 * sizeof(Vec)));
+    ts4_set_transform_884E4038(out, src + 7, src);
+    assert(!memcmp(out + 1, src, 4 * sizeof(Vec)));
+    assert(!memcmp(out + 6, src + 7, sizeof(Vec)));
     return 0;
 }
