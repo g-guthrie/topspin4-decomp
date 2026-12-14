@@ -5,6 +5,7 @@ one function per result); `check()` runs tools/fn_check.py on it;
 `run_group()` drops functions that fail to *compile* and retries.
 """
 import re, subprocess, sys
+from collections import Counter
 from pathlib import Path
 from source import ROOT
 
@@ -44,25 +45,28 @@ def strip_dead_locals(body):
     """Remove locals that are only ever assigned (host cc: -Wunused-but-set-variable).
     `x = call(...);` keeps the call as a statement; dead loads are deleted.  Locals that
     are declared but never mentioned again (left by a source transform) are dropped."""
-    for m in list(re.finditer(r'^    [A-Za-z_][\w ]*? (\w+);\n', body, re.M)):
-        if len(re.findall(r'\b' + m.group(1) + r'\b', body)) == 1:
-            body = body.replace(m.group(0), '', 1)
+    words = Counter(re.findall(r'\w+', body))
+    body = re.sub(r'^    [A-Za-z_][\w ]*? (\w+);\n',
+                  lambda m: '' if words[m[1]] == 1 else m[0], body, flags=re.M)
+    decl = re.compile(r'^    (?:ts4_word|float|double) ([tp]f?\d+);(?:\n|$)', re.M)
+    assign = re.compile(r'^( +)([tp]f?\d+) = (.*);(?:\n|$)', re.M)
+
+    def rewrite(m):
+        if m[2] not in dead:
+            return m[0]
+        rhs = m[3]
+        if rhs.startswith('*(') or not re.search(r'\w\(|\(\*\)\(', rhs):
+            return ''
+        return f'{m[1]}{rhs};\n'
+
     while True:
-        changed = False
-        for m in re.finditer(r'^    (?:ts4_word|float|double) ((?:[tp]f?)\d+);$', body, re.M):
-            n = m.group(1)
-            assigns = list(re.finditer(r'^( +)' + n + r' = (.*);$', body, re.M))
-            if len(re.findall(r'\b' + n + r'\b', body)) != 1 + len(assigns):
-                continue
-            body = re.sub(r'^    (?:ts4_word|float|double) ' + n + r';\n', '', body, flags=re.M)
-            def sub(a):
-                rhs = a.group(2)
-                return '' if rhs.startswith('*(') or not re.search(r'\w\(|\(\*\)\(', rhs) else f'{a.group(1)}{rhs};'
-            body = re.sub(r'^( +)' + n + r' = (.*);$\n?', lambda a: (sub(a) + '\n') if sub(a) else '', body, flags=re.M)
-            changed = True
-            break
-        if not changed:
+        uses = Counter(re.findall(r'\w+', body))
+        uses.subtract(m[2] for m in assign.finditer(body))
+        dead = {m[1] for m in decl.finditer(body) if uses[m[1]] == 1}
+        if not dead:
             return re.sub(r'\n\n\n+', '\n\n', body)
+        body = decl.sub(lambda m: '' if m[1] in dead else m[0], body)
+        body = assign.sub(rewrite, body)
 
 
 def vt_class(name, slot):
@@ -239,6 +243,7 @@ def build(res, group, path, cpp=False):
     maps, rng = [], {}
     a2n = _symbol_names()
     own_names = {a2n[a] for a in kept if a in a2n}
+    lines = sum(part.count("\n") + 1 for part in o)
     for a in kept:
         r = res[a]
         if 'vthunk' in r:
@@ -246,17 +251,19 @@ def build(res, group, path, cpp=False):
             continue
         nm = func_name(r, a)
         o.append(f'/* Swing_DLL.xex 0x{a:08X}: {r["kind"]} {", ".join(r["detail"][:6])} */')
-        start = len('\n'.join(o).split('\n')) + 1   # first line of the definition (entries hold several lines)
+        lines += o[-1].count("\n") + 1
+        start = lines + 1
         body = strip_dead_locals(r['body'])
         body = cast_same_file_calls(body, protos, own_names, cpp)
         # a discarded read (`sp0.w[2];`) is written as a void cast for the host -Wunused-value check
         body = re.sub(r'(?m)^(\s+)(?!return;|break;|continue;)([A-Za-z_]\w*(?:\.\w+)?(?:\[\d+\])*);$', r'\1(void)\2;', body)
         params = re.findall(r'\b(?:a|f|vp)\d+\b', r['sig'][r['sig'].find('('):])
         # params never read, and locals only ever assigned (set-but-unused), get a void cast
+        occurrences = Counter(re.findall(r'\w+', body))
+        assignments = Counter(re.findall(r'\b(\w+) = ', body))
         setonly = [v for v in re.findall(r'(?m)^    [A-Za-z_][\w ]*?\b(\w+);$', body)
-                   if re.search(r'\b' + v + r' = ', body)
-                   and len(re.findall(r'\b' + v + r'\b', body)) == 1 + len(re.findall(r'\b' + v + r' = ', body))]
-        unused = [p for p in params if not re.search(r'\b' + p + r'\b', body)] + setonly
+                   if assignments[v] and occurrences[v] == 1 + assignments[v]]
+        unused = [p for p in params if not occurrences[p]] + setonly
         if unused:
             bl = body.split('\n'); k = 0
             while k < len(bl) and (bl[k].strip() == '' or re.match(r'^    [A-Za-z0-9_ ]+ \w+(\[\d+\])?;$', bl[k])):
@@ -264,7 +271,8 @@ def build(res, group, path, cpp=False):
             bl[k:k] = [f'    (void){p};' for p in unused]
             body = '\n'.join(bl)
         o.append(r['sig'].replace('NAME', nm) + '\n{\n' + body + '}\n')
-        rng[a] = (start, len('\n'.join(o).split('\n')))
+        lines += o[-1].count("\n") + 1
+        rng[a] = (start, lines)
         maps.append((nm, a))
     if cpp:
         o.append('}')

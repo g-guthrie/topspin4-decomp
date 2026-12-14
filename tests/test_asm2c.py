@@ -387,6 +387,25 @@ class RunTests(unittest.TestCase):
         self.assertEqual(run.categorize("call fn_88123456"), "call fn_")
 
 
+class DeadLocalTests(unittest.TestCase):
+    def test_phi_chain_and_nested_reads(self):
+        words = ['p1', 'p10', 'p2', 'lv3', 'p4']
+        floats = [('pf1', 'float'), ('pf2', 'double')]
+        use = translate.V('float', 'pf2 + p10', 't1')
+        branch = ('if', 'p2 != 0', ['p1 = lv3;', 'p4 = p4 + 1;'], [use])
+        stmts = ['lv3 = pf1;', 'pf1 = 1;', 'pf2 = 2;', branch]
+        translate.drop_unused_phis(stmts, words, floats)
+        self.assertEqual(words, ['p10', 'p2', 'p4'])
+        self.assertEqual(floats, [('pf2', 'double')])
+        self.assertEqual(stmts, ['pf2 = 2;', ('if', 'p2 != 0', ['p4 = p4 + 1;'], [use])])
+
+    def test_dead_chain_preserves_call_and_live_prefix(self):
+        body = ('    ts4_word t1;\n    ts4_word t10;\n    ts4_word p2;\n'
+                '    t1 = consume(t10);\n    p2 = t1;\n    return t10;\n')
+        self.assertEqual(emit.strip_dead_locals(body),
+                         '    ts4_word t10;\n    consume(t10);\n    return t10;\n')
+
+
 class EmitTests(unittest.TestCase):
     def test_build_reports_line_ranges_of_each_definition(self):
         import tempfile

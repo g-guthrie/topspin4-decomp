@@ -2987,6 +2987,51 @@ def post_volz(body):
     return '\n'.join(L)
 
 
+def drop_unused_phis(stmts, phis, fphis):
+    """Remove write-only phi variables, including chains exposed by removal."""
+    candidates = set(phis) | {name for name, _ in fphis}
+    if not candidates:
+        return
+
+    def reads(block, used):
+        for stmt in block:
+            if isinstance(stmt, tuple):
+                text = stmt[1]
+                for child in stmt[2:]:
+                    reads(child, used)
+            elif isinstance(stmt, V):
+                text = stmt.e
+            else:
+                # A simple assignment writes its destination. Its RHS can
+                # still read that same variable, including on loop edges.
+                text = re.sub(r'^\s*\w+ = ', '', stmt, count=1)
+            used.update(re.findall(r'\w+', text))
+
+    def strip(block, dead):
+        kept = []
+        for stmt in block:
+            if isinstance(stmt, str):
+                lhs = re.match(r'\s*(\w+) = ', stmt)
+                if lhs and lhs[1] in dead:
+                    continue
+            elif isinstance(stmt, tuple):
+                for child in stmt[2:]:
+                    strip(child, dead)
+            kept.append(stmt)
+        block[:] = kept
+
+    while candidates:
+        used = set()
+        reads(stmts, used)
+        dead = candidates - used
+        if not dead:
+            break
+        strip(stmts, dead)
+        candidates -= dead
+    phis[:] = [name for name in phis if name in candidates]
+    fphis[:] = [pair for pair in fphis if pair[0] in candidates]
+
+
 def gen(lines_all, env, mode=0, orient=0, infer_signed=True, vol=0, rbrk=False, cjoin=False, vret=False, volz=False,
         xjoin=True):
     """`vret` (variant w): returns and tail calls are void (r3 is never a result).
@@ -3079,37 +3124,7 @@ def _gen1(lines_all, env, mode=0, orient=0, infer_signed=True, vol=0):
     rt = rets.pop()
     phis, readp = g.phis, g.readp
 
-    # drop phi variables that are only ever assigned (never read afterwards)
-    def phi_uses(stmts, pn, acc):
-        for x in stmts:
-            if isinstance(x, V):
-                acc[1] += len(re.findall(r'\b' + pn + r'\b', x.e))
-            elif isinstance(x, tuple):
-                acc[1] += len(re.findall(r'\b' + pn + r'\b', x[1]))
-                for sub in x[2:]:
-                    phi_uses(sub, pn, acc)
-            elif re.match(r'\s*' + pn + r' = ', x):
-                acc[0] += 1; acc[1] += len(re.findall(r'\b' + pn + r'\b', x[x.index('=') + 1:]))
-            else:
-                acc[1] += len(re.findall(r'\b' + pn + r'\b', x))
-
-    def phi_strip(stmts, pn):
-        stmts[:] = [x for x in stmts if not (isinstance(x, str) and re.match(r'\s*' + pn + r' = ', x))]
-        for x in stmts:
-            if isinstance(x, tuple):
-                for sub in x[2:]:
-                    phi_strip(sub, pn)
-    changed = True
-    while changed:
-        changed = False
-        for pn in list(phis):
-            acc = [0, 0]; phi_uses(top, pn, acc)
-            if acc[1] == 0:
-                phi_strip(top, pn); phis.remove(pn); changed = True
-        for fp in list(g.fphis):
-            acc = [0, 0]; phi_uses(top, fp[0], acc)
-            if acc[1] == 0:
-                phi_strip(top, fp[0]); g.fphis.remove(fp); changed = True
+    drop_unused_phis(top, phis, g.fphis)
 
     def flat(stmts):
         r = []
