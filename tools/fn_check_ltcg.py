@@ -634,13 +634,14 @@ class TargetSymbols:
         self.index = SymbolIndex([(e[0], e[2]) for e in symbols])
         self.aliases = icf_alias.AliasMap()
         self.name_address = {}
-        self.code_names = set()
+        self.text_address = {}
         text_addresses = set()
         for name, section, address, *_ in symbols:
             self.name_address.setdefault(name, address)
             if section == ".text":
-                self.code_names.add(name)
+                self.text_address.setdefault(name, address)
                 text_addresses.add(address)
+        self.code_names = set(self.text_address)
         self.code_names.update(e.alias for e in self.aliases.entries if e.address in text_addresses)
 
 

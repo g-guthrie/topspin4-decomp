@@ -38,6 +38,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import ltcg_route  # noqa: E402
+import fn_check_ltcg as L  # noqa: E402
 from xcoff import load_symbols, read_coff  # noqa: E402
 
 SYMS = "config/54540859/symbols.txt"
@@ -119,16 +120,11 @@ class AutoText:
         return None
 
 
-def check_new_unit(unit: dict, auto: AutoText, symbols: list, wibo: Path, toolchain: Path,
+def check_new_unit(unit: dict, auto: AutoText, symbols: L.TargetSymbols, wibo: Path, toolchain: Path,
                    target_image: Path) -> str | None:
     """Check a unit without a split object against the functions' bytes in the old split."""
-    import fn_check_ltcg as L
-
     sizes = unit["symbols"]
-    address = {}
-    for entry in symbols:
-        if entry[0] in sizes and entry[1] == ".text":
-            address.setdefault(entry[0], entry[2])
+    address = symbols.text_address
     missing = [name for name in sizes if name not in address]
     if missing:
         return "not in symbols.txt: " + ", ".join(missing)
@@ -151,13 +147,13 @@ def check_new_unit(unit: dict, auto: AutoText, symbols: list, wibo: Path, toolch
     return "\n  ".join(bad) if bad else None
 
 
-def check_unit(unit: dict, split_dir: Path, symbols: list, auto: AutoText, wibo: Path,
+def check_unit(unit: dict, split_dir: Path, symbols: L.TargetSymbols, auto: AutoText, wibo: Path,
                toolchain: Path, target_image: Path) -> str | None:
     """None when the unit matches, else the reason. Never raises for a failing unit."""
     try:
         if ltcg_route.split_object(split_dir, unit["source"]).is_file():
             with tempfile.TemporaryDirectory() as tmp:
-                ltcg_route.build_units(Path(tmp), split_dir, ROOT / SYMS, wibo, toolchain,
+                ltcg_route.build_units(Path(tmp), split_dir, symbols, wibo, toolchain,
                                        target_image, [unit])
             return None
         return check_new_unit(unit, auto, symbols, wibo, toolchain, target_image)
@@ -187,7 +183,7 @@ def run(split_dir: Path, wibo: Path, toolchain: Path, target_image: Path, every:
         return []
     for unit, why in picked:
         out(f"check {unit['source']}: {why}")
-    symbols = load_symbols(ROOT / SYMS)
+    symbols = L.TargetSymbols(load_symbols(ROOT / SYMS))
     auto = AutoText(split_dir)
     failures = []
     own_scratch = None

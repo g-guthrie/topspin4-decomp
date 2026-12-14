@@ -462,7 +462,10 @@ class LtcgPrecheckTest(unittest.TestCase):
         units = [unit(f"src/xbox360/u{i}.c") for i in range(4)]
         seen = []
 
-        def check(u, *_rest):
+        indexes = []
+
+        def check(u, split_dir, symbols, *_rest):
+            indexes.append(symbols)
             seen.append(u["source"])
             if u["source"].endswith("u1.c"):
                 return "ts4_f: 3 differing instruction(s)"
@@ -481,6 +484,8 @@ class LtcgPrecheckTest(unittest.TestCase):
             P.os.environ.pop("TS4_LTCG_SCRATCH", None)
             failures = P.run(Path(tmp), Path("wibo"), Path("tc"), Path("img"), jobs=2, out=lines.append)
             self.assertNotIn("TS4_LTCG_SCRATCH", P.os.environ)
+        self.assertIsInstance(indexes[0], fn_check_ltcg.TargetSymbols)
+        self.assertTrue(all(index is indexes[0] for index in indexes))
         self.assertEqual(sorted(seen), [u["source"] for u in units])  # did not stop at the first failure
         self.assertEqual(len(failures), 2)
         self.assertIn("u1.c", failures[0])
@@ -494,24 +499,26 @@ class LtcgPrecheckTest(unittest.TestCase):
             target.mkdir(parents=True)
             (target / "u.obj").write_bytes(b"")
 
+            empty = fn_check_ltcg.TargetSymbols([])
+
             def explode(*_a, **_k):
                 raise fn_check_ltcg.BuildError("compile failed: u.c", None,
                                                "note\nu.c(3) : error C2011: 'Ts4Cache' : 'struct' type redefinition\n")
             with mock.patch.object(P.ltcg_route, "build_units", explode):
-                message = P.check_unit(unit("src/xbox360/u.c"), split, [], None, Path("w"), Path("t"), Path("i"))
+                message = P.check_unit(unit("src/xbox360/u.c"), split, empty, None, Path("w"), Path("t"), Path("i"))
             self.assertIn("compile failed: u.c", message)
             self.assertIn("C2011", message)
             with mock.patch.object(P.ltcg_route, "build_units", lambda *a, **k: {}):
-                self.assertIsNone(P.check_unit(unit("src/xbox360/u.c"), split, [], None, Path("w"), Path("t"), Path("i")))
+                self.assertIsNone(P.check_unit(unit("src/xbox360/u.c"), split, empty, None, Path("w"), Path("t"), Path("i")))
             # No split object: the by-address route; a function the split does not hold is a failure.
             auto = mock.Mock()
             auto.function.return_value = None
-            symbols = [("ts4_f", ".text", 0x88000100, 8)]
+            symbols = fn_check_ltcg.TargetSymbols([("ts4_f", ".text", 0x88000100, 8)])
             verify = lambda source, ctx, flags, pairs, find_target, *a, **k: find_target(pairs[0][1])  # noqa: E731
             with mock.patch.object(fn_check_ltcg, "verify", verify):
                 message = P.check_unit(unit("src/xbox360/new.c"), split, symbols, auto, Path("w"), Path("t"), Path("i"))
             self.assertIn("no 0x8-byte function at 0x88000100", message)
-            self.assertIn("not in symbols.txt", P.check_unit(unit("src/xbox360/new.c"), split, [], auto,
+            self.assertIn("not in symbols.txt", P.check_unit(unit("src/xbox360/new.c"), split, empty, auto,
                                                              Path("w"), Path("t"), Path("i")))
 
     def test_new_unit_is_compared_with_the_bytes_at_its_address(self):
@@ -519,7 +526,7 @@ class LtcgPrecheckTest(unittest.TestCase):
         Checked = namedtuple("Checked", "candidate result")
         auto = mock.Mock()
         auto.function.return_value = (b"\0" * 8, [])
-        symbols = [("ts4_f", ".text", 0x88000100, 8)]
+        symbols = fn_check_ltcg.TargetSymbols([("ts4_f", ".text", 0x88000100, 8)])
         calls = []
 
         def verify(source, ctx, flags, pairs, find_target, syms, **kwargs):

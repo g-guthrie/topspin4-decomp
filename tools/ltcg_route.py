@@ -31,6 +31,10 @@ import json
 import struct
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from fn_check_ltcg import TargetSymbols
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from xcoff import ROOT, load_symbols, read_coff  # noqa: E402
@@ -114,7 +118,7 @@ def build_objects(units, build_one, jobs: int) -> dict[str, Path]:
         pool.shutdown(wait=True, cancel_futures=True)
 
 
-def build_units(rebuilt_dir: Path, split_dir: Path, symbols_txt: Path, wibo: Path,
+def build_units(rebuilt_dir: Path, split_dir: Path, symbols_txt: Path | TargetSymbols, wibo: Path,
                 toolchain: Path, target_image: Path | None = None,
                 units: list[dict] | None = None, jobs: int = 1) -> dict[str, Path]:
     """Verify every LTCG unit and write its rebuilt object; returns {source: object}."""
@@ -123,7 +127,8 @@ def build_units(rebuilt_dir: Path, split_dir: Path, symbols_txt: Path, wibo: Pat
     units = load_units() if units is None else units
     if not units:
         return {}
-    symbols = L.TargetSymbols(load_symbols(symbols_txt))
+    symbols = (symbols_txt if isinstance(symbols_txt, L.TargetSymbols)
+               else L.TargetSymbols(load_symbols(symbols_txt)))
 
     def build_one(unit):
         source = unit["source"]
