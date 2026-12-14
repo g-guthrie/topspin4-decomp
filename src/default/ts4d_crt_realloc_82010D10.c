@@ -1,7 +1,7 @@
 /* Launcher bindings for d9crt_realloc_88565320. */
 #define ts4_crt_realloc_88565320 ts4d_crt_realloc_82010D10
 #define ts4_crt_nh_malloc_88565258 ts4d_crt_nh_malloc_82010208
-#define fn_885651F8 fn_820101A8
+#define fn_885651F8 ts4d_crt_free_820101A8
 #define lbl_88D2E740 lbl_82030784
 #define ts4_get_u32_lbl_88D4E11C_88581A90 ts4d_get_u32_lbl_82033D8C_8201D3E8
 #define fn_885811B0 fn_8201CB08

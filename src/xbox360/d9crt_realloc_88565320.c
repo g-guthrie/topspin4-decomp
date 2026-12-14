@@ -7,7 +7,7 @@ extern u32 ts4_tailcall_fn_88582660_8857B840(void);
 extern int fn_88567E68(u32 oserr);
 extern void *ts4_get_u32_lbl_88D4E11C_88581A90(void);
 extern void *ts4_crt_nh_malloc_88565258(u32 size);
-extern void *fn_885651F8(void *block);
+extern void fn_885651F8(void *block);
 extern void *fn_885811B0(void *heap, u32 flags, void *block, u32 size);
 extern int fn_8856F8C0(u32 size);
 

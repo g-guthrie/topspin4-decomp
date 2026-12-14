@@ -248,3 +248,19 @@ src/default/bootstrap_o1_001.c:
 	.text       start:0x82027A58 end:0x82027AB8
 	.text       start:0x82027BA0 end:0x82027C40
 	.text       start:0x82029528 end:0x82029540
+
+src/default/boot_extra_o1_000.c:
+	.pdata      start:0x82003008 end:0x82003010
+	.pdata      start:0x82003338 end:0x82003340
+	.pdata      start:0x82003940 end:0x82003948
+	.pdata      start:0x82003A20 end:0x82003A28
+	.text       start:0x820101A8 end:0x82010208
+	.text       start:0x820153D8 end:0x820154F8
+	.text       start:0x82016970 end:0x820169C8
+	.text       start:0x820241D8 end:0x820241F8
+	.text       start:0x82025E60 end:0x82025EC8
+	.text       start:0x82028FF0 end:0x82029038
+
+src/default/boot_extra_o1_001.c:
+	.pdata      start:0x82003118 end:0x82003120
+	.text       start:0x820111B8 end:0x82011278

@@ -401,6 +401,29 @@
         "ts4d_call_seq_u32_off38_82027BA0": 160,
         "ts4d_addr_lbl_82030760_82029528": 24
       }
+    },
+    {
+      "source": "src/default/boot_extra_o1_000.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_crt_free_820101A8": 92,
+        "ts4d_acquire_page_entry_820153D8": 284,
+        "ts4d_dispatch_once_82016970": 84,
+        "ts4d_free_by_memory_type_820241D8": 28,
+        "ts4d_wait_single_82025E60": 100,
+        "ts4d_set_tick_deadline_82028FF0": 72
+      }
+    },
+    {
+      "source": "src/default/boot_extra_o1_001.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_release_owned_buffers_820111B8": 192
+      }
     }
   ]
 }

@@ -14,14 +14,14 @@ typedef unsigned long ts4_word;
 
 ts4_word ts4d_if_get_u32_lbl_82031240_82029038(void);
 extern char fn_820292B8[];
-ts4_word ts4d_addr_lbl_82031248_82029518(void);
+void ts4d_addr_lbl_82031248_82029518(void);
 extern char lbl_82002CA8[];
 extern char lbl_82030730[];
 extern char lbl_82031240[];
 extern char lbl_82031248[];
 ts4_word fn_82010008();
 ts4_word fn_82010438();
-ts4_word ts4d_tailcall_fn_820101A8_82010460();
+void ts4d_tailcall_fn_820101A8_82010460();
 ts4_word ts4d_if_call_seq_XexUnloadImage_82012398();
 ts4_word fn_820123D0();
 ts4_word ts4d_if_call_seq_XexLoadImage_82012440();
@@ -174,7 +174,7 @@ ts4_word ts4d_call_seq_fn_82010008_820294E8(void)
 }
 
 /* default.xex 0x82029518: addr lbl_82031248, u32@0x1c, ts4d_tailcall_fn_820101A8_82010460 */
-ts4_word ts4d_addr_lbl_82031248_82029518(void)
+void ts4d_addr_lbl_82031248_82029518(void)
 {
-    return ts4d_tailcall_fn_820101A8_82010460((ts4_word)(*(ts4_word *)((char *)(ts4_word)((ts4_word)lbl_82031248) + 28)));
+    ts4d_tailcall_fn_820101A8_82010460((ts4_word)(*(ts4_word *)((char *)(ts4_word)((ts4_word)lbl_82031248) + 28)));
 }

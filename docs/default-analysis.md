@@ -57,3 +57,10 @@ python3 tools/check_loader_shared.py --module default
 The check verified all 126 functions, including effective relocation targets
 and addends, and separately checked 62 trailing alignment words. Its scope
 excludes a whole-image relink.
+
+A further pass added seven routines, including a wait loop and cleanup
+paths. At 133 functions the launcher report measures 11,892 code bytes.
+The flat-image check covered all 133 bodies and 67 alignment words.
+The one-time dispatcher at 0x82016970 uses the translator's explicit
+PowerPC lightweight synchronization barrier because the target compiler
+does not recognize `__lwsync` as an intrinsic.

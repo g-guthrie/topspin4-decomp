@@ -3,11 +3,11 @@
   "module": "default.xex",
   "module_sha256": "2d72e84feab9a84ac0e1239785a9af1ed7b6e693cf39041f206a92ac9454ce28",
   "compiler": "Xbox 360 MSVC 16.00.10224.00",
-  "matched_functions": 126,
-  "matched_code_bytes": 11040,
+  "matched_functions": 133,
+  "matched_code_bytes": 11892,
   "module_total_code_bytes": 104596,
-  "module_matched_code_percent": 10.55489694,
+  "module_matched_code_percent": 11.36945964,
   "module_total_functions": 517,
-  "module_total_units": 164,
+  "module_total_units": 166,
   "basis": "objdiff-cli 3.7.1 over all Jeff 0.3.5 split units for default.xex"
 }

@@ -12,10 +12,10 @@ typedef long long ts4_s64;
 #endif
 typedef unsigned long ts4_word;
 
-ts4_word ts4d_call_seq_u32_off0_820290A0(ts4_word);
+void ts4d_call_seq_u32_off0_820290A0(ts4_word);
 ts4_word ts4d_call_seq_ts4d_crt_nh_malloc_82010208_820290E0(ts4_word, ts4_word);
 extern char lbl_82031248[];
-ts4_word fn_82016970();
+ts4_word ts4d_dispatch_once_82016970();
 ts4_word ts4d_if_get_u32_off18_82028260();
 ts4_word fn_82029128();
 ts4_word fn_820291E0();
@@ -34,15 +34,15 @@ ts4_word ts4d_if_addr_lbl_82031248_82029418(void)
     *(ts4_word *)((char *)(ts4_word)((ts4_word)lbl_82031248) + 10988) = (ts4_word)(ts4_word)ts4d_call_seq_u32_off0_820290A0;
     t3 = ts4d_if_addr_lbl_82002CA8_82029358((ts4_word)(ts4_word)lbl_82031248);
     if ((ts4_word)(t3 & 0xff) == 0) {
-        fn_82016970((ts4_word)t3);
+        ts4d_dispatch_once_82016970((ts4_word)t3);
         return -1;
     }
     t4 = ts4d_if_get_u32_off18_82028260((ts4_word)(ts4_word)lbl_82031248);
     if ((ts4_word)(t4 & 0xff) == 0) {
-        t6 = fn_82016970((ts4_word)t4);
+        t6 = ts4d_dispatch_once_82016970((ts4_word)t4);
         ((ts4_word (*)(ts4_word))((*(volatile ts4_word *)((char *)(ts4_word)((ts4_word)lbl_82031248) + 10976))))((ts4_word)t6);
         return -1;
     }
-    fn_82016970((ts4_word)t4);
+    ts4d_dispatch_once_82016970((ts4_word)t4);
     return 1;
 }
