@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 from functools import lru_cache
+from itertools import chain
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -90,7 +91,7 @@ def disassemble(code: bytes, base: int, relocs, objdump: Path = OBJDUMP) -> list
 @lru_cache(maxsize=None)
 def split_units():
     config = json.loads((SPLIT / "config.json").read_text())
-    units = []
+    auto, named = [], []
     for unit in config["units"]:
         name = unit["name"]
         if unit["code_size"] == 0:
@@ -98,8 +99,13 @@ def split_units():
         # config.json stores absolute paths; resolve them inside SPLIT so the
         # split directory can be moved.
         obj = unit["object"]
-        units.append(SPLIT / obj.split("/split/", 1)[1] if "/split/" in obj else Path(obj))
-    return units
+        path = SPLIT / obj.split("/split/", 1)[1] if "/split/" in obj else Path(obj)
+        stem = path.stem
+        if not stem.startswith("auto_"):
+            named.append(path)
+        elif "_text" in stem:
+            auto.append((int(stem.split("_")[2], 16), path))
+    return sorted(auto, reverse=True), named
 
 
 @lru_cache(maxsize=None)
@@ -107,26 +113,29 @@ def coff(path: Path):
     return read_coff(path)
 
 
-def find_function(name: str):
-    """Locate a function in the split objects; returns (object path, bytes, relocs)."""
-    symbols = {entry[0]: entry for entry in load_symbols()}
-    entry = symbols.get(name)
+def function_lookup(symbols):
+    """Index one symbol snapshot per invocation, including repeated parent lookups."""
+    by_name = {entry[0]: entry for entry in symbols}
+
+    @lru_cache(maxsize=None)
+    def lookup(name: str):
+        return find_function(name, by_name)
+
+    return lookup
+
+
+def find_function(name: str, by_name=None):
+    """Return the split object path, address, bytes and relocations for a symbol."""
+    if by_name is None:
+        by_name = {entry[0]: entry for entry in load_symbols()}
+    entry = by_name.get(name)
     if entry is None:
         raise SystemExit(f"unknown symbol {name}")
     _, _, address, size = entry
     # Prefer the auto unit whose start address is the closest at or below.
-    candidates = []
-    for path in split_units():
-        stem = path.stem
-        if stem.startswith("auto_") and "_text" in stem:
-            start = int(stem.split("_")[2], 16)
-            if start <= address:
-                candidates.append((start, path))
-    candidates.sort(reverse=True)
-    ordered = [p for _, p in candidates] + [
-        p for p in split_units() if not p.stem.startswith("auto_")
-    ]
-    for path in ordered:
+    auto, named = split_units()
+    candidates = (path for start, path in auto if start <= address)
+    for path in chain(candidates, named):
         try:
             data, relocs = coff(path).function(name, size)
         except KeyError:
@@ -144,13 +153,14 @@ def main() -> int:
     args = parser.parse_args()
     symbols = load_symbols()
     by_addr = {entry[2]: entry[0] for entry in symbols if entry[1] == ".text"}
+    lookup = function_lookup(symbols)
     for raw in args.names:
         name = raw
         if raw.lower().startswith("0x"):
             name = by_addr.get(int(raw, 16))
             if name is None:
                 raise SystemExit(f"no .text symbol at {raw}")
-        path, address, data, relocs = find_function(name)
+        path, address, data, relocs = lookup(name)
         print(f"; {name} @ {address:08X} size {len(data):#x} ({path.name})")
         for line in disassemble(data, address, relocs):
             print(line)

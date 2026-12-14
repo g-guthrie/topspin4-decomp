@@ -49,7 +49,7 @@ import threading
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from fn_asm import disassemble, find_function  # noqa: E402
+from fn_asm import disassemble, function_lookup  # noqa: E402
 import icf_alias  # noqa: E402
 from xcoff import ROOT, demangle_base, load_symbols, read_coff  # noqa: E402
 
@@ -305,6 +305,7 @@ def main() -> int:
     exit_on_sigterm()
 
     symbols = load_symbols()
+    find_function = function_lookup(symbols)
     by_addr = {entry[2]: entry[0] for entry in symbols if entry[1] == ".text"}
     known_names = {entry[0] for entry in symbols}
     text_address = {entry[0]: entry[2] for entry in symbols if entry[1] == ".text"}

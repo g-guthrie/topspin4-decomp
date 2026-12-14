@@ -887,9 +887,10 @@ def main() -> int:
     if not args.keep:
         remove_scratch_at_exit()
 
-    from fn_asm import disassemble, find_function
+    from fn_asm import disassemble, function_lookup
 
     symbols = load_symbols()
+    find_function = function_lookup(symbols)
     by_addr = {e[2]: e[0] for e in symbols if e[1] == ".text"}
     pairs = []
     for mapping in args.mappings:
