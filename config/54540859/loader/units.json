@@ -15943,6 +15943,13 @@
         "fn_83122BC8": 112,
         "fn_83143330": 112
       }
+    },
+    {
+      "source": "src/loader/index_transition_21.c",
+      "flags": [],
+      "symbols": {
+        "fn_83297FA8": 732
+      }
     }
   ]
 }

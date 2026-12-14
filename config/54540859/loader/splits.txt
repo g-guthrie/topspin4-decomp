@@ -9811,3 +9811,7 @@ src/loader/release_arrays_20.c:
 	.text       start:0x8311B1D8 end:0x8311B248
 	.text       start:0x83122B58 end:0x83122C38
 	.text       start:0x83143330 end:0x831433A0
+
+src/loader/index_transition_21.c:
+	.pdata      start:0x83094218 end:0x83094220
+	.text       start:0x83297FA8 end:0x83298288
