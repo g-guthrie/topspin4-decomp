@@ -185,6 +185,25 @@ class TargetSites(unittest.TestCase):
 
 
 class ScratchParent(unittest.TestCase):
+    def test_include_paths_resolve_from_physical_scratch_directory(self):
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            real = root / "nested" / "work"
+            real.mkdir(parents=True)
+            alias = root / "work"
+            alias.symlink_to(real, target_is_directory=True)
+            source = root / "input.c"
+            source.write_text("")
+            with mock.patch.object(L, "run", side_effect=RuntimeError("stop at compiler")) as run:
+                with self.assertRaisesRegex(RuntimeError, "stop at compiler"):
+                    L.build(source, [], [], [], root, root / "wibo", alias)
+            command, cwd = run.call_args.args
+            paths = {(cwd.resolve() / arg[2:]).resolve() for arg in command if arg.startswith("/I")}
+            self.assertIn(source.parent, paths)
+            self.assertIn(L.ROOT / "src/xbox360", paths)
+
     def test_default_is_work_and_the_environment_overrides_it(self):
         import os
         import tempfile

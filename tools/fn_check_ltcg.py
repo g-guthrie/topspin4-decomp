@@ -539,7 +539,10 @@ def build(primary: Path, contexts: list[str], flags: list[str], includes: list[s
     objects = []
     sources = [("gl", [], primary)] + [parse_context(c) for c in contexts]
     incdirs = {ROOT / "src" / "xbox360"} | {s.resolve().parent for _k, _f, s in sources}
-    inc = ["/I" + os.path.relpath(d, workdir) for d in sorted(incdirs)]
+    # Wibo runs from the physical directory. macOS temp paths can begin
+    # with /var even though the working directory is under /private/var.
+    cwd = workdir.resolve()
+    inc = ["/I" + os.path.relpath(d, cwd) for d in sorted(incdirs)]
     for index, (mode, own_flags, source) in enumerate(sources):
         local = workdir / f"u{index}_{source.name}"
         shutil.copyfile(source, local)
