@@ -8538,21 +8538,6 @@
       }
     },
     {
-      "source": "src/loader/l8_zlib_trees_83463D08.c",
-      "flags": [
-        "/O1"
-      ],
-      "symbols": {
-        "ts4l_zlib_pqdownheap_834639D8": 236,
-        "ts4l_zlib_gen_bitlen_83463AC8": 576,
-        "ts4l_zlib_scan_tree_83463D08": 296,
-        "ts4l_zlib_send_tree_83463E30": 1360,
-        "ts4l_zlib_send_all_trees_83464380": 688,
-        "ts4l_zlib_build_bl_tree_834651C0": 140,
-        "ts4l_zlib_tr_stored_block_83465250": 392
-      }
-    },
-    {
       "source": "src/loader/l10_hresult_o1_8341BB60.c",
       "flags": [
         "/O1"
@@ -12709,15 +12694,6 @@
       }
     },
     {
-      "source": "src/loader/l45_zlib_compress_block_834646E8.c",
-      "flags": [
-        "/O1"
-      ],
-      "symbols": {
-        "ts4l_zlib_compress_block_834646E8": 1068
-      }
-    },
-    {
       "source": "src/loader/l45_zlib_deflate_helpers_83167348.c",
       "flags": [
         "/O1"
@@ -12822,24 +12798,6 @@
       ],
       "symbols": {
         "ts4l_zlib_tr_stored_block_8316B858": 392
-      }
-    },
-    {
-      "source": "src/loader/l45_zlib_tr_align_834653D8.c",
-      "flags": [
-        "/O1"
-      ],
-      "symbols": {
-        "ts4l_zlib_tr_align_834653D8": 812
-      }
-    },
-    {
-      "source": "src/loader/l45_zlib_tr_init_83464DB8.c",
-      "flags": [
-        "/O1"
-      ],
-      "symbols": {
-        "ts4l_zlib_tr_init_83464DB8": 160
       }
     },
     {
@@ -15781,6 +15739,26 @@
       ],
       "symbols": {
         "fn_8342F1D8": 256
+      }
+    },
+    {
+      "source": "src/loader/zlib_tree_build_18.c",
+      "flags": [
+        "/Os"
+      ],
+      "symbols": {
+        "ts4l_zlib_pqdownheap_834639D8": 236,
+        "ts4l_zlib_gen_bitlen_83463AC8": 576,
+        "ts4l_zlib_scan_tree_83463D08": 296,
+        "ts4l_zlib_send_tree_83463E30": 1360,
+        "ts4l_zlib_send_all_trees_83464380": 688,
+        "ts4l_zlib_compress_block_834646E8": 1068,
+        "ts4l_zlib_tr_init_83464DB8": 160,
+        "fn_83464EF0": 720,
+        "ts4l_zlib_build_bl_tree_834651C0": 140,
+        "ts4l_zlib_tr_stored_block_83465250": 392,
+        "ts4l_zlib_tr_align_834653D8": 812,
+        "fn_83465708": 888
       }
     }
   ]

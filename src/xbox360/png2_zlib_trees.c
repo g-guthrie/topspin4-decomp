@@ -11,6 +11,10 @@ void *memcpy(void *destination, const void *source, unsigned int size);
 #include <string.h>
 #endif
 
+#ifndef PNG2_TREE_LINKAGE
+#define PNG2_TREE_LINKAGE static
+#endif
+
 #define MAX_BITS 15
 #define MAX_BL_BITS 7
 #define LENGTH_CODES 29
@@ -244,18 +248,18 @@ static const png2_static_tree_desc  lbl_88027630 =
 
 void png2_zlib_tr_init_883034B8(png2_deflate_state *s);
 static void png2_zlib_init_block(png2_deflate_state *s);
-static void png2_zlib_pqdownheap_88302430(png2_deflate_state *s, png2_ct_data *tree, int k);
-static void png2_zlib_gen_bitlen_88302520(png2_deflate_state *s, png2_tree_desc *desc);
+PNG2_TREE_LINKAGE void png2_zlib_pqdownheap_88302430(png2_deflate_state *s, png2_ct_data *tree, int k);
+PNG2_TREE_LINKAGE void png2_zlib_gen_bitlen_88302520(png2_deflate_state *s, png2_tree_desc *desc);
 static void png2_zlib_gen_codes(png2_ct_data *tree, int max_code, unsigned short *bl_count);
-static void png2_zlib_build_tree_88303558(png2_deflate_state *s, png2_tree_desc *desc);
-static void png2_zlib_scan_tree_88302760(png2_deflate_state *s, png2_ct_data *tree, int max_code);
-static void png2_zlib_send_tree_88302888(png2_deflate_state *s, png2_ct_data *tree, int max_code);
+PNG2_TREE_LINKAGE void png2_zlib_build_tree_88303558(png2_deflate_state *s, png2_tree_desc *desc);
+PNG2_TREE_LINKAGE void png2_zlib_scan_tree_88302760(png2_deflate_state *s, png2_ct_data *tree, int max_code);
+PNG2_TREE_LINKAGE void png2_zlib_send_tree_88302888(png2_deflate_state *s, png2_ct_data *tree, int max_code);
 static int png2_zlib_build_bl_tree(png2_deflate_state *s);
-static void png2_zlib_send_all_trees_88302DD8(png2_deflate_state *s, int lcodes, int dcodes, int blcodes);
+PNG2_TREE_LINKAGE void png2_zlib_send_all_trees_88302DD8(png2_deflate_state *s, int lcodes, int dcodes, int blcodes);
 void png2_zlib_tr_stored_block_88303828(png2_deflate_state *s, char *buf, unsigned long stored_len, int eof);
 void png2_zlib_tr_align_883039B0(png2_deflate_state *s);
 void png2_zlib_tr_flush_block_88303CE0(png2_deflate_state *s, char *buf, unsigned long stored_len, int eof);
-static void png2_zlib_compress_block_88303088(png2_deflate_state *s, png2_ct_data *ltree, png2_ct_data *dtree);
+PNG2_TREE_LINKAGE void png2_zlib_compress_block_88303088(png2_deflate_state *s, png2_ct_data *ltree, png2_ct_data *dtree);
 static void png2_zlib_set_data_type(png2_deflate_state *s);
 static unsigned png2_zlib_bi_reverse(unsigned code, int len);
 static void png2_zlib_bi_flush(png2_deflate_state *s);
@@ -330,7 +334,7 @@ static void png2_zlib_init_block(png2_deflate_state *s)
    (tree[n].Freq < tree[m].Freq || \
    (tree[n].Freq == tree[m].Freq && depth[n] <= depth[m]))
 
-static void png2_zlib_pqdownheap_88302430(png2_deflate_state *s, png2_ct_data *tree, int k)
+PNG2_TREE_LINKAGE void png2_zlib_pqdownheap_88302430(png2_deflate_state *s, png2_ct_data *tree, int k)
 {
     int v = s->heap[k];
     int j = k << 1;  
@@ -350,7 +354,7 @@ static void png2_zlib_pqdownheap_88302430(png2_deflate_state *s, png2_ct_data *t
     s->heap[k] = v;
 }
 
-static void png2_zlib_gen_bitlen_88302520(png2_deflate_state *s, png2_tree_desc *desc)
+PNG2_TREE_LINKAGE void png2_zlib_gen_bitlen_88302520(png2_deflate_state *s, png2_tree_desc *desc)
 {
     png2_ct_data *tree        = desc->dyn_tree;
     int max_code         = desc->max_code;
@@ -432,7 +436,7 @@ static void png2_zlib_gen_codes(png2_ct_data *tree, int max_code, unsigned short
     }
 }
 
-static void png2_zlib_build_tree_88303558(png2_deflate_state *s, png2_tree_desc *desc)
+PNG2_TREE_LINKAGE void png2_zlib_build_tree_88303558(png2_deflate_state *s, png2_tree_desc *desc)
 {
     png2_ct_data *tree         = desc->dyn_tree;
     const png2_ct_data *stree  = desc->stat_desc->static_tree;
@@ -492,7 +496,7 @@ static void png2_zlib_build_tree_88303558(png2_deflate_state *s, png2_tree_desc 
     png2_zlib_gen_codes ((png2_ct_data *)tree, max_code, s->bl_count);
 }
 
-static void png2_zlib_scan_tree_88302760(png2_deflate_state *s, png2_ct_data *tree, int max_code)
+PNG2_TREE_LINKAGE void png2_zlib_scan_tree_88302760(png2_deflate_state *s, png2_ct_data *tree, int max_code)
 {
     int n;                     
     int prevlen = -1;          
@@ -530,7 +534,7 @@ static void png2_zlib_scan_tree_88302760(png2_deflate_state *s, png2_ct_data *tr
     }
 }
 
-static void png2_zlib_send_tree_88302888(png2_deflate_state *s, png2_ct_data *tree, int max_code)
+PNG2_TREE_LINKAGE void png2_zlib_send_tree_88302888(png2_deflate_state *s, png2_ct_data *tree, int max_code)
 {
     int n;                     
     int prevlen = -1;          
@@ -591,7 +595,7 @@ static int png2_zlib_build_bl_tree(png2_deflate_state *s)
     return max_blindex;
 }
 
-static void png2_zlib_send_all_trees_88302DD8(png2_deflate_state *s, int lcodes, int dcodes, int blcodes)
+PNG2_TREE_LINKAGE void png2_zlib_send_all_trees_88302DD8(png2_deflate_state *s, int lcodes, int dcodes, int blcodes)
 {
     int rank;                    
 
@@ -676,7 +680,7 @@ void png2_zlib_tr_flush_block_88303CE0(png2_deflate_state *s, char *buf, unsigne
 
 }
 
-static void png2_zlib_compress_block_88303088(png2_deflate_state *s, png2_ct_data *ltree, png2_ct_data *dtree)
+PNG2_TREE_LINKAGE void png2_zlib_compress_block_88303088(png2_deflate_state *s, png2_ct_data *ltree, png2_ct_data *dtree)
 {
     unsigned dist;      
     int lc;             

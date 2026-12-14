@@ -5794,12 +5794,6 @@ src/loader/l8_zlib_deflate_slow_83453308.c:
 	.pdata      start:0x83099638 end:0x83099640
 	.text       start:0x83453308 end:0x83453830
 
-src/loader/l8_zlib_trees_83463D08.c:
-	.pdata      start:0x83099B28 end:0x83099B50
-	.pdata      start:0x83099B60 end:0x83099B68
-	.text       start:0x834639D8 end:0x83464630
-	.text       start:0x834651C0 end:0x834653D8
-
 src/loader/l10_hresult_o1_8341BB60.c:
 	.pdata      start:0x830984C8 end:0x830984D0
 	.pdata      start:0x830984F8 end:0x83098500
@@ -7976,10 +7970,6 @@ src/loader/l44_jpeg_write_raw_83443EB0.c:
 	.pdata      start:0x830991D0 end:0x830991E0
 	.text       start:0x83443EB0 end:0x834441F8
 
-src/loader/l45_zlib_compress_block_834646E8.c:
-	.pdata      start:0x83099B50 end:0x83099B58
-	.text       start:0x834646E8 end:0x83464B18
-
 src/loader/l45_zlib_deflate_helpers_83167348.c:
 	.pdata      start:0x8308F6B0 end:0x8308F6B8
 	.pdata      start:0x8308F6D0 end:0x8308F6D8
@@ -8024,12 +8014,6 @@ src/loader/l45_zlib_inftrees_83469798.c:
 
 src/loader/l45_zlib_stored_block_8316B858.c:
 	.text       start:0x8316B858 end:0x8316B9E0
-
-src/loader/l45_zlib_tr_align_834653D8.c:
-	.text       start:0x834653D8 end:0x83465708
-
-src/loader/l45_zlib_tr_init_83464DB8.c:
-	.text       start:0x83464DB8 end:0x83464E58
 
 src/loader/l45_zlib_trees_small_83464B18.c:
 	.text       start:0x83464B18 end:0x83464CA8
@@ -9707,3 +9691,10 @@ src/loader/audio_release_17.c:
 src/loader/texture_finish_17.c:
 	.pdata      start:0x830989F8 end:0x83098A00
 	.text       start:0x8342F1D8 end:0x8342F2D8
+
+src/loader/zlib_tree_build_18.c:
+	.pdata      start:0x83099B28 end:0x83099B70
+	.text       start:0x834639D8 end:0x83464630
+	.text       start:0x834646E8 end:0x83464B18
+	.text       start:0x83464DB8 end:0x83464E58
+	.text       start:0x83464EF0 end:0x83465A80
