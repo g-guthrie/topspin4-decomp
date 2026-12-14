@@ -5,7 +5,7 @@ Usage:
   python3 tools/icf_alias.py            # list the aliases
   python3 tools/icf_alias.py --check    # validate config/54540859/icf_aliases.json against symbols.txt
 
-Two things make one address carry two source names:
+One address can have two source names for several reasons:
 
 - "icf": the original linker folded identical functions or identical read-only data
   (/OPT:ICF), so the image calls one address where the source named two functions, or
@@ -14,6 +14,8 @@ Two things make one address carry two source names:
   merges the calls, or reuses one `lis` for both loads).
 - "cxx": the function is a C++ member (symbols.txt holds its decorated name), and
   reconstructed C sources have to call it under an identifier C can spell.
+- "crt": MSVC emits calls to a C runtime routine by its library name. Loader's
+  address-based symbols for those routines are in loader/crt_aliases.json.
 
 config/54540859/icf_aliases.json lists every alias, each with the address it stands for
 and the evidence:
@@ -55,7 +57,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from xcoff import ROOT, load_symbols  # noqa: E402
 
 ALIASES_PATH = ROOT / "config" / "54540859" / "icf_aliases.json"
-KINDS = ("icf", "cxx")
+KINDS = ("icf", "cxx", "crt")
 C_IDENTIFIER = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
 
@@ -111,6 +113,11 @@ def problems(entries: list[Alias], symbols: list) -> list[str]:
         elif e.canonical not in here:
             out.append(f"{e.alias}: canonical {e.canonical} is not the name at {e.address:#010x} "
                        f"({', '.join(here)})")
+        if e.kind == "crt" and not any(
+            n == e.canonical and section == ".text" and address == e.address and size
+            for n, section, address, size in symbols
+        ):
+            out.append(f"{e.alias}: CRT target must be a sized function in .text")
         if e.kind == "cxx" and C_IDENTIFIER.match(e.canonical):
             out.append(f"{e.alias}: kind cxx, but {e.canonical} is not a decorated name")
     return out
@@ -258,7 +265,7 @@ def patch_rebuilt(objects, symbols_txt: Path, path: Path | None = None) -> dict[
     symbols = load_symbols(symbols_txt)
     bad = problems(entries, symbols)
     if bad:
-        raise SystemExit("config/54540859/icf_aliases.json:\n  " + "\n  ".join(bad))
+        raise SystemExit(f"{path or ALIASES_PATH}:\n  " + "\n  ".join(bad))
     mapping = AliasMap(entries).names(symbols)
     needles = [name.encode("latin-1") for name in mapping]
     done = {}

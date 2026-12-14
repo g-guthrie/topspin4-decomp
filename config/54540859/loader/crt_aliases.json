@@ -1,0 +1,18 @@
+{
+  "aliases": [
+    {
+      "alias": "memcpy",
+      "canonical": "fn_833E3AD0",
+      "address": "0x833E3AD0",
+      "kind": "crt",
+      "evidence": "All 95 REL24 calls to the compiler's memcpy in the 10416-function Loader build resolve to this address in Loader_DLL.dll. The routine copies from r4 to r3 for r5 bytes."
+    },
+    {
+      "alias": "memset",
+      "canonical": "fn_833E3A30",
+      "address": "0x833E3A30",
+      "kind": "crt",
+      "evidence": "All 31 REL24 calls to the compiler's memset in the 10416-function Loader build resolve to this address in Loader_DLL.dll. The routine fills the destination at r3 with the byte from r4."
+    }
+  ]
+}

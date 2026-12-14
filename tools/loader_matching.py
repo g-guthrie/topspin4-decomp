@@ -33,6 +33,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import icf_alias
 import ltcg_route
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -173,6 +174,11 @@ def main() -> int:
 
     jobs = [dict(unit, object=Path(unit["source"]).stem + ".obj") for unit in units]
     rebuilt = ltcg_route.build_objects(jobs, build_one, args.jobs)
+
+    if args.module == "loader":
+        # MSVC can generate memory helpers even for aggregate initializers.
+        # Resolve only undefined external names at the reviewed Loader addresses.
+        icf_alias.patch_rebuilt(rebuilt.values(), symbols, cfg / "crt_aliases.json")
 
     split_config = json.loads((split / "config.json").read_text())
     (project_dir / "objdiff.json").write_text(json.dumps(objdiff_project(split_config, rebuilt, args.module), indent=2) + "\n")

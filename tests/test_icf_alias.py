@@ -77,6 +77,19 @@ class Validation(unittest.TestCase):
         entries = A.load()
         self.assertEqual(A.problems(entries, load_symbols(ROOT / "config" / "54540859" / "symbols.txt")), [])
 
+    def test_loader_crt_bindings_require_exact_function_addresses(self):
+        entries = A.load(ROOT / "config/54540859/loader/crt_aliases.json")
+        symbols = [("fn_833E3A30", ".text", 0x833E3A30, 32),
+                   ("fn_833E3AD0", ".text", 0x833E3AD0, 1160)]
+        self.assertEqual(A.problems(entries, symbols), [])
+        self.assertEqual(A.AliasMap(entries).names(symbols),
+                         {"memcpy": "fn_833E3AD0", "memset": "fn_833E3A30"})
+        for name, sec, addr, size in symbols:
+            for bad in [(name, ".data", addr, size), (name, sec, addr + 4, size),
+                        (name, sec, addr, None)]:
+                replaced = [bad if s[0] == name else s for s in symbols]
+                self.assertTrue(A.problems(entries, replaced))
+
     def test_map(self):
         m = A.AliasMap(ENTRIES)
         self.assertTrue(m.same("ts4_release_881A2570_icf_b", 0x881A2570))
