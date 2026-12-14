@@ -689,6 +689,12 @@ int main(void) {
         with self.assertRaisesRegex(translate.Skip, "rldimi wrap"):
             gen(["rldimi r3,r4,32,32", "blr"])
 
+    def test_rotate_narrow_value_uses_unsigned_word(self):
+        code = gen(["lhz r5,0(r3)", "rotlwi r4,r5,1", "stw r4,4(r3)", "blr"])
+        self.assertIn("(unsigned int)", code["body"])
+        self.assertIn(">> 31", code["body"])
+        self.assertEqual(translate.rotate_word("x", 0), "x")
+
     def test_stack_reload_survives_branch_join(self):
         result = gen(["stwu r1,-0xa0(r1)", "mr r5,r4", "addi r6,r1,0x50", "cmpwi cr6,r3,0",
                       f"beq cr6,0x10 -> {tgt(8)}", "std r5,0x50(r1)", "li r5,3", "ld r5,0x50(r1)",

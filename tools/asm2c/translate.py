@@ -296,6 +296,13 @@ def vuse_def(ins):
     return vs[1:], vs[:1]
 
 
+def rotate_word(value, shift):
+    """PowerPC word rotates operate on unsigned low 32 bits even after narrow loads."""
+    if not shift:
+        return value
+    return f'(((unsigned int){value} << {shift}) | ((unsigned int){value} >> {32 - shift}))'
+
+
 def vector_defs_uses(ins):
     uses, defs = vuse_def(ins)
     return set(defs), set(uses)
@@ -1399,7 +1406,7 @@ class Gen:
             setr(ops[0], f'(({a} & {hex((1 << (32 - b)) - 1)}) << {n})'); return
         if mn == 'rotlwi':
             a = rd(ops[1]); nohi(a); n = num(ops[2])
-            setr(ops[0], f'(({a} << {n}) | ({a} >> {32 - n}))' if n else a); return
+            setr(ops[0], rotate_word(a, n)); return
         if mn == 'rlwinm' and isinstance(regs.get(ops[1]), tuple) and regs[ops[1]][0] == 'clz' \
                 and ops[3] == ops[4] and (26 - num(ops[2])) % 32 == num(ops[3]):
             # bit 26 of cntlzw(x) is (x == 0); moved to bit mb
@@ -1411,14 +1418,14 @@ class Gen:
                 mask = ((1 << (me - mb + 1)) - 1) << (31 - me)
             else:
                 mask = 0xFFFFFFFF ^ (((1 << (mb - me - 1)) - 1) << (31 - mb + 1))
-            r = f'(({a} << {sh}) | ({a} >> {32 - sh}))' if sh else a
+            r = rotate_word(a, sh)
             if not sh and a in self.masks:
                 setr(ops[0], f'({self.masks[a]} ? {hex(mask)} : 0)'); return
             setr(ops[0], f'({r} & {hex(mask)})'); return
         if mn == 'rlwimi':
             a = rd(ops[0]); b = rd(ops[1]); nohi(a, b); sh, mb, me = num(ops[2]), num(ops[3]), num(ops[4])
             mask = ((1 << (me - mb + 1)) - 1) << (31 - me) if mb <= me else 0xFFFFFFFF ^ (((1 << (mb - me - 1)) - 1) << (32 - mb))
-            r = f'(({b} << {sh}) | ({b} >> {32 - sh}))' if sh else b
+            r = rotate_word(b, sh)
             setr(ops[0], f'(({r} & {hex(mask)}) | ({a} & {hex(~mask & 0xFFFFFFFF)}))'); return
         if mn == 'cntlzw':
             a = rd(ops[1]); nohi(a); setr(ops[0], ('clz', a)); return
