@@ -40595,6 +40595,7 @@ src/xbox360/fam3_msg_dtor.cpp:
 	.pdata      start:0x88122BA8 end:0x88122BB0
 	.pdata      start:0x88122BB0 end:0x88122BB8
 	.pdata      start:0x88133C10 end:0x88133C18
+	.pdata      start:0x88133CD8 end:0x88133CE0
 	.text       start:0x882784F0 end:0x88278560
 	.text       start:0x88278620 end:0x882786E4
 	.text       start:0x885F7BD8 end:0x885F7D18
@@ -40608,6 +40609,7 @@ src/xbox360/fam3_msg_dtor.cpp:
 	.text       start:0x8864B1E8 end:0x8864B264
 	.text       start:0x8864DFF0 end:0x8864E04C
 	.text       start:0x889BDB40 end:0x889BDB6C
+	.text       start:0x889C0A40 end:0x889C0AD4
 
 src/xbox360/fam3_service_dtor.cpp:
 	.pdata      start:0x881075E8 end:0x881075F0
@@ -48231,10 +48233,6 @@ src/xbox360/sc2_ltcg_d.c:
 src/xbox360/w10a_b.c:
 	.pdata      start:0x88123D00 end:0x88123D08
 	.text       start:0x88687710 end:0x886877A8
-
-src/xbox360/w10a_c.cpp:
-	.pdata      start:0x88133CD8 end:0x88133CE0
-	.text       start:0x889C0A40 end:0x889C0AD4
 
 src/xbox360/w10a_d.c:
 	.pdata      start:0x88133CE0 end:0x88133CE8
@@ -61341,3 +61339,45 @@ src/xbox360/vmx_slot_access.c:
 	.text       start:0x88482728 end:0x88482778
 	.text       start:0x884E2170 end:0x884E218C
 	.text       start:0x8854D710 end:0x8854D72C
+
+src/xbox360/vmx_geometry.c:
+	.text       start:0x8841C7D8 end:0x8841C878
+	.text       start:0x88420E00 end:0x88420E44
+	.text       start:0x88420E48 end:0x88420F08
+	.text       start:0x88425A68 end:0x88425AAC
+	.text       start:0x88425AB0 end:0x88425AF4
+	.text       start:0x8843A590 end:0x8843A5C0
+	.text       start:0x8843FC68 end:0x8843FC98
+	.text       start:0x8844BEF8 end:0x8844BF38
+	.text       start:0x88475510 end:0x88475534
+	.text       start:0x88479330 end:0x88479368
+	.text       start:0x8847AC68 end:0x8847ACA0
+	.text       start:0x88485910 end:0x88485930
+	.text       start:0x88485C60 end:0x88485C98
+	.text       start:0x88496A60 end:0x88496A9C
+	.text       start:0x885344A0 end:0x885344C0
+
+src/xbox360/vmx_scaled_dispatch.cpp:
+	.pdata      start:0x88118EC0 end:0x88118EC8
+	.pdata      start:0x88118EC8 end:0x88118ED0
+	.pdata      start:0x88118F98 end:0x88118FA0
+	.pdata      start:0x88118FA0 end:0x88118FA8
+	.pdata      start:0x88119390 end:0x88119398
+	.pdata      start:0x88119398 end:0x881193A0
+	.text       start:0x88479368 end:0x884793BC
+	.text       start:0x884793C0 end:0x88479410
+	.text       start:0x8847ACA0 end:0x8847ACF4
+	.text       start:0x8847ACF8 end:0x8847AD48
+	.text       start:0x88485C98 end:0x88485CEC
+	.text       start:0x88485CF0 end:0x88485D40
+
+src/xbox360/vmx_parameters.c:
+	.text       start:0x884E4038 end:0x884E4078
+	.text       start:0x884E4B98 end:0x884E4BD0
+	.text       start:0x884E5248 end:0x884E527C
+	.text       start:0x884E5828 end:0x884E5850
+
+src/xbox360/vmx_impulse.c:
+	.text       start:0x884794E0 end:0x88479558
+	.text       start:0x8847ABE0 end:0x8847AC48
+	.text       start:0x88485BD8 end:0x88485C40

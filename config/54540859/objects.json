@@ -7541,10 +7541,6 @@
         "status": "Matching",
         "source": "xbox360/w10a_b.c"
       },
-      "src/xbox360/w10a_c.cpp": {
-        "status": "Matching",
-        "source": "xbox360/w10a_c.cpp"
-      },
       "src/xbox360/w10a_d.c": {
         "status": "Matching",
         "source": "xbox360/w10a_d.c"
@@ -20516,6 +20512,22 @@
       "src/xbox360/vmx_slot_access.c": {
         "status": "Matching",
         "source": "xbox360/vmx_slot_access.c"
+      },
+      "src/xbox360/vmx_geometry.c": {
+        "status": "Matching",
+        "source": "xbox360/vmx_geometry.c"
+      },
+      "src/xbox360/vmx_scaled_dispatch.cpp": {
+        "status": "Matching",
+        "source": "xbox360/vmx_scaled_dispatch.cpp"
+      },
+      "src/xbox360/vmx_parameters.c": {
+        "status": "Matching",
+        "source": "xbox360/vmx_parameters.c"
+      },
+      "src/xbox360/vmx_impulse.c": {
+        "status": "Matching",
+        "source": "xbox360/vmx_impulse.c"
       }
     }
   }

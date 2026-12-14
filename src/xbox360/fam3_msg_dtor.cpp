@@ -258,3 +258,41 @@ extern "C" void **ts4_msg_lock_create_8864B1E8(void)
     }
     return 0;
 }
+
+/* 0x889C0A40 initializes the shared pool, ensures the service exists, then
+ * allocates a message. Keep this caller with the getter so the compiler
+ * sees the same register usage and both paths share one singleton. */
+struct A3Obj {
+    char pad[0x7c];
+    void *w7c;
+    char pad2[0x234 - 0x80];
+    unsigned char b234;
+    char pad3[3];
+    A3Obj(void *a);
+};
+
+extern "C" void fn_8864C170(A3Obj *o, void *a);
+
+inline A3Obj::A3Obj(void *a)
+{
+    fn_8864C170(this, a);
+    w7c = this;
+    b234 = 0;
+}
+
+inline void *operator new(unsigned n, Ts4BumpPool &p, int)
+{
+    char *b = p.cursor;
+    p.cursor = b + n;
+    p.remaining -= n;
+    return b;
+}
+
+extern "C" A3Obj *ts4_pool_new_obj_889C0A40(void *a)
+{
+    Ts4BumpPool *pool = &lbl_88D429F0;
+    pool->cursor = (char *)pool;
+    pool->remaining = 0x400;
+    ts4_msg_pool_service_get_8864DFF0();
+    return new (*pool, 0) A3Obj(a);
+}

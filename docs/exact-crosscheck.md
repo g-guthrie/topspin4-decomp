@@ -245,3 +245,31 @@ of the 1,692 disagreements is a code mismatch.
 
 One real finding needs action, and it is about linking, not matching: eight
 `NODUPLICATES` duplicate definitions across the rebuilt objects.
+
+## Follow-up on the eight duplicate definitions
+
+The table above describes the historical build. The 5,127-unit Swing build
+has zero conflicting duplicate external function definitions. It removes
+unrelated copies from `tw2_8816E830.c` and `w2a_e.c`, gives the XML and
+string-fill helpers internal linkage, and builds the pooled allocator with
+the singleton getter in `fam3_msg_dtor.cpp`. The latter keeps a single
+service pointer while preserving the getter's register usage.
+
+Reproduce after following `docs/matching-build.md` with `--jobs 5` and
+creating the flat image as described above. Adjust the work directory to
+the matching build and use a fresh receipt path.
+
+```sh
+python3 tools/verify_exact_objects.py --work-dir work/matching \
+  --pe work/exact-crosscheck/Swing_DLL.flat.pe --out work/dup-check.json \
+  --only src/xbox360/fam3_msg_dtor.cpp --only src/xbox360/tw2_8816E830.c \
+  --only src/xbox360/w2a_e.c \
+  --only src/xbox360/os2_xmlparse_ignore_section_proc_888A4598.c \
+  --only src/xbox360/q5f1h_cont_textvec_fill_insert.c
+```
+
+The duplicate scan covers every rebuilt object even with `--only`. All
+50 selected functions passed the function check. The command still exits
+nonzero because the whole-object inventory includes extra definitions in
+`w2a_e.c` and `fam3_msg_dtor.cpp`. This result does not establish a full
+module relink.
