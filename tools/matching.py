@@ -53903,8 +53903,11 @@ def main() -> int:
     parser.add_argument("--work-dir", type=Path, default=ROOT / "work" / "matching")
     parser.add_argument("--fresh-analysis", action="store_true")
     parser.add_argument("--publish-report", type=Path)
+    parser.add_argument("--jobs", type=int, default=1, help="concurrent compiler jobs (default 1)")
     ltcg_route.add_arguments(parser)
     args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
 
     xex = checked_file(args.xex, MODULE)
     jeff = checked_file(args.jeff, "patched Jeff executable")
@@ -53943,11 +53946,9 @@ def main() -> int:
     write_jeff_config(jeff_config, xex, symbols, splits, quick)
     run([str(jeff), "xex", "split", str(jeff_config), str(split_dir)])
 
-    rebuilt_by_source = {}
-    for unit in MATCHING_UNITS:
+    def build_one(unit):
         source = unit["source"]
         rebuilt = rebuilt_dir / unit["object"]
-        rebuilt_by_source[source] = rebuilt
         output_arg = compiler_output_arg(rebuilt)
         run(
             [
@@ -53962,7 +53963,9 @@ def main() -> int:
                 source,
             ]
         )
+        return source, rebuilt
 
+    rebuilt_by_source = ltcg_route.build_objects(MATCHING_UNITS, build_one, args.jobs)
     # Before the LTCG units: a bad alias file stops the build here, not 40 minutes in.
     icf_alias.patch_rebuilt(list(rebuilt_by_source.values()), symbols)
     rebuilt_by_source.update(ltcg_route.build(args, rebuilt_dir, split_dir, symbols, xex))

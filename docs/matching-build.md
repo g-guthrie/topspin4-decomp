@@ -16,6 +16,10 @@ Put the XEX at `orig/54540859/Swing_DLL.xex`, or pass another path explicitly. B
 
 ## Reproduce
 
+Use `--jobs 4` to compile up to four independent units at once in both the
+ordinary and LTCG stages. The default is one. Each LTCG link has its own
+scratch directory. A failed unit stops publication for the entire run.
+
 ```sh
 python3 tools/matching.py \
   --jeff /absolute/path/to/patched/jeff \

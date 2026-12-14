@@ -62,6 +62,16 @@ MAP = """
 
 
 class FnCheckLtcgTest(unittest.TestCase):
+    def test_split_index_preserves_first_definition_and_section(self):
+        target = L.TargetSymbols([("same", ".text", BASE + 8, 4),
+                                  ("same", ".text", BASE, 4),
+                                  ("data", ".data", BASE + 16, 4)])
+        self.assertEqual(target.name_address["same"], BASE + 8)
+        self.assertEqual(target.index.lookup(BASE + 1), ("same", 1))
+        self.assertIn("same", target.code_names)
+        self.assertNotIn("data", target.code_names)
+        self.assertEqual(target.name_address["data"], BASE + 16)
+
     def setUp(self):
         # my_func: lis r11,hi(g); lfs f1,lo(g)(r11); bl ext_callee; lis r10,hi(pool); lfs f2,4(r10); blr
         pool_hi = 0x8200

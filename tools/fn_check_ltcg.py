@@ -95,6 +95,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+from collections.abc import Set
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -387,7 +388,7 @@ class Result:
 
 def compare(c_code: bytes, c_sites: list[Site], c_start: int, c_index: SymbolIndex,
             c_read, t_code: bytes, t_sites: list[Site], t_start: int, t_index: SymbolIndex,
-            t_read, known_names: set[str], aliases=None, name_address: dict | None = None) -> Result:
+            t_read, known_names: Set[str], aliases=None, name_address: dict | None = None) -> Result:
     problems: list[str] = []
     renames: dict[str, str] = {}
     pools: list[str] = []
@@ -626,8 +627,25 @@ class LazyImage:
         return self.image.read(address, size)
 
 
+class TargetSymbols:
+    """Lookups shared by the units of one split. Candidate maps stay local to each link."""
+
+    def __init__(self, symbols: list):
+        self.index = SymbolIndex([(e[0], e[2]) for e in symbols])
+        self.aliases = icf_alias.AliasMap()
+        self.name_address = {}
+        self.code_names = set()
+        text_addresses = set()
+        for name, section, address, *_ in symbols:
+            self.name_address.setdefault(name, address)
+            if section == ".text":
+                self.code_names.add(name)
+                text_addresses.add(address)
+        self.code_names.update(e.alias for e in self.aliases.entries if e.address in text_addresses)
+
+
 def verify(source: Path, contexts: list[str], flags: list[str], pairs: list[tuple[str, str]],
-           find_target, symbols: list, no_include: bool = False, toolchain: Path = TOOLCHAIN,
+           find_target, symbols: list | TargetSymbols, no_include: bool = False, toolchain: Path = TOOLCHAIN,
            wibo: Path = WIBO, target_image: Path = TARGET_IMAGE, keep: bool = False,
            verbose: bool = True, extra_includes: list[str] | None = None) -> tuple[list[Checked], SymbolIndex, SymbolIndex, Path]:
     """Compile+link once and compare every (candidate, target name) pair.
@@ -637,21 +655,13 @@ def verify(source: Path, contexts: list[str], flags: list[str], pairs: list[tupl
     """
     if not (toolchain / "OLEAUT32.dll").is_file():
         raise SystemExit(f"{toolchain} is not prepared: run tools/fn_check_ltcg.py --setup")
-    known_names = {e[0] for e in symbols}
-    code_names = {e[0] for e in symbols if e[1] == ".text"}
-    t_index = SymbolIndex([(e[0], e[2]) for e in symbols])
+    target = symbols if isinstance(symbols, TargetSymbols) else TargetSymbols(symbols)
     t_read = LazyImage(target_image).read
-    aliases = icf_alias.AliasMap()
-    name_address = {}
-    for entry in symbols:
-        name_address.setdefault(entry[0], entry[2])
-    text_addresses = {e[2] for e in symbols if e[1] == ".text"}
-    code_names |= {e.alias for e in aliases.entries if e.address in text_addresses}  # function stubs
     workdir = Path(tempfile.mkdtemp(prefix="ltcgcheck-", dir=scratch_parent()))
     SCRATCH_DIRS.append(workdir)
     includes = ([] if no_include else [c for c, _ in pairs]) + list(extra_includes or [])
     image, map_symbols, alias = build(source, contexts, flags, includes, toolchain, wibo,
-                                      workdir, code_names, verbose)
+                                      workdir, target.code_names, verbose)
     c_index = SymbolIndex([(s.name, s.address) for s in map_symbols], alias)
     out = []
     for cand, tname in pairs:
@@ -665,11 +675,12 @@ def verify(source: Path, contexts: list[str], flags: list[str], pairs: list[tupl
         c_sites = candidate_sites(image, entry.address, c_code)
         t_sites = target_sites(t_code, t_start, t_relocs)
         res = compare(c_code, c_sites, entry.address, c_index, image.read,
-                      t_code, t_sites, t_start, t_index, t_read, known_names, aliases, name_address)
+                      t_code, t_sites, t_start, target.index, t_read, target.name_address.keys(),
+                      target.aliases, target.name_address)
         out.append(Checked(cand, tname, t_start, res, c_code, t_code, c_sites, t_sites))
     if not keep and all(c.result and c.result.ok for c in out):
         shutil.rmtree(workdir, ignore_errors=True)
-    return out, c_index, t_index, workdir
+    return out, c_index, target.index, workdir
 
 
 def auto_contexts(args, pairs, symbols, find_function) -> list[str]:

@@ -98,18 +98,34 @@ def read_coff_bytes(data: bytes):
         return read_coff(Path(handle.name))
 
 
+def build_objects(units, build_one, jobs: int) -> dict[str, Path]:
+    """Compile independent units, retaining manifest order and propagating failures."""
+    if jobs == 1:
+        return dict(map(build_one, units))
+    from concurrent.futures import ThreadPoolExecutor
+
+    outputs = [unit["object"] for unit in units]
+    if len(set(outputs)) != len(outputs):
+        raise ValueError("parallel build has duplicate object paths")
+    pool = ThreadPoolExecutor(max_workers=jobs)
+    try:
+        return dict(pool.map(build_one, units))
+    finally:
+        pool.shutdown(wait=True, cancel_futures=True)
+
+
 def build_units(rebuilt_dir: Path, split_dir: Path, symbols_txt: Path, wibo: Path,
                 toolchain: Path, target_image: Path | None = None,
-                units: list[dict] | None = None) -> dict[str, Path]:
+                units: list[dict] | None = None, jobs: int = 1) -> dict[str, Path]:
     """Verify every LTCG unit and write its rebuilt object; returns {source: object}."""
     import fn_check_ltcg as L
 
     units = load_units() if units is None else units
     if not units:
         return {}
-    symbols = load_symbols(symbols_txt)
-    out = {}
-    for unit in units:
+    symbols = L.TargetSymbols(load_symbols(symbols_txt))
+
+    def build_one(unit):
         source = unit["source"]
         split = split_object(split_dir, source)
         if not split.is_file():
@@ -119,7 +135,7 @@ def build_units(rebuilt_dir: Path, split_dir: Path, symbols_txt: Path, wibo: Pat
 
         def find_target(name, coff=coff):
             code, relocs = coff.function(name, sizes[name])
-            address = next(e[2] for e in symbols if e[0] == name)
+            address = symbols.name_address[name]
             return address, code, relocs
 
         pairs = [(name, name) for name in sizes]
@@ -149,8 +165,9 @@ def build_units(rebuilt_dir: Path, split_dir: Path, symbols_txt: Path, wibo: Pat
         rebuilt = rebuilt_dir / unit["object"]
         rebuilt.parent.mkdir(parents=True, exist_ok=True)
         rebuilt.write_bytes(patch_object(split.read_bytes(), functions))
-        out[source] = rebuilt
-    return out
+        return source, rebuilt
+
+    return build_objects(units, build_one, jobs)
 
 
 def absolute_context(entry: str) -> str:
@@ -198,7 +215,7 @@ def build(args, rebuilt_dir: Path, split_dir: Path, symbols_txt: Path, _xex: Pat
         return {}
     return build_units(rebuilt_dir, split_dir, symbols_txt, args.ltcg_wibo.expanduser().resolve(),
                        args.ltcg_toolchain.expanduser().resolve(),
-                       args.ltcg_target_image.expanduser().resolve(), units)
+                       args.ltcg_target_image.expanduser().resolve(), units, args.jobs)
 
 
 def all_units(plain_units) -> list[dict]:

@@ -60,6 +60,23 @@ class LtcgRouteTest(unittest.TestCase):
         self.assertTrue(ltcg_route.absolute_context("nogl:src/x.c").startswith("nogl:/"))
         self.assertTrue(ltcg_route.absolute_context("src/x.c").endswith("src/x.c"))
 
+    def test_parallel_units(self):
+        units = [{"object": name} for name in ("b.obj", "a.obj")]
+
+        def compile_one(unit):
+            return unit["object"], Path(unit["object"])
+
+        results = ltcg_route.build_objects(units, compile_one, jobs=2)
+        self.assertEqual(list(results.items()), [compile_one(u) for u in units])
+        with self.assertRaisesRegex(ValueError, "duplicate object"):
+            ltcg_route.build_objects(units * 2, compile_one, jobs=2)
+
+        def reject(unit):
+            raise SystemExit("mismatch " + unit["object"])
+
+        with self.assertRaisesRegex(SystemExit, "mismatch b.obj"):
+            ltcg_route.build_objects(units, reject, jobs=2)
+
     def test_no_units_means_no_work(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(ltcg_route.load_units(Path(tmp) / "missing.json"), [])
