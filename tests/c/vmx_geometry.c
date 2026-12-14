@@ -6,6 +6,20 @@
 const float lbl_88001978 = 0.5f;
 const float lbl_88001974 = 1.0f / 3.0f;
 const V lbl_8803E660 = {{0}};
+const V lbl_8803E670 = {{1, 1, 1, 1}};
+
+V __vspltisw(int value)
+{
+    assert(value == 0);
+    return (V){{0}};
+}
+
+V __vrlimi(V a, V b, int mask, int rot)
+{
+    assert(mask == 1 && rot == 0);
+    a.v[3] = b.v[3];
+    return a;
+}
 
 #define BINARY(name, op)                    \
     V name(V a, V b)                        \
@@ -68,7 +82,7 @@ int main(void)
     check(t, 26, 26, 26, 26);
     check(r, 2, 3, 4, 7);
 
-    V data[14] = {0};
+    V data[15] = {0};
     data[12].v[3] = 2;
     data[13] = p;
     ts4_add_scaled_88475510(data, &p);
@@ -86,5 +100,26 @@ int main(void)
     ts4_subtract_basis_88425AB0(m, data);
     check(m[2], 0, -3, -5, -9);
     check(m[3], 7, 8, 9, 1);
+    ts4_add_basis_88425A68(m, data);
+    check(m[2], 0, 0, 1, 0);
+    check(m[3], 7, 8, 9, 1);
+
+    V affine[4];
+    for (int i = 0; i < 4; ++i) m[i].v[3] = 9;
+    ts4_export_affine_8841C7D8(m, affine);
+    ts4_import_affine_8841C828(m, m);
+    for (int i = 0; i < 4; ++i) {
+        check(affine[i], m[i].v[0], m[i].v[1], m[i].v[2], i == 3);
+        assert(m[i].v[3] == (i == 3));
+    }
+
+    ts4_scaled_delta_88479330(data, 0.5f, &p);
+    check(data[13], 8, 12, 16, 28);
+    ts4_scaled_delta_8847AC68(data, -1, &p);
+    check(data[13], 4, 6, 8, 14);
+    ts4_scaled_delta_88485C60(data, -0.5f, &p);
+    check(data[13], 2, 3, 4, 7);
+    data[14] = (V){{3, 0, 4, 12}};
+    assert(ts4_scaled_length_sq_88496A60(data, -2) == 129);
     return 0;
 }

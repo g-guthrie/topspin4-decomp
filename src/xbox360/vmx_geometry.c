@@ -96,3 +96,69 @@ void ts4_weighted_average_8844BEF8(const V *p, V *out)
     *out = __vaddfp(p[2], p[3]);
     *out = __vmulfp(__vaddfp(*out, p[3]), __vspltw(__lvlx(&lbl_88001974, 0), 0));
 }
+
+INL void add_column(V *dest, const V *src)
+{
+    *dest = __vaddfp(*dest, *src);
+}
+
+void ts4_add_basis_88425A68(V *m, const V *rhs)
+{
+    add_column(m, rhs);
+    add_column(m + 1, rhs + 1);
+    add_column(m + 2, rhs + 2);
+}
+
+extern const V lbl_8803E670;
+INL void affine_columns(V *out, const V *in)
+{
+    V zero = __vspltisw(0);
+    out[0] = __vrlimi(in[0], zero, 1, 0);
+    out[1] = __vrlimi(in[1], zero, 1, 0);
+    out[2] = __vrlimi(in[2], zero, 1, 0);
+    out[3] = __vrlimi(in[3], lbl_8803E670, 1, 0);
+}
+
+void ts4_export_affine_8841C7D8(const V *src, V *out)
+{
+    affine_columns(out, src);
+}
+
+void ts4_import_affine_8841C828(V *out, const V *src)
+{
+    affine_columns(out, src);
+}
+
+INL void accumulate(V *p, float scale, const V *delta)
+{
+    V step = __vmulfp(*delta, __vspltw(__lvlx(&scale, 0), 0));
+    p[13] = __vmaddfp(step, __vspltw(p[12], 3), p[13]);
+}
+
+void ts4_scaled_delta_88479330(V *p, float scale, const V *delta)
+{
+    accumulate(p, scale, delta);
+}
+
+void ts4_scaled_delta_8847AC68(V *p, float scale, const V *delta)
+{
+    accumulate(p, scale, delta);
+}
+
+void ts4_scaled_delta_88485C60(V *p, float scale, const V *delta)
+{
+    accumulate(p, scale, delta);
+}
+
+INL void length_sq(const V *v, float *out)
+{
+    __stvewx(__vmsum3fp(*v, *v), out, 0);
+}
+
+float ts4_scaled_length_sq_88496A60(const V *p, float scale)
+{
+    float a, b;
+    length_sq(p + 13, &a);
+    length_sq(p + 14, &b);
+    return a + (b * scale) * scale;
+}
