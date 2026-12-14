@@ -15845,6 +15845,69 @@
         "fn_83181B70": 152,
         "fn_83183858": 152
       }
+    },
+    {
+      "source": "src/loader/clear_audio_19.c",
+      "flags": [],
+      "symbols": {
+        "fn_83184218": 144
+      }
+    },
+    {
+      "source": "src/loader/crt_input_19.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_833E2068": 200
+      }
+    },
+    {
+      "source": "src/loader/crt_output_19.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_833E6748": 228,
+        "fn_833EB108": 196,
+        "fn_833EDC08": 148,
+        "fn_833EDCF0": 204
+      }
+    },
+    {
+      "source": "src/loader/device_cache_19.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_830B44F0": 204,
+        "fn_830B45D8": 204
+      }
+    },
+    {
+      "source": "src/loader/jpeg_idct_init_19.c",
+      "flags": [],
+      "symbols": {
+        "fn_83459FC0": 160
+      }
+    },
+    {
+      "source": "src/loader/payload_init_19.c",
+      "flags": [],
+      "symbols": {
+        "fn_8321B940": 76,
+        "fn_834889F8": 76
+      }
+    },
+    {
+      "source": "src/loader/png_rows_19.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_834470D0": 336,
+        "fn_83450848": 392
+      }
     }
   ]
 }

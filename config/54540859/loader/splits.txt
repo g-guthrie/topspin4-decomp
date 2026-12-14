@@ -9752,3 +9752,42 @@ src/loader/audio_control_19.c:
 	.pdata      start:0x830902F8 end:0x83090300
 	.text       start:0x83181B70 end:0x83181C08
 	.text       start:0x83183858 end:0x831838F0
+
+src/loader/clear_audio_19.c:
+	.pdata      start:0x83090360 end:0x83090368
+	.text       start:0x83184218 end:0x831842A8
+
+src/loader/crt_input_19.c:
+	.pdata      start:0x83096F48 end:0x83096F50
+	.text       start:0x833E2068 end:0x833E2130
+
+src/loader/crt_output_19.c:
+	.pdata      start:0x83097160 end:0x83097168
+	.pdata      start:0x830973B0 end:0x830973B8
+	.pdata      start:0x83097400 end:0x83097408
+	.pdata      start:0x83097410 end:0x83097418
+	.text       start:0x833E6748 end:0x833E6830
+	.text       start:0x833EB108 end:0x833EB1D0
+	.text       start:0x833EDC08 end:0x833EDCA0
+	.text       start:0x833EDCF0 end:0x833EDDC0
+
+src/loader/device_cache_19.c:
+	.pdata      start:0x8308A6E0 end:0x8308A6F0
+	.text       start:0x830B44F0 end:0x830B45C0
+	.text       start:0x830B45D8 end:0x830B46A8
+
+src/loader/jpeg_idct_init_19.c:
+	.pdata      start:0x83099820 end:0x83099828
+	.text       start:0x83459FC0 end:0x8345A060
+
+src/loader/payload_init_19.c:
+	.pdata      start:0x83092478 end:0x83092480
+	.pdata      start:0x8309A640 end:0x8309A648
+	.text       start:0x8321B940 end:0x8321B990
+	.text       start:0x834889F8 end:0x83488A48
+
+src/loader/png_rows_19.c:
+	.pdata      start:0x830992E0 end:0x830992E8
+	.pdata      start:0x83099598 end:0x830995A0
+	.text       start:0x834470D0 end:0x83447220
+	.text       start:0x83450848 end:0x834509D0
