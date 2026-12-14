@@ -1396,6 +1396,13 @@ class Gen:
         if mn in ('ori', 'oris', 'xori', 'xoris'):
             a = rd(ops[1]); nohi(a)
             v = num(ops[2]) << (16 if mn.endswith('is') else 0)
+            # srwi by 31 extracts the sign of the low word. Inverting
+            # just that bit is the usual signed status >= 0 idiom.
+            if mn == 'xori' and v == 1:
+                sign = re.fullmatch(r'\(\((\w+)\) >> 31\)', a)
+                if sign:
+                    setr(ops[0], f'((int){sign[1]} >= 0)')
+                    return
             setr(ops[0], f'({a} {"^" if mn.startswith("xor") else "|"} {v})'); return
         if mn == 'srwi' and ops[2] == '5' and isinstance(regs.get(ops[1]), tuple) and regs[ops[1]][0] == 'clz':
             setr(ops[0], f'({regs[ops[1]][1]} == 0)'); return     # cntlzw(x) >> 5 is (x == 0)

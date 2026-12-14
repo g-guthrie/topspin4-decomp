@@ -694,6 +694,13 @@ int main(void) {
         self.assertIn("(ts4_u64)(ts4_word)", code["body"])
         self.assertNotIn("& 0xffffffff", code["body"])
 
+    def test_inverted_low_word_sign_bit_is_nonnegative(self):
+        result = gen(["srwi r11,r3,31", "xori r3,r11,1", "blr"])
+        self.assertIn("((int)a0 >= 0)", result["body"])
+        for shift, bitmask in [(30, 1), (31, 3)]:
+            result = gen([f"srwi r11,r3,{shift}", f"xori r3,r11,{bitmask}", "blr"])
+            self.assertNotIn(">= 0", result["body"])
+
     def test_rotate_narrow_value_uses_unsigned_word(self):
         code = gen(["lhz r5,0(r3)", "rotlwi r4,r5,1", "stw r4,4(r3)", "blr"])
         self.assertIn("(unsigned int)", code["body"])
