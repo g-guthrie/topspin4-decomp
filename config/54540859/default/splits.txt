@@ -264,3 +264,7 @@ src/default/boot_extra_o1_000.c:
 src/default/boot_extra_o1_001.c:
 	.pdata      start:0x82003118 end:0x82003120
 	.text       start:0x820111B8 end:0x82011278
+
+src/default/file_write_16.c:
+	.pdata      start:0x82003678 end:0x82003688
+	.text       start:0x8201F048 end:0x8201F178

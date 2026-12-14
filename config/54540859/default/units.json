@@ -424,6 +424,16 @@
       "symbols": {
         "ts4d_release_owned_buffers_820111B8": 192
       }
+    },
+    {
+      "source": "src/default/file_write_16.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_8201F048": 148,
+        "fn_8201F0E0": 148
+      }
     }
   ]
 }
