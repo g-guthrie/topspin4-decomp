@@ -56,7 +56,7 @@ ts4_word fn_83123DE0();
 ts4_word fn_83123E40();
 ts4_word fn_83123E90();
 ts4_word fn_83123ED0();
-ts4_word fn_831413A0();
+ts4_word ts4l_if_atomic_interlocked_dec_831413A0();
 ts4_word fn_83142508();
 ts4_word fn_83144290();
 ts4_word fn_831442B0();
@@ -208,7 +208,7 @@ ts4_word ts4l_call_seq_u32_off0_8311AE40(ts4_word a0)
     return t1;
 }
 
-/* Loader_DLL.xex 0x8311BA20: if_call_seq u32@0x3c, u32@0x40, fn_831413A0, u32@0x40, u32@0x34, u32@0x1c */
+/* Loader_DLL.xex 0x8311BA20: if_call_seq u32@0x3c, u32@0x40, ts4l_if_atomic_interlocked_dec_831413A0, u32@0x40, u32@0x34, u32@0x1c */
 ts4_word ts4l_if_call_seq_u32_off3c_8311BA20(ts4_word a0)
 {
     int t1;
@@ -223,7 +223,7 @@ ts4_word ts4l_if_call_seq_u32_off3c_8311BA20(ts4_word a0)
         t5 = *(ts4_word *)((char *)(ts4_word)(a0) + 28);
         fn_83144868((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 32)), (ts4_word)t5, (ts4_word)t4);
     } else {
-        fn_831413A0((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 64)));
+        ts4l_if_atomic_interlocked_dec_831413A0((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 64)));
         *(ts4_word *)((char *)(ts4_word)(a0) + 64) = (ts4_word)0;
     }
     *(ts4_word *)((char *)(ts4_word)(a0) + 32) = (ts4_word)0;
@@ -240,7 +240,7 @@ ts4_word ts4l_if_call_seq_u32_off3c_8311BA20(ts4_word a0)
     return t11;
 }
 
-/* Loader_DLL.xex 0x8311CC18: if_call_seq fn_8311CAE0, u32@0x2c, u32@0x24, u32@0x30, fn_831413A0, u32@0x30 */
+/* Loader_DLL.xex 0x8311CC18: if_call_seq fn_8311CAE0, u32@0x2c, u32@0x24, u32@0x30, ts4l_if_atomic_interlocked_dec_831413A0, u32@0x30 */
 ts4_word ts4l_if_call_seq_fn_8311CAE0_8311CC18(ts4_word a0)
 {
     int t2;
@@ -255,7 +255,7 @@ ts4_word ts4l_if_call_seq_fn_8311CAE0_8311CC18(ts4_word a0)
             fn_83116AF0((ts4_word)t6, (ts4_word)3);
         }
     } else {
-        fn_831413A0((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 48)));
+        ts4l_if_atomic_interlocked_dec_831413A0((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 48)));
         *(ts4_word *)((char *)(ts4_word)(a0) + 48) = (ts4_word)0;
     }
     *(ts4_word *)((char *)(ts4_word)(a0) + 36) = (ts4_word)0;

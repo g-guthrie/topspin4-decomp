@@ -46,7 +46,7 @@ ts4_word fn_830A45E0();
 ts4_word fn_830A4A10();
 ts4_word fn_830A5628();
 ts4_word fn_830AEB30();
-ts4_word fn_830AF1B8();
+ts4_word ts4l_if_atomic_interlocked_dec_830AF1B8();
 ts4_word fn_830B37D0();
 ts4_word fn_830B3B20();
 ts4_word fn_830B88A8();
@@ -1525,18 +1525,18 @@ ts4_word ts4l_loop_call_seq_KeGetCurrentProcessType_830CAAD8(ts4_word a0)
     }
     t11 = *(ts4_word *)((char *)(ts4_word)(a0) + 15040);
     if ((ts4_word)t11 != 0) {
-        fn_830AF1B8((ts4_word)t11);
+        ts4l_if_atomic_interlocked_dec_830AF1B8((ts4_word)t11);
         *(ts4_word *)((char *)(ts4_word)(a0) + 15040) = (ts4_word)0;
     }
     t14 = *(ts4_word *)((char *)(ts4_word)(a0) + 15044);
     if ((ts4_word)t14 != 0) {
-        fn_830AF1B8((ts4_word)t14);
+        ts4l_if_atomic_interlocked_dec_830AF1B8((ts4_word)t14);
         *(ts4_word *)((char *)(ts4_word)(a0) + 15044) = (ts4_word)0;
     }
     t17 = *(ts4_word *)((char *)(ts4_word)(a0) + 15036);
     p19 = (ts4_word)t17;
     if ((ts4_word)t17 != 0) {
-        t18 = fn_830AF1B8((ts4_word)t17);
+        t18 = ts4l_if_atomic_interlocked_dec_830AF1B8((ts4_word)t17);
         *(ts4_word *)((char *)(ts4_word)(a0) + 15036) = (ts4_word)0;
         p19 = (ts4_word)t18;
     }

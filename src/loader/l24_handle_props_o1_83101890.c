@@ -40,7 +40,7 @@ TS4L_NOINLINE static int fn_830FF250(unsigned h, void **out)
 }
 
 extern int fn_830FD668(void *o, int v);
-extern int fn_83101800(void *o, int v);
+extern int ts4l_if_call_seq_u32_off10_83101800(void *o, int v);
 extern int fn_83121F68(void *o, int v);
 extern int fn_8312ACB0(void *o, int v);
 extern int fn_831354C8(void *o, int v);
@@ -311,7 +311,7 @@ int ts4l_forward_sub_prop_83101890(void *self, unsigned h, ts4l_ival *v)
     (void)self;
     if (hr < 0) return hr;
     if (o && v->type == 5)
-        return fn_83101800(o + 4, v->i);
+        return ts4l_if_call_seq_u32_off10_83101800(o + 4, v->i);
     return 0x80070057;
 }
 
@@ -333,7 +333,7 @@ int ts4l_forward_sub_prop_83102268(void *self, unsigned h, ts4l_ival *v)
     (void)self;
     if (hr < 0) return hr;
     if (o && v->type == 5)
-        return fn_83101800(o + 4, v->i);
+        return ts4l_if_call_seq_u32_off10_83101800(o + 4, v->i);
     return 0x80070057;
 }
 

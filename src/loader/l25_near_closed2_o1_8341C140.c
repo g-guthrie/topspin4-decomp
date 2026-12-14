@@ -22,7 +22,7 @@ extern void ts4_tailcall_fn_8344C6B0_8343FFE8(void);
 extern void ts4_get_u8_off61c_83450758(void *png);
 extern void fn_83450C88(void *png, ts4l_u32 w, ts4l_u32 h, ts4l_u32 bit_depth, ts4l_u32 color_type, ts4l_u32 compression, ts4l_u32 filter, ts4l_u32 interlace);
 extern void fn_83450770(void *png, ts4l_u32 palette, ts4l_u32 num);
-extern int fn_83413880(ts4l_u32 handle, void *info);
+extern int ts4l_if_get_u32_lbl_8352D220_83413880(ts4l_u32 handle, void *info);
 extern void ts4_tailcall_fn_8340F070_8340F068(ts4l_u32 code);
 extern char lbl_83005EE0[];
 extern char lbl_83075A0C[];
@@ -133,7 +133,7 @@ int ts4l_query_size_8340A5A0(ts4l_u32 handle, ts4l_u32 *out)
 {
     Ts4lFileInfo st;
     int r;
-    if (fn_83413880(handle, &st) != 0) {
+    if (ts4l_if_get_u32_lbl_8352D220_83413880(handle, &st) != 0) {
         if (out != 0) *out = st.a;
         r = st.size;
         if (r == -1) {

@@ -34,6 +34,7 @@ def split_piece(obj, name, size, address, image):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--module", choices=MODULES, default="loader")
+    parser.add_argument("--only", action="append", help="check this registered source instead of the default selection (repeatable)")
     parser.add_argument("--work-dir", type=Path)
     parser.add_argument("--dll", type=Path)
     args = parser.parse_args()
@@ -47,9 +48,16 @@ def main():
     work = args.work_dir or ROOT / "work" / args.module
     names, _ = P.symbols_index(work / "analysis/symbols.txt")
     count = padded = total = 0
-    for unit in load_units(args.module):
-        if not launcher and not unit["source"].startswith("src/loader/shared_"):
-            continue
+    units = load_units(args.module)
+    if args.only:
+        selected = set(args.only)
+        missing = selected.difference(u["source"] for u in units)
+        if missing:
+            parser.error("unregistered source: " + ", ".join(sorted(missing)))
+        units = [u for u in units if u["source"] in selected]
+    elif not launcher:
+        units = [u for u in units if u["source"].startswith("src/loader/shared_")]
+    for unit in units:
         path = Path(unit["source"]).with_suffix(".obj")
         target = P.coff(work / "split/obj" / path)
         rebuilt = P.coff(work / "rebuilt" / path.name)

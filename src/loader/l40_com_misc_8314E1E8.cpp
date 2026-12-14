@@ -160,7 +160,7 @@ struct L40Rel14 {
 };
 extern "C" char lbl_83531690[];
 extern "C" void ts4l_pool_free_8316F200(void *);
-extern "C" void fn_8316F0A8(void *);
+extern "C" void ts4l_if_atomic_interlocked_dec_8316F0A8(void *);
 extern "C" void ts4l_pool_free_83183080(void *);
 
 #ifndef TS4_SWING_SHARED
@@ -169,7 +169,7 @@ extern "C" long ts4l_release_83170F60(L40Rel3 *o)
     long c = _InterlockedDecrement((volatile long *)((char *)o + 4));
     if ((unsigned long)c == 0) {
         ts4l_pool_free_8316F200(o ? o->s3(0) : 0);
-        fn_8316F0A8(lbl_83531690);
+        ts4l_if_atomic_interlocked_dec_8316F0A8(lbl_83531690);
     }
     return c;
 }
@@ -179,7 +179,7 @@ extern "C" long ts4l_release_83183418(L40Rel14 *o)
     long c = _InterlockedDecrement((volatile long *)((char *)o + 0x1c));
     if ((unsigned long)c == 0) {
         ts4l_pool_free_83183080(o ? o->s14(0) : 0);
-        fn_8316F0A8(lbl_83531690);
+        ts4l_if_atomic_interlocked_dec_8316F0A8(lbl_83531690);
     }
     return c;
 }

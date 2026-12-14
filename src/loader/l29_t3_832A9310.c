@@ -8,7 +8,7 @@ typedef struct L29S {
 } L29S;
 
 extern void fn_832A8DE8(L29S *s, int v);
-extern void fn_832A10F0(L29S *s);
+extern void ts4l_if_call_seq_fn_832FE848_832A10F0(L29S *s);
 extern void fn_832FCB08(L29S *s);
 extern int fn_834ECE00(L29S *s, L29C *c, void *a, int row, unsigned start, unsigned end);
 extern int fn_834D13F8(L29S *s, L29C *c, void *a, int row, unsigned start, unsigned end);
@@ -20,7 +20,7 @@ int ts4l_scan_rows_832A9310(L29S *s, void *a, int row)
     if (c != 0) {
         if (row == 0) {
             fn_832A8DE8(s, 1);
-            fn_832A10F0(s);
+            ts4l_if_call_seq_fn_832FE848_832A10F0(s);
             fn_832FCB08(s);
         }
         end = (row + 1) * c->f180;
@@ -39,7 +39,7 @@ int ts4l_scan_rows_832A95B8(L29S *s, void *a, int row)
     if (c != 0) {
         if (row == 0) {
             fn_832A8DE8(s, 1);
-            fn_832A10F0(s);
+            ts4l_if_call_seq_fn_832FE848_832A10F0(s);
             fn_832FCB08(s);
         }
         end = (row + 1) * c->f180;

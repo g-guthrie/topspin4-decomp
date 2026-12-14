@@ -39,7 +39,7 @@ ts4_word fn_8312DF00();
 ts4_word fn_8312DF48();
 ts4_word fn_83131488();
 ts4_word fn_83131660();
-ts4_word fn_83134990();
+ts4_word ts4l_if_call_seq_u32_offc8_83134990();
 ts4_word fn_83141DE8();
 ts4_word fn_83142508();
 ts4_word fn_8340D710();
@@ -352,7 +352,7 @@ ts4_word ts4l_if_call_seq_fn_83141DE8_83113EF8(void)
     return p4;
 }
 
-/* Loader_DLL.xex 0x83113FC8: if_call_seq u32@lbl_8352F7B0, fn_83111448, fn_83134990 */
+/* Loader_DLL.xex 0x83113FC8: if_call_seq u32@lbl_8352F7B0, fn_83111448, ts4l_if_call_seq_u32_offc8_83134990 */
 ts4_word ts4l_if_call_seq_u32_lbl_8352F7B0_83113FC8(ts4_word a0, ts4_word a1)
 {
     ts4_word p4;
@@ -363,7 +363,7 @@ ts4_word ts4l_if_call_seq_u32_lbl_8352F7B0_83113FC8(ts4_word a0, ts4_word a1)
     if ((ts4_word)t2 == 0) {
         p4 = (ts4_word)((2150629376) | 22);
     } else {
-        t3 = fn_83134990((ts4_word)t2, (ts4_word)a1);
+        t3 = ts4l_if_call_seq_u32_offc8_83134990((ts4_word)t2, (ts4_word)a1);
         p4 = (ts4_word)t3;
     }
     return p4;

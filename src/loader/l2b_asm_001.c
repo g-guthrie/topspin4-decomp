@@ -21,7 +21,7 @@ ts4_word RtlEnterCriticalSection();
 ts4_word RtlInitializeCriticalSection();
 ts4_word RtlLeaveCriticalSection();
 ts4_word fn_830AF140();
-ts4_word fn_830AF1B8();
+ts4_word ts4l_if_atomic_interlocked_dec_830AF1B8();
 ts4_word fn_830FF0B0();
 ts4_word fn_830FFB68();
 ts4_word fn_83109390();
@@ -50,7 +50,7 @@ ts4_word fn_8313F3C0();
 ts4_word fn_8313F3F8();
 ts4_word fn_8313F480();
 ts4_word fn_831428E0();
-ts4_word fn_83143B40();
+ts4_word ts4l_if_get_u32_off0_83143B40();
 ts4_word fn_83146478();
 ts4_word fn_831464D0();
 ts4_word fn_83146578();
@@ -536,7 +536,7 @@ ts4_word ts4l_call_seq_fn_83148D30_83142E68(ts4_word a0)
     return a0;
 }
 
-/* Loader_DLL.xex 0x83144170: if_call_seq u32@0x4, fn_83120540, fn_83143B40, fn_83120540 */
+/* Loader_DLL.xex 0x83144170: if_call_seq u32@0x4, fn_83120540, ts4l_if_get_u32_off0_83143B40, fn_83120540 */
 ts4_word ts4l_if_call_seq_u32_off4_83144170(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4, ts4_word a5, ts4_word a6, ts4_word a7)
 {
 
@@ -549,7 +549,7 @@ ts4_word ts4l_if_call_seq_u32_off4_83144170(ts4_word a0, ts4_word a1, ts4_word a
     (void)a7;
     if ((ts4_word)a0 != 0) {
         fn_83120540((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 4)));
-        fn_83143B40((ts4_word)a0);
+        ts4l_if_get_u32_off0_83143B40((ts4_word)a0);
         fn_83120540((ts4_word)a0);
     }
     return 0;
@@ -667,7 +667,7 @@ ts4_word ts4l_call_seq_u32_off0_83148B08(ts4_word a0)
     return t4;
 }
 
-/* Loader_DLL.xex 0x83149448: if_call_seq fn_830AF140, u32@0x8, fn_830AF1B8, u32@0x8, u32@0x8 */
+/* Loader_DLL.xex 0x83149448: if_call_seq fn_830AF140, u32@0x8, ts4l_if_atomic_interlocked_dec_830AF1B8, u32@0x8, u32@0x8 */
 ts4_word ts4l_if_call_seq_fn_830AF140_83149448(ts4_word a0, ts4_word a1)
 {
     ts4_word p4;
@@ -678,7 +678,7 @@ ts4_word ts4l_if_call_seq_fn_830AF140_83149448(ts4_word a0, ts4_word a1)
     t2 = *(ts4_word *)((char *)(ts4_word)(a0) + 8);
     p4 = (ts4_word)t2;
     if ((ts4_word)t2 != 0) {
-        t3 = fn_830AF1B8((ts4_word)t2);
+        t3 = ts4l_if_atomic_interlocked_dec_830AF1B8((ts4_word)t2);
         *(ts4_word *)((char *)(ts4_word)(a0) + 8) = (ts4_word)0;
         p4 = (ts4_word)t3;
     }

@@ -11,7 +11,7 @@ typedef unsigned long long ts4_u64;
 #endif
 typedef unsigned long ts4_word;
 
-extern char fn_83169BA0[];
+extern char ts4l_get_u32_off10_83169BA0[];
 extern char fn_83169BF0[];
 extern char fn_83169BF8[];
 extern char fn_83169C00[];
@@ -509,11 +509,11 @@ ts4_word ts4l_if_call_seq_fn_83166D08_831671A8(ts4_word a0, ts4_word a1, ts4_wor
     return p3;
 }
 
-/* Loader_DLL.xex 0x83169D60: set u32@0x10, fn_83169BA0, fn_83169BF0, u32@0x0, u32@0x8, fn_83169BF8 */
+/* Loader_DLL.xex 0x83169D60: set u32@0x10, ts4l_get_u32_off10_83169BA0, fn_83169BF0, u32@0x0, u32@0x8, fn_83169BF8 */
 ts4_word ts4l_set_u32_off10_83169D60(ts4_word a0, ts4_word a1)
 {
     *(ts4_word *)((char *)(ts4_word)(a0) + 16) = (ts4_word)a1;
-    *(ts4_word *)((char *)(ts4_word)(a0) + 0) = (ts4_word)(ts4_word)fn_83169BA0;
+    *(ts4_word *)((char *)(ts4_word)(a0) + 0) = (ts4_word)(ts4_word)ts4l_get_u32_off10_83169BA0;
     *(ts4_word *)((char *)(ts4_word)(a0) + 8) = (ts4_word)(ts4_word)fn_83169BF0;
     *(ts4_word *)((char *)(ts4_word)(a0) + 12) = (ts4_word)(ts4_word)fn_83169BF8;
     *(ts4_word *)((char *)(ts4_word)(a0) + 4) = (ts4_word)(ts4_word)fn_83169C00;

@@ -100,3 +100,28 @@ This pass added 64 functions and 22,048 bytes. The shared-body check covered
 231 functions and 60,372 bytes, including three existing JPEG functions moved
 into a shared unit. It verified 119 trailing alignment words separately.
 The default is one compiler job.
+
+## Generated Loader routines
+
+The `scan11` batch adds 342 functions (29,320 bytes) in five units. It was
+compiled with the matching command above using `--jobs 5`. The resulting
+report measures 10,274 of 17,222 functions and 657,400 of 4,650,076 bytes.
+These are low-level C translations. Their machine-word parameters still
+need semantic type recovery.
+
+To compare just these units against the original image, run
+
+```sh
+python3 tools/check_loader_shared.py \
+  --only src/loader/scan11_000.c \
+  --only src/loader/scan11_o1_000.c \
+  --only src/loader/scan11_o1_001.c \
+  --only src/loader/scan11_o1_002.c \
+  --only src/loader/scan11_o1_003.c
+```
+
+The check verified all 342 function bodies and 148 trailing alignment words.
+The MSVC output had no warnings for the new units after correcting two
+vector scratch slots and excluding three functions that read uninitialized
+locals. Thirteen candidates with inconsistent return signatures are also
+excluded.

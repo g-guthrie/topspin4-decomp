@@ -91,7 +91,7 @@ extern "C" {
 void fn_8340CE10(void *h);
 unsigned fn_8340CE50(void *h, unsigned ms);
 void fn_8340A360(void *h);
-void fn_830AAAE8(void *p);
+void ts4l_if_atomic_interlocked_dec_830AAAE8(void *p);
 }
 
 extern "C" int ts4l_stop_workers_83231640(ts4l_worker_owner *self)
@@ -150,7 +150,7 @@ extern "C" int ts4l_stop_workers_83231640(ts4l_worker_owner *self)
         self->thread114 = 0;
     }
     if (self->tls30 != 0) {
-        fn_830AAAE8(self->tls30);
+        ts4l_if_atomic_interlocked_dec_830AAAE8(self->tls30);
         self->tls30 = 0;
     }
     if (self->listener != 0) {

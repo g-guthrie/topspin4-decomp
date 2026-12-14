@@ -96,7 +96,7 @@ ts4_word fn_830C4998();
 ts4_word fn_830C4B18();
 ts4_word fn_830C4C08();
 ts4_word fn_830C4CA8();
-ts4_word fn_830C4D80();
+ts4_word ts4l_loop_get_u32_off50_830C4D80();
 ts4_word fn_830C4E40();
 ts4_word fn_830C60B8();
 ts4_word fn_830C7040();
@@ -215,10 +215,10 @@ ts4_word ts4_if_get_u32_off0_830C7688(ts4_word a0, ts4_word a1)
     return ((*(ts4_word *)((char *)(ts4_word)((((int)t1 * 9936) + a0)) + 124)) + (a1 << 3));
 }
 
-/* Loader_DLL.xex 0x830C76B8: get u32@0x0, fn_830C4D80 */
+/* Loader_DLL.xex 0x830C76B8: get u32@0x0, ts4l_loop_get_u32_off50_830C4D80 */
 ts4_word ts4_get_u32_off0_830C76B8(ts4_word a0)
 {
-    return fn_830C4D80((ts4_word)((((int)(*(ts4_word *)((char *)(ts4_word)(a0) + 0)) * 9936) + a0) + 16));
+    return ts4l_loop_get_u32_off50_830C4D80((ts4_word)((((int)(*(ts4_word *)((char *)(ts4_word)(a0) + 0)) * 9936) + a0) + 16));
 }
 
 /* Loader_DLL.xex 0x830C76D0: get u32@0x0, fn_830C4E40 */

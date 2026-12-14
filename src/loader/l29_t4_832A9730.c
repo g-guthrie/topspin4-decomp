@@ -15,7 +15,7 @@ typedef struct L29S {
 } L29S;
 
 extern void fn_832FA6A0(L29S *s, L29C *c);
-extern void fn_832A8920(L29S *s);
+extern void ts4l_if_atomic_interlocked_xchg_832A8920(L29S *s);
 extern int ts4_tailcall_fn_834970A8_8349D160(L29S *s, L29C *c, void *a, int row, unsigned start, unsigned end);
 extern int fn_834C3D38(L29S *s, L29C *c, void *a, int row, unsigned start, unsigned end);
 
@@ -43,7 +43,7 @@ int NAME(L29S *s, void *a, int row) \
             ret = 0; \
         } \
     } \
-    if (row == s->fb14c - 1) fn_832A8920(s); \
+    if (row == s->fb14c - 1) ts4l_if_atomic_interlocked_xchg_832A8920(s); \
     return ret; \
 }
 

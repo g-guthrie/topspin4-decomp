@@ -21,7 +21,7 @@ extern char fn_83450038[];
 extern char fn_83450188[];
 extern char fn_834502A0[];
 extern char fn_834502E0[];
-ts4l_word fn_830AF1B8();
+ts4l_word ts4l_if_atomic_interlocked_dec_830AF1B8();
 ts4l_word fn_8328B5B8();
 ts4l_word fn_83353C08();
 ts4l_word fn_8339C7E0();
@@ -97,7 +97,7 @@ ts4l_word ts4l_if_call_seq_u32_offc_833C5288(ts4l_word a0, ts4l_word a1, ts4l_wo
     return p12;
 }
 
-/* Loader_DLL.xex 0x833D4000: if_call_seq u32@0x0, fn_830AF1B8, u32@0x4, fn_830AF1B8 */
+/* Loader_DLL.xex 0x833D4000: if_call_seq u32@0x0, ts4l_if_atomic_interlocked_dec_830AF1B8, u32@0x4, ts4l_if_atomic_interlocked_dec_830AF1B8 */
 ts4l_word ts4l_if_call_seq_u32_off0_833D4000(ts4l_word a0, ts4l_word a1, ts4l_word a2, ts4l_word a3, ts4l_word a4, ts4l_word a5, ts4l_word a6, ts4l_word a7)
 {
     ts4l_word p6;
@@ -114,18 +114,18 @@ ts4l_word ts4l_if_call_seq_u32_off0_833D4000(ts4l_word a0, ts4l_word a1, ts4l_wo
     (void)a7;
     t1 = *(ts4l_word *)((char *)(ts4l_word)(a0) + 0);
     if ((ts4l_word)t1 != 0) {
-        fn_830AF1B8((ts4l_word)t1);
+        ts4l_if_atomic_interlocked_dec_830AF1B8((ts4l_word)t1);
     }
     t4 = *(ts4l_word *)((char *)(ts4l_word)(a0) + 4);
     p6 = (ts4l_word)t4;
     if ((ts4l_word)t4 != 0) {
-        t5 = fn_830AF1B8((ts4l_word)t4);
+        t5 = ts4l_if_atomic_interlocked_dec_830AF1B8((ts4l_word)t4);
         p6 = (ts4l_word)t5;
     }
     return p6;
 }
 
-/* Loader_DLL.xex 0x833D4408: if_call_seq u32@0x0, fn_830AF1B8, u32@0x4, fn_830AF1B8, u32@0x8, fn_830AF1B8 */
+/* Loader_DLL.xex 0x833D4408: if_call_seq u32@0x0, ts4l_if_atomic_interlocked_dec_830AF1B8, u32@0x4, ts4l_if_atomic_interlocked_dec_830AF1B8, u32@0x8, ts4l_if_atomic_interlocked_dec_830AF1B8 */
 ts4l_word ts4l_if_call_seq_u32_off0_833D4408(ts4l_word a0, ts4l_word a1, ts4l_word a2, ts4l_word a3, ts4l_word a4, ts4l_word a5, ts4l_word a6, ts4l_word a7)
 {
     ts4l_word p21;
@@ -147,38 +147,38 @@ ts4l_word ts4l_if_call_seq_u32_off0_833D4408(ts4l_word a0, ts4l_word a1, ts4l_wo
     (void)a7;
     t1 = *(ts4l_word *)((char *)(ts4l_word)(a0) + 0);
     if ((ts4l_word)t1 != 0) {
-        fn_830AF1B8((ts4l_word)t1);
+        ts4l_if_atomic_interlocked_dec_830AF1B8((ts4l_word)t1);
     }
     t4 = *(ts4l_word *)((char *)(ts4l_word)(a0) + 4);
     if ((ts4l_word)t4 != 0) {
-        fn_830AF1B8((ts4l_word)t4);
+        ts4l_if_atomic_interlocked_dec_830AF1B8((ts4l_word)t4);
     }
     t7 = *(ts4l_word *)((char *)(ts4l_word)(a0) + 8);
     if ((ts4l_word)t7 != 0) {
-        fn_830AF1B8((ts4l_word)t7);
+        ts4l_if_atomic_interlocked_dec_830AF1B8((ts4l_word)t7);
     }
     t10 = *(ts4l_word *)((char *)(ts4l_word)(a0) + 12);
     if ((ts4l_word)t10 != 0) {
-        fn_830AF1B8((ts4l_word)t10);
+        ts4l_if_atomic_interlocked_dec_830AF1B8((ts4l_word)t10);
     }
     t13 = *(ts4l_word *)((char *)(ts4l_word)(a0) + 16);
     if ((ts4l_word)t13 != 0) {
-        fn_830AF1B8((ts4l_word)t13);
+        ts4l_if_atomic_interlocked_dec_830AF1B8((ts4l_word)t13);
     }
     t16 = *(ts4l_word *)((char *)(ts4l_word)(a0) + 20);
     if ((ts4l_word)t16 != 0) {
-        fn_830AF1B8((ts4l_word)t16);
+        ts4l_if_atomic_interlocked_dec_830AF1B8((ts4l_word)t16);
     }
     t19 = *(ts4l_word *)((char *)(ts4l_word)(a0) + 24);
     p21 = (ts4l_word)t19;
     if ((ts4l_word)t19 != 0) {
-        t20 = fn_830AF1B8((ts4l_word)t19);
+        t20 = ts4l_if_atomic_interlocked_dec_830AF1B8((ts4l_word)t19);
         p21 = (ts4l_word)t20;
     }
     return p21;
 }
 
-/* Loader_DLL.xex 0x833D4940: if_call_seq u32@0x0, fn_830AF1B8, u32@0x4, fn_830AF1B8 */
+/* Loader_DLL.xex 0x833D4940: if_call_seq u32@0x0, ts4l_if_atomic_interlocked_dec_830AF1B8, u32@0x4, ts4l_if_atomic_interlocked_dec_830AF1B8 */
 ts4l_word ts4l_if_call_seq_u32_off0_833D4940(ts4l_word a0, ts4l_word a1, ts4l_word a2, ts4l_word a3, ts4l_word a4, ts4l_word a5, ts4l_word a6, ts4l_word a7)
 {
     ts4l_word p6;
@@ -195,18 +195,18 @@ ts4l_word ts4l_if_call_seq_u32_off0_833D4940(ts4l_word a0, ts4l_word a1, ts4l_wo
     (void)a7;
     t1 = *(ts4l_word *)((char *)(ts4l_word)(a0) + 0);
     if ((ts4l_word)t1 != 0) {
-        fn_830AF1B8((ts4l_word)t1);
+        ts4l_if_atomic_interlocked_dec_830AF1B8((ts4l_word)t1);
     }
     t4 = *(ts4l_word *)((char *)(ts4l_word)(a0) + 4);
     p6 = (ts4l_word)t4;
     if ((ts4l_word)t4 != 0) {
-        t5 = fn_830AF1B8((ts4l_word)t4);
+        t5 = ts4l_if_atomic_interlocked_dec_830AF1B8((ts4l_word)t4);
         p6 = (ts4l_word)t5;
     }
     return p6;
 }
 
-/* Loader_DLL.xex 0x833D4D30: if_call_seq u32@0x0, fn_830AF1B8, u32@0x4, fn_830AF1B8 */
+/* Loader_DLL.xex 0x833D4D30: if_call_seq u32@0x0, ts4l_if_atomic_interlocked_dec_830AF1B8, u32@0x4, ts4l_if_atomic_interlocked_dec_830AF1B8 */
 ts4l_word ts4l_if_call_seq_u32_off0_833D4D30(ts4l_word a0, ts4l_word a1, ts4l_word a2, ts4l_word a3, ts4l_word a4, ts4l_word a5, ts4l_word a6, ts4l_word a7)
 {
     ts4l_word p6;
@@ -223,12 +223,12 @@ ts4l_word ts4l_if_call_seq_u32_off0_833D4D30(ts4l_word a0, ts4l_word a1, ts4l_wo
     (void)a7;
     t1 = *(ts4l_word *)((char *)(ts4l_word)(a0) + 0);
     if ((ts4l_word)t1 != 0) {
-        fn_830AF1B8((ts4l_word)t1);
+        ts4l_if_atomic_interlocked_dec_830AF1B8((ts4l_word)t1);
     }
     t4 = *(ts4l_word *)((char *)(ts4l_word)(a0) + 4);
     p6 = (ts4l_word)t4;
     if ((ts4l_word)t4 != 0) {
-        t5 = fn_830AF1B8((ts4l_word)t4);
+        t5 = ts4l_if_atomic_interlocked_dec_830AF1B8((ts4l_word)t4);
         p6 = (ts4l_word)t5;
     }
     return p6;

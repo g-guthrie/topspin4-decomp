@@ -41,7 +41,7 @@ ts4l_word fn_831C1AB8();
 ts4l_word fn_831C1C28();
 ts4l_word fn_831CCA18();
 ts4l_word fn_831CCB90();
-ts4l_word fn_831CE240();
+ts4l_word ts4l_if_call_seq_u32_off0_831CE240();
 ts4l_word fn_831D52D0();
 ts4l_word fn_831FAAA8();
 ts4l_word ts4l_zero6_words_831FEEB0();
@@ -854,7 +854,7 @@ ts4l_word ts4l_if_call_seq_fn_8340D710_831CF518(void)
         t3 = fn_83201560((ts4l_word)0, (ts4l_word)0);
         *(ts4l_word *)((char *)(ts4l_word)(t1) + 80) = (ts4l_word)t3;
         if ((ts4l_word)t3 == 0) {
-            fn_831CE240((ts4l_word)t1);
+            ts4l_if_call_seq_u32_off0_831CE240((ts4l_word)t1);
             return 0;
         }
         fn_83201500((ts4l_word)t3);
