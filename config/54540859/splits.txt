@@ -61545,3 +61545,11 @@ src/xbox360/lane12_vmx_000.c:
 	.text       start:0x88478BE0 end:0x88478C4C
 	.text       start:0x884A48E8 end:0x884A4950
 	.text       start:0x885E85B8 end:0x885E8638
+
+src/xbox360/copy_state_883CBF10.c:
+	.pdata      start:0x88114AE8 end:0x88114AF0
+	.text       start:0x883CBF10 end:0x883CC0E4
+
+src/xbox360/large13_000.c:
+	.pdata      start:0x88126F90 end:0x88126F98
+	.text       start:0x88751100 end:0x88751458

@@ -6664,6 +6664,9 @@
     ],
     "src/xbox360/lane12_vmx_000.c": [
       "/QVMXReserve"
+    ],
+    "src/xbox360/copy_state_883CBF10.c": [
+      "/O1"
     ]
   },
   "jeff_version": "0.3.5 with patches/jeff-v0.3.5-topspin4.patch",
@@ -42860,15 +42863,17 @@
     {"source":"src/xbox360/lane12_vmx_000.c","symbol":"ts4_call_seq_ts4_rotate_88420E98_885E85B8","text_range":"0x885E85B8-0x885E8638","pdata_range":"0x88117C70-0x88117C78","matched_code_bytes":128,"function_match_percent":100.0},
     {"source":"src/xbox360/lane12_vmx_000.c","symbol":"fn_8841F998","text_range":"0x8841F998-0x8841FA20","pdata_range":null,"matched_code_bytes":136,"function_match_percent":100.0},
     {"source":"src/xbox360/lane12_vmx_000.c","symbol":"fn_88425AF8","text_range":"0x88425AF8-0x88425B34","pdata_range":null,"matched_code_bytes":60,"function_match_percent":100.0},
-    {"source":"src/xbox360/lane12_vmx_000.c","symbol":"fn_88466A58","text_range":"0x88466A58-0x88466A78","pdata_range":null,"matched_code_bytes":32,"function_match_percent":100.0}
+    {"source":"src/xbox360/lane12_vmx_000.c","symbol":"fn_88466A58","text_range":"0x88466A58-0x88466A78","pdata_range":null,"matched_code_bytes":32,"function_match_percent":100.0},
+    {"source":"src/xbox360/copy_state_883CBF10.c","symbol":"fn_883CBF10","text_range":"0x883CBF10-0x883CC0E4","pdata_range":"0x88114AE8-0x88114AF0","matched_code_bytes":468,"function_match_percent":100.0},
+    {"source":"src/xbox360/large13_000.c","symbol":"ts4_if_get_u32_off0_88751100","text_range":"0x88751100-0x88751458","pdata_range":"0x88126F90-0x88126F98","matched_code_bytes":856,"function_match_percent":100.0}
   ],
-  "matched_code_bytes": 3936112,
+  "matched_code_bytes": 3937436,
   "module_total_code_bytes": 10154020,
-  "module_matched_code_percent": 38.764076,
+  "module_matched_code_percent": 38.777115,
   "module_total_functions": 46733,
-  "module_matched_functions": 35728,
-  "module_matched_functions_percent": 76.45133,
-  "module_total_units": 28195,
-  "module_complete_units": 5149,
-  "note": "The canonical whole-module report verifies all thirty-five thousand seven hundred twenty-eight functions at 100%; functions with .pdata also have relocation-aware matching sections. Progress reports code bytes only; source units are provisional measurement units until original object boundaries are independently proven."
+  "module_matched_functions": 35730,
+  "module_matched_functions_percent": 76.45561,
+  "module_total_units": 28197,
+  "module_complete_units": 5151,
+  "note": "The canonical whole-module report verifies all thirty-five thousand seven hundred thirty functions at 100%; functions with .pdata also have relocation-aware matching sections. Progress reports code bytes only; source units are provisional measurement units until original object boundaries are independently proven."
 }

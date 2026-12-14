@@ -20616,6 +20616,14 @@
       "src/xbox360/lane12_vmx_000.c": {
         "status": "Matching",
         "source": "xbox360/lane12_vmx_000.c"
+      },
+      "src/xbox360/copy_state_883CBF10.c": {
+        "status": "Matching",
+        "source": "xbox360/copy_state_883CBF10.c"
+      },
+      "src/xbox360/large13_000.c": {
+        "status": "Matching",
+        "source": "xbox360/large13_000.c"
       }
     }
   }

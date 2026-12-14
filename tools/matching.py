@@ -54125,6 +54125,17 @@ MATCHING_UNITS = (
             "fn_88466A58": 32,
         },
     },
+    {
+        "source": "src/xbox360/copy_state_883CBF10.c",
+        "object": "copy_state_883CBF10.obj",
+        "extra_flags": ["/O1"],
+        "symbols": {"fn_883CBF10": 468},
+    },
+    {
+        "source": "src/xbox360/large13_000.c",
+        "object": "large13_000.obj",
+        "symbols": {"ts4_if_get_u32_off0_88751100": 856},
+    },
 )
 
 
