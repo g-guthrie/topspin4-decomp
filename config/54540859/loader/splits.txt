@@ -9666,3 +9666,6 @@ src/loader/audio_pair14.c:
 	.pdata      start:0x8308FEE8 end:0x8308FEF0
 	.text       start:0x8317A8C0 end:0x8317A968
 	.text       start:0x8317B7A0 end:0x8317B870
+
+src/loader/device_reset_830CABE0.c:
+	.text       start:0x830CABE0 end:0x830CACB8

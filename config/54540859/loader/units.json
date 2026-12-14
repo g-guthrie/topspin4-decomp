@@ -15721,6 +15721,15 @@
         "ts4l_get_chunk_8317A8C0": 164,
         "ts4l_get_counts_8317B7A0": 208
       }
+    },
+    {
+      "source": "src/loader/device_reset_830CABE0.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_830CABE0": 212
+      }
     }
   ]
 }
