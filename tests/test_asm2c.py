@@ -551,6 +551,9 @@ class K5Tests(unittest.TestCase):
         accumulate = gen(["lvx128 v63,r0,r4", "li r11,0x10", "mtctr r11", "lvx128 v62,r0,r3",
                           "vmaddfp128 v63,v62,v62", "addi r3,r3,0x10", f"bdnz -0xc -> {tgt(3)}",
                           "stvx128 v63,r0,r4", "blr"], mode=2)
+        multiply = gen(["lvx128 v63,r0,r4", "li r11,2", "mtctr r11", "lvx128 v62,r0,r3",
+                        "vmaddcfp128 v63,v62,v62", "addi r3,r3,0x10", f"bdnz -0xc -> {tgt(3)}",
+                        "stvx128 v63,r0,r4", "blr"], mode=2)
         swap = gen(["li r11,3", "mtctr r11", "vmr v0,v1", "vmr v1,v2", "vmr v2,v0",
                     f"bdnz -0xc -> {tgt(2)}", "stvx128 v1,r0,r3", "stvx128 v2,r0,r4", "blr"], mode=2)
         source = """
@@ -563,7 +566,7 @@ static __vector4 __vmaddfp(__vector4 a, __vector4 b, __vector4 c) {
     return c;
 }
 """
-        for name, code in [('accumulate', accumulate), ('swap', swap)]:
+        for name, code in [('accumulate', accumulate), ('swap', swap), ('multiply', multiply)]:
             source += code['sig'].replace('NAME', name) + " {\n" + code['body'] + "}\n"
         source += """
 int main(void) {
@@ -573,9 +576,12 @@ int main(void) {
             src[i].v[j] = i + j;
             expected.v[j] += (i + j) * (i + j);
         }
+    __vector4 factor = total;
+    multiply((uintptr_t)src, (uintptr_t)&factor);
     accumulate((uintptr_t)src, (uintptr_t)&total);
     swap((uintptr_t)&a, (uintptr_t)&b, src[0], src[1]);
     for (int j = 0; j < 4; ++j) {
+        assert(factor.v[j] == (j+1) * (j * (j+1) + j) + (j+1));
         assert(total.v[j] == expected.v[j]);
         assert(a.v[j] == src[1].v[j]);
         assert(b.v[j] == src[0].v[j]);

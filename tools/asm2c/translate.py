@@ -269,7 +269,7 @@ VUN = {'vrsqrtefp': '__vrsqrtefp', 'vrefp': '__vrefp', 'vrfin': '__vrfin', 'vrfi
        'vupkhsh': '__vupkhsh', 'vupklsh': '__vupklsh'}
 VSPLAT_IMM = ('vspltisb', 'vspltish', 'vspltisw')
 VINDEX = ('lvlx', 'lvrx', 'stvlx', 'stvrx', 'lvsl', 'lvsr', 'stvewx')
-VTRI = {'vmaddfp': '__vmaddfp', 'vnmsubfp': '__vnmsubfp', 'vsel': '__vsel', 'vperm': '__vperm'}
+VTRI = {'vmaddcfp': '__vmaddfp', 'vmaddfp': '__vmaddfp', 'vnmsubfp': '__vnmsubfp', 'vsel': '__vsel', 'vperm': '__vperm'}
 VIMM = {'vspltb': '__vspltb', 'vsplth': '__vsplth', 'vspltw': '__vspltw', 'vcfsx': '__vcfsx', 'vcfux': '__vcfux', 'vctsxs': '__vctsxs', 'vctuxs': '__vctuxs',
         'vpermwi': '__vpermwi', 'vupkd3d': '__vupkd3d'}
 
@@ -1814,7 +1814,9 @@ class Gen:
         if b in VTRI:
             # VMX128 three-operand forms accumulate into vD: vmaddfp128 vD,vA,vB = vA*vB + vD
             c3 = ops[3] if len(ops) > 3 else ops[0]
-            self.vset(st, out, ops[0], f'{VTRI[b]}({self.vrd(st, ops[1])}, {self.vrd(st, ops[2])}, {self.vrd(st, c3)})'); return
+            # vmaddcfp128 uses the old destination as a multiplier (A*D+B).
+            mul, add = (c3, ops[2]) if b == 'vmaddcfp' else (ops[2], c3)
+            self.vset(st, out, ops[0], f'{VTRI[b]}({self.vrd(st, ops[1])}, {self.vrd(st, mul)}, {self.vrd(st, add)})'); return
         if b in VIMM:
             n_ = num(ops[2])
             if b == 'vupkd3d':
