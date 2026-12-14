@@ -336,8 +336,11 @@ def run_group(res, group, path, tries=8, flags=(), cpp=False):
 
 
 def parse_check(out):
-    """-> (matched names, failed names, {old: new} renames)"""
-    ok = [l.split()[1] for l in out.splitlines() if l.startswith('MATCH')]
-    bad = [l.split()[1].rstrip(':') for l in out.splitlines() if l.startswith('FAIL')]
+    """Only accept a parent if every funclet and its SEH metadata passed."""
+    lines = out.splitlines()
+    bad = [l.split()[1].rstrip(':').split('+0x', 1)[0] for l in lines if l.startswith('FAIL ')]
+    failed = set(bad)
+    ok = [name for l in lines if l.startswith('MATCH ')
+          if '+0x' not in (name := l.split()[1]) and name not in failed]
     ren = {m.group(1): m.group(2) for l in out.splitlines() if (m := re.match(r'RENAME (\S+) -> (\S+)', l))}
     return ok, bad, ren

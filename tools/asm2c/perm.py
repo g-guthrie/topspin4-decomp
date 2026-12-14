@@ -326,6 +326,10 @@ def score_of(out, n2a):
             continue
         d = re.search(r'(\d+) differing instruction', l)
         sc[a] = int(d.group(1)) if d and 'size' not in l and 'relocation layout' not in l else 1000
+    # A parent MATCH may precede a failed funclet or exception table.
+    for name in emit.parse_check(out)[1]:
+        if name in n2a and sc.get(n2a[name]) == 0:
+            sc[n2a[name]] = 1000
     return sc
 
 

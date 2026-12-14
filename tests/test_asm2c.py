@@ -1190,6 +1190,14 @@ class PermTests(unittest.TestCase):
         self.assertIsNone(perm.m_swap("    t1 = x;\n    y = t1;", "", __import__("random").Random(0)))
         self.assertEqual(perm.m_swap("    a = 1;\n    b = 2;", "", __import__("random").Random(0))[0], "    b = 2;\n    a = 1;")
 
+    def test_partial_funclet_and_seh_matches_are_rejected(self):
+        import perm
+        out = ("MATCH f vs fn_1 @ 1 size 0x8\nFAIL f+0x8 (funclet) vs fn_2 @ 9: size mismatch\n"
+               "MATCH g vs fn_3 @ 20 size 0x8\nFAIL g: SEH mismatch\n"
+               "MATCH h vs fn_4 @ 40 size 0x8\nMATCH h+0x8 (funclet) vs fn_5 @ 48 size 0x4\n")
+        self.assertEqual(emit.parse_check(out), (["h"], ["f", "g"], {}))
+        self.assertEqual(perm.score_of(out, {"f": 1, "g": 2, "h": 3}), {1: 1000, 2: 1000, 3: 0})
+
     def test_score_of_parses_fn_check(self):
         import perm
         out = ("MATCH f1 vs fn_1 @ 1 size 0x8\nFAIL f2 vs fn_2 @ 2: 3 differing instruction(s), first at +0x4\n"
