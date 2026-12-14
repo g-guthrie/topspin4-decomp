@@ -229,8 +229,10 @@ the LTCG route") before using it. docs/ltcg-ranges.json says which address range
   aligned and `passinreg`, so vector struct copies come out as `ld/ld/std/std` like the game (the old header's type is
   4-byte aligned and gives four `lwz/stw` pairs). It also declares the intrinsics `extern "C"` (needed for .cpp),
   adds `__vcmpeqfpR` and `__stvewx`, and has lane helpers `vx1_set_x/y/z/w`, `vx1_replicate`, `vx1_vec_set_*`.
-- Register choice follows the source, not a flag: temporaries go v63 downward, vectors live across a call v127 downward.
-  v0-v13 appear only around instructions with no VMX128 form: 3-input `__vmaddfp` and a `__vspltw` feeding it.
+- Default temporaries generally start at v63. For low-register VMX128 copies try `/QVMXReserve`.
+  On Xbox MSVC 16.00.10224.00 this kept the VMX128 loads and stores and changed v63 to v0.
+  See `vmx_slot_access.c` and `vmx_clear.c`. The default can also produce low registers around
+  three-input `__vmaddfp` and a `__vspltw` feeding it.
 - `vor128 vD,vS,vS` copies are late-forwarded loads (the vector form of the clrrwi rule): change a vector member through
   an inline helper taking a pointer to it (`vx1_vec_set_x(&s->vel, x)`). A direct `s->vel = set_x(s->vel, x)` gives none.
 - Lane ops are the xnamath bodies: setter `__vrlimi(v, __lvlx(&x, 0), mask, rot)`, splat `__vspltw(__lvlx(&x, 0), 0)`,

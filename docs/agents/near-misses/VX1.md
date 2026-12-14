@@ -37,7 +37,21 @@ Unmatched vector functions with a pattern (`pat.py`; v2-v13 excludes the dummy `
 
 ## Rules
 
-### 1. Temporaries are v63 downwards; v0-v13 come only from VMX32-only encodings (no flag is involved)
+### 1. Choosing low-numbered vector temporaries
+
+Update from the Swing vector-accessor pass. With Xbox MSVC 16.00.10224.00,
+run this check with and without the final two arguments.
+
+```sh
+python3 tools/fn_check.py src/xbox360/vmx_slot_access.c ts4_read_vec2_88439A98=0x88439A98 --flags /QVMXReserve
+```
+
+The default misses two of four instructions by choosing v63. With
+`/QVMXReserve` the 16-byte function matches using v0. Disabling VMX128
+changes the load and store encodings. Keep this flag local to units whose
+register allocation has been verified.
+
+#### Earlier default-flag observations
 
 Our compiler and the original use the same allocator. Temporaries take v63, v62, ...; a value live across a call takes
 v127, v126, ... and is saved before `stwu` with `li r12,-0x20; stvx128 v127,r1,r12` (0x88679900, reproduced). v1, v2, ...
