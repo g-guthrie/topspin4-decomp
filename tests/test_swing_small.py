@@ -13,7 +13,7 @@ class SwingSmallTests(unittest.TestCase):
             exe = Path(tmp) / "check"
             for name in ("bytes_after_header", "render_state_dirty_pairs", "render_state_target_masks",
                          "render_state_scaled_half", "render_state_blend", "record_init_4c",
-                         "contact_callbacks", "vmx_slots"):
+                         "contact_callbacks", "vmx_slots", "vmx_geometry"):
                 with self.subTest(name=name):
                     src = Path(__file__).parent / "c" / (name + ".c")
                     subprocess.run(["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
