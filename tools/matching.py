@@ -54145,6 +54145,12 @@ MATCHING_UNITS = (
             "ts4_get_counts_8859D2C8": 208,
         },
     },
+    {
+        "source": "src/xbox360/device_reset_882A27E0.c",
+        "object": "device_reset_882A27E0.obj",
+        "extra_flags": ["/O1"],
+        "symbols": {"fn_882A27E0": 212},
+    },
 )
 
 
