@@ -689,6 +689,11 @@ int main(void) {
         with self.assertRaisesRegex(translate.Skip, "rldimi wrap"):
             gen(["rldimi r3,r4,32,32", "blr"])
 
+    def test_low_word_of_doubleword_quotient(self):
+        code = gen(["ld r6,0(r3)", "divdu r6,r6,r4", "clrrwi r6,r6,0", "std r6,8(r3)", "blr"])
+        self.assertIn("(ts4_u64)(ts4_word)", code["body"])
+        self.assertNotIn("& 0xffffffff", code["body"])
+
     def test_rotate_narrow_value_uses_unsigned_word(self):
         code = gen(["lhz r5,0(r3)", "rotlwi r4,r5,1", "stw r4,4(r3)", "blr"])
         self.assertIn("(unsigned int)", code["body"])

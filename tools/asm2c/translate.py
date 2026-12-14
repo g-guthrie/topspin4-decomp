@@ -1399,6 +1399,11 @@ class Gen:
             setr(ops[0], self.masks[regs[ops[1]]]); return    # low bit of a `subfe` mask: its condition
         if mn in ('clrlwi', 'clrrwi'):
             a = rd(ops[1]); nohi(a); n = num(ops[2])
+            # A zero-count word clear truncates a 64-bit intermediate.
+            # Keep the argument mask until u64_params infers the signature.
+            if n == 0 and not re.fullmatch(r'a\d+', a):
+                setr(ops[0], f'(ts4_word){a}')
+                return
             m = (1 << (32 - n)) - 1 if mn == 'clrlwi' else (0xFFFFFFFF << n) & 0xFFFFFFFF
             setr(ops[0], f'({a} & {hex(m)})'); return
         if mn == 'clrlslwi':
