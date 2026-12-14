@@ -94,7 +94,7 @@ ts4_word fn_83115008();
 ts4_word fn_8311C438();
 ts4_word fn_8311DBA0();
 ts4_word fn_8311E908();
-ts4_word fn_83125870();
+ts4_word ts4l_loop_call_seq_ts4l_msg_ctor_5_83123220_83125870();
 ts4_word fn_83126218(ts4_word, float, float);
 ts4_word fn_8312E150(ts4_word, ts4_word, float, float);
 ts4_word fn_8312E6E0();

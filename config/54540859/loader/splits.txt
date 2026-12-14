@@ -9647,3 +9647,16 @@ src/loader/vector12_vmx_000.c:
 src/loader/transform_xy_830E8D68.c:
 	.text       start:0x830E5350 end:0x830E5390
 	.text       start:0x830E8D68 end:0x830E8DE8
+
+src/loader/scan13_000.c:
+	.pdata      start:0x830934F8 end:0x83093500
+	.pdata      start:0x83093610 end:0x83093618
+	.text       start:0x8324F570 end:0x8324F670
+	.text       start:0x83252048 end:0x83252148
+
+src/loader/scan13_o1_000.c:
+	.pdata      start:0x8308D9B0 end:0x8308D9B8
+	.text       start:0x83125870 end:0x83125930
+	.text       start:0x83129DE0 end:0x83129E20
+	.text       start:0x8314A0A0 end:0x8314A0D8
+	.text       start:0x832A4F00 end:0x832A4F38
