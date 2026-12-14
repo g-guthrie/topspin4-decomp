@@ -300,7 +300,7 @@ def cc_ok(path):
         base = ['-std=c11', '-Wall', '-Wextra', '-Werror', '-Wno-deprecated-non-prototype', '-fsyntax-only']
         cmds = [['cc'] + base] + ([['clang'] + base] if shutil.which('clang') else [])
     for cmd in cmds:
-        p = subprocess.run(cmd + [str(path)], capture_output=True, text=True)
+        p = subprocess.run(cmd + ['-I', str(ROOT / 'src/xbox360'), str(path)], capture_output=True, text=True)
         if p.returncode != 0:
             return False, p.stderr
     return True, ''

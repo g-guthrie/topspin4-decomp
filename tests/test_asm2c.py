@@ -726,6 +726,22 @@ class K5Tests(unittest.TestCase):
         self.assertIn("__vector4 pv", r["body"])
         self.assertIn("*(__vector4 *)((ts4_word)(a3)) = pv", r["body"])
 
+    def test_integer_vector_operations_preserve_operand_order(self):
+        ops = ['lvx128 v0,r0,r3', 'vspltish v1,-0x3', 'vslh v2,v0,v1',
+               'vaddshs v3,v1,v2', 'vsldoi128 v4,v3,v2,6',
+               'vpkshus128 v5,v4,v0', 'stvx128 v5,r0,r4', 'blr']
+        body = gen(ops, mode=2)['body']
+        for expr in ('__vspltish(-3)', '__vslh(vv1, vv2)', '__vaddshs(vv2, vv3)',
+                     '__vsldoi(vv4, vv3, 6)', '__vpkshus(vv5, vv1)'):
+            self.assertIn(expr, body)
+
+    def test_alignment_masks_and_indexed_word_store(self):
+        body = gen(['lvsl v1,r0,r3', 'lvsr v2,r4,r5', 'vandc128 v3,v1,v2',
+                    'stvewx128 v3,r0,r6', 'blr'], mode=2)['body']
+        self.assertIn('__lvsl((void *)(a0), 0)', body)
+        self.assertIn('__lvsr((void *)(a1), a2)', body)
+        self.assertIn('__stvewx(vv3, (void *)(a3), 0)', body)
+
     def test_vspltisw128_three_operand_form(self):
         r = gen(["vspltisw128 v63,v0,0x1", "stvx128 v63,r0,r3", "blr"], mode=2)
         self.assertIn("__vspltisw(1)", r["body"])

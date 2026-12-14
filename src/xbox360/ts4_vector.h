@@ -69,7 +69,69 @@ __vector4 __lvrx(const void *p, int off);                        /* lvrx */
 void __stvlx(__vector4 v, void *p, int off);                     /* stvlx128 */
 void __stvrx(__vector4 v, void *p, int off);                     /* stvrx128 */
 
+/* Integer lanes, packing, byte alignment and indexed element stores. */
+__vector4 __lvsl(const void *base, int off);
+__vector4 __lvsr(const void *base, int off);
+void __stvewx(__vector4 v, void *base, int off);
+__vector4 __vaddsbs(__vector4 a, __vector4 b);
+__vector4 __vaddshs(__vector4 a, __vector4 b);
+__vector4 __vaddubm(__vector4 a, __vector4 b);
+__vector4 __vaddubs(__vector4 a, __vector4 b);
+__vector4 __vadduhm(__vector4 a, __vector4 b);
+__vector4 __vadduwm(__vector4 a, __vector4 b);
+__vector4 __vandc(__vector4 a, __vector4 b);
+__vector4 __vavgub(__vector4 a, __vector4 b);
+__vector4 __vavguh(__vector4 a, __vector4 b);
+__vector4 __vcmpbfp(__vector4 a, __vector4 b);
+__vector4 __vcmpequb(__vector4 a, __vector4 b);
+__vector4 __vcmpequh(__vector4 a, __vector4 b);
+__vector4 __vcmpequw(__vector4 a, __vector4 b);
+__vector4 __vmaxsh(__vector4 a, __vector4 b);
+__vector4 __vmaxub(__vector4 a, __vector4 b);
+__vector4 __vminsh(__vector4 a, __vector4 b);
+__vector4 __vminub(__vector4 a, __vector4 b);
+__vector4 __vmrghb(__vector4 a, __vector4 b);
+__vector4 __vmrghh(__vector4 a, __vector4 b);
+__vector4 __vmrglb(__vector4 a, __vector4 b);
+__vector4 __vmrglh(__vector4 a, __vector4 b);
+__vector4 __vpkshus(__vector4 a, __vector4 b);
+__vector4 __vpkswss(__vector4 a, __vector4 b);
+__vector4 __vpkswus(__vector4 a, __vector4 b);
+__vector4 __vrlh(__vector4 a, __vector4 b);
+__vector4 __vrlw(__vector4 a, __vector4 b);
+__vector4 __vsl(__vector4 a, __vector4 b);
+__vector4 __vslb(__vector4 a, __vector4 b);
+__vector4 __vsldoi(__vector4 a, __vector4 b, int imm);
+__vector4 __vslh(__vector4 a, __vector4 b);
+__vector4 __vslw(__vector4 a, __vector4 b);
+__vector4 __vspltb(__vector4 a, int imm);
+__vector4 __vsplth(__vector4 a, int imm);
+__vector4 __vspltisb(int imm);
+__vector4 __vspltish(int imm);
+__vector4 __vsr(__vector4 a, __vector4 b);
+__vector4 __vsrah(__vector4 a, __vector4 b);
+__vector4 __vsrh(__vector4 a, __vector4 b);
+__vector4 __vsrw(__vector4 a, __vector4 b);
+__vector4 __vsubshs(__vector4 a, __vector4 b);
+__vector4 __vsububm(__vector4 a, __vector4 b);
+__vector4 __vsububs(__vector4 a, __vector4 b);
+__vector4 __vsubuhm(__vector4 a, __vector4 b);
+__vector4 __vsubuwm(__vector4 a, __vector4 b);
+__vector4 __vupkhsb(__vector4 a);
+__vector4 __vupkhsh(__vector4 a);
+__vector4 __vupklsb(__vector4 a);
+__vector4 __vupklsh(__vector4 a);
+
 #ifdef _MSC_VER
+#pragma intrinsic(__lvsl, __lvsr, __stvewx, __vaddsbs, __vaddshs, __vaddubm)
+#pragma intrinsic(__vaddubs, __vadduhm, __vadduwm, __vandc, __vavgub, __vavguh)
+#pragma intrinsic(__vcmpbfp, __vcmpequb, __vcmpequh, __vcmpequw, __vmaxsh, __vmaxub)
+#pragma intrinsic(__vminsh, __vminub, __vmrghb, __vmrghh, __vmrglb, __vmrglh)
+#pragma intrinsic(__vpkshus, __vpkswss, __vpkswus, __vrlh, __vrlw, __vsl)
+#pragma intrinsic(__vslb, __vsldoi, __vslh, __vslw, __vspltb, __vsplth)
+#pragma intrinsic(__vspltisb, __vspltish, __vsr, __vsrah, __vsrh, __vsrw)
+#pragma intrinsic(__vsubshs, __vsububm, __vsububs, __vsubuhm, __vsubuwm, __vupkhsb)
+#pragma intrinsic(__vupkhsh, __vupklsb, __vupklsh)
 #pragma intrinsic(__vaddfp, __vsubfp, __vmulfp, __vmaddfp, __vnmsubfp)
 #pragma intrinsic(__vmaxfp, __vminfp, __vrsqrtefp, __vrefp, __vand, __vor, __vxor)
 #pragma intrinsic(__vspltw, __vspltisw, __vperm, __vpermwi, __vsel, __vrlimi, __vmrghw, __vmrglw)

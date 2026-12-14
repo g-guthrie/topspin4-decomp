@@ -103,3 +103,15 @@ tests/test_asm2c_t1.py)
 - xforms: `uncse_all`, `ldswap_all`, `exprcse_all`, `blockcse_all` (perm.py deterministic queue).
 - `generate.py`: compiling C for every unmatched function into a scratch dir (manifest + summary),
   no byte check; `diag.py`: frame/size classification of scratch files; `probe.py`: compile and list.
+
+### Vector search
+
+Use `--flagsets VMX,O1VMX` for code that keeps VMX128 memory operations
+but allocates low vector registers. These sets add `/QVMXReserve` to the
+standard flags and to `/O1` respectively. Keep a separate work directory
+per module, and use `TS4_MATCHING_DIR` to choose the corresponding split.
+
+The translator handles signed byte and halfword splats, integer lane
+arithmetic, packing, byte-alignment masks, double-vector byte shifts, and
+indexed word stores. Translation only produces a candidate. Check the
+actual compiler diagnostics, references, and the full module report.

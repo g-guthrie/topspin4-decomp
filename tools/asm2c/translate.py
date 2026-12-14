@@ -255,17 +255,28 @@ VBIN = {'vaddfp': '__vaddfp', 'vsubfp': '__vsubfp', 'vmulfp': '__vmulfp', 'vmaxf
         'vand': '__vand', 'vor': '__vor', 'vxor': '__vxor', 'vmsum3fp': '__vmsum3fp', 'vmsum4fp': '__vmsum4fp',
         'vcmpeqfp': '__vcmpeqfp', 'vcmpgefp': '__vcmpgefp', 'vcmpgtfp': '__vcmpgtfp', 'vmrghw': '__vmrghw',
         'vmrglw': '__vmrglw'}
+VBIN.update({op: '__' + op for op in (
+    'vaddsbs', 'vaddshs', 'vaddubm', 'vaddubs', 'vadduhm', 'vadduwm', 'vandc', 'vavgub', 'vavguh',
+    'vcmpbfp', 'vcmpequb', 'vcmpequh', 'vcmpequw', 'vmaxsh', 'vmaxub', 'vminsh', 'vminub', 'vmrghb',
+    'vmrghh', 'vmrglb', 'vmrglh', 'vpkshus', 'vpkswss', 'vpkswus', 'vrlh', 'vrlw', 'vsl', 'vslb',
+    'vslh', 'vslw', 'vsr', 'vsrah', 'vsrh', 'vsrw', 'vsubshs', 'vsububm', 'vsububs', 'vsubuhm',
+    'vsubuwm',
+)})
 VUN = {'vrsqrtefp': '__vrsqrtefp', 'vrefp': '__vrefp', 'vrfin': '__vrfin', 'vrfiz': '__vrfiz', 'vrfim': '__vrfim',
-       'vrfip': '__vrfip', 'vexptefp': '__vexptefp', 'vlogefp': '__vlogefp'}
+       'vrfip': '__vrfip', 'vexptefp': '__vexptefp', 'vlogefp': '__vlogefp',
+       'vupkhsb': '__vupkhsb', 'vupklsb': '__vupklsb',
+       'vupkhsh': '__vupkhsh', 'vupklsh': '__vupklsh'}
+VSPLAT_IMM = ('vspltisb', 'vspltish', 'vspltisw')
+VINDEX = ('lvlx', 'lvrx', 'stvlx', 'stvrx', 'lvsl', 'lvsr', 'stvewx')
 VTRI = {'vmaddfp': '__vmaddfp', 'vnmsubfp': '__vnmsubfp', 'vsel': '__vsel', 'vperm': '__vperm'}
-VIMM = {'vspltw': '__vspltw', 'vcfsx': '__vcfsx', 'vcfux': '__vcfux', 'vctsxs': '__vctsxs', 'vctuxs': '__vctuxs',
+VIMM = {'vspltb': '__vspltb', 'vsplth': '__vsplth', 'vspltw': '__vspltw', 'vcfsx': '__vcfsx', 'vcfux': '__vcfux', 'vctsxs': '__vctsxs', 'vctuxs': '__vctuxs',
         'vpermwi': '__vpermwi', 'vupkd3d': '__vupkd3d'}
 
 
 def is_vmx(mn):
     b = mn[:-3] if mn.endswith('128') else mn
-    return (b in VBIN or b in VUN or b in VTRI or b in VIMM or b in ('vmr', 'vspltisw', 'vrlimi', 'lvx', 'stvx', 'lvlx', 'lvrx', 'stvlx', 'stvrx')
-            or mn in ('lvx128', 'stvx128'))
+    return (b in VBIN or b in VUN or b in VTRI or b in VIMM or b in VSPLAT_IMM
+            or b in VINDEX or b in ('vmr', 'vsldoi', 'vrlimi', 'lvx', 'stvx'))
 
 
 def vuse_def(ins):
@@ -274,6 +285,8 @@ def vuse_def(ins):
         return [], []
     b = ins.mn[:-3] if ins.mn.endswith('128') else ins.mn
     vs = [o for o in ins.ops if re.fullmatch(r'v\d+', o)]
+    if b in VSPLAT_IMM:
+        return [], vs[:1]  # vspltisw128 has a dummy v0 operand
     if b.startswith('st'):
         return vs, []
     if b == 'vrlimi':
@@ -1737,7 +1750,7 @@ class Gen:
         b = mn[:-3] if mn.endswith('128') else mn
         num = lambda x: int(x, 0)
         self.vec = True
-        if b in ('lvlx', 'lvrx', 'stvlx', 'stvrx'):
+        if b in VINDEX:
             ra, rb = ops[1], ops[2]
             base = self.rd(st, rb) if ra == 'r0' else self.rd(st, ra)
             off = '0' if ra == 'r0' else self.rd(st, rb)
@@ -1784,8 +1797,10 @@ class Gen:
             if b == 'vupkd3d':
                 n_ >>= 2        # the disassembly shows the field shifted left by 2 (__vupkd3d(v, 1) is 0x4)
             self.vset(st, out, ops[0], f'{VIMM[b]}({self.vrd(st, ops[1])}, {n_})'); return
-        if b == 'vspltisw':
-            self.vset(st, out, ops[0], f'__vspltisw({num(ops[-1])})'); return   # vspltisw128 vD, v0, imm
+        if b in VSPLAT_IMM:
+            self.vset(st, out, ops[0], f'__{b}({num(ops[-1])})'); return
+        if b == 'vsldoi':
+            self.vset(st, out, ops[0], f'__vsldoi({self.vrd(st, ops[1])}, {self.vrd(st, ops[2])}, {num(ops[3])})'); return
         if b == 'vrlimi':
             self.vset(st, out, ops[0], f'__vrlimi({self.vrd(st, ops[0])}, {self.vrd(st, ops[1])}, {num(ops[2])}, {num(ops[3])})'); return
         raise Skip(mn)

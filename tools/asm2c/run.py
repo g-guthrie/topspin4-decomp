@@ -32,7 +32,8 @@ from source import ROOT
 
 # /Oc (no divide-by-zero trap): LT1 found the game project was built with it; a target with
 # divw/divwu and no twllei/twi needs it, and it changes nothing for other functions
-FLAGSETS = {'': [], 'O1': ['/O1'], 'Oc': ['/Oc'], 'O1Oc': ['/O1', '/Oc']}
+FLAGSETS = {'': [], 'O1': ['/O1'], 'Oc': ['/Oc'], 'O1Oc': ['/O1', '/Oc'],
+            'VMX': ['/QVMXReserve'], 'O1VMX': ['/O1', '/QVMXReserve']}
 
 
 def categorize(reason):
@@ -193,7 +194,7 @@ def main():
     ap.add_argument('--work', type=Path, default=Path(tempfile.gettempdir()) / 'asm2c-work')
     ap.add_argument('--limit', type=int, default=0, help='only the first N candidates (testing)')
     ap.add_argument('--variants', default='10,10v,10V,10L,20,20v,20V,11,10u', help='mode+orient digits; u = no signed-type inference, v/V/L = volatile stores / loads+stores / loads')
-    ap.add_argument('--flagsets', default=',O1', help='comma list of compiler flag sets: "" (base), O1')
+    ap.add_argument('--flagsets', default=',O1', help='comma list of compiler flag sets: "" (base), O1, Oc, O1Oc, VMX, O1VMX')
     ap.add_argument('--skip-addrs', default='', help='file of extra addresses (hex per line) to skip, e.g. ones already matched elsewhere')
     ap.add_argument('--only-addrs', default='', help='file of addresses (hex per line): verification passes try only these')
     ap.add_argument('--fresh', action='store_true')
