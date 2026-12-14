@@ -660,6 +660,29 @@ int main(void) {
         r = gen(t, mode=2)
         self.assertIn("&a1)", r["body"])
 
+    @unittest.skipUnless(shutil.which("cc"), "requires a C compiler")
+    def test_doubleword_insert_and_shifted_mask(self):
+        code = gen(["ld r6,0(r3)", "ld r7,8(r3)", "rldimi r6,r7,32,0", "std r6,16(r3)",
+                    "li r7,15", "rldicr r7,r7,32,31", "and r6,r6,r7", "std r6,24(r3)", "blr"])
+        source = """#include <stdint.h>
+typedef uintptr_t ts4_word;
+typedef uint64_t ts4_u64;
+""" + code['sig'].replace('NAME', 'insert') + " {\n" + code['body'] + """
+}
+int main(void) {
+    uint64_t words[] = {0xaaaabbbbccccdddd, 0x123456789abcdef1, 0, 0};
+    insert((uintptr_t)words);
+    return words[2] != 0x9abcdef1ccccdddd || words[3] != 0x100000000;
+}
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = Path(tmp) / "insert"
+            subprocess.run(["cc", "-x", "c", "-std=c11", "-O2", "-", "-o", str(binary)],
+                           input=source, text=True, check=True)
+            subprocess.run([str(binary)], check=True)
+        with self.assertRaisesRegex(translate.Skip, "rldimi wrap"):
+            gen(["rldimi r3,r4,32,32", "blr"])
+
     def test_vmx_helper_pair_preserves_arguments(self):
         body = ["lwz r3,0x10(r4)"]
         wrapped = ["subi r12,r1,0xd0", "bl 0x0 -> 0x88000100   ; REL24 __savevmx_114",

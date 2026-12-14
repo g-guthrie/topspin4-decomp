@@ -1313,7 +1313,15 @@ class Gen:
             if qm and qm[1] == qm[3] and qm[0] == rd(ops[2]):
                 setr(ops[0], f'((int){qm[0]} % {qm[1]})' if qm[2] else f'((ts4_word){qm[0]} % {qm[1]})'); return
         if mn in ('add', 'subf', 'and', 'or', 'xor', 'andc', 'nor', 'mullw', 'divw', 'divwu', 'slw', 'srw', 'sraw'):
-            a = rd(ops[1]); b = rd(ops[2]); nohi(a, b)
+            a = rd(ops[1]); b = rd(ops[2])
+            if mn in ('and', 'or', 'xor', 'andc', 'nor'):
+                # A shifted high word can also be a numeric mask. Keep its
+                # struct-argument marker intact for any later call uses.
+                if isinstance(a, tuple) and a[0] == 'shi':
+                    a = f'((ts4_u64){a[1]} << 32)'
+                if isinstance(b, tuple) and b[0] == 'shi':
+                    b = f'((ts4_u64){b[1]} << 32)'
+            nohi(a, b)
             if mn == 'and' and (a in self.masks or b in self.masks):
                 m, o = (a, b) if a in self.masks else (b, a)
                 setr(ops[0], f'({self.masks[m]} ? {o} : 0)'); return
@@ -1412,6 +1420,17 @@ class Gen:
         if mn == 'extrwi':
             a = rd(ops[1]); nohi(a); n, b = num(ops[2]), num(ops[3])
             setr(ops[0], f'(({a} >> {32 - n - b}) & {hex((1 << n) - 1)})'); return
+        if mn == 'rldimi':
+            sh, mb = num(ops[2]), num(ops[3])
+            if mb + sh > 63:
+                raise Skip('rldimi wrap')
+            dst, src = rd(ops[0]), rd(ops[1])
+            nohi(dst, src)
+            # Non-wrapping mask ends at bit 63-sh, dropping the rotated-in bits.
+            mask = ((1 << (64 - mb - sh)) - 1) << sh
+            keep = ((1 << 64) - 1) ^ mask
+            setr(ops[0], f'(((ts4_u64){dst} & {hex(keep)}) | (((ts4_u64){src} << {sh}) & {hex(mask)}))')
+            return
         if mn == 'rldicr' and ops[2:] == ['32', '31'] and not isinstance(regs.get(ops[1]), tuple):
             # the last word of a struct argument (> 8 bytes) in the high half of its register
             a = rd(ops[1]); nohi(a); setr(ops[0], ('shi', a)); return
