@@ -1,4 +1,6 @@
 """Pure-logic tests for tools/asm2c (no compiler or game files needed)."""
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -543,6 +545,59 @@ class K5Tests(unittest.TestCase):
         r = gen(t, mode=2)
         self.assertIn("__lvlx((void *)(", r["body"])
         self.assertIn("__vrlimi(", r["body"])
+
+    @unittest.skipUnless(shutil.which("cc"), "requires a C compiler")
+    def test_vector_loops_execute_with_previous_iteration_values(self):
+        accumulate = gen(["lvx128 v63,r0,r4", "li r11,0x10", "mtctr r11", "lvx128 v62,r0,r3",
+                          "vmaddfp128 v63,v62,v62", "addi r3,r3,0x10", f"bdnz -0xc -> {tgt(3)}",
+                          "stvx128 v63,r0,r4", "blr"], mode=2)
+        swap = gen(["li r11,3", "mtctr r11", "vmr v0,v1", "vmr v1,v2", "vmr v2,v0",
+                    f"bdnz -0xc -> {tgt(2)}", "stvx128 v1,r0,r3", "stvx128 v2,r0,r4", "blr"], mode=2)
+        source = """
+#include <assert.h>
+#include <stdint.h>
+typedef uintptr_t ts4_word;
+typedef struct { float v[4]; } __vector4;
+static __vector4 __vmaddfp(__vector4 a, __vector4 b, __vector4 c) {
+    for (int j = 0; j < 4; ++j) c.v[j] += a.v[j] * b.v[j];
+    return c;
+}
+"""
+        for name, code in [('accumulate', accumulate), ('swap', swap)]:
+            source += code['sig'].replace('NAME', name) + " {\n" + code['body'] + "}\n"
+        source += """
+int main(void) {
+    __vector4 src[16], total = {{1,2,3,4}}, expected = total, a, b;
+    for (int i = 0; i < 16; ++i)
+        for (int j = 0; j < 4; ++j) {
+            src[i].v[j] = i + j;
+            expected.v[j] += (i + j) * (i + j);
+        }
+    accumulate((uintptr_t)src, (uintptr_t)&total);
+    swap((uintptr_t)&a, (uintptr_t)&b, src[0], src[1]);
+    for (int j = 0; j < 4; ++j) {
+        assert(total.v[j] == expected.v[j]);
+        assert(a.v[j] == src[1].v[j]);
+        assert(b.v[j] == src[0].v[j]);
+    }
+    return 0;
+}
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = Path(tmp) / "vector_loop"
+            subprocess.run(["cc", "-x", "c", "-std=c11", "-O2", "-", "-o", str(binary)],
+                           input=source, text=True, check=True)
+            subprocess.run([str(binary)], check=True)
+
+    def test_uninitialized_vector_accumulator_is_rejected(self):
+        ops = ["li r11,2", "mtctr r11", "vmaddfp128 v63,v1,v2",
+               f"bdnz -0x4 -> {tgt(2)}", "stvx128 v63,r0,r4", "blr"]
+        with self.assertRaisesRegex(translate.Skip, 'vreg'):
+            gen(ops, mode=2)
+
+    def test_unsigned_halfword_compare(self):
+        body = gen(['vcmpgtuh v3,v1,v2', 'stvx128 v3,r0,r3', 'blr'], mode=2)['body']
+        self.assertIn('__vcmpgtuh(vp1, vp2)', body)
 
     def test_vector_loop_without_carried_vectors(self):
         t = ["li r11,0x10", "mtctr r11", "lvx128 v63,r0,r3", "vspltw128 v63,v63,0x3", "stvx128 v63,r0,r3",

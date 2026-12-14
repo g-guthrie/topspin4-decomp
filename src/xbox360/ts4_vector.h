@@ -122,7 +122,22 @@ __vector4 __vupkhsh(__vector4 a);
 __vector4 __vupklsb(__vector4 a);
 __vector4 __vupklsh(__vector4 a);
 
+__vector4 __vaddsws(__vector4 a, __vector4 b);
+__vector4 __vadduhs(__vector4 a, __vector4 b);
+__vector4 __vcmpgtsb(__vector4 a, __vector4 b);
+__vector4 __vcmpgtsh(__vector4 a, __vector4 b);
+__vector4 __vcmpgtsw(__vector4 a, __vector4 b);
+__vector4 __vcmpgtub(__vector4 a, __vector4 b);
+__vector4 __vcmpgtuh(__vector4 a, __vector4 b);
+__vector4 __vcmpgtuw(__vector4 a, __vector4 b);
+__vector4 __vmaxuh(__vector4 a, __vector4 b);
+__vector4 __vminuh(__vector4 a, __vector4 b);
+__vector4 __vsubsws(__vector4 a, __vector4 b);
+__vector4 __vsubuhs(__vector4 a, __vector4 b);
+
 #ifdef _MSC_VER
+#pragma intrinsic(__vaddsws, __vadduhs, __vcmpgtsb, __vcmpgtsh, __vcmpgtsw, __vcmpgtub)
+#pragma intrinsic(__vcmpgtuh, __vcmpgtuw, __vmaxuh, __vminuh, __vsubsws, __vsubuhs)
 #pragma intrinsic(__lvsl, __lvsr, __stvewx, __vaddsbs, __vaddshs, __vaddubm)
 #pragma intrinsic(__vaddubs, __vadduhm, __vadduwm, __vandc, __vavgub, __vavguh)
 #pragma intrinsic(__vcmpbfp, __vcmpequb, __vcmpequh, __vcmpequw, __vmaxsh, __vmaxub)

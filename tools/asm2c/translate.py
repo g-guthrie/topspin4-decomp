@@ -260,7 +260,8 @@ VBIN.update({op: '__' + op for op in (
     'vcmpbfp', 'vcmpequb', 'vcmpequh', 'vcmpequw', 'vmaxsh', 'vmaxub', 'vminsh', 'vminub', 'vmrghb',
     'vmrghh', 'vmrglb', 'vmrglh', 'vpkshus', 'vpkswss', 'vpkswus', 'vrlh', 'vrlw', 'vsl', 'vslb',
     'vslh', 'vslw', 'vsr', 'vsrah', 'vsrh', 'vsrw', 'vsubshs', 'vsububm', 'vsububs', 'vsubuhm',
-    'vsubuwm',
+    'vsubuwm', 'vcmpgtuh', 'vcmpgtsh', 'vcmpgtub', 'vcmpgtsb', 'vcmpgtuw', 'vcmpgtsw',
+    'vaddsws', 'vsubsws', 'vmaxuh', 'vminuh', 'vsubuhs', 'vadduhs',
 )})
 VUN = {'vrsqrtefp': '__vrsqrtefp', 'vrefp': '__vrefp', 'vrfin': '__vrfin', 'vrfiz': '__vrfiz', 'vrfim': '__vrfim',
        'vrfip': '__vrfip', 'vexptefp': '__vexptefp', 'vlogefp': '__vlogefp',
@@ -289,26 +290,15 @@ def vuse_def(ins):
         return [], vs[:1]  # vspltisw128 has a dummy v0 operand
     if b.startswith('st'):
         return vs, []
-    if b == 'vrlimi':
+    if b == 'vrlimi' or (b in VTRI and len(ins.ops) == 3):
+        # The short VMX128 form reads the previous destination as operand 3.
         return vs, vs[:1]
     return vs[1:], vs[:1]
 
 
-def vec_block_local(blocks, L):
-    """True when every vector register written in loop L is, in each block,
-    written before it is read: no vector value is carried between iterations."""
-    wr = set()
-    for b in L:
-        for i in blocks[b].insns:
-            wr.update(vuse_def(i)[1])
-    for b in L:
-        seen = set()
-        for i in blocks[b].insns:
-            u, d = vuse_def(i)
-            if any(r in wr and r not in seen for r in u):
-                return False
-            seen.update(d)
-    return True
+def vector_defs_uses(ins):
+    uses, defs = vuse_def(ins)
+    return set(defs), set(uses)
 
 
 class V:
@@ -2708,13 +2698,13 @@ class Gen:
                 w |= self.f_defs_uses(i)[0]
         return w
 
-    def float_carried(self, L, h, fw):
-        """True when a float register written in the loop is read before being written in an iteration."""
+    def loop_carried(self, L, h, written, defs_uses):
+        """Loop outputs that are also live at the start of the next iteration."""
         use, dfn = {}, {}
         for b in L:
             u, d = set(), set()
             for i in self.blocks[b].insns:
-                di, ui = self.f_defs_uses(i)
+                di, ui = defs_uses(i)
                 u |= ui - d; d |= di
             use[b], dfn[b] = u, d
         live = {b: set(use[b]) for b in L}
@@ -2729,16 +2719,15 @@ class Gen:
                 new = use[b] | (o - dfn[b])
                 if new != live[b]:
                     live[b] = new; changed = True
-        return live[h] & fw
+        return live[h] & written
 
     def emit_loop(self, h, stop, st, out):
         L = self.loops[h]
         hb = self.blocks[h]
-        if self.has_vmx and not vec_block_local(self.blocks, L):
-            raise Skip('vec loop')
         vw = {r for b in L for i in self.blocks[b].insns for r in vuse_def(i)[1]}
         fw = self.float_written(L)
-        fcar = self.float_carried(L, h, fw) if fw else set()
+        fcar = self.loop_carried(L, h, fw, self.f_defs_uses) if fw else set()
+        vcar = self.loop_carried(L, h, vw, vector_defs_uses) if vw else set()
         # classify: while-form when the header tests and exactly one successor leaves the loop
         inside = [s for s in cfg.succs(hb) if s in L]
         whileform = hb.term[0] == 'cond' and len(inside) == 1 and inside[0] != h and all(i.mn in PURE for i in hb.insns)
@@ -2765,6 +2754,14 @@ class Gen:
             self.fphis.append((n, t)); self.flvt[n] = t
             out.append(f'{n} = {self.fval(st, f, t)};')
             lv[f] = n; sw['fregs'][f] = (n, t); sw['fwritten'].add(f); sw['clobbered'].discard(f)
+        for r in sorted(vcar):
+            initial = self.vrd(st, r)
+            self.ntmp += 1
+            n = f'vl{self.ntmp}'
+            self.vdecls.append(n)
+            out.append(f'{n} = {initial};')
+            lv[r] = n
+            sw['vregs'][r] = n
         self.active.append(h)
         def latch_exit():
             for b in L:
@@ -2802,6 +2799,8 @@ class Gen:
             self.active.pop(); self.exits.pop(); brks = self.brks.pop()
         # continue from the loop exit with the exit state
         exit_id, exit_st = res
+        if brks and vcar:
+            raise Skip('vector loop break')
         if brks:
             self._merge_breaks(exit_st, st_pre, brks, out, n_pre)
         for f in fw:
@@ -2812,7 +2811,9 @@ class Gen:
         for k in ('regs', 'written', 'clobbered', 'fregs', 'fwritten', 'ctr', 'ctr_reg', 'cmps', 'stackargs', 'cnt'):
             st[k] = exit_st[k]
         for r in vw:
-            st['vregs'][r] = '__vclob'
+            st['vregs'][r] = lv.get(r, '__vclob')
+            if r in vcar:
+                st['vwritten'].add(r)
         return exit_id
 
     def _break_as_return(self, sb):
@@ -2873,6 +2874,16 @@ class Gen:
         iteration; returns {expression: temp} used to rewrite the latch test."""
         subs = []
         for r, n in lv.items():
+            if r[0] == 'v':
+                value = self.vrd(sb, r)
+                if value != n:
+                    # Snapshot all sources before overwriting loop variables.
+                    self.ntmp += 1
+                    tmp = f'pv{self.ntmp}'
+                    self.vdecls.append(tmp)
+                    out.append(f'{tmp} = {value};')
+                    subs.append((n, tmp, value))
+                continue
             if r[0] == 'f':
                 if not self._fhas(sb, r):
                     raise Skip('float loop')
