@@ -9815,3 +9815,37 @@ src/loader/release_arrays_20.c:
 src/loader/index_transition_21.c:
 	.pdata      start:0x83094218 end:0x83094220
 	.text       start:0x83297FA8 end:0x83298288
+
+src/loader/ordered_stack_21.c:
+	.pdata      start:0x8308CED8 end:0x8308CEE0
+	.pdata      start:0x8308D8F8 end:0x8308D908
+	.pdata      start:0x8308D988 end:0x8308D990
+	.pdata      start:0x8308DA10 end:0x8308DA18
+	.pdata      start:0x83092C28 end:0x83092C30
+	.pdata      start:0x83095A00 end:0x83095A08
+	.text       start:0x83115250 end:0x831152B0
+	.text       start:0x83124920 end:0x831249E0
+	.text       start:0x83124F08 end:0x83124F70
+	.text       start:0x83126880 end:0x831268F0
+	.text       start:0x8322AFA0 end:0x8322B0A0
+	.text       start:0x83352030 end:0x83352090
+
+src/loader/ordered_stack_21_o1.c:
+	.pdata      start:0x8308BAE8 end:0x8308BAF0
+	.pdata      start:0x8308C100 end:0x8308C108
+	.pdata      start:0x8308D5B8 end:0x8308D5C0
+	.pdata      start:0x8308DA70 end:0x8308DA78
+	.pdata      start:0x8308DAA8 end:0x8308DAB0
+	.pdata      start:0x8308DCE8 end:0x8308DCF0
+	.pdata      start:0x8308F558 end:0x8308F560
+	.pdata      start:0x83097500 end:0x83097508
+	.pdata      start:0x830979E8 end:0x830979F8
+	.text       start:0x830FCD38 end:0x830FCDF8
+	.text       start:0x83104A40 end:0x83104AA8
+	.text       start:0x83121D70 end:0x83121DF8
+	.text       start:0x83127968 end:0x83127A18
+	.text       start:0x83128208 end:0x831282D0
+	.text       start:0x8312EEF0 end:0x8312F008
+	.text       start:0x83163070 end:0x83163140
+	.text       start:0x833F1C00 end:0x833F1C60
+	.text       start:0x83400E00 end:0x83400ED0
