@@ -48,7 +48,7 @@ int ts4l_get_device_830D9DE8(void **out)
 typedef struct Ts4lKV { u32 key; u32 val; } Ts4lKV;
 extern Ts4lKV lbl_8352DD50[];
 extern u32 lbl_8352E934;
-extern void fn_8340D830(void *p, u32 tag);
+extern void ts4l_if_tail_fn_83413AE8_8340D830(void *p, u32 tag);
 
 u32 ts4l_lookup_830DE620(u32 k)
 {
@@ -78,7 +78,7 @@ void ts4l_free_slots_830DFD68(Ts4lSlot12 *t)
     for (i = 63; i >= 0; i--) {
         --p;
         if (p->p)
-            fn_8340D830(p->p, 0x24800000u);
+            ts4l_if_tail_fn_83413AE8_8340D830(p->p, 0x24800000u);
     }
 }
 
@@ -98,6 +98,6 @@ void *ts4l_alloc_aligned_830AA158(void)
 void ts4l_free_aligned_830AA200(void *p)
 {
     if (p != 0)
-        fn_8340D830(*(void **)((char *)p - 4), 0x24800000u);
+        ts4l_if_tail_fn_83413AE8_8340D830(*(void **)((char *)p - 4), 0x24800000u);
 }
 

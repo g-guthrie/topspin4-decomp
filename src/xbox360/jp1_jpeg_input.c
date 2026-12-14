@@ -15,6 +15,8 @@ void ts4_get_fn_882EC5E0_882EC8A8(struct ts4_jpeg_decomp *cinfo);
 
 /* Verifies the frame header and derives the per-component block and sample dimensions
  * (Swing_DLL.xex 0x882EC360). */
+void ts4_jpeg_initial_setup_882EC360(struct ts4_jpeg_decomp *cinfo);
+#ifndef TS4_LOADER_SHARED
 void ts4_jpeg_initial_setup_882EC360(struct ts4_jpeg_decomp *cinfo)
 {
     int ci;
@@ -64,6 +66,7 @@ void ts4_jpeg_initial_setup_882EC360(struct ts4_jpeg_decomp *cinfo)
     else
         cinfo->inputctl->has_multiple_scans = 0;
 }
+#endif
 
 /* Computes MCU geometry for the current scan (Swing_DLL.xex 0x882EC5E0). */
 void ts4_jpeg_per_scan_setup_882EC5E0(struct ts4_jpeg_decomp *cinfo)

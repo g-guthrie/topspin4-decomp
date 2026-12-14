@@ -24,6 +24,7 @@ ts4_word ts4_get_bits_24_1b_1_883E1880();
 ts4_word ts4_range_acc_update_8859A008();
 
 /* Swing_DLL.xex 0x883D45F8: if_call_seq ts4_get_bits_24_1b_1_883E1880, u32@0x14, u32@0xc, u32@0xc, u16@0x36 */
+#ifndef TS4_LOADER_SHARED
 ts4_word ts4_if_call_seq_ts4_get_bits_24_1b_1_883E1880_883D45F8(ts4_word a0)
 {
     unsigned char b80;
@@ -35,6 +36,7 @@ ts4_word ts4_if_call_seq_ts4_get_bits_24_1b_1_883E1880_883D45F8(ts4_word a0)
     p7 = (ts4_word)b80;
     return (p7 & 0xff);
 }
+#endif
 
 /* Swing_DLL.xex 0x8859E980: if_call_seq ts4_range_acc_update_8859A008, u32@0x34, u32@0x1c, u32@0x1c, u32@0x34, u32@0x1c0 */
 ts4_word ts4_if_call_seq_fn_8859A008_8859E980(ts4_word a0, int a1)

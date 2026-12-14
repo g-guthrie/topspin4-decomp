@@ -4,7 +4,7 @@ typedef unsigned long ts4l_u32;
 typedef unsigned char ts4l_u8;
 extern void ts4_if_get_u32_off54c_83445FC0(void *png, const void *buf, ts4l_u32 n);
 extern void ts4_call_seq_fn_8344C708_8343FFF0(void *png);
-extern void fn_83440030(void *png, const void *buf, ts4l_u32 n);
+extern void ts4l_png2_png_calculate_crc_83440030(void *png, const void *buf, ts4l_u32 n);
 
 void ts4l_png_write_chunk_start_83450640(void *png, const ts4l_u8 *name, ts4l_u32 length)
 {
@@ -16,5 +16,5 @@ void ts4l_png_write_chunk_start_83450640(void *png, const ts4l_u8 *name, ts4l_u3
     ts4_if_get_u32_off54c_83445FC0(png, buf, 4);
     ts4_if_get_u32_off54c_83445FC0(png, name, 4);
     ts4_call_seq_fn_8344C708_8343FFF0(png);
-    fn_83440030(png, name, 4);
+    ts4l_png2_png_calculate_crc_83440030(png, name, 4);
 }

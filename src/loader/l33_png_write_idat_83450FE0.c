@@ -43,11 +43,11 @@ extern void ts4l_if_call_seq_fn_83450640_83450C28(Ts4lPng *png, const char *name
 extern void ts4l_png2_png_error_8343FD80(Ts4lPng *png, const char *msg);
 extern void fn_833E3A30(void *p, int c, ts4l_u32 n);
 extern int ts4l_zlib_deflate_83452130(void *strm, int flush);
-extern int fn_83453830(void *strm);
+extern int ts4l_zlib_deflateReset_83453830(void *strm);
 extern void fn_83445578(Ts4lPng *png);
 extern ts4l_u32 lbl_8307A9A8[];
 extern char lbl_8307AA28[], lbl_830756C0[];
-extern void fn_83451080(Ts4lPng *png);
+extern void ts4l_png2_png_write_finish_row_83451080(Ts4lPng *png);
 #define PASS_START lbl_8307A9A8
 #define PASS_INC (lbl_8307A9A8 + 7)
 #define PASS_YSTART (lbl_8307A9A8 + 14)
@@ -84,7 +84,7 @@ void ts4l_png_write_filtered_row_83451290(Ts4lPng *png, ts4l_u8 *filtered_row)
         png->prev_row = png->row_buf;
         png->row_buf = tptr;
     }
-    fn_83451080(png);
+    ts4l_png2_png_write_finish_row_83451080(png);
     png->flush_rows++;
     if (png->flush_dist > 0 && png->flush_rows >= png->flush_dist)
         fn_83445578(png);

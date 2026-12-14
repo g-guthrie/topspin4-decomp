@@ -84,7 +84,7 @@ ts4_word fn_83143150();
 ts4_word fn_8315B4F8();
 ts4_word fn_8315F8E8();
 ts4_word fn_833E08D8();
-ts4_word fn_83440030();
+ts4_word ts4l_png2_png_calculate_crc_83440030();
 ts4_word fn_83445FC0();
 ts4_word fn_83449D78();
 ts4_word fn_8348AD98();
@@ -98,13 +98,13 @@ ts4_word ts4_get_u8_off61c_83450758(ts4_word a0)
     return fn_83445FC0((ts4_word)a0, (ts4_word)(t1 + (ts4_word)lbl_8307AA18), (ts4_word)(8 - t1));
 }
 
-/* Loader_DLL.xex 0x834546F0: call_seq fn_83449D78, fn_83440030 */
+/* Loader_DLL.xex 0x834546F0: call_seq fn_83449D78, ts4l_png2_png_calculate_crc_83440030 */
 ts4_word ts4_call_seq_fn_83449D78_834546F0(ts4_word a0, ts4_word a1, ts4_word a2)
 {
     ts4_word t2;
 
     fn_83449D78((ts4_word)a0);
-    t2 = fn_83440030((ts4_word)a0, (ts4_word)a1, (ts4_word)a2);
+    t2 = ts4l_png2_png_calculate_crc_83440030((ts4_word)a0, (ts4_word)a1, (ts4_word)a2);
     return t2;
 }
 

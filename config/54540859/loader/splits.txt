@@ -7855,10 +7855,13 @@ src/loader/l44_jpeg_capi_83443A80.c:
 	.text       start:0x83443A80 end:0x83443B48
 	.text       start:0x83443CA0 end:0x83443D80
 
-src/loader/l44_jpeg_cmain_8345BFE0.c:
+src/loader/shared_ex8_jpeg_cmain_8345BFE0.c:
 	.pdata      start:0x830998E8 end:0x830998F0
+	.pdata      start:0x830998F0 end:0x83099920
 	.text       start:0x8345BFE0 end:0x8345C140
+	.text       start:0x8345C140 end:0x8345C218
 	.text       start:0x8345C218 end:0x8345C288
+	.text       start:0x8345C288 end:0x8345CBE0
 
 src/loader/l44_jpeg_coef_834572A0.c:
 	.pdata      start:0x83099780 end:0x83099790
@@ -9070,3 +9073,150 @@ src/loader/shared_tw1_831F4CF8.c:
 src/loader/shared_tw2_83171DB0.c:
 	.pdata      start:0x8308FA40 end:0x8308FA48
 	.text       start:0x83171DB0 end:0x83171E40
+
+src/loader/shared_png2_png_wutil_83451080.c:
+	.pdata      start:0x830995C8 end:0x830995D0
+	.pdata      start:0x830995D8 end:0x830995E0
+	.text       start:0x83451080 end:0x83451290
+	.text       start:0x83451370 end:0x83451EF0
+
+src/loader/shared_ex8_jpeg_cphuff_8345E408.c:
+	.pdata      start:0x83099998 end:0x830999A0
+	.pdata      start:0x830999A8 end:0x830999C0
+	.pdata      start:0x830999C8 end:0x830999D8
+	.pdata      start:0x830999F8 end:0x83099A00
+	.text       start:0x8345E408 end:0x8345E568
+	.text       start:0x8345E5F8 end:0x8345E978
+	.text       start:0x8345EB58 end:0x8345EEF0
+	.text       start:0x8345F560 end:0x8345F5D0
+
+src/loader/shared_jp1_zlib_deflate_83452070.c:
+	.pdata      start:0x830995E8 end:0x830995F0
+	.pdata      start:0x830995F8 end:0x83099600
+	.pdata      start:0x83099618 end:0x83099630
+	.pdata      start:0x83099640 end:0x83099648
+	.text       start:0x83452070 end:0x83452130
+	.text       start:0x83452518 end:0x83452630
+	.text       start:0x83452960 end:0x83452EF0
+	.text       start:0x83453830 end:0x83453970
+
+src/loader/shared_png2_png_read_83446510.c:
+	.pdata      start:0x830992B0 end:0x830992B8
+	.pdata      start:0x830992C0 end:0x830992C8
+	.text       start:0x83446510 end:0x83446828
+	.text       start:0x83446890 end:0x83446D18
+
+src/loader/shared_ex7_png_chunk_834558C8.c:
+	.pdata      start:0x830996E0 end:0x830996F8
+	.text       start:0x834558C8 end:0x83455E10
+
+src/loader/shared_fam4_v1_o1_000_830DD268.c:
+	.pdata      start:0x8308B448 end:0x8308B450
+	.pdata      start:0x8308FA08 end:0x8308FA10
+	.pdata      start:0x8308FE68 end:0x8308FE70
+	.pdata      start:0x8308FFA0 end:0x8308FFA8
+	.pdata      start:0x83090570 end:0x83090578
+	.pdata      start:0x83090B58 end:0x83090B60
+	.pdata      start:0x830972A0 end:0x830972A8
+	.text       start:0x830DD268 end:0x830DD358
+	.text       start:0x83171A00 end:0x83171A78
+	.text       start:0x8317A6E0 end:0x8317A758
+	.text       start:0x8317CE80 end:0x8317CF18
+	.text       start:0x831890B8 end:0x83189130
+	.text       start:0x8319EB78 end:0x8319EBF0
+	.text       start:0x831F4AA8 end:0x831F4AE0
+	.text       start:0x833E8468 end:0x833E8528
+	.text       start:0x8340D830 end:0x8340D850
+
+src/loader/shared_jp1_jpeg_input_8344CAC0.c:
+	.pdata      start:0x830993E8 end:0x830993F8
+	.pdata      start:0x83099400 end:0x83099408
+	.text       start:0x8344CAC0 end:0x8344CD88
+	.text       start:0x8344CDF8 end:0x8344CF28
+
+src/loader/shared_png2_png_rutil_83455E80.c:
+	.pdata      start:0x83099700 end:0x83099708
+	.text       start:0x83455E80 end:0x83456200
+
+src/loader/shared_jp2_jpeg_capi_834402B0.c:
+	.pdata      start:0x83099090 end:0x83099098
+	.pdata      start:0x83099198 end:0x830991A0
+	.text       start:0x834402B0 end:0x834404D8
+	.text       start:0x83443738 end:0x83443850
+
+src/loader/shared_d9crt_output_write_833EEAB0.c:
+	.pdata      start:0x83097420 end:0x83097428
+	.pdata      start:0x83097430 end:0x83097438
+	.text       start:0x833EEAB0 end:0x833EEB48
+	.text       start:0x833EEB98 end:0x833EEC68
+
+src/loader/shared_ex7_png_xform_834483E8.c:
+	.pdata      start:0x83099308 end:0x83099310
+	.text       start:0x834483E8 end:0x83448620
+
+src/loader/shared_ex7_png_row_83454E30.c:
+	.pdata      start:0x830996A8 end:0x830996B0
+	.text       start:0x83454E30 end:0x83455050
+
+src/loader/shared_d7u_select_kernel_831AA078.c:
+	.text       start:0x831AA078 end:0x831AA290
+
+src/loader/shared_ex8_png_rutil_83455050.c:
+	.pdata      start:0x830996B0 end:0x830996B8
+	.text       start:0x83455050 end:0x83455260
+
+src/loader/shared_d5m_get_accessors_83255268.c:
+	.text       start:0x83255268 end:0x83255318
+
+src/loader/shared_me_ts4_box_downsample_xrgb_83473090.c:
+	.pdata      start:0x83099F10 end:0x83099F18
+	.text       start:0x83473090 end:0x83473170
+
+src/loader/shared_png2_png_misc_8343FED0.c:
+	.pdata      start:0x83099070 end:0x83099078
+	.text       start:0x8343FED0 end:0x8343FF48
+	.text       start:0x83440030 end:0x83440090
+
+src/loader/shared_me_ts4_create_refobj_8343FB88.c:
+	.pdata      start:0x83099028 end:0x83099030
+	.text       start:0x8343FB88 end:0x8343FC58
+
+src/loader/shared_me_ts4_emit_rows_alt_83483268.c:
+	.pdata      start:0x8309A2E0 end:0x8309A2E8
+	.text       start:0x83483268 end:0x83483328
+
+src/loader/shared_d3c_locked_query_8317B6A0.c:
+	.pdata      start:0x8308FED8 end:0x8308FEE0
+	.text       start:0x8317B6A0 end:0x8317B728
+
+src/loader/shared_fam6_w_o1_000_8317D818.c:
+	.pdata      start:0x8308FFF0 end:0x8308FFF8
+	.text       start:0x8317D818 end:0x8317D898
+
+src/loader/shared_png2_png_mem_8344C5B0.c:
+	.pdata      start:0x830993C8 end:0x830993D0
+	.text       start:0x8344C5B0 end:0x8344C628
+
+src/loader/shared_me_ts4_ctype_table_test_833F51F8.c:
+	.text       start:0x833F51F8 end:0x833F5230
+
+src/loader/shared_me_ts4_init_exp_table_832628E8.c:
+	.text       start:0x832628E8 end:0x83262948
+
+src/loader/shared_me_ts4_clear_slot_in_all_banks_8325A030.c:
+	.text       start:0x8325A030 end:0x8325A088
+
+src/loader/shared_port1_pool_init_o1_83170028_8319E1B0.c:
+	.text       start:0x8319E1B0 end:0x8319E200
+
+src/loader/shared_me_ts4_table_1_8_831A2E98.c:
+	.text       start:0x831A2E98 end:0x831A2EC8
+
+src/loader/shared_me_ts4_double_set_exponent_833E8C30.c:
+	.text       start:0x833E8C30 end:0x833E8C58
+
+src/loader/shared_me_ts4_zero6_words_83272CF8.c:
+	.text       start:0x83272CF8 end:0x83272D18
+
+src/loader/shared_me_ts4_double_exponent_833E8C58.c:
+	.text       start:0x833E8C58 end:0x833E8C70

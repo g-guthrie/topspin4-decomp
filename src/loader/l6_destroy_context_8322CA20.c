@@ -58,7 +58,7 @@ typedef struct ts4l_context {
 } ts4l_context;
 
 extern void fn_8323A9F0(void *p);
-extern void fn_8340D830(void *p, unsigned tag);
+extern void ts4l_if_tail_fn_83413AE8_8340D830(void *p, unsigned tag);
 
 #define TS4L_FREE_TAG 0x248C8000u
 
@@ -79,31 +79,31 @@ int ts4l_destroy_context_8322CA20(ts4l_context **owner)
         tag = TS4L_FREE_TAG;
         ctx->buf_248 = 0;
         if (ctx->buf_e0 != 0) {
-            fn_8340D830(ctx->buf_e0, tag);
+            ts4l_if_tail_fn_83413AE8_8340D830(ctx->buf_e0, tag);
             ctx->buf_e0 = 0;
         }
         block = ctx->block5;
         if (block != 0) {
-            fn_8340D830(block->buf0c, tag);
-            fn_8340D830(block->buf10, tag);
-            fn_8340D830(block->buf14, tag);
-            fn_8340D830(block->buf18, tag);
-            fn_8340D830(block->buf1c, tag);
-            fn_8340D830(block, tag);
+            ts4l_if_tail_fn_83413AE8_8340D830(block->buf0c, tag);
+            ts4l_if_tail_fn_83413AE8_8340D830(block->buf10, tag);
+            ts4l_if_tail_fn_83413AE8_8340D830(block->buf14, tag);
+            ts4l_if_tail_fn_83413AE8_8340D830(block->buf18, tag);
+            ts4l_if_tail_fn_83413AE8_8340D830(block->buf1c, tag);
+            ts4l_if_tail_fn_83413AE8_8340D830(block, tag);
             ctx->block5 = 0;
         }
         if (ctx->table_a != 0) {
             if (ctx->table_a->count != 0) {
                 for (i = 0; i < ctx->table_a->count; i++) {
-                    fn_8340D830(ctx->table_a->elems[i].bufc, tag);
-                    fn_8340D830(ctx->table_a->elems[i].buf4, tag);
+                    ts4l_if_tail_fn_83413AE8_8340D830(ctx->table_a->elems[i].bufc, tag);
+                    ts4l_if_tail_fn_83413AE8_8340D830(ctx->table_a->elems[i].buf4, tag);
                     ctx->table_a->elems[i].bufc = 0;
                     ctx->table_a->elems[i].buf4 = 0;
                 }
-                fn_8340D830(ctx->table_a->elems, tag);
+                ts4l_if_tail_fn_83413AE8_8340D830(ctx->table_a->elems, tag);
                 ctx->table_a->elems = 0;
             }
-            fn_8340D830(ctx->table_a, tag);
+            ts4l_if_tail_fn_83413AE8_8340D830(ctx->table_a, tag);
             ctx->table_a = 0;
         }
         if (ctx->table_b != 0) {
@@ -112,31 +112,31 @@ int ts4l_destroy_context_8322CA20(ts4l_context **owner)
                     if (ctx->table_b->elems != 0) {
                         void *p = ctx->table_b->elems[i].bufc;
                         if (p != 0)
-                            fn_8340D830(p, tag);
+                            ts4l_if_tail_fn_83413AE8_8340D830(p, tag);
                         ctx->table_b->elems[i].bufc = 0;
                         p = ctx->table_b->elems[i].buf10;
                         if (p != 0)
-                            fn_8340D830(p, tag);
+                            ts4l_if_tail_fn_83413AE8_8340D830(p, tag);
                         ctx->table_b->elems[i].buf10 = 0;
                     }
                 }
-                fn_8340D830(ctx->table_b->elems, tag);
+                ts4l_if_tail_fn_83413AE8_8340D830(ctx->table_b->elems, tag);
                 ctx->table_b->elems = 0;
             }
-            fn_8340D830(ctx->table_b, tag);
+            ts4l_if_tail_fn_83413AE8_8340D830(ctx->table_b, tag);
             ctx->table_b = 0;
         }
         if (ctx->buf_264 != 0)
-            fn_8340D830(ctx->buf_264, tag);
+            ts4l_if_tail_fn_83413AE8_8340D830(ctx->buf_264, tag);
         pair = ctx->pair_268;
         ctx->buf_264 = 0;
         if (pair != 0) {
             if (pair->buf4 != 0)
-                fn_8340D830(pair->buf4, tag);
-            fn_8340D830(pair, tag);
+                ts4l_if_tail_fn_83413AE8_8340D830(pair->buf4, tag);
+            ts4l_if_tail_fn_83413AE8_8340D830(pair, tag);
         }
         ctx->pair_268 = 0;
-        fn_8340D830(ctx, tag);
+        ts4l_if_tail_fn_83413AE8_8340D830(ctx, tag);
         *owner = 0;
         return 0;
     }

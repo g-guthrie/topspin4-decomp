@@ -89,6 +89,7 @@ void ts4_if_get_u32__imp_KeCertMonitorData_882A5ED0(ts4_word a0)
 }
 
 /* Swing_DLL.xex 0x883EEA28: get u32@0x0, u32@0x0 */
+#ifndef TS4_LOADER_SHARED
 void ts4_get_u32_off0_883EEA28(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4, ts4_word a5)
 {
     ((void (*)(ts4_word, ts4_word, ts4_word, ts4_word, ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(a0) + 0))) + 0))))((ts4_word)a0, (ts4_word)((int)a1 * (int)a2), (ts4_word)a3, (ts4_word)a4, (ts4_word)a5);
@@ -135,8 +136,10 @@ void ts4_if_get_ts4_if_get_fn_8832BFC0_883168A8_883FF658(ts4_word a0, ts4_word a
     }
     return;
 }
+#endif
 
 /* Swing_DLL.xex 0x884F3F40: if_get u32@0x24, u32@0x24, u32@0x3c, u32@0x3c, u32@0x0, u32@0x48 */
+#ifndef TS4_LOADER_SHARED
 void ts4_if_get_u32_off24_884F3F40(ts4_word a0)
 {
     int t2;
@@ -163,6 +166,7 @@ void ts4_if_get_u32_off24_884F3F40(ts4_word a0)
     }
     return;
 }
+#endif
 
 /* Swing_DLL.xex 0x8856CEA0: if_call_seq u32@0x24, u32@0x24, fn_885651F8, u32@0x2c, fn_885651F8, u32@0x34 */
 void ts4_if_call_seq_u32_off24_8856CEA0(ts4_word a0)
@@ -363,6 +367,7 @@ void ts4_if_get_u32_offb8_885CF390(ts4_word a0)
 }
 
 /* Swing_DLL.xex 0x889D1D28: if_get u32@0x0, u32@0x0, u32@0x0 */
+#ifndef TS4_LOADER_SHARED
 void ts4_if_get_u32_off0_889D1D28(ts4_word a0)
 {
     ts4_word t1;
@@ -374,3 +379,4 @@ void ts4_if_get_u32_off0_889D1D28(ts4_word a0)
     ((void (*)(ts4_word, ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(t1) + 0))) + 0))))((ts4_word)t1, (ts4_word)1);
     return;
 }
+#endif

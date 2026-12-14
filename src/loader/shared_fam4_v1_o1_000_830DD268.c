@@ -1,0 +1,34 @@
+/* Loader bindings for fam4_v1_o1_000. */
+#define TS4_LOADER_SHARED 1
+#define fn_882A5C50 fn_830DCFE8
+#define ts4_get_u8_off2abf_882A4F40 ts4_get_u8_off2abf_830DC2C0
+#define fn_882A5CF0 fn_830DD088
+#define fn_885651F8 fn_833E74C0
+#define lbl_8808F798 lbl_8306FAB8
+#define fn_8859D5A8 fn_8317BB10
+#define lbl_88D2F130 lbl_83531690
+#define fn_88593C30 fn_8316F128
+#define ts4_if_call_seq_fn_88594848_88594F78 ts4l_if_call_seq_fn_8317BE28_8317C9B8
+#define ts4_pool_free_885B72F0 ts4l_pool_free_8317B410
+#define fn_8859AD58 fn_83178000
+#define ts4_if_call_seq_fn_885A5568_885B6468 ts4l_if_call_seq_fn_8319E2A8_8319EA78
+#define fn_885A5568 fn_8319E2A8
+#define ts4_if_call_seq_fn_88594848_88594940 ts4l_if_call_seq_fn_83170A00_83170D88
+#define fn_88594848 ts4l_pool_get_node_83170A00
+#ifdef _MSC_VER
+#define memcpy fn_833E3AD0
+#endif
+#define ts4_vcall_member_slot0_88598CF8 ts4l_vcall_member_slot0_83174C98
+#define fn_8859C1C8 fn_8317A100
+#define ts4_tailcall_MmFreePhysicalMemory_8857B158 ts4_tailcall_MmFreePhysicalMemory_8340D0A0
+#define fn_8858B180 fn_83413AE8
+#define ts4_if_get_u32__imp_KeCertMonitorData_882A5ED0 ts4l_register_monitor_callbacks_830DD268
+#define ts4_if_call_seq_u32_off24_8856CEA0 ts4l_if_call_seq_u32_off24_833E8468
+#define ts4_if_call_seq_fn_8859D5A8_8859E118 ts4l_if_call_seq_fn_8317BB10_8317CE80
+#define ts4_if_call_seq_fn_885A5568_885B64E8 ts4l_if_call_seq_fn_8319E2A8_8319EB78
+#define ts4_if_call_seq_fn_88594848_88594FF8 ts4l_if_call_seq_fn_83170A00_83171A00
+#define ts4_get_u32_off18_885AA5F0 ts4l_get_u32_off18_831890B8
+#define ts4_if_get_ts4_vcall_member_slot0_88598CF8_8859C7A8 ts4l_if_get_ts4_vcall_member_slot0_83174C98_8317A6E0
+#define ts4_if_get_u32_offb8_885CF390 ts4l_if_get_u32_offb8_831F4AA8
+#define ts4_if_tail_fn_8858B180_88581C90 ts4l_if_tail_fn_83413AE8_8340D830
+#include "../xbox360/fam4_v1_o1_000.c"

@@ -114,6 +114,7 @@ void ex7_png_read_filter_row_882F3E08(ex7_png_struct *png_ptr, ex7_png_row_info 
 extern const unsigned int lbl_88026308[]; /* png_pass_inc */
 
 /* Spread an interlaced pass row out to the full image width (libpng png_do_read_interlace). Swing_DLL.xex 0x882F3AC8 */
+#ifndef TS4_LOADER_SHARED
 void ex7_png_do_read_interlace_882F3AC8(ex7_png_row_info *row_info, unsigned char *row, int pass)
 {
     if (row != 0 && row_info != 0) {
@@ -248,3 +249,4 @@ void ex7_png_do_read_interlace_882F3AC8(ex7_png_row_info *row_info, unsigned cha
         row_info->rowbytes = ((final_width * row_info->pixel_depth) + 7) >> 3;
     }
 }
+#endif

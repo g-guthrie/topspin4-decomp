@@ -366,6 +366,7 @@ int ts4_zlib_deflateReset_882F2B58(jp1_z_stream *strm)
 
 /* Allocates and initialises a deflate stream with explicit parameters
  * (Swing_DLL.xex 0x882F2C98). */
+#ifndef TS4_LOADER_SHARED
 int ts4_zlib_deflateInit2__882F2C98(jp1_z_stream *strm, int level, int method, int windowBits,
                                     int memLevel, int strategy, const char *version,
                                     int stream_size)
@@ -429,3 +430,4 @@ int ts4_zlib_deflateInit2__882F2C98(jp1_z_stream *strm, int level, int method, i
     s->method = (unsigned char)method;
     return ts4_zlib_deflateReset_882F2B58(strm);
 }
+#endif

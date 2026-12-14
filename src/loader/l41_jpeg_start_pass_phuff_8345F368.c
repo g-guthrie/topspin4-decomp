@@ -50,8 +50,8 @@ typedef struct ts4l_compress_struct {
 } ts4l_compress_struct;
 
 extern void fn_8345E978(void);
-extern void fn_8345EB58(void);
-extern void fn_8345EDF0(void);
+extern void ts4l_ex8_encode_mcu_AC_first_8345EB58(void);
+extern void ts4l_ex8_encode_mcu_DC_refine_8345EDF0(void);
 extern void ts4l_jpeg_encode_mcu_AC_refine_8345EEF0(void);
 extern void fn_8345F278(void);
 extern void ts4l_call_seq_u32_off18_8345F1F0(void);
@@ -74,10 +74,10 @@ void ts4l_jpeg_start_pass_phuff_8345F368(ts4l_compress_struct *cinfo, int gather
         if (is_DC_band)
             entropy->encode_mcu = fn_8345E978;
         else
-            entropy->encode_mcu = fn_8345EB58;
+            entropy->encode_mcu = ts4l_ex8_encode_mcu_AC_first_8345EB58;
     } else {
         if (is_DC_band) {
-            entropy->encode_mcu = fn_8345EDF0;
+            entropy->encode_mcu = ts4l_ex8_encode_mcu_DC_refine_8345EDF0;
         } else {
             entropy->encode_mcu = ts4l_jpeg_encode_mcu_AC_refine_8345EEF0;
             if (entropy->bit_buffer == 0)

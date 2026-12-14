@@ -14,7 +14,7 @@ typedef struct ts4l_zconfig {
 extern ts4l_zconfig lbl_8307ABB0[];
 extern char *lbl_8307BE9C[];
 
-extern void fn_83452070(ts4l_zstream *strm);
+extern void ts4l_zlib_flush_pending_83452070(ts4l_zstream *strm);
 extern void fn_834653D8(ts4l_zstate *s);
 extern void fn_83465250(ts4l_zstate *s, char *buf, ts4l_u32 stored_len, int eof);
 extern void *fn_833E3A30(void *dst, int value, unsigned int n);
@@ -72,7 +72,7 @@ int ts4l_zlib_deflate_83452130(ts4l_zstream *strm, int flush)
     }
 
     if (s->pending != 0) {
-        fn_83452070(strm);
+        ts4l_zlib_flush_pending_83452070(strm);
         if (strm->avail_out == 0) {
             s->last_flush = -1;
             return 0;
@@ -106,7 +106,7 @@ int ts4l_zlib_deflate_83452130(ts4l_zstream *strm, int flush)
                     fn_833E3A30((ts4l_u8 *)s->head, 0, (ts4l_u32)(s->hash_size - 1) * sizeof(*s->head));
                 }
             }
-            fn_83452070(strm);
+            ts4l_zlib_flush_pending_83452070(strm);
             if (strm->avail_out == 0) {
                 s->last_flush = -1;
                 return 0;
@@ -121,7 +121,7 @@ int ts4l_zlib_deflate_83452130(ts4l_zstream *strm, int flush)
 
     ts4l_putShortMSB(s, (ts4l_u32)(strm->adler >> 16));
     ts4l_putShortMSB(s, (ts4l_u32)(strm->adler & 0xffff));
-    fn_83452070(strm);
+    ts4l_zlib_flush_pending_83452070(strm);
     s->noheader = -1;
     return s->pending != 0 ? 0 : 1;
 }

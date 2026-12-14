@@ -50,7 +50,7 @@ ts4_word fn_8319ED80();
 ts4_word fn_831A14B0();
 ts4_word fn_832188D0();
 ts4_word fn_83218A90();
-ts4_word fn_8340D830();
+ts4_word ts4l_if_tail_fn_83413AE8_8340D830();
 
 /* Loader_DLL.xex 0x83178A48: if_call_seq u32@0x4, lbl_8352808C, RtlEnterCriticalSection, u32@0x8, lbl_83531718, u16@0x50 */
 ts4_word ts4l_if_call_seq_u32_off4_83178A48(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4, ts4_word a5, ts4_word a6, ts4_word a7)
@@ -76,7 +76,7 @@ ts4_word ts4l_if_call_seq_u32_off4_83178A48(ts4_word a0, ts4_word a1, ts4_word a
     fn_83177C20((ts4_word)a0);
     t8 = *(ts4_word *)((char *)(ts4_word)(a0) + 4);
     if ((int)(t8 & 0x2) == 0) {
-        fn_8340D830((ts4_word)a0, (ts4_word)(2811691008));
+        ts4l_if_tail_fn_83413AE8_8340D830((ts4_word)a0, (ts4_word)(2811691008));
     }
     return 0;
 }

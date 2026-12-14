@@ -67,6 +67,7 @@ void ts4_if_get_u32_off544_882E2720(png2_png_struct *png_ptr, const char *messag
 
 /* Write a chunk's big-endian length and name and restart the CRC over the name (libpng png_write_chunk_start).
  * Swing_DLL.xex 0x882EFE60 */
+#ifndef TS4_LOADER_SHARED
 void png2_png_write_chunk_start_882EFE60(png2_png_struct *png_ptr, const unsigned char *chunk_name, unsigned int length)
 {
     unsigned char buf[4];
@@ -80,9 +81,11 @@ void png2_png_write_chunk_start_882EFE60(png2_png_struct *png_ptr, const unsigne
     ts4_call_seq_fn_882EC228_882E28C0(png_ptr);
     png2_png_calculate_crc_882E2900(png_ptr, chunk_name, 4);
 }
+#endif
 
 /* Validate the image header, write the IHDR chunk and start the deflate stream (libpng png_write_IHDR).
  * Swing_DLL.xex 0x882F0460 */
+#ifndef TS4_LOADER_SHARED
 void png2_png_write_IHDR_882F0460(png2_png_struct *png_ptr, unsigned int width, unsigned int height, int bit_depth,
                                   int color_type, int compression_type, int filter_type, int interlace_type)
 {
@@ -229,6 +232,7 @@ void png2_png_write_PLTE_882EFF48(png2_png_struct *png_ptr, const png2_png_color
     ts4_call_seq_u32_off600_882EFEE8(png_ptr);
     png_ptr->mode |= PNG2_HAVE_PLTE;
 }
+#endif
 
 /* Advance to the next row or interlace pass; after the last row, finish the deflate stream and flush
  * the remaining IDAT data (libpng png_write_finish_row). Swing_DLL.xex 0x882F0858 */
@@ -284,6 +288,8 @@ void png2_png_write_finish_row_882F0858(png2_png_struct *png_ptr)
 
 /* Deflate one filtered row (filter byte included) into IDAT data and step to the next row
  * (libpng png_write_filtered_row). Swing_DLL.xex 0x882F0A68 */
+void png2_png_write_filtered_row_882F0A68(png2_png_struct *png_ptr, unsigned char *filtered_row);
+#ifndef TS4_LOADER_SHARED
 void png2_png_write_filtered_row_882F0A68(png2_png_struct *png_ptr, unsigned char *filtered_row)
 {
     png_ptr->zstream.next_in = filtered_row;
@@ -316,6 +322,7 @@ void png2_png_write_filtered_row_882F0A68(png2_png_struct *png_ptr, unsigned cha
     if (png_ptr->flush_dist > 0 && png_ptr->flush_rows >= png_ptr->flush_dist)
         ex7_png_write_flush_882E6B98(png_ptr);
 }
+#endif
 
 typedef unsigned char *png2_bytep;
 

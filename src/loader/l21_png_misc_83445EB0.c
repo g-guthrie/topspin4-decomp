@@ -21,7 +21,7 @@ double fabs(double);
 void fn_834452E0(ts4l_p6_png_struct *png_ptr, unsigned char *row);                       /* png_write_row */
 void fn_83445648(ts4l_p6_png_struct *png_ptr);                                          /* png_write_destroy */
 void fn_8344C628(void *ptr);                                                        /* png_free */
-void fn_83446890(ts4l_p6_png_struct *png_ptr, unsigned char *row, int arg);             /* png_write_row, 3-arg form */
+void ts4l_png2_png_read_row_83446890(ts4l_p6_png_struct *png_ptr, unsigned char *row, int arg);             /* png_write_row, 3-arg form */
 int ts4_if_get_u8_off613_83447650(ts4l_p6_png_struct *png_ptr);                         /* png_set_interlace_handling */
 
 /* Write num_rows rows from an array of row pointers (libpng png_write_rows). */
@@ -90,7 +90,7 @@ void ts4l_png_write_image_83446DD0(ts4l_p6_png_struct *png_ptr, unsigned char **
         unsigned char **rp = image;
         unsigned int i;
         for (i = 0; i < height; i++, rp++)
-            fn_83446890(png_ptr, *rp, 0);
+            ts4l_png2_png_read_row_83446890(png_ptr, *rp, 0);
     }
 }
 

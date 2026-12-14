@@ -8,7 +8,7 @@ extern void ts4l_png_do_expand_834490D0(l48_png_row_info *ri, unsigned char *row
 extern void ts4l_png_do_gamma_834489D0(l48_png_row_info *ri, unsigned char *row, unsigned char *gamma_table, unsigned short **gamma_16_table, int gamma_shift);
 extern void ts4l_png_do_chop_83448620(l48_png_row_info *ri, unsigned char *row);
 extern void ts4l_png_do_dither_83449578(l48_png_row_info *ri, unsigned char *row, unsigned char *palette_lookup, unsigned char *dither_index);
-extern void fn_834483E8(l48_png_row_info *ri, unsigned char *row, l48_png_color_8 *sig_bits);
+extern void ts4l_ex7_png_do_unshift_834483E8(l48_png_row_info *ri, unsigned char *row, l48_png_color_8 *sig_bits);
 extern void ts4l_png_do_unpack_83448278(l48_png_row_info *ri, unsigned char *row);
 extern void ts4l_png_do_bgr_83447728(l48_png_row_info *ri, unsigned char *row);
 extern void ts4l_png_do_read_filler_83448678(l48_png_row_info *ri, unsigned char *row, unsigned int filler, unsigned int flags);
@@ -39,7 +39,7 @@ void ts4l_png_do_read_transformations_83449BB8(l48_png_struct *png_ptr)
             ts4l_png2_png_error_8343FD80(png_ptr, lbl_83075BB0);
     }
     if (png_ptr->transformations & 0x8)
-        fn_834483E8(&png_ptr->row_info, png_ptr->row_buf + 1, &png_ptr->shift);
+        ts4l_ex7_png_do_unshift_834483E8(&png_ptr->row_info, png_ptr->row_buf + 1, &png_ptr->shift);
     if (png_ptr->transformations & 0x4)
         ts4l_png_do_unpack_83448278(&png_ptr->row_info, png_ptr->row_buf + 1);
     if (png_ptr->transformations & 0x1)

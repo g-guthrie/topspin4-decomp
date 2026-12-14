@@ -63,7 +63,7 @@ ts4_word ts4l_handler_list_reset_at_83188820();
 ts4_word ts4l_list_item_call_slot5_83188868();
 ts4_word fn_83188B68();
 ts4_word fn_83188F68();
-ts4_word fn_831890B8();
+ts4_word ts4l_get_u32_off18_831890B8();
 ts4_word fn_83189338();
 ts4_word fn_83189500();
 ts4_word fn_8319D4C0();
@@ -645,7 +645,7 @@ ts4_word ts4l_get_u32_off30_83189690(ts4_word a0, ts4_word a1, ts4_word a2, ts4_
     t1 = *(ts4_word *)((char *)(ts4_word)(a0) + 48);
     ((ts4_word (*)(ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(t1) + 44))) + 8))))((ts4_word)(t1 + 44));
     t5 = fn_83189500((ts4_word)a0, (ts4_word)a1);
-    t7 = fn_831890B8((ts4_word)(*(ts4_word *)((char *)(ts4_word)(t5) + 8)), (ts4_word)a2, (ts4_word)a3);
+    t7 = ts4l_get_u32_off18_831890B8((ts4_word)(*(ts4_word *)((char *)(ts4_word)(t5) + 8)), (ts4_word)a2, (ts4_word)a3);
     t8 = *(ts4_word *)((char *)(ts4_word)(a0) + 48);
     ((ts4_word (*)(ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(t8) + 44))) + 20))))((ts4_word)(t8 + 44));
     return t7;

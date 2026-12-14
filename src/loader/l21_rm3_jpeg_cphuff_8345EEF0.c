@@ -29,10 +29,10 @@ struct ts4l_jpeg_phuff_entropy {
     long *count_ptrs[4];                  /* 0x5c */
 };
 
-void fn_8345E408(struct ts4l_jpeg_phuff_entropy *entropy, unsigned int code, int size); /* emit_bits */
-void fn_8345E5F8(struct ts4l_jpeg_phuff_entropy *entropy, char *bufstart, unsigned int nbits); /* emit_buffered_bits */
-void fn_8345E788(struct ts4l_jpeg_phuff_entropy *entropy); /* emit_eobrun */
-void fn_8345E880(struct ts4l_jpeg_phuff_entropy *entropy, int restart_num); /* emit_restart */
+void ts4l_ex8_emit_bits_8345E408(struct ts4l_jpeg_phuff_entropy *entropy, unsigned int code, int size); /* emit_bits */
+void ts4l_ex8_emit_buffered_bits_8345E5F8(struct ts4l_jpeg_phuff_entropy *entropy, char *bufstart, unsigned int nbits); /* emit_buffered_bits */
+void ts4l_ex8_emit_eobrun_8345E788(struct ts4l_jpeg_phuff_entropy *entropy); /* emit_eobrun */
+void ts4l_ex8_emit_restart_8345E880(struct ts4l_jpeg_phuff_entropy *entropy, int restart_num); /* emit_restart */
 
 /* Counts or emits one Huffman symbol (IJG emit_symbol, inlined). */
 static void emit_symbol(struct ts4l_jpeg_phuff_entropy *entropy, int tbl_no, int symbol)
@@ -41,7 +41,7 @@ static void emit_symbol(struct ts4l_jpeg_phuff_entropy *entropy, int tbl_no, int
         entropy->count_ptrs[tbl_no][symbol]++;
     else {
         struct ts4l_jpeg_c_derived_tbl *tbl = entropy->derived_tbls[tbl_no];
-        fn_8345E408(entropy, tbl->ehufco[symbol], tbl->ehufsi[symbol]);
+        ts4l_ex8_emit_bits_8345E408(entropy, tbl->ehufco[symbol], tbl->ehufsi[symbol]);
     }
 }
 
@@ -65,7 +65,7 @@ int ts4l_jpeg_encode_mcu_AC_refine_8345EEF0(struct ts4l_jpeg_comp *cinfo, short 
 
     if (cinfo->restart_interval)
         if (entropy->restarts_to_go == 0)
-            fn_8345E880(entropy, entropy->next_restart_num);
+            ts4l_ex8_emit_restart_8345E880(entropy, entropy->next_restart_num);
 
     block = MCU_data[0];
 
@@ -91,10 +91,10 @@ int ts4l_jpeg_encode_mcu_AC_refine_8345EEF0(struct ts4l_jpeg_comp *cinfo, short 
         }
 
         while (r > 15 && k <= EOB) {
-            fn_8345E788(entropy);
+            ts4l_ex8_emit_eobrun_8345E788(entropy);
             emit_symbol(entropy, entropy->ac_tbl_no, 0xF0);
             r -= 16;
-            fn_8345E5F8(entropy, BR_buffer, BR);
+            ts4l_ex8_emit_buffered_bits_8345E5F8(entropy, BR_buffer, BR);
             BR_buffer = entropy->bit_buffer;
             BR = 0;
         }
@@ -104,14 +104,14 @@ int ts4l_jpeg_encode_mcu_AC_refine_8345EEF0(struct ts4l_jpeg_comp *cinfo, short 
             continue;
         }
 
-        fn_8345E788(entropy);
+        ts4l_ex8_emit_eobrun_8345E788(entropy);
 
         emit_symbol(entropy, entropy->ac_tbl_no, (r << 4) + 1);
 
         temp = ((*block)[lbl_8307A868[k]] < 0) ? 0 : 1;
-        fn_8345E408(entropy, (unsigned int)temp, 1);
+        ts4l_ex8_emit_bits_8345E408(entropy, (unsigned int)temp, 1);
 
-        fn_8345E5F8(entropy, BR_buffer, BR);
+        ts4l_ex8_emit_buffered_bits_8345E5F8(entropy, BR_buffer, BR);
         BR_buffer = entropy->bit_buffer;
         BR = 0;
         r = 0;
@@ -121,7 +121,7 @@ int ts4l_jpeg_encode_mcu_AC_refine_8345EEF0(struct ts4l_jpeg_comp *cinfo, short 
         entropy->EOBRUN++;
         entropy->BE += BR;
         if (entropy->EOBRUN == 0x7FFF || entropy->BE > (1000 - 64 + 1))
-            fn_8345E788(entropy);
+            ts4l_ex8_emit_eobrun_8345E788(entropy);
     }
 
     cinfo->dest->next_output_byte = entropy->next_output_byte;

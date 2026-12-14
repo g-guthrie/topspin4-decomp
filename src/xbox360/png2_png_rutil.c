@@ -59,6 +59,7 @@ static void png2_crc_read(png2_png_struct *png_ptr, unsigned char *buf, unsigned
 
 /* Read a chunk's stored CRC and report whether it differs from the running CRC, unless the flags
  * say this chunk class is not checked (libpng png_crc_error). Swing_DLL.xex 0x882F3700 */
+#ifndef TS4_LOADER_SHARED
 int png2_png_crc_error_882F3700(png2_png_struct *png_ptr)
 {
     unsigned char crc_bytes[4];
@@ -80,9 +81,11 @@ int png2_png_crc_error_882F3700(png2_png_struct *png_ptr)
     } else
         return 0;
 }
+#endif
 
 /* Merge the current (interlace-pass) row into the caller's row; mask selects which pixels of each
  * group of eight are copied (libpng png_combine_row, without PACKSWAP). Swing_DLL.xex 0x882F3868 */
+#ifndef TS4_LOADER_SHARED
 void png2_png_combine_row_882F3868(png2_png_struct *png_ptr, unsigned char *row, int mask)
 {
    if (mask == 0xff)
@@ -238,6 +241,7 @@ void png2_png_combine_row_882F3868(png2_png_struct *png_ptr, unsigned char *row,
       }
    }
 }
+#endif
 
 
 /* Advance to the next row or interlace pass; after the last one, drain the rest of the zlib stream

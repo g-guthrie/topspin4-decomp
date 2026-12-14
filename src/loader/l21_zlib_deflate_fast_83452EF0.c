@@ -98,9 +98,9 @@ typedef struct ts4l_config {
 extern const unsigned char lbl_8307BA70[512]; /* _dist_code */
 extern const unsigned char lbl_8307BC70[256]; /* _length_code */
 
-void fn_83452070(ts4l_z_stream *strm); /* flush_pending */
-void fn_83452B18(ts4l_deflate_state *s); /* fill_window */
-unsigned int fn_83452960(ts4l_deflate_state *s, unsigned int cur_match); /* longest_match */
+void ts4l_zlib_flush_pending_83452070(ts4l_z_stream *strm); /* flush_pending */
+void ts4l_zlib_fill_window_83452B18(ts4l_deflate_state *s); /* fill_window */
+unsigned int ts4l_zlib_longest_match_83452960(ts4l_deflate_state *s, unsigned int cur_match); /* longest_match */
 void fn_83465708(ts4l_deflate_state *s, char *buf, unsigned long stored_len, int eof); /* _tr_flush_block */
 
 #define TS4L_Z_NO_FLUSH 0
@@ -160,7 +160,7 @@ enum { need_more, block_done, finish_started, finish_done };
                                                  : (char *)0),                                  \
                     (unsigned long)((long)(s)->strstart - (s)->block_start), (eof));            \
         (s)->block_start = (s)->strstart;                                                       \
-        fn_83452070((s)->strm);                                                                 \
+        ts4l_zlib_flush_pending_83452070((s)->strm);                                                                 \
     }
 #define FLUSH_BLOCK(s, eof)                                                     \
     {                                                                           \
@@ -178,7 +178,7 @@ int ts4l_zlib_deflate_fast_83452EF0(ts4l_deflate_state *s, int flush)
 
     for (;;) {
         if (s->lookahead < MIN_LOOKAHEAD) {
-            fn_83452B18(s);
+            ts4l_zlib_fill_window_83452B18(s);
             if (s->lookahead < MIN_LOOKAHEAD && flush == TS4L_Z_NO_FLUSH) {
                 return need_more;
             }
@@ -192,7 +192,7 @@ int ts4l_zlib_deflate_fast_83452EF0(ts4l_deflate_state *s, int flush)
 
         if (hash_head != 0 && s->strstart - hash_head <= MAX_DIST(s)) {
             if (s->strategy != 2) {
-                s->match_length = fn_83452960(s, hash_head);
+                s->match_length = ts4l_zlib_longest_match_83452960(s, hash_head);
             }
         }
         if (s->match_length >= 3) {

@@ -1,0 +1,13 @@
+/* Loader bindings for png2_png_wutil. */
+#define TS4_LOADER_SHARED 1
+#define png2_png_write_filtered_row_882F0A68 ts4l_png_write_filtered_row_83451290
+#define lbl_88026050 lbl_8307A9A8
+#define memset fn_833E3A30
+#define lbl_88009770 lbl_830756C0
+#define ts4_zlib_deflate_882F1788 ts4l_zlib_deflate_83452130
+#define png2_png_error_882E26E8 ts4l_png2_png_error_8343FD80
+#define ts4_report_default_and_flag_882F07B8 ts4l_png_write_idat_83450FE0
+#define ts4_zlib_deflateReset_882F2B58 ts4l_zlib_deflateReset_83453830
+#define png2_png_write_find_filter_882F0B48 ts4l_png2_png_write_find_filter_83451370
+#define png2_png_write_finish_row_882F0858 ts4l_png2_png_write_finish_row_83451080
+#include "../xbox360/png2_png_wutil.c"

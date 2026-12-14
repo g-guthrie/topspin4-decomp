@@ -11,7 +11,7 @@ typedef struct Ts4lPng {
 extern void ts4l_png2_png_error_8343FD80(Ts4lPng *png, const char *msg);
 extern void ts4_if_get_u32_off544_8343FDB8(Ts4lPng *png, const char *msg);
 extern void fn_83450640(Ts4lPng *png, const char *name, ts4l_u32 len);
-extern void fn_83440030(Ts4lPng *png, const void *buf, ts4l_u32 n);
+extern void ts4l_png2_png_calculate_crc_83440030(Ts4lPng *png, const void *buf, ts4l_u32 n);
 extern void ts4_if_get_u32_off54c_83445FC0(Ts4lPng *png, const void *buf, ts4l_u32 n);
 extern void ts4l_call_seq_u32_off600_83450710(Ts4lPng *png);
 extern char lbl_8307AA40[];
@@ -36,7 +36,7 @@ void ts4l_png_write_plte_83450770(Ts4lPng *png, const ts4l_u8 *pal, ts4l_u32 num
         buf[0] = pp[0];
         buf[1] = pp[1];
         buf[2] = pp[2];
-        fn_83440030(png, buf, 3);
+        ts4l_png2_png_calculate_crc_83440030(png, buf, 3);
         ts4_if_get_u32_off54c_83445FC0(png, buf, 3);
     }
     ts4l_call_seq_u32_off600_83450710(png);

@@ -3,7 +3,7 @@
 typedef unsigned long png_uint_32;
 typedef void *png_voidp;
 
-extern void fn_83446890(png_voidp png_ptr, png_voidp a, png_voidp b);
+extern void ts4l_png2_png_read_row_83446890(png_voidp png_ptr, png_voidp a, png_voidp b);
 extern void fn_834470D0(png_voidp png_ptr, png_voidp info_ptr, png_voidp end_info_ptr);
 extern void fn_8344C628(png_voidp ptr);
 

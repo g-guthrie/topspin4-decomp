@@ -1,0 +1,10 @@
+/* Loader bindings for jp1_jpeg_input. */
+#define TS4_LOADER_SHARED 1
+#define ts4_jpeg_jdiv_round_up_882EE848 ts4l_jpeg_jdiv_round_up_8344EED8
+#define ts4_jpeg_initial_setup_882EC360 ts4l_jpeg_initial_setup_8344C840
+#define ts4_get_fn_882EC5E0_882EC8A8 ts4l_get_fn_8344CAC0_8344CD88
+#define memcpy fn_833E3AD0
+#define ts4_jpeg_per_scan_setup_882EC5E0 ts4l_jpeg_per_scan_setup_8344CAC0
+#define ts4_jpeg_consume_markers_882EC918 ts4l_jpeg_consume_markers_8344CDF8
+#define ts4_jpeg_latch_quant_tables_882EC7D0 ts4l_jpeg_latch_quant_tables_8344CCB0
+#include "../xbox360/jp1_jpeg_input.c"

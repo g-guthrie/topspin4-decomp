@@ -36,7 +36,7 @@ extern char lbl_8307AD28[];
 
 void ts4l_png2_png_error_8343FD80(ts4l_png_state *png, const char *msg);
 void fn_83449D78(ts4l_png_state *png, ts4l_u8 *buf, ts4l_u32 n);
-void fn_83440030(ts4l_png_state *png, ts4l_u8 *buf, ts4l_u32 n);
+void ts4l_png2_png_calculate_crc_83440030(ts4l_png_state *png, ts4l_u8 *buf, ts4l_u32 n);
 void fn_834552D0(ts4l_png_state *png, int skip);
 void fn_83446088(ts4l_png_state *png, ts4l_png_info *info, ts4l_u32 width, ts4l_u32 height,
                  int bit_depth, int color_type, int interlace_type, int compression_type,
@@ -58,7 +58,7 @@ void ts4l_png_handle_ihdr_834553C8(ts4l_png_state *png, ts4l_png_info *info, ts4
     png->mode |= 1;
 
     fn_83449D78(png, buf, 13);
-    fn_83440030(png, buf, 13);
+    ts4l_png2_png_calculate_crc_83440030(png, buf, 13);
     fn_834552D0(png, 0);
 
     width = ((ts4l_u32)buf[0] << 24) + ((ts4l_u32)buf[1] << 16) + ((ts4l_u32)buf[2] << 8) +

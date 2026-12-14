@@ -1,0 +1,17 @@
+/* Loader bindings for png2_png_rutil. */
+#define TS4_LOADER_SHARED 1
+#define lbl_880262EC lbl_8307AC48
+#define ts4_memset_forward_shifted_882EC218 ts4_tailcall_fn_833E3A30_8344C6E8
+#define lbl_880267F8 lbl_8307B158
+#define lbl_88009A08 lbl_83075AAC
+#define lbl_88009A34 lbl_83075AD8
+#define ex7_png_crc_finish_882F42A8 ts4l_png_crc_finish_834552D0
+#define ts4_if_get_u32_off550_882EA0A0 ts4_if_get_u32_off550_83449D78
+#define ts4_call_seq_fn_882EC228_882E28C0 ts4_call_seq_fn_8344C708_8343FFF0
+#define png2_png_calculate_crc_882E2900 ts4l_png2_png_calculate_crc_83440030
+#define png2_png_error_882E26E8 ts4l_png2_png_error_8343FD80
+#define png2_zlib_inflate_882F3178 ts4l_zlib_inflate_83453F60
+#define lbl_880267E0 lbl_8307B140
+#define ts4_zlib_inflateReset_882F2F10 ts4l_zlib_inflateReset_83453CF8
+#define png2_png_read_finish_row_882F4E58 ts4l_png2_png_read_finish_row_83455E80
+#include "../xbox360/png2_png_rutil.c"

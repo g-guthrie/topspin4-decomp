@@ -19,7 +19,7 @@ extern unsigned int lbl_8354494C;
 
 extern int KeGetCurrentProcessType(void);
 extern void fn_830BB598(unsigned int dev, unsigned int owner, int kind, int zero);
-extern void fn_8340D830(unsigned int addr, unsigned int tag);
+extern void ts4l_if_tail_fn_83413AE8_8340D830(unsigned int addr, unsigned int tag);
 extern void fn_830D2B48(unsigned int a, unsigned int b);
 extern void ts4l_if_call_seq_u32_off98_830CD8B0(ts4l_gres *r);
 extern void ts4l_if_call_seq_u32_off6c_830D2560(ts4l_gres *r);
@@ -50,28 +50,28 @@ void ts4l_gres_release_830AE870(ts4l_gres *r)
     case 3:
         NOTIFY(13);
         a = r->addr30 & ~0xFFFu;
-        fn_8340D830(r->addr20 & ~0xFFFu, 0xB1800000u);
-        fn_8340D830(a, 0xB1800000u);
+        ts4l_if_tail_fn_83413AE8_8340D830(r->addr20 & ~0xFFFu, 0xB1800000u);
+        ts4l_if_tail_fn_83413AE8_8340D830(a, 0xB1800000u);
         break;
     case 1:
         NOTIFY(9);
-        fn_8340D830(r->addr18 & ~3u, 0xB1800000u);
+        ts4l_if_tail_fn_83413AE8_8340D830(r->addr18 & ~3u, 0xB1800000u);
         break;
     case 2:
         NOTIFY(11);
-        fn_8340D830(r->addr18, 0xB1800000u);
+        ts4l_if_tail_fn_83413AE8_8340D830(r->addr18, 0xB1800000u);
         break;
     case 6:
         NOTIFY(7);
-        fn_8340D830(r->addr20, 0xB1800000u);
+        ts4l_if_tail_fn_83413AE8_8340D830(r->addr20, 0xB1800000u);
         break;
     case 7:
         NOTIFY(8);
-        fn_8340D830(r->addr18, 0xB1800000u);
+        ts4l_if_tail_fn_83413AE8_8340D830(r->addr18, 0xB1800000u);
         break;
     case 8:
         NOTIFY(17);
-        fn_8340D830(r->addr18, 0xB1800000u);
+        ts4l_if_tail_fn_83413AE8_8340D830(r->addr18, 0xB1800000u);
         break;
     case 9:
         NOTIFY(15);
@@ -84,5 +84,5 @@ void ts4l_gres_release_830AE870(ts4l_gres *r)
     default:
         break;
     }
-    fn_8340D830((unsigned int)(unsigned long)r, 0x24800000u);
+    ts4l_if_tail_fn_83413AE8_8340D830((unsigned int)(unsigned long)r, 0x24800000u);
 }

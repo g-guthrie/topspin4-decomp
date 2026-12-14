@@ -1,0 +1,13 @@
+/* Loader bindings for ex8_jpeg_cphuff. */
+#define TS4_LOADER_SHARED 1
+#define lbl_88025F10 lbl_8307A868
+#define ts4_if_get_u32_off20_882FD058 ts4l_if_get_u32_off20_8345E388
+#define ex8_start_pass_phuff_882FDFA8 ts4l_jpeg_start_pass_phuff_8345F368
+#define ex8_encode_mcu_AC_first_882FD798 ts4l_ex8_encode_mcu_AC_first_8345EB58
+#define ex8_emit_buffered_bits_882FD238 ts4l_ex8_emit_buffered_bits_8345E5F8
+#define ex8_emit_bits_882FD0D8 ts4l_ex8_emit_bits_8345E408
+#define ex8_encode_mcu_DC_refine_882FDA30 ts4l_ex8_encode_mcu_DC_refine_8345EDF0
+#define ex8_emit_eobrun_882FD3C8 ts4l_ex8_emit_eobrun_8345E788
+#define ex8_emit_restart_882FD4C0 ts4l_ex8_emit_restart_8345E880
+#define ex8_jinit_phuff_encoder_882FE1A0 ts4l_ex8_jinit_phuff_encoder_8345F560
+#include "../xbox360/ex8_jpeg_cphuff.c"

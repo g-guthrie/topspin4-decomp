@@ -135,7 +135,7 @@ ts4_word fn_833E3A30();
 ts4_word fn_833E3AD0();
 ts4_word fn_8340C4F8();
 ts4_word fn_8340D710();
-ts4_word fn_8340D830();
+ts4_word ts4l_if_tail_fn_83413AE8_8340D830();
 
 /* Loader_DLL.xex 0x830C7508: get u32@0x0, fn_830C46E8 */
 ts4_word ts4_get_u32_off0_830C7508(ts4_word a0, ts4_word a1)
@@ -1254,14 +1254,14 @@ ts4_word ts4_call_seq_fn_830D9018_830D8040(void)
     return t1;
 }
 
-/* Loader_DLL.xex 0x830D83A8: if_tail MmFreePhysicalMemory, fn_8340D830 */
+/* Loader_DLL.xex 0x830D83A8: if_tail MmFreePhysicalMemory, ts4l_if_tail_fn_83413AE8_8340D830 */
 ts4_word ts4_if_tail_MmFreePhysicalMemory_830D83A8(ts4_word a0, ts4_word a1)
 {
     if ((ts4_word)a1 >= 1) {
         if ((ts4_word)a1 != 1) {
             return a0;
         }
-        return fn_8340D830((ts4_word)a0, (ts4_word)(2977955840));
+        return ts4l_if_tail_fn_83413AE8_8340D830((ts4_word)a0, (ts4_word)(2977955840));
     }
     return MmFreePhysicalMemory((ts4_word)2, (ts4_word)a0);
 }
@@ -1579,10 +1579,10 @@ ts4_word ts4_tailcall_fn_8340D710_830DFEE0(ts4_word a0)
     return fn_8340D710((ts4_word)a0, (ts4_word)(1686110208));
 }
 
-/* Loader_DLL.xex 0x830DFEE8: tailcall fn_8340D830 */
+/* Loader_DLL.xex 0x830DFEE8: tailcall ts4l_if_tail_fn_83413AE8_8340D830 */
 ts4_word ts4_tailcall_fn_8340D830_830DFEE8(ts4_word a0)
 {
-    return fn_8340D830((ts4_word)a0, (ts4_word)(612368384));
+    return ts4l_if_tail_fn_83413AE8_8340D830((ts4_word)a0, (ts4_word)(612368384));
 }
 
 /* Loader_DLL.xex 0x830E0BE0: fn  */
@@ -1597,10 +1597,10 @@ ts4_word ts4_tailcall_fn_8340D710_830E0CF0(ts4_word a0)
     return fn_8340D710((ts4_word)a0, (ts4_word)(612368384));
 }
 
-/* Loader_DLL.xex 0x830E0CF8: tailcall fn_8340D830 */
+/* Loader_DLL.xex 0x830E0CF8: tailcall ts4l_if_tail_fn_83413AE8_8340D830 */
 ts4_word ts4_tailcall_fn_8340D830_830E0CF8(ts4_word a0)
 {
-    return fn_8340D830((ts4_word)a0, (ts4_word)(612368384));
+    return ts4l_if_tail_fn_83413AE8_8340D830((ts4_word)a0, (ts4_word)(612368384));
 }
 
 /* Loader_DLL.xex 0x830E0F30: set u32@0x0, u32@0x4, u32@0x8 */

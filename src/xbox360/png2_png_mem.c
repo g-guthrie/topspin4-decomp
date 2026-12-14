@@ -34,9 +34,11 @@ void *png2_png_create_struct_882EC0E0(int type)
 }
 
 /* Release memory obtained with png_malloc; ignores NULL arguments (libpng png_free). Swing_DLL.xex 0x882EC1E0 */
+#ifndef TS4_LOADER_SHARED
 void png2_png_free_882EC1E0(png2_png_struct *png_ptr, void *ptr)
 {
     if (png_ptr == 0 || ptr == 0)
         return;
     ts4_if_call_seq_u32_lbl_88D45B38_88884DE0(ptr, PNG2_MEM_TAG);
 }
+#endif

@@ -81,6 +81,7 @@ void ex7_png_do_unshift_882E87A0(ex6_png_row_info *row_info, unsigned char *row,
 }
 
 /* Apply the gamma table to a row (libpng png_do_gamma). Swing_DLL.xex 0x882E8CF8 */
+#ifndef TS4_LOADER_SHARED
 void ex7_png_do_gamma_882E8CF8(ex6_png_row_info *row_info, unsigned char *row, unsigned char *gamma_table,
                                unsigned short **gamma_16_table, int gamma_shift)
 {
@@ -314,8 +315,10 @@ void ex7_png_do_expand_palette_882E9158(ex6_png_row_info *row_info, unsigned cha
         }
     }
 }
+#endif
 
 /* Expand gray/RGB rows to carry a tRNS alpha channel and bit depths below 8 to 8 (libpng png_do_expand). Swing_DLL.xex 0x882E93F8 */
+#ifndef TS4_LOADER_SHARED
 void ex7_png_do_expand_882E93F8(ex6_png_row_info *row_info, unsigned char *row, const ex6_png_color_16 *trans_value)
 {
     int shift, value;
@@ -455,4 +458,5 @@ void ex7_png_do_expand_882E93F8(ex6_png_row_info *row_info, unsigned char *row, 
         row_info->rowbytes = ((row_width * row_info->pixel_depth) >> 3);
     }
 }
+#endif
 

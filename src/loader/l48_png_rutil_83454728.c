@@ -6,7 +6,7 @@ extern void ts4_if_get_u32_off550_83449D78(void *png, void *buf, unsigned int n)
 extern void ts4l_png2_png_error_8343FD80(void *png, const char *msg);
 extern void ts4l_png2_png_chunk_error_8343FDD0(void *png, const char *msg);
 extern void ts4l_if_get_fn_8343FC58_8343FE18(void *png, const char *msg);
-extern void fn_83440030(void *png, const void *buf, unsigned int n);
+extern void ts4l_png2_png_calculate_crc_83440030(void *png, const void *buf, unsigned int n);
 extern char lbl_8307ACC0[], lbl_8307ACF8[], lbl_8307AD1C[];
 
 int ts4l_png_crc_error_83454728(l48_png_struct *png_ptr)
@@ -55,7 +55,7 @@ unsigned int ts4l_png_get_uint_31_83455260(void *png_ptr, unsigned char *buf)
 static __forceinline void l48_crc_read(l48_png_struct *png_ptr, unsigned char *buf, unsigned int length)
 {
     ts4_if_get_u32_off550_83449D78(png_ptr, buf, length);
-    fn_83440030(png_ptr, buf, length);
+    ts4l_png2_png_calculate_crc_83440030(png_ptr, buf, length);
 }
 
 int ts4l_png_crc_finish_834552D0(l48_png_struct *png_ptr, unsigned int skip)

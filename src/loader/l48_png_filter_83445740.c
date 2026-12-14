@@ -9,7 +9,7 @@ extern int _setjmp(void *);
 extern void ts4_if_get_u32_off544_8343FDB8(void *png, const char *msg);
 extern void ts4l_png2_png_error_8343FD80(void *png, const char *msg);
 extern void *ts4l_if_call_seq_fn_8340D710_8344C640(void *png, unsigned int size);
-extern l48_png_struct *fn_8344C5B0(int type);
+extern l48_png_struct *ts4l_png2_png_create_struct_8344C5B0(int type);
 extern void ts4l_free_tag_pair_8344C6B0(void *png, void *ptr);
 extern void fn_8344C628(void *ptr);
 extern void ts4_set_u32_off548_8343FD68(void *png, void *error_ptr, void *error_fn, void *warn_fn);
@@ -94,7 +94,7 @@ l48_png_struct *ts4l_png_create_write_struct_83445D18(const char *user_png_ver, 
 {
     l48_png_struct *png_ptr;
 
-    png_ptr = fn_8344C5B0(1);
+    png_ptr = ts4l_png2_png_create_struct_8344C5B0(1);
     if (png_ptr == 0)
         return 0;
     if (_setjmp(png_ptr)) {
@@ -117,7 +117,7 @@ l48_png_struct *ts4l_png_create_read_struct_834462A0(const char *user_png_ver, v
     l48_png_struct *png_ptr;
     int ret;
 
-    png_ptr = fn_8344C5B0(1);
+    png_ptr = ts4l_png2_png_create_struct_8344C5B0(1);
     if (png_ptr == 0)
         return 0;
     if (_setjmp(png_ptr)) {

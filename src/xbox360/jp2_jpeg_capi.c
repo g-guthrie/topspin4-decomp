@@ -62,6 +62,7 @@ void ts4_jpeg_CreateCompress_882E56D8(struct jp2_jpeg_compress *cinfo, int versi
 
 /* Initializes a decompression object: checks versions, zeroes it, creates the memory manager and the
  * marker reader and input controller (jdapimin.c jpeg_CreateDecompress). */
+#ifndef TS4_LOADER_SHARED
 void ts4_jpeg_CreateDecompress_882E29C8(struct ts4_jpeg_decomp *cinfo, int version, unsigned int structsize)
 {
     int i;
@@ -108,6 +109,7 @@ void ts4_jpeg_CreateDecompress_882E29C8(struct ts4_jpeg_decomp *cinfo, int versi
 
     cinfo->global_state = JP2_DSTATE_START;
 }
+#endif
 
 #define JP1_WARNMS1(c, code, p1)                                                         \
     ((c)->err->msg_code = (code), (c)->err->msg_parm[0] = (p1), (*(c)->err->emit_message)((c), -1))
@@ -209,6 +211,7 @@ enum { JP2_JERR_TOO_LITTLE_DATA = 67 };
 
 /* Ends decompression: finishes the last output pass, reads to the EOI marker and releases the image
  * pool (jdapimin.c jpeg_finish_decompress). */
+#ifndef TS4_LOADER_SHARED
 int ts4_jpeg_finish_decompress_882E2E50(struct ts4_jpeg_decomp *cinfo)
 {
     if ((cinfo->global_state == JP1_DSTATE_SCANNING || cinfo->global_state == JP1_DSTATE_RAW_OK) &&
@@ -230,3 +233,4 @@ int ts4_jpeg_finish_decompress_882E2E50(struct ts4_jpeg_decomp *cinfo)
     ts4_if_get_u32_off4_882EDD90(cinfo);
     return 1;
 }
+#endif

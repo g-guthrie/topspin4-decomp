@@ -58,8 +58,8 @@ typedef struct ts4l_compress_struct {
     ts4l_phuff_entropy *entropy;
 } ts4l_compress_struct;
 
-extern void fn_8345E880(ts4l_phuff_entropy *entropy, int restart_num);
-extern void fn_8345E408(ts4l_phuff_entropy *entropy, unsigned int code, int size);
+extern void ts4l_ex8_emit_restart_8345E880(ts4l_phuff_entropy *entropy, int restart_num);
+extern void ts4l_ex8_emit_bits_8345E408(ts4l_phuff_entropy *entropy, unsigned int code, int size);
 
 #ifdef _MSC_VER
 static __forceinline
@@ -72,7 +72,7 @@ void emit_symbol(ts4l_phuff_entropy *entropy, int tbl_no, int symbol)
         entropy->count_ptrs[tbl_no][symbol]++;
     } else {
         ts4l_derived_tbl *tbl = entropy->derived_tbls[tbl_no];
-        fn_8345E408(entropy, tbl->ehufco[symbol], tbl->ehufsi[symbol]);
+        ts4l_ex8_emit_bits_8345E408(entropy, tbl->ehufco[symbol], tbl->ehufsi[symbol]);
     }
 }
 
@@ -91,7 +91,7 @@ int ts4l_jpeg_encode_mcu_DC_first_8345E978(ts4l_compress_struct *cinfo, short **
 
     if (cinfo->restart_interval)
         if (entropy->restarts_to_go == 0)
-            fn_8345E880(entropy, entropy->next_restart_num);
+            ts4l_ex8_emit_restart_8345E880(entropy, entropy->next_restart_num);
 
     for (blkn = 0; blkn < cinfo->blocks_in_MCU; blkn++) {
         block = MCU_data[blkn];
@@ -122,7 +122,7 @@ int ts4l_jpeg_encode_mcu_DC_first_8345E978(ts4l_compress_struct *cinfo, short **
         emit_symbol(entropy, compptr->dc_tbl_no, nbits);
 
         if (nbits)
-            fn_8345E408(entropy, (unsigned int)temp2, nbits);
+            ts4l_ex8_emit_bits_8345E408(entropy, (unsigned int)temp2, nbits);
     }
 
     cinfo->dest->next_output_byte = entropy->next_output_byte;

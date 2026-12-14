@@ -10,6 +10,7 @@ typedef struct ts4_pool8 { ts4_pnode *free; ts4_pchunk *base; ts4_pchunk arr[8];
 
 
 /* Swing_DLL.xex 0x8859D608 */
+#ifndef TS4_LOADER_SHARED
 void ts4_pool8_init_8859D608(ts4_pool8 *p)
 {
     int i;
@@ -27,6 +28,7 @@ void ts4_pool8_init_8859D608(ts4_pool8 *p)
         p->free = nn;
     }
 }
+#endif
 
 /* Swing_DLL.xex 0x885B5E38 */
 void ts4_pool16_init_885B5E38(ts4_pool16 *p)

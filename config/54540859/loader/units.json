@@ -12494,12 +12494,18 @@
       }
     },
     {
-      "source": "src/loader/l44_jpeg_cmain_8345BFE0.c",
+      "source": "src/loader/shared_ex8_jpeg_cmain_8345BFE0.c",
       "flags": [],
       "symbols": {
         "ts4l_jpeg_cmain_process_data_simple_8345BFE0": 260,
         "ts4l_jpeg_cmain_start_pass_8345C0E8": 84,
-        "ts4l_jpeg_ccoef_start_iMCU_row_8345C218": 112
+        "ts4l_jpeg_ccoef_start_iMCU_row_8345C218": 112,
+        "ts4l_ex8_compress_data_8345C288": 684,
+        "ts4l_ex8_compress_output_8345C538": 552,
+        "ts4l_ex8_compress_first_pass_8345C760": 540,
+        "ts4l_ex8_jinit_c_coef_controller_8345CA98": 328,
+        "ts4l_ex8_start_pass_coef_8345C980": 280,
+        "ts4l_ex8_jinit_c_main_controller_8345C140": 216
       }
     },
     {
@@ -14864,6 +14870,296 @@
       ],
       "symbols": {
         "ts4l_pool1_clear_83171DB0": 140
+      }
+    },
+    {
+      "source": "src/loader/shared_png2_png_wutil_83451080.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_png2_png_write_find_filter_83451370": 2944,
+        "ts4l_png2_png_write_finish_row_83451080": 528
+      }
+    },
+    {
+      "source": "src/loader/shared_ex8_jpeg_cphuff_8345E408.c",
+      "flags": [],
+      "symbols": {
+        "ts4l_ex8_encode_mcu_AC_first_8345EB58": 664,
+        "ts4l_ex8_emit_buffered_bits_8345E5F8": 396,
+        "ts4l_ex8_emit_bits_8345E408": 348,
+        "ts4l_ex8_encode_mcu_DC_refine_8345EDF0": 256,
+        "ts4l_ex8_emit_eobrun_8345E788": 248,
+        "ts4l_ex8_emit_restart_8345E880": 244,
+        "ts4l_ex8_jinit_phuff_encoder_8345F560": 112
+      }
+    },
+    {
+      "source": "src/loader/shared_jp1_zlib_deflate_83452070.c",
+      "flags": [
+        "/Os"
+      ],
+      "symbols": {
+        "ts4l_zlib_fill_window_83452B18": 516,
+        "ts4l_zlib_deflate_stored_83452D20": 460,
+        "ts4l_zlib_longest_match_83452960": 436,
+        "ts4l_zlib_deflateReset_83453830": 320,
+        "ts4l_zlib_deflateEnd_83452518": 276,
+        "ts4l_zlib_flush_pending_83452070": 188
+      }
+    },
+    {
+      "source": "src/loader/shared_png2_png_read_83446510.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_png2_png_read_row_83446890": 1156,
+        "ts4l_png2_png_read_info_83446510": 792
+      }
+    },
+    {
+      "source": "src/loader/shared_ex7_png_chunk_834558C8.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_ex7_png_handle_tRNS_83455BD8": 564,
+        "ts4l_ex7_png_handle_gAMA_834558C8": 412,
+        "ts4l_ex7_png_handle_sRGB_83455A68": 364
+      }
+    },
+    {
+      "source": "src/loader/shared_fam4_v1_o1_000_830DD268.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_register_monitor_callbacks_830DD268": 240,
+        "ts4l_if_call_seq_u32_off24_833E8468": 192,
+        "ts4l_if_call_seq_fn_8317BB10_8317CE80": 148,
+        "ts4l_if_call_seq_fn_8319E2A8_8319EB78": 120,
+        "ts4l_if_call_seq_fn_83170A00_83171A00": 120,
+        "ts4l_get_u32_off18_831890B8": 116,
+        "ts4l_if_get_ts4_vcall_member_slot0_83174C98_8317A6E0": 116,
+        "ts4l_if_get_u32_offb8_831F4AA8": 52,
+        "ts4l_if_tail_fn_83413AE8_8340D830": 28
+      }
+    },
+    {
+      "source": "src/loader/shared_jp1_jpeg_input_8344CAC0.c",
+      "flags": [],
+      "symbols": {
+        "ts4l_jpeg_per_scan_setup_8344CAC0": 492,
+        "ts4l_jpeg_consume_markers_8344CDF8": 300,
+        "ts4l_jpeg_latch_quant_tables_8344CCB0": 216
+      }
+    },
+    {
+      "source": "src/loader/shared_png2_png_rutil_83455E80.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_png2_png_read_finish_row_83455E80": 892
+      }
+    },
+    {
+      "source": "src/loader/shared_jp2_jpeg_capi_834402B0.c",
+      "flags": [],
+      "symbols": {
+        "ts4l_jpeg_default_decompress_parms_834402B0": 552,
+        "ts4l_jpeg_CreateCompress_83443738": 276
+      }
+    },
+    {
+      "source": "src/loader/shared_d9crt_output_write_833EEAB0.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_crt_write_string_833EEB98": 204,
+        "ts4l_crt_write_char_833EEAB0": 148
+      }
+    },
+    {
+      "source": "src/loader/shared_ex7_png_xform_834483E8.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_ex7_png_do_unshift_834483E8": 568
+      }
+    },
+    {
+      "source": "src/loader/shared_ex7_png_row_83454E30.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_ex7_png_read_filter_row_83454E30": 544
+      }
+    },
+    {
+      "source": "src/loader/shared_d7u_select_kernel_831AA078.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_select_kernel_831AA078": 536
+      }
+    },
+    {
+      "source": "src/loader/shared_ex8_png_rutil_83455050.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_ex8_png_read_start_row_83455050": 524
+      }
+    },
+    {
+      "source": "src/loader/shared_d5m_get_accessors_83255268.c",
+      "flags": [],
+      "symbols": {
+        "ts4l_get_accessors_83255268": 176
+      }
+    },
+    {
+      "source": "src/loader/shared_me_ts4_box_downsample_xrgb_83473090.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_box_downsample_xrgb_83473090": 224
+      }
+    },
+    {
+      "source": "src/loader/shared_png2_png_misc_8343FED0.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_png2_png_sig_cmp_8343FED0": 120,
+        "ts4l_png2_png_calculate_crc_83440030": 92
+      }
+    },
+    {
+      "source": "src/loader/shared_me_ts4_create_refobj_8343FB88.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_create_refobj_8343FB88": 204
+      }
+    },
+    {
+      "source": "src/loader/shared_me_ts4_emit_rows_alt_83483268.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_emit_rows_alt_83483268": 188
+      }
+    },
+    {
+      "source": "src/loader/shared_d3c_locked_query_8317B6A0.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_locked_query_8317B6A0": 136
+      }
+    },
+    {
+      "source": "src/loader/shared_fam6_w_o1_000_8317D818.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_if_call_seq_fn_83176DC0_8317D818": 128
+      }
+    },
+    {
+      "source": "src/loader/shared_png2_png_mem_8344C5B0.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_png2_png_create_struct_8344C5B0": 120
+      }
+    },
+    {
+      "source": "src/loader/shared_me_ts4_ctype_table_test_833F51F8.c",
+      "flags": [
+        "/Os"
+      ],
+      "symbols": {
+        "ts4l_ctype_table_test_833F51F8": 56
+      }
+    },
+    {
+      "source": "src/loader/shared_me_ts4_init_exp_table_832628E8.c",
+      "flags": [
+        "/Oc"
+      ],
+      "symbols": {
+        "ts4l_init_exp_table_832628E8": 92
+      }
+    },
+    {
+      "source": "src/loader/shared_me_ts4_clear_slot_in_all_banks_8325A030.c",
+      "flags": [
+        "/Oc"
+      ],
+      "symbols": {
+        "ts4l_clear_slot_in_all_banks_8325A030": 84
+      }
+    },
+    {
+      "source": "src/loader/shared_port1_pool_init_o1_83170028_8319E1B0.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_pool16_init_8319E1B0": 80
+      }
+    },
+    {
+      "source": "src/loader/shared_me_ts4_table_1_8_831A2E98.c",
+      "flags": [
+        "/Os"
+      ],
+      "symbols": {
+        "ts4l_table_1_8_831A2E98": 48
+      }
+    },
+    {
+      "source": "src/loader/shared_me_ts4_double_set_exponent_833E8C30.c",
+      "flags": [
+        "/Os"
+      ],
+      "symbols": {
+        "ts4l_double_set_exponent_833E8C30": 40
+      }
+    },
+    {
+      "source": "src/loader/shared_me_ts4_zero6_words_83272CF8.c",
+      "flags": [
+        "/Oc"
+      ],
+      "symbols": {
+        "ts4l_zero6_words_83272CF8": 28
+      }
+    },
+    {
+      "source": "src/loader/shared_me_ts4_double_exponent_833E8C58.c",
+      "flags": [
+        "/Os"
+      ],
+      "symbols": {
+        "ts4l_double_exponent_833E8C58": 24
       }
     }
   ]

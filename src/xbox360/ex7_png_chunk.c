@@ -6,12 +6,14 @@
 void ts4_if_get_u32_off550_882EA0A0(ex7_png_struct *png_ptr, void *data, unsigned int length); /* png_read_data */
 void png2_png_calculate_crc_882E2900(ex7_png_struct *png_ptr, void *buf, unsigned int length); /* png_calculate_crc */
 
+#ifndef TS4_LOADER_SHARED
 /* Reads chunk data and updates the running CRC (libpng png_crc_read). */
 static void ex7_png_crc_read(ex7_png_struct *png_ptr, unsigned char *buf, unsigned int length)
 {
     ts4_if_get_u32_off550_882EA0A0(png_ptr, buf, length);
     png2_png_calculate_crc_882E2900(png_ptr, buf, length);
 }
+#endif
 
 void png2_png_error_882E26E8(ex7_png_struct *png_ptr, const char *message);               /* png_error */
 int ex7_png_crc_finish_882F42A8(ex7_png_struct *png_ptr, unsigned int skip);                  /* png_crc_finish */
@@ -30,6 +32,7 @@ extern const char lbl_880263EC[]; /* "Unknown compression method in IHDR" */
 extern const char lbl_880263CC[]; /* "Unknown filter method in IHDR" */
 
 /* Parse and validate the IHDR chunk and set up the row geometry (libpng png_handle_IHDR). Swing_DLL.xex 0x882F43A0 */
+#ifndef TS4_LOADER_SHARED
 void ex7_png_handle_IHDR_882F43A0(ex7_png_struct *png_ptr, ex7_png_info *info_ptr, unsigned int length)
 {
     unsigned char buf[13];
@@ -93,6 +96,7 @@ void ex7_png_handle_IHDR_882F43A0(ex7_png_struct *png_ptr, ex7_png_info *info_pt
     ex6_png_set_IHDR_882E7268(png_ptr, info_ptr, width, height, bit_depth, color_type, interlace_type, compression_type,
                               filter_type);
 }
+#endif
 
 void png2_png_error_882E26E8(ex7_png_struct *png_ptr, const char *message);               /* png_error */
 void ts4_if_get_u32_off544_882E2720(ex7_png_struct *png_ptr, const char *message); /* png_warning */
@@ -108,6 +112,7 @@ extern const char lbl_8802650C[]; /* "Invalid palette chunk" */
 extern const char lbl_880264E4[]; /* "Truncating incorrect tRNS chunk length" */
 
 /* Read the PLTE chunk into a newly allocated palette (libpng png_handle_PLTE). Swing_DLL.xex 0x882F4668 */
+#ifndef TS4_LOADER_SHARED
 void ex7_png_handle_PLTE_882F4668(ex7_png_struct *png_ptr, ex7_png_info *info_ptr, unsigned int length)
 {
     int num, i;
@@ -156,6 +161,7 @@ void ex7_png_handle_PLTE_882F4668(ex7_png_struct *png_ptr, ex7_png_info *info_pt
         }
     }
 }
+#endif
 
 #ifdef _MSC_VER
 extern double fabs(double);
@@ -381,6 +387,8 @@ void png2_png_chunk_error_882E2738(ex7_png_struct *png_ptr, const char *message)
 extern const char lbl_880263C0[]; /* "CRC error" */
 
 /* Skip the remaining chunk data and verify the chunk CRC (libpng png_crc_finish). Swing_DLL.xex 0x882F42A8 */
+int ex7_png_crc_finish_882F42A8(ex7_png_struct *png_ptr, unsigned int skip);
+#ifndef TS4_LOADER_SHARED
 int ex7_png_crc_finish_882F42A8(ex7_png_struct *png_ptr, unsigned int skip)
 {
     unsigned int i;
@@ -402,3 +410,4 @@ int ex7_png_crc_finish_882F42A8(ex7_png_struct *png_ptr, unsigned int skip)
     }
     return 0;
 }
+#endif

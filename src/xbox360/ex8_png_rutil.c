@@ -13,6 +13,7 @@ extern const char lbl_8802639C[]; /* "PNG unsigned integer out of range." */
 extern const char lbl_88026364[]; /* "invalid chunk type" */
 
 /* Reads a 31-bit big-endian value from a chunk header (libpng png_get_uint_31). */
+#ifndef TS4_LOADER_SHARED
 unsigned int ex8_png_get_uint_31_882F4238(ex8_png_struct *png_ptr, const unsigned char *buf)
 {
     unsigned int i = ((unsigned int)(*buf) << 24) + ((unsigned int)(*(buf + 1)) << 16) +
@@ -22,16 +23,19 @@ unsigned int ex8_png_get_uint_31_882F4238(ex8_png_struct *png_ptr, const unsigne
         png2_png_error_882E26E8(png_ptr, lbl_8802639C);
     return i;
 }
+#endif
 
 #define EX8_ISNONALPHA(c) ((c) < 41 || (c) > 122 || ((c) > 90 && (c) < 97))
 
 /* Rejects a chunk name containing non-letters (libpng png_check_chunk_name). */
+#ifndef TS4_LOADER_SHARED
 void ex8_png_check_chunk_name_882F37C8(ex8_png_struct *png_ptr, const unsigned char *chunk_name)
 {
     if (EX8_ISNONALPHA(chunk_name[0]) || EX8_ISNONALPHA(chunk_name[1]) || EX8_ISNONALPHA(chunk_name[2]) ||
         EX8_ISNONALPHA(chunk_name[3]))
         png2_png_chunk_error_882E2738(png_ptr, lbl_88026364);
 }
+#endif
 
 /* Interlace pass tables (start column, column step, start row, row step), laid out as one block. */
 extern const int lbl_880262EC[28];

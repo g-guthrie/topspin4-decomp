@@ -36,6 +36,7 @@ int png2_png_sig_cmp_882E27D0(const unsigned char *sig, unsigned int start, unsi
 
 /* zlib allocator: png_malloc items*size bytes and zero them, in 32K pieces (libpng png_zalloc).
  * Swing_DLL.xex 0x882E2848 */
+#ifndef TS4_LOADER_SHARED
 void *png2_png_zalloc_882E2848(void *png_ptr, unsigned int items, unsigned int size)
 {
     unsigned int num_bytes = items * size;
@@ -51,6 +52,7 @@ void *png2_png_zalloc_882E2848(void *png_ptr, unsigned int items, unsigned int s
     }
     return ptr;
 }
+#endif
 
 /* Fold bytes of the current chunk into the running CRC unless the CRC flags say to ignore it
  * (libpng png_calculate_crc). Swing_DLL.xex 0x882E2900 */

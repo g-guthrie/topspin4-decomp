@@ -28,7 +28,7 @@ ts4_word fn_830BB598();
 ts4_word fn_830CAB88();
 ts4_word fn_830FFB68();
 ts4_word fn_83120540();
-ts4_word fn_8340D830();
+ts4_word ts4l_if_tail_fn_83413AE8_8340D830();
 ts4_word fn_83488E48();
 #ifndef _MSC_VER
 #define free ts4_host_free
@@ -107,7 +107,7 @@ void ts4l_if_get_KeGetCurrentProcessType_830AF238(ts4_word a0, ts4_word a1)
     return;
 }
 
-/* Loader_DLL.xex 0x830CAB88: if_call_seq u32@0xc, fn_830CAB88, u32@0x8, u32@0xc, fn_8340D830, fn_8340D830 */
+/* Loader_DLL.xex 0x830CAB88: if_call_seq u32@0xc, fn_830CAB88, u32@0x8, u32@0xc, ts4l_if_tail_fn_83413AE8_8340D830, ts4l_if_tail_fn_83413AE8_8340D830 */
 void ts4l_if_call_seq_u32_offc_830CAB88(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4, ts4_word a5, ts4_word a6, ts4_word a7)
 {
     ts4_word t3;
@@ -123,8 +123,8 @@ void ts4l_if_call_seq_u32_offc_830CAB88(ts4_word a0, ts4_word a1, ts4_word a2, t
         fn_830CAB88((ts4_word)(*(ts4_word *)((char *)(ts4_word)(a0) + 12)));
         t3 = *(ts4_word *)((char *)(ts4_word)(a0) + 8);
         *(ts4_word *)((char *)(ts4_word)(a0) + 12) = (ts4_word)0;
-        fn_8340D830((ts4_word)t3, (ts4_word)(2977955840));
-        fn_8340D830((ts4_word)a0, (ts4_word)(612368384));
+        ts4l_if_tail_fn_83413AE8_8340D830((ts4_word)t3, (ts4_word)(2977955840));
+        ts4l_if_tail_fn_83413AE8_8340D830((ts4_word)a0, (ts4_word)(612368384));
     }
     return;
 }

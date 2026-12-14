@@ -80,3 +80,23 @@ contains a trailing alignment word. The Loader check verifies that the extra
 word is zero in both the split and the retail image, ends at an eight-byte
 boundary, and has no relocations. It excludes that word from the byte count.
 This check covers function bodies. It does not validate a complete linked DLL.
+
+### Partial sharing and verification
+
+When only part of a Swing file belongs in a Loader unit, define
+`TS4_LOADER_SHARED` in the Loader wrapper. Keep the Swing-only definitions
+under `#ifndef TS4_LOADER_SHARED` and declare any callees provided by a
+different Loader unit. Keep the JPEG coefficient controller and its row
+initializer together so that the compiler can inline the initializer.
+
+Avoid `__imp` in names for new .text functions. The Jeff 0.3.5 code tracker
+filters names containing that substring. For example, the original proposed
+name for 0x830DD268 suppressed all 24 relocation records in its split object.
+Using `ts4l_register_monitor_callbacks_830DD268` restored them.
+
+The same build command with `--jobs 5` compiled 733 units and measured 9,932
+matched functions and 628,080 of 4,650,084 Loader code bytes (13.50685278%).
+This pass added 64 functions and 22,048 bytes. The shared-body check covered
+231 functions and 60,372 bytes, including three existing JPEG functions moved
+into a shared unit. It verified 119 trailing alignment words separately.
+The default is one compiler job.

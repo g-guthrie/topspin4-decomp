@@ -7,8 +7,8 @@ extern char *lbl_8307BE9C[];
 
 extern void *ts4l_png2_zlib_zcalloc_83465AB0(void *opaque, ts4l_u32 items, ts4l_u32 size);
 extern void fn_83465B10(void *opaque, void *address);
-extern int fn_83452518(ts4l_zstream *strm);
-extern int fn_83453830(ts4l_zstream *strm);
+extern int ts4l_zlib_deflateEnd_83452518(ts4l_zstream *strm);
+extern int ts4l_zlib_deflateReset_83453830(ts4l_zstream *strm);
 
 #define TS4L_ZALLOC(strm, items, size) (*((strm)->zalloc))((strm)->opaque, (items), (size))
 
@@ -73,7 +73,7 @@ int ts4l_zlib_deflate_init2_83453A60(ts4l_zstream *strm, int level, int method, 
 
     if (s->window == 0 || s->prev == 0 || s->head == 0 || s->pending_buf == 0) {
         strm->msg = lbl_8307BE9C[2 - (-4)];
-        fn_83452518(strm);
+        ts4l_zlib_deflateEnd_83452518(strm);
         return -4;
     }
     s->d_buf = overlay + s->lit_bufsize / 2;
@@ -83,5 +83,5 @@ int ts4l_zlib_deflate_init2_83453A60(ts4l_zstream *strm, int level, int method, 
     s->strategy = strategy;
     s->method = (ts4l_u8)method;
 
-    return fn_83453830(strm);
+    return ts4l_zlib_deflateReset_83453830(strm);
 }

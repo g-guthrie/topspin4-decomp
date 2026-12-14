@@ -30,7 +30,7 @@ typedef struct ts4l_compress_struct {
     ts4l_phuff_entropy *entropy;
 } ts4l_compress_struct;
 
-extern void fn_8345E788(ts4l_phuff_entropy *entropy);
+extern void ts4l_ex8_emit_eobrun_8345E788(ts4l_phuff_entropy *entropy);
 extern ts4l_huff_tbl *ts4_get_u32_off4_8344E390(ts4l_compress_struct *cinfo);
 extern void ts4l_jpeg_gen_optimal_table_8345D9B8(ts4l_compress_struct *cinfo, ts4l_huff_tbl *htbl, long *freq);
 
@@ -43,7 +43,7 @@ void ts4l_jpeg_finish_pass_gather_phuff_8345F278(ts4l_compress_struct *cinfo)
     ts4l_huff_tbl **htblptr;
     int did[4];
 
-    fn_8345E788(entropy);
+    ts4l_ex8_emit_eobrun_8345E788(entropy);
 
     is_DC_band = (cinfo->Ss == 0);
 

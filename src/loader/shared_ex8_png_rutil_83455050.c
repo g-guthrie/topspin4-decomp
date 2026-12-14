@@ -1,0 +1,8 @@
+/* Loader bindings for ex8_png_rutil. */
+#define TS4_LOADER_SHARED 1
+#define ex7_png_init_read_transformations_882E9D60 ts4l_ex7_png_init_read_transformations_83449A38
+#define lbl_880262EC lbl_8307AC48
+#define ts4_if_call_seq_fn_88888668_882EC170 ts4l_if_call_seq_fn_8340D710_8344C640
+#define ts4_memset_forward_shifted_882EC218 ts4_tailcall_fn_833E3A30_8344C6E8
+#define ex8_png_read_start_row_882F4028 ts4l_ex8_png_read_start_row_83455050
+#include "../xbox360/ex8_png_rutil.c"

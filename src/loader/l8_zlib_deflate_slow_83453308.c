@@ -7,10 +7,10 @@
 extern ts4l_u8 lbl_8307BA70[];
 extern ts4l_u8 lbl_8307BC70[];
 
-extern void fn_83452B18(ts4l_zstate *s);
-extern ts4l_u32 fn_83452960(ts4l_zstate *s, ts4l_u32 cur_match);
+extern void ts4l_zlib_fill_window_83452B18(ts4l_zstate *s);
+extern ts4l_u32 ts4l_zlib_longest_match_83452960(ts4l_zstate *s, ts4l_u32 cur_match);
 extern void fn_83465708(ts4l_zstate *s, char *buf, ts4l_u32 stored_len, int eof);
-extern void fn_83452070(ts4l_zstream *strm);
+extern void ts4l_zlib_flush_pending_83452070(ts4l_zstream *strm);
 
 #define TS4L_UPDATE_HASH(s, h, c) (h = (((h) << s->hash_shift) ^ (c)) & s->hash_mask)
 
@@ -48,7 +48,7 @@ extern void fn_83452070(ts4l_zstream *strm);
                                           : (char *)0),                                        \
                     (ts4l_u32)((long)s->strstart - s->block_start), (eof));                    \
         s->block_start = s->strstart;                                                          \
-        fn_83452070(s->strm);                                                                  \
+        ts4l_zlib_flush_pending_83452070(s->strm);                                                                  \
     }
 
 #define TS4L_FLUSH_BLOCK(s, eof)                                                               \
@@ -65,7 +65,7 @@ int ts4l_zlib_deflate_slow_83453308(ts4l_zstate *s, int flush)
 
     for (;;) {
         if (s->lookahead < 262) {
-            fn_83452B18(s);
+            ts4l_zlib_fill_window_83452B18(s);
             if (s->lookahead < 262 && flush == 0)
                 return 0;
             if (s->lookahead == 0)
@@ -82,7 +82,7 @@ int ts4l_zlib_deflate_slow_83453308(ts4l_zstate *s, int flush)
         if (hash_head != 0 && s->prev_length < s->max_lazy_match &&
             s->strstart - hash_head <= s->w_size - 262) {
             if (s->strategy != 2) {
-                s->match_length = fn_83452960(s, hash_head);
+                s->match_length = ts4l_zlib_longest_match_83452960(s, hash_head);
             }
             if (s->match_length <= 5 &&
                 (s->strategy == 1 || (s->match_length == 3 && s->strstart - s->match_start > 4096))) {

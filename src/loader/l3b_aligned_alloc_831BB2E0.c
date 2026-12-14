@@ -2,7 +2,7 @@
  * Aligned heap allocation: over-allocates, aligns, and records the back offset. */
 
 extern void *fn_8340D710(unsigned, unsigned);
-extern void fn_8340D830(void *, unsigned);
+extern void ts4l_if_tail_fn_83413AE8_8340D830(void *, unsigned);
 
 char *ts4l_aligned_alloc_831BB2E0(unsigned n, int a)
 {
@@ -27,7 +27,7 @@ char *ts4l_aligned_alloc_831BB2E0(unsigned n, int a)
         q[-1] = (char)(q - p);
         return q;
     }
-    fn_8340D830(p, 0x248c8000);
+    ts4l_if_tail_fn_83413AE8_8340D830(p, 0x248c8000);
     return 0;
 }
 
@@ -54,6 +54,6 @@ char *ts4l_aligned_alloc_83252310(unsigned n, int a)
         q[-1] = (char)(q - p);
         return q;
     }
-    fn_8340D830(p, 0x248c8000);
+    ts4l_if_tail_fn_83413AE8_8340D830(p, 0x248c8000);
     return 0;
 }

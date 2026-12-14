@@ -1,0 +1,15 @@
+/* Loader bindings for jp1_zlib_deflate. */
+#define TS4_LOADER_SHARED 1
+#define memcpy fn_833E3AD0
+#define png2_zlib_adler32_883022B0 ts4l_zlib_adler32_834637F0
+#define png2_zlib_tr_flush_block_88303CE0 fn_83465708
+#define png2_zlib_tr_init_883034B8 ts4l_zlib_tr_init_83464DB8
+#define memset fn_833E3A30
+#define lbl_88026258 lbl_8307ABB0
+#define ts4_zlib_fill_window_882F1E40 ts4l_zlib_fill_window_83452B18
+#define ts4_zlib_deflate_stored_882F2048 ts4l_zlib_deflate_stored_83452D20
+#define ts4_zlib_longest_match_882F1C88 ts4l_zlib_longest_match_83452960
+#define ts4_zlib_deflateReset_882F2B58 ts4l_zlib_deflateReset_83453830
+#define ts4_zlib_deflateEnd_882F1B70 ts4l_zlib_deflateEnd_83452518
+#define ts4_zlib_flush_pending_882F16C8 ts4l_zlib_flush_pending_83452070
+#include "../xbox360/jp1_zlib_deflate.c"

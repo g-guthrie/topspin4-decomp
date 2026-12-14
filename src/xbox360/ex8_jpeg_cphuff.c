@@ -189,6 +189,7 @@ void ex8_emit_restart_882FD4C0(ex8_phuff_entropy *entropy, int restart_num)
 }
 
 /* Encodes one MCU's DC coefficients for the first DC scan of a progressive file. */
+#ifndef TS4_LOADER_SHARED
 int ex8_encode_mcu_DC_first_882FD5B8(ex8_jcomp *cinfo, ex8_jblockrow *MCU_data)
 {
     ex8_phuff_entropy *entropy = (ex8_phuff_entropy *)cinfo->entropy;
@@ -246,6 +247,7 @@ int ex8_encode_mcu_DC_first_882FD5B8(ex8_jcomp *cinfo, ex8_jblockrow *MCU_data)
     }
     return 1;
 }
+#endif
 
 /* Encodes one block's AC coefficients for the first AC scan of a band. */
 int ex8_encode_mcu_AC_first_882FD798(ex8_jcomp *cinfo, ex8_jblockrow *MCU_data)
@@ -363,6 +365,7 @@ int ex8_encode_mcu_DC_refine_882FDA30(ex8_jcomp *cinfo, ex8_jblockrow *MCU_data)
 }
 
 /* Builds optimal Huffman tables from the statistics of a progressive scan. */
+#ifndef TS4_LOADER_SHARED
 void ex8_finish_pass_gather_phuff_882FDEB8(ex8_jcomp *cinfo)
 {
     ex8_phuff_entropy *entropy = (ex8_phuff_entropy *)cinfo->entropy;
@@ -399,8 +402,11 @@ void ex8_finish_pass_gather_phuff_882FDEB8(ex8_jcomp *cinfo)
         }
     }
 }
+#endif
 
 /* Prepares progressive Huffman encoding or statistics gathering for a scan. */
+void ex8_start_pass_phuff_882FDFA8(ex8_jcomp *cinfo, int gather_statistics);
+#ifndef TS4_LOADER_SHARED
 void ex8_start_pass_phuff_882FDFA8(ex8_jcomp *cinfo, int gather_statistics)
 {
     ex8_phuff_entropy *entropy = (ex8_phuff_entropy *)cinfo->entropy;
@@ -461,6 +467,7 @@ void ex8_start_pass_phuff_882FDFA8(ex8_jcomp *cinfo, int gather_statistics)
     entropy->restarts_to_go = cinfo->restart_interval;
     entropy->next_restart_num = 0;
 }
+#endif
 
 /* Allocates the progressive Huffman entropy encoder. */
 void ex8_jinit_phuff_encoder_882FE1A0(ex8_jcomp *cinfo)
