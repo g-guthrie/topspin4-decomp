@@ -1,16 +1,6 @@
-/* PARKED: verified MATCH in fn_check_ltcg but integration fails (icf rename / tooling); spec in work/specs/parked/. Not built. */
-/* Swing_DLL.xex 0x889A3C20 (0xcc): destructor of an object with two tracker shells (vtable 0x880D6B70)
- * and two owned-object refs (vtable 0x880D75FC).
- * Order: own vtable 0x880D2484 and clear +0x3c; refs +0x178 and +0x164 (vt store, free if set); body +0x120
- * (8890F1E8); shell +0x118 vt; body +0xd4; shell +0xcc vt; free +0x20 if set; intrusive list +0x1c
- * (clear, free head); then the base dtor 88617D28.
- * Match (nmo9 2026-12-02, LTCG /Oc), the fam3 model with members as C++ subobjects. Three things are needed:
- *  - each shell is an 8-byte vt-only class; its 0x44-byte body is a separate member after it (a body inside
- *    the shell computes &shell then +8);
- *  - each ref frees through a one-field holder member, which keeps the target's dead `addi r11,&ref`;
- *  - the two refs are distinct classes whose identical vtables the linker folded (lbl_880D75FC_icf_b,
- *    kind icf). With one symbol cl keeps 0x880D75FC in r30 and materializes 0x880D6B70 twice (26 off).
- * An earlier, not byte-identical C draft of this function sits under #if 0 in cx43_o.c. */
+/* Destroy both owned references, then the two tracker bodies, the
+ * buffer and intrusive list, and finally the base. The two reference
+ * types share the folded vtable at 0x880D75FC. */
 #ifdef _MSC_VER
 #define Q5S_TC_INL __forceinline
 #else

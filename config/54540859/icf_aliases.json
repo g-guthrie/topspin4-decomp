@@ -622,6 +622,13 @@
    "address": "0x888DE300",
    "kind": "cxx",
    "evidence": "0x888DE300 matches byte for byte as the C++ constructor ??0Q5f2qRegObj@@QAA@XZ (plain /Oc) with two three-word member sub-objects; C callers cannot spell the decorated name."
+  },
+  {
+   "alias": "lbl_880D75FC_icf_b",
+   "canonical": "lbl_880D75FC",
+   "address": "0x880D75FC",
+   "kind": "icf",
+   "evidence": "The two owned refs in 0x889A3C20 materialize 0x880D75FC independently at +0x18 and +0x4C. With a single vtable symbol MSVC reuses a register and fails the byte comparison."
   }
  ]
 }
