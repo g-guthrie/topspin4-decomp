@@ -1908,6 +1908,11 @@ class Gen:
                 raise Skip('stack args gap')
             n = 8
         args = self.rdargs(st, [f'r{j}' for j in range(3, 3 + n)], stop_on_skip=True)
+        # Folding a tested r3 load into a condition can hide the first
+        # argument from rdargs, which stops at the first unavailable register.
+        # Retry with live condition blocks intact before inferring a short call.
+        if mn == 'bl' and ar and not args and 'r3' in clobbered and not self.strict:
+            raise Skip('read r3')
         vnfix = self.env.variadic(sym) if mn == 'bl' else None
         vdbl = {}
         if vnfix is not None:   # doubles passed as variable arguments (in GPRs)

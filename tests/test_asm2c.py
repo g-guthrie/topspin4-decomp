@@ -723,6 +723,15 @@ int main(void) {
         self.assertIn("unsigned short t1;", result["body"])
         self.assertIn("t1 >= 4 && (ts4_word)t1 <= 9", result["body"])
 
+    def test_short_circuit_load_feeds_call_argument(self):
+        caller = prog(["cmplwi cr6,r4,0", f"beq cr6,0x14 -> {tgt(6)}",
+                       "lwz r3,4(r4)", "cmplwi cr6,r3,0", f"beq cr6,0x8 -> {tgt(6)}",
+                       "bl 0x0 -> 0x88001000   ; REL24 fn_88001000", "li r3,0", "blr"])
+        env = translate.Env(lambda _: prog(["lwz r3,0(r3)", "blr"]))
+        body = translate.gen(caller, env, mode=1)["body"]
+        self.assertIn("fn_88001000((ts4_word)t1)", body)
+        self.assertEqual(body.count("(a1) + 4"), 1)
+
     def test_known_callee_mode_ignores_unrelated_float(self):
         caller = prog(["lfs f1,0(r3)", "li r3,1", "bl 0x0 -> 0x88001000   ; REL24 fn_88001000", "blr"])
         env = translate.Env(lambda _: prog(["lwz r3,0(r3)", "blr"]))
