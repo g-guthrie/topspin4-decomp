@@ -53,6 +53,11 @@ target alongside Swing, with its own pipeline (`tools/loader_matching.py`),
 config (`config/54540859/loader/`) and sources (`src/loader/`). See
 `docs/loader-analysis.md`. Together the two modules are about 14.8 MB of code.
 
+### Third target — default.xex
+
+The launcher has its own source and matching inventory. Use the Loader tools
+with `--module default`. See [launcher matching](default-analysis.md).
+
 ## 3. Setup on a local machine
 
 Everything below `orig/`, `work/` and `build/` is git-ignored. Never commit game

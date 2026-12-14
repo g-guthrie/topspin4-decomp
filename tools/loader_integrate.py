@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Register verified Loader_DLL units from spec files.
+"""Register verified Loader_DLL units or use --module default for default.xex.
 
 Usage: python3 tools/loader_integrate.py work/specs/L*/*.json
 
@@ -16,6 +16,7 @@ is the authority on whether the result is exact.
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
@@ -24,14 +25,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from xcoff import ROOT, read_coff  # noqa: E402
 
-CONFIG = ROOT / "config" / "54540859" / "loader"
-WORK = ROOT / "work" / "loader"
+from loader_matching import MODULES, VERSION  # noqa: E402
+
 LINE = re.compile(r"^(\S+) = (\.?\w+):0x([0-9A-Fa-f]+);(.*)$")
 FUNCTION_ALIGNMENT = 8
 
 
-def analysis_functions() -> dict[int, tuple[str, int]]:
-    path = WORK / "analysis" / "symbols.txt"
+def analysis_functions(work: Path) -> dict[int, tuple[str, int]]:
+    path = work / "analysis" / "symbols.txt"
     if not path.is_file():
         raise SystemExit("run tools/loader_matching.py --fresh-analysis first")
     out = {}
@@ -44,9 +45,9 @@ def analysis_functions() -> dict[int, tuple[str, int]]:
     return out
 
 
-def pdata_map(names: dict[str, int]) -> dict[int, int]:
+def pdata_map(names: dict[str, int], work: Path) -> dict[int, int]:
     out = {}
-    for path in (WORK / "split" / "obj").glob("auto_*_pdata.obj"):
+    for path in (work / "split" / "obj").glob("auto_*_pdata.obj"):
         base = int(path.stem.split("_")[2], 16)
         for section in read_coff(path).sections:
             if section.name != ".pdata":
@@ -63,17 +64,21 @@ def existing_ranges(splits: str) -> list[tuple[int, int]]:
 
 
 def main() -> int:
-    specs = [json.loads(Path(p).read_text()) for p in sys.argv[1:]]
-    if not specs:
-        raise SystemExit(__doc__)
-    functions = analysis_functions()
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--module", choices=MODULES, default="loader")
+    parser.add_argument("specs", type=Path, nargs="+")
+    args = parser.parse_args()
+    config = ROOT / "config" / VERSION / args.module
+    work = ROOT / "work" / args.module
+    specs = [json.loads(p.read_text()) for p in args.specs]
+    functions = analysis_functions(work)
     starts = sorted(functions)
     following = dict(zip(starts, starts[1:]))
     names = {name: addr for addr, (name, _size) in functions.items()}
-    pdata = pdata_map(names)
-    units_doc = json.loads((CONFIG / "units.json").read_text())
+    pdata = pdata_map(names, work)
+    units_doc = json.loads((config / "units.json").read_text())
     configured = {u["source"] for u in units_doc["units"]}
-    seed_path, splits_path = CONFIG / "symbols.seed.txt", CONFIG / "splits.txt"
+    seed_path, splits_path = config / "symbols.seed.txt", config / "splits.txt"
     seed = seed_path.read_text()
     seed_names = {m.group(1) for m in map(LINE.match, seed.splitlines()) if m}
     splits = splits_path.read_text()
@@ -81,6 +86,8 @@ def main() -> int:
     new_seed, blocks = [], []
     for spec in specs:
         source = spec["source"]
+        if Path(source).parent != Path("src") / args.module:
+            raise SystemExit(f"source outside src/{args.module}: {source}")
         if source in configured:
             raise SystemExit(f"{source} is already configured")
         if not (ROOT / source).is_file():
@@ -126,8 +133,8 @@ def main() -> int:
         configured.add(source)
     seed_path.write_text(seed.rstrip("\n") + "\n" + "\n".join(new_seed) + "\n")
     splits_path.write_text(splits.rstrip("\n") + "\n\n" + "\n\n".join(blocks) + "\n")
-    (CONFIG / "units.json").write_text(json.dumps(units_doc, indent=2) + "\n")
-    print(f"Integrated {len(specs)} Loader unit(s), {sum(len(s['functions']) for s in specs)} function(s)")
+    (config / "units.json").write_text(json.dumps(units_doc, indent=2) + "\n")
+    print(f"Integrated {len(specs)} {args.module} unit(s), {sum(len(s['functions']) for s in specs)} function(s)")
     return 0
 
 

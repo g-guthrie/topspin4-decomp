@@ -1,0 +1,283 @@
+{
+  "units": [
+    {
+      "source": "src/default/ts4d_apply_ids_82017408.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_apply_ids_82017408": 116
+      }
+    },
+    {
+      "source": "src/default/ts4d_call_fn_table_range_820108E0.c",
+      "flags": [
+        "/Oc",
+        "/Os"
+      ],
+      "symbols": {
+        "ts4d_call_fn_table_range_820108E0": 88
+      }
+    },
+    {
+      "source": "src/default/ts4d_call_handler_or_break_820113D0.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_call_handler_or_break_820113D0": 52
+      }
+    },
+    {
+      "source": "src/default/ts4d_consume_to_delimiter_82013298.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_consume_to_delimiter_82013298": 76
+      }
+    },
+    {
+      "source": "src/default/ts4d_crt_calloc_820117E0.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_crt_calloc_820117E0": 196
+      }
+    },
+    {
+      "source": "src/default/ts4d_crt_calloc_crt_82010E58.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_crt_calloc_crt_82010E58": 100
+      }
+    },
+    {
+      "source": "src/default/ts4d_crt_msize_82010E00.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_crt_msize_82010E00": 88
+      }
+    },
+    {
+      "source": "src/default/ts4d_crt_mtinitlocks_82011530.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_crt_mtinitlocks_82011530": 128
+      }
+    },
+    {
+      "source": "src/default/ts4d_crt_nh_malloc_82010208.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_crt_nh_malloc_82010208": 200
+      }
+    },
+    {
+      "source": "src/default/ts4d_crt_onexitinit_820102D0.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_crt_onexitinit_820102D0": 84
+      }
+    },
+    {
+      "source": "src/default/ts4d_crt_realloc_82010D10.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_crt_realloc_82010D10": 240
+      }
+    },
+    {
+      "source": "src/default/ts4d_crt_strcat_s_82028010.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_crt_strcat_s_82028010": 232
+      }
+    },
+    {
+      "source": "src/default/ts4d_crt_strcpy_s_82010EC0.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_crt_strcpy_s_82010EC0": 180
+      }
+    },
+    {
+      "source": "src/default/ts4d_find_runtime_entry_payload_82015C10.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_find_runtime_entry_payload_82015C10": 168
+      }
+    },
+    {
+      "source": "src/default/ts4d_if_call_seq_u32_off2c_8201EFB0.c",
+      "flags": [
+        "/Oc"
+      ],
+      "symbols": {
+        "ts4d_if_call_seq_u32_off2c_8201EFB0": 148
+      }
+    },
+    {
+      "source": "src/default/ts4d_init_byte_ring_8201DC98.c",
+      "flags": [
+        "/Oc"
+      ],
+      "symbols": {
+        "ts4d_init_byte_ring_8201DC98": 120
+      }
+    },
+    {
+      "source": "src/default/ts4d_insert_sorted_node_82012B00.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_insert_sorted_node_82012B00": 112
+      }
+    },
+    {
+      "source": "src/default/ts4d_local_alloc_820262E0.c",
+      "flags": [],
+      "symbols": {
+        "ts4d_local_alloc_820262E0": 68
+      }
+    },
+    {
+      "source": "src/default/ts4d_lookup_pair_table_22_82010B48.c",
+      "flags": [
+        "/Os"
+      ],
+      "symbols": {
+        "ts4d_lookup_pair_table_22_82010B48": 68
+      }
+    },
+    {
+      "source": "src/default/ts4d_ms_to_nt_relative_timeout_82027C40.c",
+      "flags": [
+        "/Os"
+      ],
+      "symbols": {
+        "ts4d_ms_to_nt_relative_timeout_82027C40": 32
+      }
+    },
+    {
+      "source": "src/default/ts4d_once_init_state_82011F98.c",
+      "flags": [
+        "/Oc",
+        "/Os"
+      ],
+      "symbols": {
+        "ts4d_once_init_state_82011F98": 44
+      }
+    },
+    {
+      "source": "src/default/ts4d_output_text_checked_820172E0.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_output_text_checked_820172E0": 296
+      }
+    },
+    {
+      "source": "src/default/ts4d_page_links_find_8201D9B0.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_page_links_find_8201D9B0": 164
+      }
+    },
+    {
+      "source": "src/default/ts4d_page_links_touch_8201D910.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_page_links_touch_8201D910": 160
+      }
+    },
+    {
+      "source": "src/default/ts4d_page_pool_acquire_8201DC28.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_page_pool_acquire_8201DC28": 108
+      }
+    },
+    {
+      "source": "src/default/ts4d_page_pool_acquire_or_create_820202E8.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_page_pool_acquire_or_create_820202E8": 116
+      }
+    },
+    {
+      "source": "src/default/ts4d_phys_alloc_82019810.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_phys_alloc_82019810": 132
+      }
+    },
+    {
+      "source": "src/default/ts4d_refresh_flagged_entries_820237B0.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_refresh_flagged_entries_820237B0": 88
+      }
+    },
+    {
+      "source": "src/default/ts4d_resume_thread_8201D7D8.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_resume_thread_8201D7D8": 60
+      }
+    },
+    {
+      "source": "src/default/ts4d_slot_ring_process_flagged_8201F9A0.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_slot_ring_process_flagged_8201F9A0": 124
+      }
+    },
+    {
+      "source": "src/default/ts4d_strip_block_marker_count_8201DE28.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_strip_block_marker_count_8201DE28": 176
+      }
+    }
+  ]
+}
