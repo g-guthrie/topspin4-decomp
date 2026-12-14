@@ -38,6 +38,7 @@ Requires a completed tools/matching.py run and work/matching-tools.
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import atexit
 import os
 import shutil
@@ -49,7 +50,7 @@ import threading
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from fn_asm import disassemble, function_lookup  # noqa: E402
+from fn_asm import disassemble, function_lookup, split_units  # noqa: E402
 import icf_alias  # noqa: E402
 from xcoff import ROOT, demangle_base, load_symbols, read_coff  # noqa: E402
 
@@ -305,17 +306,20 @@ def main() -> int:
     KEEP_SCRATCH = args.keep
     exit_on_sigterm()
 
-    symbols = load_symbols()
-    find_function = function_lookup(symbols)
-    by_addr = {entry[2]: entry[0] for entry in symbols if entry[1] == ".text"}
-    known_names = {entry[0] for entry in symbols}
-    text_address = {entry[0]: entry[2] for entry in symbols if entry[1] == ".text"}
-    any_address = {}
-    for entry in symbols:
-        any_address.setdefault(entry[0], entry[2])
-    aliases = icf_alias.AliasMap()
-
-    obj_path = compile_candidate(args.source, args.flags)
+    # The compiler works on a private copy and needs no split data.
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        pending = pool.submit(compile_candidate, args.source, args.flags)
+        split_units()
+        symbols = load_symbols()
+        find_function = function_lookup(symbols)
+        by_addr = {entry[2]: entry[0] for entry in symbols if entry[1] == ".text"}
+        known_names = {entry[0] for entry in symbols}
+        text_address = {entry[0]: entry[2] for entry in symbols if entry[1] == ".text"}
+        any_address = {}
+        for entry in symbols:
+            any_address.setdefault(entry[0], entry[2])
+        aliases = icf_alias.AliasMap()
+        obj_path = pending.result()
     obj = read_coff(obj_path)
     defined = obj.function_names()
 
