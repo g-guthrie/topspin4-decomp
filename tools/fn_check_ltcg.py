@@ -338,6 +338,12 @@ def target_sites(code: bytes, start: int, relocs: list[Reloc]) -> list[Site]:
         if r.kind in (REL24, REL14):
             sites.append(Site(index * 4, r.kind, branch_target(word, start + index * 4)))
         elif r.kind == ADDR32:
+            # Patched Jeff stores zero in split jump-table words and carries
+            # the original local address in the relocation label.
+            if word == 0 and (label := re.fullmatch(r"\$LN([0-9A-Fa-f]{8})", r.symbol or "")):
+                address = int(label[1], 16)
+                if start <= address < start + len(code) and address % 4 == 0:
+                    word = address
             sites.append(Site(index * 4, ADDR32, word))
         elif r.kind == REFHI:
             highs.append((index, r.symbol, (word & 0xFFFF) << 16, (word >> 21) & 31))

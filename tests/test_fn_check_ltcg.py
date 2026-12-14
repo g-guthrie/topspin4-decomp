@@ -146,6 +146,18 @@ class FnCheckLtcgTest(unittest.TestCase):
 
 
 class TargetSites(unittest.TestCase):
+    def test_split_jump_table_uses_local_label_only_for_zero_words(self):
+        code = struct.pack(">III", 0, BASE + 8, 0)
+        relocs = [Reloc(0, "$LN82000008", L.ADDR32), Reloc(4, "$LN82000004", L.ADDR32)]
+        sites = L.target_sites(code, BASE, relocs)
+        self.assertEqual([s.address for s in sites], [BASE + 8, BASE + 8])
+
+    def test_split_jump_table_rejects_unrelated_or_invalid_labels(self):
+        for label in ("$LN82000010", "$LN82000003", "fn_82000004", "$LN82000004x"):
+            with self.subTest(label=label):
+                sites = L.target_sites(bytes(16), BASE, [Reloc(0, label, L.ADDR32)])
+                self.assertEqual(sites[0].address, 0)
+
     def test_low_half_pairs_with_the_lis_of_its_base_register(self):
         # lis r11,0x8300; lis r10,0x8301; lfs f1,0x10(r11); lfs f2,0x20(r10): one symbol, two
         # interleaved pairs. Each low half belongs to the lis that set its base register.
