@@ -20632,6 +20632,10 @@
       "src/xbox360/device_reset_882A27E0.c": {
         "status": "Matching",
         "source": "xbox360/device_reset_882A27E0.c"
+      },
+      "src/xbox360/audio_create_16.c": {
+        "status": "Matching",
+        "source": "xbox360/audio_create_16.c"
       }
     }
   }

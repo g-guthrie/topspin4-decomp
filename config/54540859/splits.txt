@@ -61562,3 +61562,13 @@ src/xbox360/audio_pair14.c:
 
 src/xbox360/device_reset_882A27E0.c:
 	.text       start:0x882A27E0 end:0x882A28B4
+
+src/xbox360/audio_create_16.c:
+	.pdata      start:0x8811F138 end:0x8811F140
+	.pdata      start:0x8811F170 end:0x8811F178
+	.pdata      start:0x8811F1A0 end:0x8811F1A8
+	.pdata      start:0x8811F278 end:0x8811F280
+	.text       start:0x885CE3A0 end:0x885CE470
+	.text       start:0x885CE740 end:0x885CE804
+	.text       start:0x885CEAC0 end:0x885CEB94
+	.text       start:0x885D07A0 end:0x885D0868

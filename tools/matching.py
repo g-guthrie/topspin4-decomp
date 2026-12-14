@@ -54151,6 +54151,17 @@ MATCHING_UNITS = (
         "extra_flags": ["/O1"],
         "symbols": {"fn_882A27E0": 212},
     },
+    {
+        "source": "src/xbox360/audio_create_16.c",
+        "object": "audio_create_16.obj",
+        "extra_flags": ["/O1"],
+        "symbols": {
+            "fn_885CE3A0": 208,
+            "fn_885CE740": 196,
+            "fn_885CEAC0": 212,
+            "fn_885D07A0": 200,
+        },
+    },
 )
 
 
