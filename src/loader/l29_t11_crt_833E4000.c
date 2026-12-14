@@ -2,7 +2,7 @@
 /* Statically linked MSVC CRT: bsearch with parameter validation. */
 typedef unsigned long ts4l_u32;
 extern ts4l_u32 *ts4_if_call_seq_fn_833E8350_833E9F90(void);
-extern void fn_833E9D50(ts4l_u32 *e);
+extern void ts4l_call_handler_or_break_833E9D50(ts4l_u32 *e);
 
 void *ts4l_crt_bsearch_833E4000(const void *key, const void *base, ts4l_u32 num, ts4l_u32 width,
                                 int (*cmp)(const void *, const void *))
@@ -16,19 +16,19 @@ void *ts4l_crt_bsearch_833E4000(const void *key, const void *base, ts4l_u32 num,
     if (lo == 0 && num != 0) {
         e = ts4_if_call_seq_fn_833E8350_833E9F90();
         *e = 22;
-        fn_833E9D50(e);
+        ts4l_call_handler_or_break_833E9D50(e);
         return 0;
     }
     if (width == 0) {
         e = ts4_if_call_seq_fn_833E8350_833E9F90();
         *e = 22;
-        fn_833E9D50(e);
+        ts4l_call_handler_or_break_833E9D50(e);
         return 0;
     }
     if (cmp == 0) {
         e = ts4_if_call_seq_fn_833E8350_833E9F90();
         *e = 22;
-        fn_833E9D50(e);
+        ts4l_call_handler_or_break_833E9D50(e);
         return 0;
     }
     while (lo <= hi) {

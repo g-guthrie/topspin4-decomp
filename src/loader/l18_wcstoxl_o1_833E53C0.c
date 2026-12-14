@@ -5,10 +5,10 @@
 #define FL_OVERFLOW 4
 #define FL_READDIGIT 8
 
-extern int fn_833F5188(unsigned short c, int type);
+extern int ts4l_ctype_table_test_833F5188(unsigned short c, int type);
 extern int fn_833F5230(unsigned short c);
 extern int *ts4_if_call_seq_fn_833E8350_833E9F90(void);
-extern void fn_833E9D50(void);
+extern void ts4l_call_handler_or_break_833E9D50(void);
 
 unsigned long ts4l_wcstoxl_833E53C0(const unsigned short *nptr, const unsigned short **endptr, int ibase, int flags)
 {
@@ -22,18 +22,18 @@ unsigned long ts4l_wcstoxl_833E53C0(const unsigned short *nptr, const unsigned s
         *endptr = nptr;
     if (nptr == 0) {
         *ts4_if_call_seq_fn_833E8350_833E9F90() = 22;
-        fn_833E9D50();
+        ts4l_call_handler_or_break_833E9D50();
         return 0;
     }
     if (ibase != 0 && (ibase < 2 || ibase > 36)) {
         *ts4_if_call_seq_fn_833E8350_833E9F90() = 22;
-        fn_833E9D50();
+        ts4l_call_handler_or_break_833E9D50();
         return 0;
     }
     c = *nptr;
     number = 0;
     p = nptr + 1;
-    while (fn_833F5188(c, 8) != 0)
+    while (ts4l_ctype_table_test_833F5188(c, 8) != 0)
         c = *p++;
     if (c == '-') {
         flags |= FL_NEG;

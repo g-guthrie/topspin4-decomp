@@ -1,0 +1,12 @@
+/* Loader bindings for the shared d9crt_lseek_8856C630 implementation. */
+#define ts4_crt_close_nolock_8856C630 ts4l_crt_close_nolock_833F7FD0
+#define ts4_crt_lseek_nolock_8856C888 ts4l_crt_lseek_nolock_83409E60
+#define fn_88574A70 ts4l_crt_get_osfhandle_833FEDD0
+#define lbl_88D4E000 lbl_8354B980
+#define ts4_if_get_u32_lbl_88C32048_8857A1E0 ts4l_if_get_u32_lbl_8352D220_8340A360
+#define ts4_tailcall_fn_88582660_8857B840 ts4_tailcall_fn_8340F0C0_8340D118
+#define fn_885749D8 ts4l_crt_free_osfhnd_833FED38
+#define fn_88567F48 ts4l_crt_dosmaperr_833EA000
+#define ts4_if_call_seq_fn_8856CD88_88567ED8 ts4_if_call_seq_fn_833E8350_833E9F90
+#define fn_8857BA40 fn_8340A818
+#include "../xbox360/d9crt_lseek_8856C630.c"

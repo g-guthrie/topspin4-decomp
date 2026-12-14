@@ -18,12 +18,12 @@ extern char lbl_8352C3D0[];
 
 ts4l_file *fn_833F0488(void);
 int *fn_833E9F90(void);
-void fn_833E9D50(void);
+void ts4l_call_handler_or_break_833E9D50(void);
 void *fn_833E3AD0(void *dst, const void *src, ts4l_size_t n);
 int fn_833F8280(ts4l_file *stream);
 int fn_833F0888(ts4l_file *stream);
 int fn_833F88C0(int fd, const void *buf, ts4l_size_t n);
-int fn_833E8F20(int c, ts4l_file *stream);
+int ts4l_crt_flsbuf_833E8F20(int c, ts4l_file *stream);
 void fn_8340F288(const char *s);
 
 ts4l_size_t ts4l_fwrite_nolock_833E7AE0(const void *buffer, ts4l_size_t size,
@@ -42,17 +42,17 @@ ts4l_size_t ts4l_fwrite_nolock_833E7AE0(const void *buffer, ts4l_size_t size,
         return 0;
     if (stream == 0) {
         *fn_833E9F90() = 22;
-        fn_833E9D50();
+        ts4l_call_handler_or_break_833E9D50();
         return 0;
     }
     if (buffer == 0) {
         *fn_833E9F90() = 22;
-        fn_833E9D50();
+        ts4l_call_handler_or_break_833E9D50();
         return 0;
     }
     if (count > 0xffffffffu / size) {
         *fn_833E9F90() = 22;
-        fn_833E9D50();
+        ts4l_call_handler_or_break_833E9D50();
         return 0;
     }
     data = (const char *)buffer;
@@ -108,7 +108,7 @@ ts4l_size_t ts4l_fwrite_nolock_833E7AE0(const void *buffer, ts4l_size_t size,
                 return (total - left) / size;
             }
         } else {
-            if (fn_833E8F20(*data, stream) == -1)
+            if (ts4l_crt_flsbuf_833E8F20(*data, stream) == -1)
                 return (total - left) / size;
             data++;
             left--;

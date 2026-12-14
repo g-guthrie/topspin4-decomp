@@ -1,0 +1,11 @@
+/* Loader bindings for the shared me_ts4_retrain_edram_882A6528 implementation. */
+#define ts4_retrain_edram_882A6528 ts4l_retrain_edram_830DE8E8
+#define KeEnterCriticalRegion ts4l_import_KeEnterCriticalRegion_83517708
+#define RtlEnterCriticalSection ts4l_import_RtlEnterCriticalSection_835173A8
+#define VdRetrainEDRAMWorker ts4l_import_VdRetrainEDRAMWorker_83517728
+#define VdRetrainEDRAM ts4l_import_VdRetrainEDRAM_83517718
+#define fn_88292A78 fn_830BBA98
+#define ts4_buf_reserve_words_882911D0 ts4l_buf_reserve_words_830B9B50
+#define RtlLeaveCriticalSection ts4l_import_RtlLeaveCriticalSection_835173C8
+#define KeLeaveCriticalRegion ts4l_import_KeLeaveCriticalRegion_835176F8
+#include "../xbox360/me_ts4_retrain_edram_882A6528.c"

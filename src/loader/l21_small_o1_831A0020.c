@@ -85,13 +85,13 @@ ts4l_word ts4l_if_get_u32_off84_831F33C0(ts4l_word a0, ts4l_word a1)
 
 extern int lbl_83544728;
 int *ts4_if_call_seq_fn_833E8350_833E9F90(void);
-void fn_833E9D50(void);
+void ts4l_call_handler_or_break_833E9D50(void);
 
 int ts4l_get_global_checked_8340A198(int *out)
 {
     if (out == 0) {
         *ts4_if_call_seq_fn_833E8350_833E9F90() = 0x16;
-        fn_833E9D50();
+        ts4l_call_handler_or_break_833E9D50();
         return 0x16;
     }
     *out = lbl_83544728;

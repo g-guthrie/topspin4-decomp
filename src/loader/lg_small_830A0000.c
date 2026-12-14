@@ -31,7 +31,7 @@ extern char lbl_83544FA8[];
 ts4_word fn_830A23D8();
 ts4_word fn_830A2740();
 ts4_word fn_830A29D0();
-ts4_word fn_830A3290();
+ts4_word ts4l_vector_words5_insert_n_830A3290();
 ts4_word fn_830A3590();
 ts4_word fn_830A4258();
 ts4_word fn_830A4380();
@@ -54,7 +54,7 @@ ts4_word fn_830ACE48();
 ts4_word fn_830ACED8();
 ts4_word fn_830AEE68();
 ts4_word fn_830AF1B8();
-ts4_word fn_830AF2B0();
+ts4_word ts4l_surface_format_code_830AF2B0();
 ts4_word fn_830B37D0();
 ts4_word fn_830B5E58();
 ts4_word fn_830B86E0();
@@ -776,10 +776,10 @@ void ts4_fn_830A2A70(void)
     return;
 }
 
-/* Loader_DLL.xex 0x830A2A78: tailcall fn_830A3290 */
+/* Loader_DLL.xex 0x830A2A78: tailcall ts4l_vector_words5_insert_n_830A3290 */
 ts4_word ts4_tailcall_fn_830A3290_830A2A78(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3)
 {
-    return fn_830A3290((ts4_word)a0, (ts4_word)a1, (ts4_word)a2, (ts4_word)a3);
+    return ts4l_vector_words5_insert_n_830A3290((ts4_word)a0, (ts4_word)a1, (ts4_word)a2, (ts4_word)a3);
 }
 
 /* Loader_DLL.xex 0x830A2AE8: set u32@0x0 */
@@ -2019,10 +2019,10 @@ void ts4_fn_830AB5A8(void)
     return;
 }
 
-/* Loader_DLL.xex 0x830AB5C8: tailcall fn_830AF2B0 */
+/* Loader_DLL.xex 0x830AB5C8: tailcall ts4l_surface_format_code_830AF2B0 */
 ts4_word ts4_tailcall_fn_830AF2B0_830AB5C8(ts4_word a0)
 {
-    return fn_830AF2B0((ts4_word)a0);
+    return ts4l_surface_format_code_830AF2B0((ts4_word)a0);
 }
 
 /* Loader_DLL.xex 0x830AB5D0: fn  */

@@ -42,7 +42,7 @@ extern char lbl_83531160[];
 ts4_word KeGetCurrentProcessType();
 ts4_word KeSetEvent();
 ts4_word KeTlsGetValue();
-ts4_word fn_830B9B50();
+ts4_word ts4l_buf_reserve_words_830B9B50();
 ts4_word fn_830DD9E0();
 ts4_word fn_830DFD68();
 ts4_word fn_830FEF70();
@@ -1024,12 +1024,12 @@ void ts4_get_u8_off2abf_830DC2C0(ts4_word a0)
     return;
 }
 
-/* Loader_DLL.xex 0x830DD900: if_call_seq fn_830B9B50, u32@0x30 */
+/* Loader_DLL.xex 0x830DD900: if_call_seq ts4l_buf_reserve_words_830B9B50, u32@0x30 */
 ts4_word ts4_if_call_seq_fn_830B9B50_830DD900(ts4_word a0)
 {
     ts4_word t1;
 
-    t1 = fn_830B9B50((ts4_word)a0, (ts4_word)70);
+    t1 = ts4l_buf_reserve_words_830B9B50((ts4_word)a0, (ts4_word)70);
     if ((ts4_word)t1 != 0) {
         *(ts4_word *)((char *)(ts4_word)(a0) + 48) = (ts4_word)t1;
     }

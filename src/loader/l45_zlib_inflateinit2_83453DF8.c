@@ -37,7 +37,7 @@ enum { TS4L_METHOD = 0, TS4L_BLOCKS = 7 };
 /* inflate_blocks_new, zcalloc, zcfree, adler32, inflateReset, inflateEnd. */
 void *fn_83465BE8(ts4l_zstream *z, unsigned long (*check)(unsigned long, const unsigned char *, unsigned int),
                   unsigned int w);
-void *fn_83465AB0(void *opaque, unsigned int items, unsigned int size);
+void *ts4l_png2_zlib_zcalloc_83465AB0(void *opaque, unsigned int items, unsigned int size);
 void ts4_tailcall_fn_8340D830_83465B10(void *opaque, void *address);
 unsigned long fn_834637F0(unsigned long adler, const unsigned char *buf, unsigned int len);
 int ts4l_zlib_inflateEnd_83453D70(ts4l_zstream *z);
@@ -53,7 +53,7 @@ int ts4l_zlib_inflateInit2__83453DF8(ts4l_zstream *z, int w, const char *version
         return TS4L_Z_STREAM_ERROR;
     z->msg = 0;
     if (z->zalloc == 0) {
-        z->zalloc = fn_83465AB0;
+        z->zalloc = ts4l_png2_zlib_zcalloc_83465AB0;
         z->opaque = 0;
     }
     if (z->zfree == 0)

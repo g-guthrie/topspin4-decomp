@@ -13,11 +13,11 @@ static const double lbl_8307B2F0[8] = {
 };
 
 void ts4_get_u32_off50_83467CA0(void); /* jpeg_idct_1x1 */
-void fn_834676C8(void);                /* jpeg_idct_2x2 */
-void fn_83467390(void);                /* jpeg_idct_4x4 */
-void fn_83466EE8(void);                /* jpeg_idct_islow */
-void fn_83466A58(void);                /* jpeg_idct_ifast */
-void fn_83466608(void);                /* jpeg_idct_float */
+void ts4l_jpeg_idct_2x2_834676C8(void);                /* jpeg_idct_2x2 */
+void ts4l_jpeg_idct_4x4_83467390(void);                /* jpeg_idct_4x4 */
+void ts4l_jpeg_idct_islow_83466EE8(void);                /* jpeg_idct_islow */
+void ts4l_jpeg_idct_ifast_83466A58(void);                /* jpeg_idct_ifast */
+void ts4l_jpeg_idct_float_83466608(void);                /* jpeg_idct_float */
 
 enum {
     TS4L_JERR_BAD_DCTSIZE = 0x07,
@@ -42,11 +42,11 @@ void ts4l_jpeg_idct_start_pass_83459BD0(struct ts4l_jpeg_decomp *cinfo)
             method = 0;
             break;
         case 2:
-            method_ptr = fn_834676C8;
+            method_ptr = ts4l_jpeg_idct_2x2_834676C8;
             method = 0;
             break;
         case 4:
-            method_ptr = fn_83467390;
+            method_ptr = ts4l_jpeg_idct_4x4_83467390;
             method = 0;
             break;
         case 8:
@@ -54,17 +54,17 @@ void ts4l_jpeg_idct_start_pass_83459BD0(struct ts4l_jpeg_decomp *cinfo)
             case 0:
             case 3:
             case 5:
-                method_ptr = fn_83466EE8;
+                method_ptr = ts4l_jpeg_idct_islow_83466EE8;
                 method = 0;
                 break;
             case 1:
             case 4:
             case 6:
-                method_ptr = fn_83466A58;
+                method_ptr = ts4l_jpeg_idct_ifast_83466A58;
                 method = 1;
                 break;
             case 2:
-                method_ptr = fn_83466608;
+                method_ptr = ts4l_jpeg_idct_float_83466608;
                 method = 2;
                 break;
             default:

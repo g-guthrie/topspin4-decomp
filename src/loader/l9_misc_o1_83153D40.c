@@ -300,7 +300,7 @@ short ts4l_short_table_lookup_83163D30(ts4l_short_table *t)
     return (short)v;
 }
 
-int fn_83177CD8();
+int ts4l_entry_mode_is_zero_83177CD8();
 
 typedef struct ts4l_item_scan {
     char p[0x1c0];
@@ -314,7 +314,7 @@ int ts4l_item_scan_any_failed_8317AEE8(ts4l_item_scan *s)
 {
     unsigned i;
     for (i = 0; i < s->n; i++) {
-        if (fn_83177CD8(s->obj, i) == 0) return 1;
+        if (ts4l_entry_mode_is_zero_83177CD8(s->obj, i) == 0) return 1;
     }
     return 0;
 }

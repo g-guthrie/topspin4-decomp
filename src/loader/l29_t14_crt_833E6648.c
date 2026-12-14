@@ -1,6 +1,6 @@
 /* Loader_DLL.xex 0x833E6648-0x833E671C, executable version 0.0.0.3. */
 /* Statically linked MSVC CRT: _fpclass. */
-extern int fn_833E8CD0(double x);
+extern int ts4l_double_special_class_833E8CD0(double x);
 extern double lbl_8300C968;
 
 int ts4l_crt_fpclass_833E6648(double x)
@@ -11,7 +11,7 @@ int ts4l_crt_fpclass_833E6648(double x)
     int t, r;
     ex = s[0] & 0x7ff0;
     if (ex == 0x7ff0) {
-        t = fn_833E8CD0(x);
+        t = ts4l_double_special_class_833E8CD0(x);
         switch (t) {
         case 1: r = 0x200; break;
         case 2: r = 4; break;

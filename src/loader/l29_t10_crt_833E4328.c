@@ -2,7 +2,7 @@
 /* Statically linked MSVC CRT: _wcsicmp and _wcslwr_s (ASCII-range case folding). */
 typedef unsigned long ts4l_u32;
 extern ts4l_u32 *ts4_if_call_seq_fn_833E8350_833E9F90(void);
-extern void fn_833E9D50(ts4l_u32 *e);
+extern void ts4l_call_handler_or_break_833E9D50(ts4l_u32 *e);
 extern ts4l_u32 fn_833F5438(unsigned short *s, ts4l_u32 n);
 
 int ts4l_crt_wcsicmp_833E4328(const unsigned short *a, const unsigned short *b)
@@ -12,13 +12,13 @@ int ts4l_crt_wcsicmp_833E4328(const unsigned short *a, const unsigned short *b)
     if (a == 0) {
         e = ts4_if_call_seq_fn_833E8350_833E9F90();
         *e = 22;
-        fn_833E9D50(e);
+        ts4l_call_handler_or_break_833E9D50(e);
         return 0x7fffffff;
     }
     if (b == 0) {
         e = ts4_if_call_seq_fn_833E8350_833E9F90();
         *e = 22;
-        fn_833E9D50(e);
+        ts4l_call_handler_or_break_833E9D50(e);
         return 0x7fffffff;
     }
     do {
@@ -36,14 +36,14 @@ int ts4l_crt_wcslwr_s_833E5790(unsigned short *s, ts4l_u32 n)
     if (s == 0) {
         e = ts4_if_call_seq_fn_833E8350_833E9F90();
         *e = 22;
-        fn_833E9D50(e);
+        ts4l_call_handler_or_break_833E9D50(e);
         return 22;
     }
     if (fn_833F5438(s, n) >= n) {
         *s = 0;
         e = ts4_if_call_seq_fn_833E8350_833E9F90();
         *e = 22;
-        fn_833E9D50(e);
+        ts4l_call_handler_or_break_833E9D50(e);
         return 22;
     }
     while (*s != 0) {
@@ -62,13 +62,13 @@ int ts4l_crt_wcsnicmp_833E50F8(const unsigned short *a, const unsigned short *b,
         if (a == 0) {
             e = ts4_if_call_seq_fn_833E8350_833E9F90();
             *e = 22;
-            fn_833E9D50(e);
+            ts4l_call_handler_or_break_833E9D50(e);
             return 0x7fffffff;
         }
         if (b == 0) {
             e = ts4_if_call_seq_fn_833E8350_833E9F90();
             *e = 22;
-            fn_833E9D50(e);
+            ts4l_call_handler_or_break_833E9D50(e);
             return 0x7fffffff;
         }
         do {
@@ -91,13 +91,13 @@ int ts4l_crt_wcsnicmp_833E51C0(const unsigned short *a, const unsigned short *b,
         if (a == 0) {
             e = ts4_if_call_seq_fn_833E8350_833E9F90();
             *e = 22;
-            fn_833E9D50(e);
+            ts4l_call_handler_or_break_833E9D50(e);
             return 0x7fffffff;
         }
         if (b == 0) {
             e = ts4_if_call_seq_fn_833E8350_833E9F90();
             *e = 22;
-            fn_833E9D50(e);
+            ts4l_call_handler_or_break_833E9D50(e);
             return 0x7fffffff;
         }
         do {
@@ -117,14 +117,14 @@ int ts4l_crt_wcslwr_s_833E5838(unsigned short *s, ts4l_u32 n)
     if (s == 0) {
         e = ts4_if_call_seq_fn_833E8350_833E9F90();
         *e = 22;
-        fn_833E9D50(e);
+        ts4l_call_handler_or_break_833E9D50(e);
         return 22;
     }
     if (fn_833F5438(s, n) >= n) {
         *s = 0;
         e = ts4_if_call_seq_fn_833E8350_833E9F90();
         *e = 22;
-        fn_833E9D50(e);
+        ts4l_call_handler_or_break_833E9D50(e);
         return 22;
     }
     while (*s != 0) {

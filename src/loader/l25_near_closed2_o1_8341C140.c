@@ -13,9 +13,9 @@ extern ts4l_u32 fn_83424F68(ts4l_u32 ctx, const unsigned char *data, ts4l_u32 le
 extern void *fn_833E3A30(void *dst, int value, ts4l_u32 n);
 extern ts4l_u32 ts4l_if_call_seq_fn_8340D710_8344C640(void *png, ts4l_u32 size);
 extern void ts4l_if_call_seq_u32_off550_83445FF8(void *png, ts4l_u32 a, ts4l_u32 b, ts4l_u32 c);
-extern ts4l_u32 fn_83445960(void *png, ts4l_u32 a, ts4l_u32 b, ts4l_u32 c, ts4l_u32 d);
+extern ts4l_u32 ts4l_png2_png_set_filter_heuristics_83445960(void *png, ts4l_u32 a, ts4l_u32 b, ts4l_u32 c, ts4l_u32 d);
 extern int ts4_tailcall_fn_83453DF8_83453F50(void *zs, const char *version, ts4l_u32 size);
-extern void fn_8343FD80(void *png, const char *msg);
+extern void ts4l_png2_png_error_8343FD80(void *png, const char *msg);
 extern ts4l_u32 ts4l_if_call_seq_u32_off54c_83449D98(void *png, ts4l_u32 a, ts4l_u32 b);
 extern void fn_8343FF78(void);
 extern void ts4_tailcall_fn_8344C6B0_8343FFE8(void);
@@ -76,7 +76,7 @@ ts4l_u32 ts4l_png_reset_83445E10(char *p)
     *(ts4l_u32 *)(p + 1440) = 8192;
     *(ts4l_u32 *)(p + 1436) = ts4l_if_call_seq_fn_8340D710_8344C640(p, 8192);
     ts4l_if_call_seq_u32_off550_83445FF8(p, 0, 0, 0);
-    return fn_83445960(p, 0, 1, 0, 0);
+    return ts4l_png2_png_set_filter_heuristics_83445960(p, 0, 1, 0, 0);
 }
 
 /* Same reset plus the zlib inflateInit status check (version mismatch, memory and stream errors). */
@@ -95,12 +95,12 @@ ts4l_u32 ts4l_png_create_read_83446408(char *p)
     r = ts4_tailcall_fn_83453DF8_83453F50(p + 1380, lbl_83005EE0, 56);
     if (r != -6) {
         if (r != -4 && r != -2) {
-            if (r != 0) fn_8343FD80(p, lbl_83075A0C);
+            if (r != 0) ts4l_png2_png_error_8343FD80(p, lbl_83075A0C);
         } else {
-            fn_8343FD80(p, lbl_83075A30);
+            ts4l_png2_png_error_8343FD80(p, lbl_83075A30);
         }
     } else {
-        fn_8343FD80(p, lbl_83075A20);
+        ts4l_png2_png_error_8343FD80(p, lbl_83075A20);
     }
     *(ts4l_u32 *)(p + 1392) = *(ts4l_u32 *)(p + 1436);
     *(ts4l_u32 *)(p + 1396) = *(ts4l_u32 *)(p + 1440);
@@ -122,7 +122,7 @@ void ts4l_png_write_ihdr_834451F0(void *png, Ts4lPngInfo *info)
     if (info->valid & 0x8) {
         fn_83450770(png, info->palette, info->num_palette);
     } else if (info->color_type == 3) {
-        fn_8343FD80(png, lbl_830755A0);
+        ts4l_png2_png_error_8343FD80(png, lbl_830755A0);
     }
 }
 

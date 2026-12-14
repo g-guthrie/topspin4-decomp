@@ -21,7 +21,7 @@ typedef struct ts4l_locale {
 extern ts4l_locale lbl_8352CA04;
 
 int *fn_833E9F90(void);
-void fn_833E9D50(void);
+void ts4l_call_handler_or_break_833E9D50(void);
 int fn_8340F118(int codepage, int flags, const ts4l_wchar *wide, int cchwide, char *mb,
                 int cchmb, const char *defchar, int *used_default);
 unsigned int fn_8340D118(void);
@@ -38,7 +38,7 @@ ts4l_size_t ts4l_wcstombs_833FBC80(char *s, const ts4l_wchar *pwcs, ts4l_size_t 
         return 0;
     if (pwcs == 0) {
         *fn_833E9F90() = 22;
-        fn_833E9D50();
+        ts4l_call_handler_or_break_833E9D50();
         return (ts4l_size_t)-1;
     }
     if (s) {

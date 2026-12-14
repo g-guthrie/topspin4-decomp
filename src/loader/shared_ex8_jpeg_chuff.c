@@ -1,0 +1,15 @@
+/* Loader bindings for the shared ex8_jpeg_chuff implementation. */
+#define ex8_jpeg_make_c_derived_tbl_882FBA80 ts4l_ex8_jpeg_make_c_derived_tbl_8345CBE0
+#define ex8_emit_bits_882FBD78 ts4l_ex8_emit_bits_8345CED8
+#define ex8_encode_one_block_882FBED0 ts4l_ex8_encode_one_block_8345D090
+#define ex8_emit_restart_882FC0E0 ts4l_ex8_emit_restart_8345D2A0
+#define ex8_finish_pass_huff_882FC360 ts4l_ex8_finish_pass_huff_8345D520
+#define ex8_encode_mcu_gather_882FC448 ts4l_ex8_encode_mcu_gather_8345D778
+#define ex8_start_pass_huff_882FCE00 ts4l_ex8_start_pass_huff_8345E130
+#define ex8_jinit_huff_encoder_882FCFE0 ts4l_ex8_jinit_huff_encoder_8345E310
+#define memset fn_833E3A30
+#define lbl_88025F10 lbl_8307A868
+#define ts4_if_get_u32_off20_882FBD18 ts4l_if_get_u32_off20_8345CE78
+#define ts4_jpeg_finish_pass_gather_882FC9D0 ts4l_jpeg_finish_pass_gather_8345DD00
+#define fn_882FC1D0 fn_8345D390
+#include "../xbox360/ex8_jpeg_chuff.c"

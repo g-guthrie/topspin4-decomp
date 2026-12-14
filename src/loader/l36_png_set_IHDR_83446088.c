@@ -21,7 +21,7 @@ typedef struct {
 
 extern const char lbl_8307593C[];
 extern const char lbl_830758FC[];
-extern void fn_8343FD80(void *png_ptr, const char *msg);
+extern void ts4l_png2_png_error_8343FD80(void *png_ptr, const char *msg);
 extern void ts4_if_get_u32_off544_8343FDB8(void *png_ptr, const char *msg);
 
 #define PNG_COLOR_MASK_COLOR 2
@@ -34,7 +34,7 @@ void ts4l_png_set_IHDR_83446088(void *png_ptr, png_info *info_ptr, png_uint_32 w
 {
     if (png_ptr == 0 || info_ptr == 0) return;
     if (width > 1000000L || height > 1000000L) {
-        fn_8343FD80(png_ptr, lbl_8307593C);
+        ts4l_png2_png_error_8343FD80(png_ptr, lbl_8307593C);
     }
     info_ptr->width = width;
     info_ptr->height = height;

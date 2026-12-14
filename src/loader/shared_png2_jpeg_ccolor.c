@@ -1,0 +1,12 @@
+/* Loader bindings for the shared png2_jpeg_ccolor implementation. */
+#define png2_jpeg_jinit_color_converter_88300F78 ts4l_png2_jpeg_jinit_color_converter_834624B8
+#define ts4_noop_881B3360 ts4_fn_834624B0
+#define ex8_grayscale_convert_88300E80 ts4l_jpeg_grayscale_convert_834623B8
+#define ex8_rgb_ycc_start_883008F8 ts4l_jpeg_rgb_ycc_start_83461E30
+#define ex8_rgb_gray_convert_88300C00 ts4l_jpeg_rgb_gray_convert_83462138
+#define ex8_bgr_gray_convert_88300CA0 ts4l_jpeg_bgr_gray_convert_834621D8
+#define ex8_rgb_ycc_convert_883009C8 ts4l_jpeg_rgb_ycc_convert_83461F00
+#define ex8_bgr_ycc_convert_88300AE0 ts4l_jpeg_bgr_ycc_convert_83462018
+#define ex8_cmyk_ycck_convert_88300D48 ts4l_jpeg_cmyk_ycck_convert_83462280
+#define ex8_null_convert_88300EF0 ts4l_jpeg_null_convert_83462428
+#include "../xbox360/png2_jpeg_ccolor.c"

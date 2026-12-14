@@ -34,7 +34,7 @@ extern char lbl_8307AD6C[];
 extern char lbl_8307AD48[];
 extern char lbl_8307AD28[];
 
-void fn_8343FD80(ts4l_png_state *png, const char *msg);
+void ts4l_png2_png_error_8343FD80(ts4l_png_state *png, const char *msg);
 void fn_83449D78(ts4l_png_state *png, ts4l_u8 *buf, ts4l_u32 n);
 void fn_83440030(ts4l_png_state *png, ts4l_u8 *buf, ts4l_u32 n);
 void fn_834552D0(ts4l_png_state *png, int skip);
@@ -50,10 +50,10 @@ void ts4l_png_handle_ihdr_834553C8(ts4l_png_state *png, ts4l_png_info *info, ts4
     int interlace_type;
 
     if (png->mode != 0)
-        fn_8343FD80(png, lbl_8307AE2C);
+        ts4l_png2_png_error_8343FD80(png, lbl_8307AE2C);
 
     if (length != 13)
-        fn_8343FD80(png, lbl_8307AE18);
+        ts4l_png2_png_error_8343FD80(png, lbl_8307AE18);
 
     png->mode |= 1;
 
@@ -72,26 +72,26 @@ void ts4l_png_handle_ihdr_834553C8(ts4l_png_state *png, ts4l_png_info *info, ts4
     interlace_type = buf[12];
 
     if (width == 0 || width > 0x7fffffffu || height == 0 || height > 0x7fffffffu)
-        fn_8343FD80(png, lbl_8307ADFC);
+        ts4l_png2_png_error_8343FD80(png, lbl_8307ADFC);
 
     if (bit_depth != 1 && bit_depth != 2 && bit_depth != 4 && bit_depth != 8 && bit_depth != 16)
-        fn_8343FD80(png, lbl_8307ADE0);
+        ts4l_png2_png_error_8343FD80(png, lbl_8307ADE0);
 
     if (color_type < 0 || color_type == 1 || color_type == 5 || color_type > 6)
-        fn_8343FD80(png, lbl_8307ADC4);
+        ts4l_png2_png_error_8343FD80(png, lbl_8307ADC4);
 
     if ((color_type == 3 && bit_depth > 8) ||
         ((color_type == 2 || color_type == 4 || color_type == 6) && bit_depth < 8))
-        fn_8343FD80(png, lbl_8307AD90);
+        ts4l_png2_png_error_8343FD80(png, lbl_8307AD90);
 
     if (interlace_type >= 2)
-        fn_8343FD80(png, lbl_8307AD6C);
+        ts4l_png2_png_error_8343FD80(png, lbl_8307AD6C);
 
     if (compression_type != 0)
-        fn_8343FD80(png, lbl_8307AD48);
+        ts4l_png2_png_error_8343FD80(png, lbl_8307AD48);
 
     if (filter_type != 0)
-        fn_8343FD80(png, lbl_8307AD28);
+        ts4l_png2_png_error_8343FD80(png, lbl_8307AD28);
 
     png->width = width;
     png->height = height;

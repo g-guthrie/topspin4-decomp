@@ -28,7 +28,7 @@ extern ts4l_ioinfo *lbl_8354B980[];
 
 int *fn_833E9F90(void);
 int fn_833F0888(ts4l_file *stream);
-int fn_833FA6D0(ts4l_file *stream);
+int ts4l_crt_filbuf_833FA6D0(ts4l_file *stream);
 int fn_833FA1D0(int c);
 int fn_833FA420(ts4l_wchar *dst, const char *mb, unsigned int n);
 int fn_833FAA30(int c, ts4l_file *stream);
@@ -36,7 +36,7 @@ int fn_83409698(ts4l_file *stream);
 
 #define TS4L_PIOINFO(i) (lbl_8354B980[(i) >> 5] + ((i) & 31))
 #define TS4L_PIOINFO_SAFE(i) ((((i) != -1) && ((i) != -2)) ? TS4L_PIOINFO(i) : &lbl_8352C658)
-#define TS4L_GETC(s) (--(s)->cnt >= 0 ? 0xff & *(s)->ptr++ : fn_833FA6D0(s))
+#define TS4L_GETC(s) (--(s)->cnt >= 0 ? 0xff & *(s)->ptr++ : ts4l_crt_filbuf_833FA6D0(s))
 
 ts4l_wint ts4l_fgetwc_nolock_833FB560(ts4l_file *stream)
 {

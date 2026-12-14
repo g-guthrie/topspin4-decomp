@@ -2,7 +2,7 @@
  * libpng: png_do_read_transformations. */
 #include "l48_png.h"
 
-extern void fn_8343FD80(void *png, const char *msg);
+extern void ts4l_png2_png_error_8343FD80(void *png, const char *msg);
 extern void ts4l_png_do_expand_palette_83448E30(l48_png_row_info *ri, unsigned char *row, unsigned char *palette, unsigned char *trans, int num_trans);
 extern void ts4l_png_do_expand_834490D0(l48_png_row_info *ri, unsigned char *row, l48_png_color_16 *trans_values);
 extern void ts4l_png_do_gamma_834489D0(l48_png_row_info *ri, unsigned char *row, unsigned char *gamma_table, unsigned short **gamma_16_table, int gamma_shift);
@@ -18,7 +18,7 @@ extern char lbl_83075BD4[], lbl_83075BB0[];
 void ts4l_png_do_read_transformations_83449BB8(l48_png_struct *png_ptr)
 {
     if (png_ptr->row_buf == 0)
-        fn_8343FD80(png_ptr, lbl_83075BD4);
+        ts4l_png2_png_error_8343FD80(png_ptr, lbl_83075BD4);
     if (png_ptr->transformations & 0x1000) {
         if (png_ptr->row_info.color_type == 3) {
             ts4l_png_do_expand_palette_83448E30(&png_ptr->row_info, png_ptr->row_buf + 1, png_ptr->palette, png_ptr->trans, png_ptr->num_trans);
@@ -36,7 +36,7 @@ void ts4l_png_do_read_transformations_83449BB8(l48_png_struct *png_ptr)
     if (png_ptr->transformations & 0x40) {
         ts4l_png_do_dither_83449578(&png_ptr->row_info, png_ptr->row_buf + 1, png_ptr->palette_lookup, png_ptr->dither_index);
         if (png_ptr->row_info.rowbytes == 0)
-            fn_8343FD80(png_ptr, lbl_83075BB0);
+            ts4l_png2_png_error_8343FD80(png_ptr, lbl_83075BB0);
     }
     if (png_ptr->transformations & 0x8)
         fn_834483E8(&png_ptr->row_info, png_ptr->row_buf + 1, &png_ptr->shift);

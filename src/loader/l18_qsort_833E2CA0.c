@@ -4,7 +4,7 @@
 #define STKSIZ 30
 
 extern int *ts4_if_call_seq_fn_833E8350_833E9F90(void);
-extern void fn_833E9D50(void);
+extern void ts4l_call_handler_or_break_833E9D50(void);
 
 typedef int (*cmp_fn)(const void *, const void *);
 
@@ -49,17 +49,17 @@ void ts4l_qsort_833E2CA0(void *base, unsigned int num, unsigned int width, cmp_f
 
     if (!(base != 0 || num == 0)) {
         *ts4_if_call_seq_fn_833E8350_833E9F90() = 22;
-        fn_833E9D50();
+        ts4l_call_handler_or_break_833E9D50();
         return;
     }
     if (!(width > 0)) {
         *ts4_if_call_seq_fn_833E8350_833E9F90() = 22;
-        fn_833E9D50();
+        ts4l_call_handler_or_break_833E9D50();
         return;
     }
     if (!(comp != 0)) {
         *ts4_if_call_seq_fn_833E8350_833E9F90() = 22;
-        fn_833E9D50();
+        ts4l_call_handler_or_break_833E9D50();
         return;
     }
     if (num < 2)

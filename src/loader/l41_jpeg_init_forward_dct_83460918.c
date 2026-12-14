@@ -28,10 +28,10 @@ typedef struct ts4l_compress_struct {
 
 extern void fn_8345F5D0(void);
 extern void fn_8345F9F8(void);
-extern void fn_83468E28(void);
-extern void fn_83468B28(void);
+extern void ts4l_ex8_jpeg_fdct_islow_83468E28(void);
+extern void ts4l_ex8_jpeg_fdct_ifast_83468B28(void);
 extern void fn_8345FF08(void);
-extern void fn_83467CE0(void);
+extern void ts4l_jpeg_fdct_float_83467CE0(void);
 
 void ts4l_jpeg_init_forward_dct_83460918(ts4l_compress_struct *cinfo)
 {
@@ -47,17 +47,17 @@ void ts4l_jpeg_init_forward_dct_83460918(ts4l_compress_struct *cinfo)
     case 3:
     case 5:
         fdct->forward_DCT = fn_8345F9F8;
-        fdct->do_dct = fn_83468E28;
+        fdct->do_dct = ts4l_ex8_jpeg_fdct_islow_83468E28;
         break;
     case 1:
     case 4:
     case 6:
         fdct->forward_DCT = fn_8345F9F8;
-        fdct->do_dct = fn_83468B28;
+        fdct->do_dct = ts4l_ex8_jpeg_fdct_ifast_83468B28;
         break;
     case 2:
         fdct->forward_DCT = fn_8345FF08;
-        fdct->do_float_dct = fn_83467CE0;
+        fdct->do_float_dct = ts4l_jpeg_fdct_float_83467CE0;
         break;
     default:
         cinfo->err->msg_code = 48;

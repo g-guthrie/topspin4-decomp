@@ -1,0 +1,10 @@
+/* Loader shares this implementation with Swing. Bind the Loader symbols
+ * before compiling so changes are checked against each module separately. */
+#define ts4_cfg_set_color_bit3_8828BB88 ts4l_cfg_set_color_bit3_830B0EB8
+#define ts4_cfg_set_depth_compare_8828C2E0 ts4l_cfg_set_depth_compare_830B1678
+#define ts4_cfg_set_backface_enable_8828C358 ts4l_cfg_set_backface_enable_830B16F0
+#define ts4_cfg_set_stencil_fail_8828C3C0 ts4l_cfg_set_stencil_fail_830B1758
+#define ts4_cfg_set_stencil_zfail_8828C3F8 ts4l_cfg_set_stencil_zfail_830B1790
+#define ts4_cfg_set_back_stencil_fail_8828C490 ts4l_cfg_set_back_stencil_fail_830B1828
+#define ts4_cfg_set_back_stencil_zfail_8828C4C8 ts4l_cfg_set_back_stencil_zfail_830B1860
+#include "../xbox360/render_state_dirty_pairs.c"

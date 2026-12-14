@@ -3,7 +3,7 @@
 typedef unsigned long ts4l_u32;
 typedef struct Ts4lLoc { char pad[0x14]; unsigned f14; } Ts4lLoc;
 extern ts4l_u32 *ts4_if_call_seq_fn_833E8350_833E9F90(void);
-extern void fn_833E9D50(ts4l_u32 *e);
+extern void ts4l_call_handler_or_break_833E9D50(ts4l_u32 *e);
 extern int ts4_if_fn_833E5E28(int c, void *loc);
 extern Ts4lLoc *lbl_8352CA04;
 
@@ -14,13 +14,13 @@ int ts4l_crt_wcsicmp_l_833E4228(const unsigned short *a, const unsigned short *b
     if (a == 0) {
         e = ts4_if_call_seq_fn_833E8350_833E9F90();
         *e = 22;
-        fn_833E9D50(e);
+        ts4l_call_handler_or_break_833E9D50(e);
         return 0x7fffffff;
     }
     if (b == 0) {
         e = ts4_if_call_seq_fn_833E8350_833E9F90();
         *e = 22;
-        fn_833E9D50(e);
+        ts4l_call_handler_or_break_833E9D50(e);
         return 0x7fffffff;
     }
     if (lbl_8352CA04->f14 == 0) {

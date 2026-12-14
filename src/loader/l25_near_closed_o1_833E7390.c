@@ -11,7 +11,7 @@ extern void ts4l_if_call_seq_fn_833E8E50_833E8EC8(ts4l_u32 arg);
 extern void ts4_if_call_seq_fn_833E8E50_833E8E98(ts4l_u32 code);
 extern void ts4_tailcall_KeBugCheck_833E8688(ts4l_u32 code);
 extern ts4l_u32 *ts4_if_call_seq_fn_833E8350_833E9F90(void);
-extern void fn_833E9D50(ts4l_u32 *e);
+extern void ts4l_call_handler_or_break_833E9D50(ts4l_u32 *e);
 extern ts4l_u32 fn_834637F0(ts4l_u32 adler, const ts4l_u8 *buf, ts4l_u32 len);
 extern void fn_833E3AD0(void *dst, const void *src, ts4l_u32 n);
 extern void ts4_if_get_u32_off544_8343FDB8(ts4l_u32 png, ts4l_u32 msg);
@@ -38,7 +38,7 @@ ts4l_u32 ts4l_crt_msize_833F5008(ts4l_u32 mem)
     if (mem == 0) {
         e = ts4_if_call_seq_fn_833E8350_833E9F90();
         *e = 22;
-        fn_833E9D50(e);
+        ts4l_call_handler_or_break_833E9D50(e);
         return (ts4l_u32)-1;
     }
     return fn_834107D8(ts4_get_u32_lbl_8354BA9C_83413808(), 0, mem);

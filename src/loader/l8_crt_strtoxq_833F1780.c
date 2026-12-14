@@ -23,7 +23,7 @@ typedef struct ts4l_locale {
 extern ts4l_locale lbl_8352CA04;
 
 int *fn_833E9F90(void);
-void fn_833E9D50(void);
+void ts4l_call_handler_or_break_833E9D50(void);
 int fn_833FAED8(int c, int mask, ts4l_locale *loc);
 
 ts4l_u64 ts4l_strtoxq_833F1780(const char *nptr, const char **endptr, int ibase, int flags)
@@ -38,12 +38,12 @@ ts4l_u64 ts4l_strtoxq_833F1780(const char *nptr, const char **endptr, int ibase,
         *endptr = nptr;
     if (nptr == 0) {
         *fn_833E9F90() = 22;
-        fn_833E9D50();
+        ts4l_call_handler_or_break_833E9D50();
         return 0;
     }
     if (ibase != 0 && (ibase < 2 || ibase > 36)) {
         *fn_833E9F90() = 22;
-        fn_833E9D50();
+        ts4l_call_handler_or_break_833E9D50();
         return 0;
     }
     p = nptr;

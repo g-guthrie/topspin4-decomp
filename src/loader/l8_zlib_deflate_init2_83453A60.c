@@ -5,7 +5,7 @@
 
 extern char *lbl_8307BE9C[];
 
-extern void *fn_83465AB0(void *opaque, ts4l_u32 items, ts4l_u32 size);
+extern void *ts4l_png2_zlib_zcalloc_83465AB0(void *opaque, ts4l_u32 items, ts4l_u32 size);
 extern void fn_83465B10(void *opaque, void *address);
 extern int fn_83452518(ts4l_zstream *strm);
 extern int fn_83453830(ts4l_zstream *strm);
@@ -27,7 +27,7 @@ int ts4l_zlib_deflate_init2_83453A60(ts4l_zstream *strm, int level, int method, 
 
     strm->msg = 0;
     if (strm->zalloc == 0) {
-        strm->zalloc = fn_83465AB0;
+        strm->zalloc = ts4l_png2_zlib_zcalloc_83465AB0;
         strm->opaque = (void *)0;
     }
     if (strm->zfree == 0)

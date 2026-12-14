@@ -7,7 +7,7 @@ typedef struct Ts4lCtx {
     void *buf;
 } Ts4lCtx;
 extern void *fn_8340D710(unsigned size, unsigned tag);
-extern int fn_8343F8F8(int n);
+extern int ts4l_create_refobj_8343F8F8(int n);
 extern int fn_8342AF68(Ts4lCtx *c, int *v, int flag);
 int ts4l_init_mode_83423E58(Ts4lCtx *c, int *v, unsigned mode)
 {
@@ -23,7 +23,7 @@ int ts4l_init_mode_83423E58(Ts4lCtx *c, int *v, unsigned mode)
         return 0;
     }
     if (mode == 2) {
-        r = fn_8343F8F8(0x400);
+        r = ts4l_create_refobj_8343F8F8(0x400);
         if (r < 0)
             return r;
         {

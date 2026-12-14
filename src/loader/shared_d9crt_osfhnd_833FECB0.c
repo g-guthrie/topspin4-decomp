@@ -1,0 +1,10 @@
+/* Loader bindings for the shared d9crt_osfhnd_88574950 implementation. */
+#define ts4_crt_set_osfhnd_88574950 ts4l_crt_set_osfhnd_833FECB0
+#define ts4_crt_free_osfhnd_885749D8 ts4l_crt_free_osfhnd_833FED38
+#define ts4_crt_get_osfhandle_88574A70 ts4l_crt_get_osfhandle_833FEDD0
+#define lbl_88D4DFE4 lbl_8354B968
+#define lbl_88D4E000 lbl_8354B980
+#define ts4_if_call_seq_fn_8856CD88_88567ED8 ts4_if_call_seq_fn_833E8350_833E9F90
+#define ts4_if_call_seq_fn_8856CD88_88567F10 ts4_if_call_seq_fn_833E8350_833E9FC8
+#define fn_8856D2C0 ts4l_call_handler_or_break_833E9D50
+#include "../xbox360/d9crt_osfhnd_88574950.c"

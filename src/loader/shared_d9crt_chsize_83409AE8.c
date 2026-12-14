@@ -1,0 +1,14 @@
+/* Loader bindings for the shared d9crt_chsize_88568D50 implementation. */
+#define ts4_crt_chsize_nolock_88568D50 ts4l_crt_chsize_nolock_83409AE8
+#define fn_88574700 ts4l_crt_lseeki64_nolock_833F9A88
+#define ts4_get_u32_lbl_88D4E11C_88581A90 ts4_get_u32_lbl_8354BA9C_83413808
+#define fn_885805C0 fn_83411680
+#define ts4_if_call_seq_fn_8856CD88_88567ED8 ts4_if_call_seq_fn_833E8350_833E9F90
+#define fn_8856C300 ts4l_crt_setmode_nolock_8340A0A0
+#define fn_885687F8 fn_833F8678
+#define ts4_if_call_seq_fn_8856CD88_88567F10 ts4_if_call_seq_fn_833E8350_833E9FC8
+#define fn_88580EB8 fn_83412960
+#define fn_88574A70 ts4l_crt_get_osfhandle_833FEDD0
+#define fn_8857BE98 fn_8340D8F0
+#define ts4_tailcall_fn_88582660_8857B840 ts4_tailcall_fn_8340F0C0_8340D118
+#include "../xbox360/d9crt_chsize_88568D50.c"

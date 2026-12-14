@@ -95,7 +95,7 @@ ts4_word fn_8340C4F8();
 ts4_word fn_8340CE50();
 ts4_word fn_8340D710();
 ts4_word fn_8340D830();
-ts4_word fn_83413AA0();
+ts4_word ts4l_local_alloc_83413AA0();
 ts4_word fn_83496E70();
 ts4_word fn_834B8568();
 ts4_word fn_834D2E00();
@@ -2321,10 +2321,10 @@ void ts4_set_u8_offd_83321E10(ts4_word a0, ts4_word a1, ts4_word a2)
     return;
 }
 
-/* Loader_DLL.xex 0x8332AA68: tailcall fn_83413AA0 */
+/* Loader_DLL.xex 0x8332AA68: tailcall ts4l_local_alloc_83413AA0 */
 ts4_word ts4_tailcall_fn_83413AA0_8332AA68(ts4_word a0)
 {
-    return fn_83413AA0((ts4_word)0, (ts4_word)a0);
+    return ts4l_local_alloc_83413AA0((ts4_word)0, (ts4_word)a0);
 }
 
 /* Loader_DLL.xex 0x8332B0C8: tailcall XeCryptRc4Ecb */

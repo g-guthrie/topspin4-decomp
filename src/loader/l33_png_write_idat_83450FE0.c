@@ -40,7 +40,7 @@ typedef struct Ts4lPng {
     ts4l_u32 flush_rows;
 } Ts4lPng;
 extern void ts4l_if_call_seq_fn_83450640_83450C28(Ts4lPng *png, const char *name, const ts4l_u8 *data, ts4l_u32 len);
-extern void fn_8343FD80(Ts4lPng *png, const char *msg);
+extern void ts4l_png2_png_error_8343FD80(Ts4lPng *png, const char *msg);
 extern void fn_833E3A30(void *p, int c, ts4l_u32 n);
 extern int ts4l_zlib_deflate_83452130(void *strm, int flush);
 extern int fn_83453830(void *strm);
@@ -69,9 +69,9 @@ void ts4l_png_write_filtered_row_83451290(Ts4lPng *png, ts4l_u8 *filtered_row)
         ret = ts4l_zlib_deflate_83452130((void *)&png->zs_next_in, 0);
         if (ret != 0) {
             if (png->zs_msg != 0)
-                fn_8343FD80(png, png->zs_msg);
+                ts4l_png2_png_error_8343FD80(png, png->zs_msg);
             else
-                fn_8343FD80(png, lbl_830756C0);
+                ts4l_png2_png_error_8343FD80(png, lbl_830756C0);
         }
         if (!png->zs_avail_out) {
             ts4l_png_write_idat_83450FE0(png, png->zbuf, png->zbuf_size);

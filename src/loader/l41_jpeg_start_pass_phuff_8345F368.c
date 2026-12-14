@@ -56,7 +56,7 @@ extern void ts4l_jpeg_encode_mcu_AC_refine_8345EEF0(void);
 extern void fn_8345F278(void);
 extern void ts4l_call_seq_u32_off18_8345F1F0(void);
 extern void *fn_833E3A30(void *dst, int c, unsigned long n);
-extern void fn_8345CBE0(ts4l_compress_struct *cinfo, int isDC, int tblno, void *pdtbl);
+extern void ts4l_ex8_jpeg_make_c_derived_tbl_8345CBE0(ts4l_compress_struct *cinfo, int isDC, int tblno, void *pdtbl);
 
 void ts4l_jpeg_start_pass_phuff_8345F368(ts4l_compress_struct *cinfo, int gather_statistics)
 {
@@ -109,7 +109,7 @@ void ts4l_jpeg_start_pass_phuff_8345F368(ts4l_compress_struct *cinfo, int gather
                 entropy->count_ptrs[tbl] = (long *)(*cinfo->mem->alloc_small)(cinfo, 1, 257 * sizeof(long));
             fn_833E3A30(entropy->count_ptrs[tbl], 0, 257 * sizeof(long));
         } else {
-            fn_8345CBE0(cinfo, is_DC_band, tbl, &entropy->derived_tbls[tbl]);
+            ts4l_ex8_jpeg_make_c_derived_tbl_8345CBE0(cinfo, is_DC_band, tbl, &entropy->derived_tbls[tbl]);
         }
     }
 

@@ -1,0 +1,12 @@
+/* Loader bindings for the shared d9crt_flsbuf_8856D948 implementation. */
+#define ts4_crt_flsbuf_8856D948 ts4l_crt_flsbuf_833E8F20
+#define ts4_if_call_seq_u32_off10_8856C3E0 ts4_if_call_seq_u32_off10_833F0888
+#define ts4_if_call_seq_fn_8856CD88_88567ED8 ts4_if_call_seq_fn_833E8350_833E9F90
+#define ts4_addr_lbl_88C30DA8_88567BC8 ts4_addr_lbl_8352C3D0_833F0488
+#define ts4_runtime_type_code_none ts4_fn_833F9D60
+#define ts4_crt_getbuf_885776D8 ts4l_crt_getbuf_833F9CD8
+#define fn_88568A40 fn_833F88C0
+#define lbl_88D4E000 lbl_8354B980
+#define lbl_88C313B0 lbl_8352C658
+#define fn_885747D0 fn_833F9B58
+#include "../xbox360/d9crt_flsbuf_8856D948.c"

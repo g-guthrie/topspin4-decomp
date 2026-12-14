@@ -58,3 +58,25 @@ python3 tools/loader_matching.py --fresh-analysis --record \
   and `units.json` entries, and refuses duplicates or overlapping ranges.
   Finish with the command above with `--record`, which refuses to record
   unless every listed symbol is a 100% match.
+
+## Shared implementations
+
+The `src/loader/shared_*` units bind Loader addresses and names before including
+the corresponding Swing source. Both modules compile their own objects with
+their own flags. After editing either side, check both builds.
+
+The first 130 shared units added 164 functions and 37,868 matched code bytes.
+The Loader total reached 9,868 functions and 606,032 of 4,650,084 measured
+code bytes (13.03271081%). This measurement used the command above with
+patched Jeff 0.3.5, Xbox 360 MSVC 16.00.10224.00 and objdiff-cli 3.7.1.
+The 2,580,480-byte XEX has SHA-256
+`8f9ed530c9cf32cf2ae33534ba1ca99e3abdcf2f5859bc8f68658e23187fd092`.
+
+After the build, run `python3 tools/check_loader_shared.py` with the original
+decompressed Loader DLL available locally. This checks the shared functions'
+instruction bytes and effective relocation targets and addends. The strict
+extent comparison accepted 79 functions directly. For the other 85, the split
+contains a trailing alignment word. The Loader check verifies that the extra
+word is zero in both the split and the retail image, ends at an eight-byte
+boundary, and has no relocations. It excludes that word from the byte count.
+This check covers function bodies. It does not validate a complete linked DLL.

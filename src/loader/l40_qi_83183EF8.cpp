@@ -8,7 +8,7 @@ extern "C" int memcmp(const void *, const void *, unsigned);
 struct L40QI { virtual void s0(); virtual long AddRef(); };
 extern "C" unsigned char lbl_830088B4[16];
 extern "C" unsigned char lbl_830088A4[16];
-extern "C" long fn_83182CE8(L40QI *, const unsigned char *, void **);
+extern "C" long ts4l_query_interface_83182CE8(L40QI *, const unsigned char *, void **);
 
 extern "C" long ts4l_query_interface_83183EF8(L40QI *self, const unsigned char *riid, void **ppv)
 {
@@ -20,7 +20,7 @@ extern "C" long ts4l_query_interface_83183EF8(L40QI *self, const unsigned char *
         *ppv = self ? (void *)((char *)self + 0x20) : 0;
         self->AddRef();
     } else {
-        hr = fn_83182CE8(self, riid, ppv);
+        hr = ts4l_query_interface_83182CE8(self, riid, ppv);
     }
     return hr;
 }
@@ -35,7 +35,7 @@ extern "C" long ts4l_query_interface_83184570(L40QI *self, const unsigned char *
         *ppv = self ? (void *)((char *)self + 0x20) : 0;
         self->AddRef();
     } else {
-        hr = fn_83182CE8(self, riid, ppv);
+        hr = ts4l_query_interface_83182CE8(self, riid, ppv);
     }
     return hr;
 }
@@ -50,7 +50,7 @@ extern "C" long ts4l_query_interface_83186640(L40QI *self, const unsigned char *
         *ppv = self ? (void *)((char *)self + 0x20) : 0;
         self->AddRef();
     } else {
-        hr = fn_83182CE8(self, riid, ppv);
+        hr = ts4l_query_interface_83182CE8(self, riid, ppv);
     }
     return hr;
 }
@@ -65,7 +65,7 @@ extern "C" long ts4l_query_interface_83186C48(L40QI *self, const unsigned char *
         *ppv = self ? (void *)((char *)self + 0x20) : 0;
         self->AddRef();
     } else {
-        hr = fn_83182CE8(self, riid, ppv);
+        hr = ts4l_query_interface_83182CE8(self, riid, ppv);
     }
     return hr;
 }
@@ -81,7 +81,7 @@ extern "C" long ts4l_query_interface_83187D68(L40QI *self, const unsigned char *
         *ppv = self ? (void *)((char *)self + 0x20) : 0;
         self->AddRef();
     } else {
-        hr = fn_83182CE8(self, riid, ppv);
+        hr = ts4l_query_interface_83182CE8(self, riid, ppv);
     }
     return hr;
 }

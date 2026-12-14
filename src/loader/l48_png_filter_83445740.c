@@ -7,14 +7,14 @@ extern int _setjmp(void *);
 #pragma intrinsic(_setjmp)
 #endif
 extern void ts4_if_get_u32_off544_8343FDB8(void *png, const char *msg);
-extern void fn_8343FD80(void *png, const char *msg);
+extern void ts4l_png2_png_error_8343FD80(void *png, const char *msg);
 extern void *ts4l_if_call_seq_fn_8340D710_8344C640(void *png, unsigned int size);
 extern l48_png_struct *fn_8344C5B0(int type);
 extern void ts4l_free_tag_pair_8344C6B0(void *png, void *ptr);
 extern void fn_8344C628(void *ptr);
 extern void ts4_set_u32_off548_8343FD68(void *png, void *error_ptr, void *error_fn, void *warn_fn);
 extern void ts4l_if_call_seq_u32_off550_83445FF8(void *png, void *io_ptr, void *write_fn, void *flush_fn);
-extern void fn_83445960(l48_png_struct *png, int method, int num_weights, double *weights, double *costs);
+extern void ts4l_png2_png_set_filter_heuristics_83445960(l48_png_struct *png, int method, int num_weights, double *weights, double *costs);
 extern char lbl_83075760[], lbl_8307573C[], lbl_83075714[], lbl_830756EC[], lbl_830756CC[];
 extern char lbl_83075780[], lbl_83075838[];
 extern char lbl_83075A0C[], lbl_830759F8[], lbl_830759E4[], lbl_83005EE0[];
@@ -86,7 +86,7 @@ void ts4l_png_set_filter_83445740(l48_png_struct *png_ptr, int method, int filte
                 png_ptr->do_filter = 0x08;
         }
     } else {
-        fn_8343FD80(png_ptr, lbl_830756CC);
+        ts4l_png2_png_error_8343FD80(png_ptr, lbl_830756CC);
     }
 }
 
@@ -104,11 +104,11 @@ l48_png_struct *ts4l_png_create_write_struct_83445D18(const char *user_png_ver, 
     }
     ts4_set_u32_off548_8343FD68(png_ptr, error_ptr, error_fn, warn_fn);
     if (user_png_ver == 0 || user_png_ver[0] != '1')
-        fn_8343FD80(png_ptr, lbl_83075838);
+        ts4l_png2_png_error_8343FD80(png_ptr, lbl_83075838);
     png_ptr->zbuf_size = 8192;
     png_ptr->zbuf = ts4l_if_call_seq_fn_8340D710_8344C640(png_ptr, 8192);
     ts4l_if_call_seq_u32_off550_83445FF8(png_ptr, 0, 0, 0);
-    fn_83445960(png_ptr, 0, 1, 0, 0);
+    ts4l_png2_png_set_filter_heuristics_83445960(png_ptr, 0, 1, 0, 0);
     return png_ptr;
 }
 
@@ -127,7 +127,7 @@ l48_png_struct *ts4l_png_create_read_struct_834462A0(const char *user_png_ver, v
     }
     ts4_set_u32_off548_8343FD68(png_ptr, error_ptr, error_fn, warn_fn);
     if (user_png_ver == 0 || user_png_ver[0] != '1')
-        fn_8343FD80(png_ptr, lbl_83075838);
+        ts4l_png2_png_error_8343FD80(png_ptr, lbl_83075838);
     png_ptr->zbuf_size = 8192;
     png_ptr->zbuf = ts4l_if_call_seq_fn_8340D710_8344C640(png_ptr, 8192);
     png_ptr->zstream.zalloc = (void *)ts4l_alloc_zero_8343FF78;
@@ -137,12 +137,12 @@ l48_png_struct *ts4l_png_create_read_struct_834462A0(const char *user_png_ver, v
     if (ret != -6) {
         if (ret != -4 && ret != -2) {
             if (ret != 0)
-                fn_8343FD80(png_ptr, lbl_83075A0C);
+                ts4l_png2_png_error_8343FD80(png_ptr, lbl_83075A0C);
         } else {
-            fn_8343FD80(png_ptr, lbl_830759F8);
+            ts4l_png2_png_error_8343FD80(png_ptr, lbl_830759F8);
         }
     } else {
-        fn_8343FD80(png_ptr, lbl_830759E4);
+        ts4l_png2_png_error_8343FD80(png_ptr, lbl_830759E4);
     }
     png_ptr->zstream.next_out = png_ptr->zbuf;
     png_ptr->zstream.avail_out = png_ptr->zbuf_size;

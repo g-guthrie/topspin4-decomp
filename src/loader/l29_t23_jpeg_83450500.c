@@ -31,12 +31,12 @@ typedef struct Ts4lJCinfo {
 } Ts4lJCinfo;
 
 extern void fn_834636F0(Ts4lJCinfo *cinfo, int v);
-extern void fn_834624B8(Ts4lJCinfo *cinfo);
+extern void ts4l_png2_jpeg_jinit_color_converter_834624B8(Ts4lJCinfo *cinfo);
 extern void fn_83461BE8(Ts4lJCinfo *cinfo);
 extern void fn_834610E0(Ts4lJCinfo *cinfo, int v);
 extern void fn_83460918(Ts4lJCinfo *cinfo);
 extern void fn_8345F560(Ts4lJCinfo *cinfo);
-extern void fn_8345E310(Ts4lJCinfo *cinfo);
+extern void ts4l_ex8_jinit_huff_encoder_8345E310(Ts4lJCinfo *cinfo);
 extern void fn_8345CA98(Ts4lJCinfo *cinfo, int v);
 extern void fn_8345C140(Ts4lJCinfo *cinfo, int v);
 extern void ts4l_get_u32_off4_83450460(Ts4lJCinfo *cinfo);
@@ -45,7 +45,7 @@ void ts4l_jpeg_jinit_compress_master_83450500(Ts4lJCinfo *cinfo)
 {
     fn_834636F0(cinfo, 0);
     if (!cinfo->raw_data_in) {
-        fn_834624B8(cinfo);
+        ts4l_png2_jpeg_jinit_color_converter_834624B8(cinfo);
         fn_83461BE8(cinfo);
         fn_834610E0(cinfo, 0);
     }
@@ -57,7 +57,7 @@ void ts4l_jpeg_jinit_compress_master_83450500(Ts4lJCinfo *cinfo)
         if (cinfo->progressive_mode)
             fn_8345F560(cinfo);
         else
-            fn_8345E310(cinfo);
+            ts4l_ex8_jinit_huff_encoder_8345E310(cinfo);
     }
     fn_8345CA98(cinfo, (cinfo->num_scans > 1 || cinfo->optimize_coding) ? 1 : 0);
     fn_8345C140(cinfo, 0);

@@ -25,10 +25,10 @@ void fn_8340BD08(ts4l_u64 *out);
 void fn_831AF940(int a, int b, int c, int d);
 ts4l_word fn_83430B48();
 ts4l_word fn_83477E40();
-ts4l_word fn_833F25C8();
-ts4l_word fn_833F26A0();
+ts4l_word ts4l_crt_cftof_833F25C8();
+ts4l_word ts4l_crt_cftog_833F26A0();
 ts4l_word fn_833F2000();
-ts4l_word fn_833F1F08();
+ts4l_word ts4l_crt_cftoe_833F1F08();
 
 /* Calls fn on each of count elements spaced stride bytes apart. */
 void ts4l_call_for_each_strided_830A02B0(char *p, u32 stride, int count, void (*fn)(void *))
@@ -71,14 +71,14 @@ ts4l_word ts4l_if_tail_833F27D8(ts4l_word a0, ts4l_word a1, ts4l_word a2, int a3
 {
     if ((int)a3 != 101 && (int)a3 != 69) {
         if ((int)a3 == 102) {
-            return fn_833F25C8((ts4l_word)a0, (ts4l_word)a1, (ts4l_word)a2, (ts4l_word)a4, (ts4l_word)a6, (ts4l_word)a6);
+            return ts4l_crt_cftof_833F25C8((ts4l_word)a0, (ts4l_word)a1, (ts4l_word)a2, (ts4l_word)a4, (ts4l_word)a6, (ts4l_word)a6);
         }
         if ((int)a3 != 97 && (int)a3 != 65) {
-            return fn_833F26A0((ts4l_word)a0, (ts4l_word)a1, (ts4l_word)a2, (ts4l_word)a4, (ts4l_word)a5, (ts4l_word)a6);
+            return ts4l_crt_cftog_833F26A0((ts4l_word)a0, (ts4l_word)a1, (ts4l_word)a2, (ts4l_word)a4, (ts4l_word)a5, (ts4l_word)a6);
         }
         return fn_833F2000((ts4l_word)a0, (ts4l_word)a1, (ts4l_word)a2, (ts4l_word)a4, (ts4l_word)a5, (ts4l_word)a6);
     }
-    return fn_833F1F08((ts4l_word)a0, (ts4l_word)a1, (ts4l_word)a2, (ts4l_word)a4, (ts4l_word)a5, (ts4l_word)a6);
+    return ts4l_crt_cftoe_833F1F08((ts4l_word)a0, (ts4l_word)a1, (ts4l_word)a2, (ts4l_word)a4, (ts4l_word)a5, (ts4l_word)a6);
 }
 
 ts4l_word ts4l_if_call_seq_u32_off10_834385B0(ts4l_word a0, ts4l_word a1, ts4l_word a2, ts4l_word a3, ts4l_word a4, ts4l_word a5, ts4l_word a6, ts4l_word a7)

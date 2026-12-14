@@ -35,7 +35,7 @@ typedef struct Ts4lPng {
     ts4l_u8 channels;
     ts4l_u8 usr_channels;
 } Ts4lPng;
-extern void fn_8343FD80(Ts4lPng *png, const char *msg);
+extern void ts4l_png2_png_error_8343FD80(Ts4lPng *png, const char *msg);
 extern void ts4_if_get_u32_off544_8343FDB8(Ts4lPng *png, const char *msg);
 extern void ts4l_if_call_seq_fn_83450640_83450C28(Ts4lPng *png, const char *name, const ts4l_u8 *data, ts4l_u32 len);
 extern void fn_8343FF78(void);
@@ -56,12 +56,12 @@ void ts4l_png_write_ihdr_83450C88(Ts4lPng *png, ts4l_u32 width, ts4l_u32 height,
             png->channels = 1;
             break;
         default:
-            fn_8343FD80(png, lbl_8307AACC);
+            ts4l_png2_png_error_8343FD80(png, lbl_8307AACC);
         }
         break;
     case 2:
         if (bit_depth != 8 && bit_depth != 16)
-            fn_8343FD80(png, lbl_8307AAF4);
+            ts4l_png2_png_error_8343FD80(png, lbl_8307AAF4);
         png->channels = 3;
         break;
     case 3:
@@ -70,21 +70,21 @@ void ts4l_png_write_ihdr_83450C88(Ts4lPng *png, ts4l_u32 width, ts4l_u32 height,
             png->channels = 1;
             break;
         default:
-            fn_8343FD80(png, lbl_8307AB14);
+            ts4l_png2_png_error_8343FD80(png, lbl_8307AB14);
         }
         break;
     case 4:
         if (bit_depth != 8 && bit_depth != 16)
-            fn_8343FD80(png, lbl_8307AB3C);
+            ts4l_png2_png_error_8343FD80(png, lbl_8307AB3C);
         png->channels = 2;
         break;
     case 6:
         if (bit_depth != 8 && bit_depth != 16)
-            fn_8343FD80(png, lbl_8307AB68);
+            ts4l_png2_png_error_8343FD80(png, lbl_8307AB68);
         png->channels = 4;
         break;
     default:
-        fn_8343FD80(png, lbl_8307AB8C);
+        ts4l_png2_png_error_8343FD80(png, lbl_8307AB8C);
     }
     if (compression_type != 0) {
         ts4_if_get_u32_off544_8343FDB8(png, lbl_8307AAA8);

@@ -4,7 +4,7 @@
 #include "l48_png.h"
 
 extern void ts4_if_get_u32_off544_8343FDB8(void *png, const char *msg);
-extern void fn_8343FD80(void *png, const char *msg);
+extern void ts4l_png2_png_error_8343FD80(void *png, const char *msg);
 extern int ts4l_zlib_deflate_83452130(void *strm, int flush);
 extern void ts4l_png_write_idat_83450FE0(void *png, unsigned char *data, unsigned int len);
 extern void ts4_if_get_u32_off620_83445FE0(void *png);
@@ -24,9 +24,9 @@ void ts4l_png_write_flush_83445578(l48_png_struct *png_ptr)
         wrote_IDAT = 0;
         if (ret != 0) {
             if (png_ptr->zstream.msg != 0)
-                fn_8343FD80(png_ptr, png_ptr->zstream.msg);
+                ts4l_png2_png_error_8343FD80(png_ptr, png_ptr->zstream.msg);
             else
-                fn_8343FD80(png_ptr, lbl_830756C0);
+                ts4l_png2_png_error_8343FD80(png_ptr, lbl_830756C0);
         }
         if (!png_ptr->zstream.avail_out) {
             ts4l_png_write_idat_83450FE0(png_ptr, png_ptr->zbuf, png_ptr->zbuf_size);

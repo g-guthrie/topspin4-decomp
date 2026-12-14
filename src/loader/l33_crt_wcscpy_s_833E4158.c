@@ -2,7 +2,7 @@
 /* Statically linked MSVC CRT: wcscpy_s. */
 typedef unsigned long ts4l_u32;
 extern ts4l_u32 *ts4_if_call_seq_fn_833E8350_833E9F90(void);
-extern void fn_833E9D50(ts4l_u32 *e);
+extern void ts4l_call_handler_or_break_833E9D50(ts4l_u32 *e);
 
 int ts4l_crt_wcscpy_s_833E4158(unsigned short *dest, ts4l_u32 size, const unsigned short *src)
 {
@@ -14,7 +14,7 @@ int ts4l_crt_wcscpy_s_833E4158(unsigned short *dest, ts4l_u32 size, const unsign
         if (!ok) {
             e = ts4_if_call_seq_fn_833E8350_833E9F90();
             *e = 22;
-            fn_833E9D50(e);
+            ts4l_call_handler_or_break_833E9D50(e);
             return 22;
         }
     }
@@ -22,7 +22,7 @@ int ts4l_crt_wcscpy_s_833E4158(unsigned short *dest, ts4l_u32 size, const unsign
         *dest = 0;
         e = ts4_if_call_seq_fn_833E8350_833E9F90();
         *e = 22;
-        fn_833E9D50(e);
+        ts4l_call_handler_or_break_833E9D50(e);
         return 22;
     }
     p = dest;
@@ -32,7 +32,7 @@ int ts4l_crt_wcscpy_s_833E4158(unsigned short *dest, ts4l_u32 size, const unsign
         *dest = 0;
         e = ts4_if_call_seq_fn_833E8350_833E9F90();
         *e = 34;
-        fn_833E9D50(e);
+        ts4l_call_handler_or_break_833E9D50(e);
         return 34;
     }
     return 0;
