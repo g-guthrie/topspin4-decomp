@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x881731B0: Shuts down and deletes every child in the pointer vector at +0x2c, clears the vector (cw4 memmove copy idiom), and on the last release calls fn_8890CBD0 on the app's +0x114 object.
  * /Oc. Loop end re-read each pass; the clear is 'v->last = copy(v->last, v->last, v->first)' with the fn_88562DC0 memmove. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Child Child;
 typedef struct ChildVt {
     void (*destroy)(Child *, int);

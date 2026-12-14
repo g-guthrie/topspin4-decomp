@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x8883EC28: set target->current = key when the self-relative table at +0x6c lists key */
 /* Matched by agL (STL/template family mining) with fn_check on the plain and LTCG routes, b139. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef unsigned int u32;
 typedef struct Rec12 { u32 key; u32 w[2]; } Rec12;
 typedef struct Table12 { int data_offset; int count; } Table12;

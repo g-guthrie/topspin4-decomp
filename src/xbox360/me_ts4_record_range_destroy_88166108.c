@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x88166108: Destroys [first, last) of 0x28-byte records: empties each record's byte vector at +0x1c (memmove copy idiom) and frees its buffer (ts4_destroy_owned_object).
  * /Oc. The clear must be an inline on &rec->data while the free test reads rec->data.first directly, or the load is scheduled above the store. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct ByteVec { char *first; char *last; } ByteVec;
 typedef struct Record {
     unsigned char pad[0x1c];

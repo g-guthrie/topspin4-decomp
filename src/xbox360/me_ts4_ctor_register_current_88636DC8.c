@@ -1,5 +1,9 @@
 /* Swing_DLL.xex 0x88636DC8: constructor; base ts4 ctor, vtable, clears +0x20..+0x28 and the flag at +0x1c, and registers
  * itself as lbl_88D45B1C->+0x21c when that slot is empty. agO: LTCG only (plain 7 off). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#pragma GCC diagnostic ignored "-Wpointer-to-int-cast"
+#endif
 extern char lbl_880F7BDC[];
 typedef struct Ts4Globals { char pad[0x21c]; int current; } Ts4Globals;
 extern Ts4Globals *lbl_88D45B1C;

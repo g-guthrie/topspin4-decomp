@@ -1,4 +1,9 @@
 /* CX50: byte-stream string writer, Swing_DLL.xex 0x889C6AE8. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memcpy ts4_host_memcpy
+#define strlen ts4_host_strlen
+#pragma GCC diagnostic ignored "-Wint-to-pointer-cast"
+#endif
 #if defined(__clang__)
 #pragma clang diagnostic ignored "-Wint-to-pointer-cast"
 #pragma clang diagnostic ignored "-Wint-to-void-pointer-cast"

@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* port_eq: EQUIVALENT to 0x88677D90 (tie-break server/ends/rotation). NOT byte-matched (19 off; draft src/xbox360/drafts/me_88677D90_nearmiss.c).
  * Command: TS4_MATCHING_DIR=work/matching-b129 python3 tools/fn_equiv.py src/xbox360/port_eq_scoring_tiebreak_server_and_ends_88677D90.c fn_88677D90=0x88677D90 --flags /Oc --seed 1 --trials 3000
  * Verdict: EQUIVALENT, 1776 valid of 2612, coverage 100% (18/18 blocks); seed 3 also EQUIVALENT (1443 valid). Evidence: work/equiv/agH_88677D90.json */
@@ -11,6 +12,9 @@
  * Rotation slots: server side ((n + 1) % 8 >= 4) % d, other side (n % 4 >= 2) % d, d = doubles ? 2 : 1.
  * There is no real call here (only __savegprlr_29/__restgprlr_29). Dead locals op1_pad* steer operand numbering.
  */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
+#endif
 #include "rt1_scoring.h"
 
 #define TS4_COURT_DEUCE 0x23BAED9Eu
@@ -40,7 +44,7 @@ static struct Rt1ScorePlayer *ts4_player(struct Rt1ScoreState *s, int i)
 }
 
 static struct Rt1ScoreState *ts4_score(struct Ts4TbScoring *t) { return &t->rules->score; }
-static struct Rt1ScorePlayer *ts4_player2(struct Rt1ScoreState *s, int i)
+TS4_UNUSED_HELPER static struct Rt1ScorePlayer *ts4_player2(struct Rt1ScoreState *s, int i)
 {
     return (struct Rt1ScorePlayer *)((char *)s + (s->players_rel + i * 24));
 }

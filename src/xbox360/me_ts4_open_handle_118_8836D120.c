@@ -1,5 +1,9 @@
 /* 0x8836D120: calls the open on the handle at +0x118 with a 64-bit size; maps -0x8b to 0x2c and other failures to 0x14 */
 /* Matched on /Oc plain and LTCG (work/army/ME/v.py chk). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#endif
 typedef struct { char p[0x1c]; } Base;
 typedef struct { char p[0x118]; int h; } O;
 int fn_883A9F50(O *o, int *h, unsigned __int64 n);

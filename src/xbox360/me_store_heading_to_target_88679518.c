@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* 0x88679518 (hand match): when the state is 2, store the wrapped heading from the player's world
  * position to the target point, mirrored for one side hash. */
 #include "vx1_vector.h"
@@ -10,8 +11,8 @@ extern const float lbl_880C88DC;
 __vector4 *ts4_if_get_u32_off4c_8865EC70(__vector4 *out, Ctx *pc);
 double fn_88564BF8(double y, double x);
 void ts4_angle_wrap_pi_8817B608(float *angle);
-static __inline int side(Self *s) { return s->f1c->f4c->f24->fb0; }
-static __inline Out *outp(Self *s) { return s->f1c->f74; }
+TS4_UNUSED_HELPER static __inline int side(Self *s) { return s->f1c->f4c->f24->fb0; }
+TS4_UNUSED_HELPER static __inline Out *outp(Self *s) { return s->f1c->f74; }
 void ts4_store_heading_to_target_88679518(Self *s)
 {
     if (s->f40 != 0) {

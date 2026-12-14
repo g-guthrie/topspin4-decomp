@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* Swing_DLL.xex 0x888DB0A8 (world): collect the 16-byte items of the owner's self-relative array (+0x6B4)
  * whose id equals *key into a pointer vector (reserve 10), clearing the order field (+8) of the others;
  * then shuffle the vector (888C0528 as the generator), sort it (8817FF10) and number the items from 1 in
@@ -28,8 +29,8 @@ u32 ts4_rng_global_below_888C0528(u32 n);
 void ts4_sort_words_int4_8817FF10(Item **first, Item **last);
 void ts4_world_shuffle_order_888DB0A8(Key *key, Owner *owner);
 static __forceinline u32 vsize(Item **f, Item **l) { return l - f; }
-static __forceinline unsigned char vempty(Item **f, Item **l) { return vsize(f, l) == 0; }
-static __forceinline int isize(Item **f, Item **l) { return l - f; }
+TS4_UNUSED_HELPER static __forceinline unsigned char vempty(Item **f, Item **l) { return vsize(f, l) == 0; }
+TS4_UNUSED_HELPER static __forceinline int isize(Item **f, Item **l) { return l - f; }
 
 static __forceinline Item **allocate(Vec *v, unsigned int n)
 {

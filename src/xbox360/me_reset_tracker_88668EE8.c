@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* 0x88668EE8 (hand match): resets the tracker. When not dirty it clears state, re-seeds the current pair
  * from the saved pair and zeroes three counters; when dirty it also clears the record lists and every
  * entry of the relative-offset pair array. Then bumps the side tallies and clears the pending flag.
@@ -14,11 +15,11 @@ Obj *ts4_clear_records_88668D70(Obj *o);
 void ts4_clear_records_88668C80(Obj *o);
 void ts4_bump_side_tallies_88668780(Obj *o);
 static __inline void zero3a(Sub *s) { s->c12c = 0; s->c130 = 0; s->c134 = 0; }
-static __inline void zero3b(Sub *s) { s->c130 = 0; s->c134 = 0; s->c12c = 0; }
+TS4_UNUSED_HELPER static __inline void zero3b(Sub *s) { s->c130 = 0; s->c134 = 0; s->c12c = 0; }
 static __inline void reseed(Sub *s) { s->cur = s->saved; }
-static __inline void zero3o(Obj *o) { Sub *s = o->sub; s->c12c = 0; s->c130 = 0; s->c134 = 0; }
-static __inline void reseedo(Obj *o) { Sub *s = o->sub; s->cur = s->saved; }
-static __inline void clean(Obj *o) { reseed(o->sub); zero3a(o->sub); }
+TS4_UNUSED_HELPER static __inline void zero3o(Obj *o) { Sub *s = o->sub; s->c12c = 0; s->c130 = 0; s->c134 = 0; }
+TS4_UNUSED_HELPER static __inline void reseedo(Obj *o) { Sub *s = o->sub; s->cur = s->saved; }
+TS4_UNUSED_HELPER static __inline void clean(Obj *o) { reseed(o->sub); zero3a(o->sub); }
 void ts4_reset_tracker_88668EE8(Obj *o)
 {
     if (!o->dirty) {

@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* Swing_DLL.xex 0x88870AC0: stores width*height at +0xC and resizes a vector of 6-byte elements to depth*width*height.
  * /Oc. resize inline owns an uninitialised default (_Insert_n ts4_vector_u16triple_insert_n_881A8148, memmove fn_88562DC0). */
 typedef struct Elem6 { unsigned short c[3]; } Elem6;
@@ -19,7 +20,7 @@ static __inline Elem6 *copy_elems(Elem6 *first, Elem6 *last, Elem6 *dest)
 
 static __inline void resize(Elem6Grid *v, unsigned int n)
 {
-    Elem6 val;
+    Elem6 val TS4_DEFAULT_STORAGE;
     unsigned int size = v->last - v->first;
     if (n < size)
         v->last = copy_elems(v->last, v->last, v->first + n);

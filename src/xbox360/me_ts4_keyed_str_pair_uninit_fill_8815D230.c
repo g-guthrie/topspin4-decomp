@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x8815D230: uninitialized_fill_n of count 32-byte entries {key, string name, string value, flag} from one value.
  * /Oc. Same element copy as 8815CAD0; the separate iterator local (Dinkumware _Next) fixes the parameter mr order. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Str { char *first; char *last; char *end; } Str;
 typedef struct Entry { unsigned int key; Str name; Str value; unsigned char flag; } Entry;
 void ts4_if_call_seq_lbl_880D19E0_8815C9E8(Str *s, unsigned int n);

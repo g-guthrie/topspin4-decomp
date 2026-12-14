@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x8895B200: runs 8895B160 on each non-null item, releases the service handle at +0x6C through vtable slot 0x68 when it is set, then empties the item vector.
  * /Oc. Handle copied by value into two function-scope locals (frame 0x90); the null test is a by-value inline returning unsigned char. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Item Item;
 typedef struct ItemVec { Item **first; Item **last; Item **end; } ItemVec;
 typedef struct Service Service;

@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* Q5 F1k: intrusive hash table, rebuild into the default 32 buckets, 0x881DAC88 (cont; Swing_DLL.xex).
  * Under the global heap's thread slot (lbl_88D41FC0, restored at the end) and with the heap's per-thread tag byte
  * cleared: allocates 32 zeroed bucket heads, relinks every node (hash at +8, doubly linked through +0/+4) to the
@@ -53,7 +54,7 @@ static __inline void q5f1k_free(void *n)
         }
     }
 }
-static __inline void q5f1k_link(Q5f1kHNode **nb, Q5f1kHNode *n, u32 k)
+TS4_UNUSED_HELPER static __inline void q5f1k_link(Q5f1kHNode **nb, Q5f1kHNode *n, u32 k)
 {
     Q5f1kHNode *head = nb[k];
     n->next = head;
@@ -61,8 +62,8 @@ static __inline void q5f1k_link(Q5f1kHNode **nb, Q5f1kHNode *n, u32 k)
     n->prev = 0;
     nb[k] = n;
 }
-static __inline Q5f1kHNode **q5f1k_at(Q5f1kHTab *t, int i) { return &t->buckets[i]; }
-static __inline Q5f1kHNode *q5f1k_head(Q5f1kHNode **b, int i) { return b[i]; }
+TS4_UNUSED_HELPER static __inline Q5f1kHNode **q5f1k_at(Q5f1kHTab *t, int i) { return &t->buckets[i]; }
+TS4_UNUSED_HELPER static __inline Q5f1kHNode *q5f1k_head(Q5f1kHNode **b, int i) { return b[i]; }
 
 void ts4_hash_rehash32_881DAC88(Q5f1kHTab *self)
 {

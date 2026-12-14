@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* Swing animation engine: flag-matrix row resolver. */
 #include "include/ts4/ts4.h"
 
@@ -35,7 +36,7 @@ typedef struct Q5sR8FlagTarget {
     unsigned char mode_c;    /* +0x443 */
 } Q5sR8FlagTarget;
 
-static __forceinline int q5s_r8_low_bit(unsigned int w)
+TS4_UNUSED_HELPER static __forceinline int q5s_r8_low_bit(unsigned int w)
 {
     unsigned int k;
     for (k = 0; k < 32; k++) {

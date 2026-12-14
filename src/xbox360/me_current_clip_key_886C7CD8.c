@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* 0x886C7CD8: reports the key of the clip a controller is playing: the clip named by the swing
  * state's selected index when one is selected, else the clip of the topmost animation layer; 0 when
  * the layer stack is empty. */
@@ -16,7 +17,7 @@ static __inline Swing *swing_of(Ctl *c) { return c->swing; }
 static __inline Clip *clip_at(ClipTable *t, int i) { return (Clip *)((char *)t + (i * sizeof(Clip) + t->offset)); }
 static __inline int lempty(LayerVec *v) { return v->begin == v->end; }
 static __inline Layer *lback(LayerVec *v) { return v->end[-1]; }
-static __inline Clip *selected_clip(Swing *s) { return clip_at(&s->desc->bank->clips, s->state->selected); }
+TS4_UNUSED_HELPER static __inline Clip *selected_clip(Swing *s) { return clip_at(&s->desc->bank->clips, s->state->selected); }
 void ts4_current_clip_key_886C7CD8(unsigned int *__restrict out, Ctl *c)
 {
     *out = 0;

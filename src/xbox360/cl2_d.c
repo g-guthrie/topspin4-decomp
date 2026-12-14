@@ -2,6 +2,9 @@
  * CL2 part d: more clrrwi functions (strlen intrinsic users, string builders).
  * Swing_DLL.xex, Xbox 360, cl.exe 16.00.10224.00, plain route, no flags.
  */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Waddress"
+#endif
 #if defined(__clang__)
 #pragma clang diagnostic ignored "-Wpointer-bool-conversion"
 #endif

@@ -1,9 +1,10 @@
+#include "host_compat.h"
 /* 0x886CD1E8: ticks remaining until the second event of the topmost animation layer whose clip
  * descriptor is a two-event kind (2). Returns -1 when no such layer exists or when it lies below the
  * stack's active layer index. */
 typedef struct Event { char p[0x38]; float time; } Event;
 typedef struct Events { volatile int offset; } Events;
-static Event *events_begin(Events *t) { Event *r = 0; int off = t->offset; if (off != -1) r = (Event *)((char *)t + off); return r; }
+TS4_UNUSED_HELPER static Event *events_begin(Events *t) { Event *r = 0; int off = t->offset; if (off != -1) r = (Event *)((char *)t + off); return r; }
 static Event *events_data(Events *t) { int off = t->offset; return (Event *)((char *)t + off); }
 typedef struct ClipDesc { char p[0x14]; float time_ratio; char p2[0x70 - 0x18]; Events events; unsigned int kind; } ClipDesc;
 typedef struct LayerInner { char p[8]; ClipDesc *desc; } LayerInner;

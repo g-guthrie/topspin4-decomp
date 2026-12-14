@@ -1,5 +1,8 @@
 /* 0x8861A370: Returns the first of the 20 0x210-byte session slots at +0x490 that is live (handle set, open flag, active non-zero) and whose handle equals the given one, or 0. */
 /* Matched on /Oc (agAH). End pointer computed first and compared end != s; result kept in a variable with break (li r3,0 up front). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Session {
     void *handle;
     unsigned char open;

@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x88624FE8: constructor: zero the 12-byte entry vector, construct the text owner at +0xC (8827FFB8), clear count/cursor, set enabled, reserve 128 entries.
  * /Oc. Same end-slot vector init as 8827FFB8; allocate and reserve are __forceinline. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct UVec { unsigned int *first; unsigned int *last; unsigned int *end; } UVec;
 typedef struct TextOwner { char text[0x800]; UVec items; struct TextOwner *self; } TextOwner;
 typedef struct Entry12 { unsigned int a; unsigned int b; unsigned int c; } Entry12;

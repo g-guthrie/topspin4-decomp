@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* 256-byte inline-buffer string (layout as me_ts4_fixed_string_concat_cstr_88236708.c)
  * (eng subsystem, Q5S round 3). */
 typedef struct Ts4FixedStore { char bytes[0x100]; } Ts4FixedStore;
@@ -22,7 +23,7 @@ Ts4FixedString *ts4_fixed_string_substr_881A4E18(Ts4FixedString *r, const Ts4Fix
     int n = (int)(s->last - base) - pos;
     const char *first;
     const char *last;
-    Ts4FixedStore store;                         /* default allocator state, copied uninitialised */
+    Ts4FixedStore store TS4_DEFAULT_STORAGE;                         /* default allocator state, copied uninitialised */
     if (count < n)
         n = count;
     r->first = 0;

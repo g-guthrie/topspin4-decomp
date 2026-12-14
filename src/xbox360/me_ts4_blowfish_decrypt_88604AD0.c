@@ -1,5 +1,8 @@
 /* 0x88604AD0: Blowfish block decryption (P-array walked backwards, P[17] down to P[0]). Same ctx layout and F as 0x88604C90. */
 /* F(x) = ((S0[a] + S1[b]) ^ S2[c]) + S3[d]; halves via pointer, written back in place; int loop counter, __forceinline F. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 #define N 16
 typedef struct BlowfishCtx { unsigned long P[16 + 2]; unsigned long S[4][256]; } BlowfishCtx;
 static __forceinline unsigned long F(BlowfishCtx *ctx, unsigned long x)

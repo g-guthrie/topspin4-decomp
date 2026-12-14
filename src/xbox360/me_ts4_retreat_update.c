@@ -1,9 +1,13 @@
 #include "vx1_vector.h"
 __vector4 __vsldoi(__vector4 a, __vector4 b, int imm);
+#ifdef _MSC_VER
 #pragma intrinsic(__vsldoi)
+#endif
 static const float kZero = 0.0f;
 extern double fabs(double);
+#ifdef _MSC_VER
 #pragma intrinsic(fabs)
+#endif
 
 static __inline __vector4 load3(const void *p)
 {

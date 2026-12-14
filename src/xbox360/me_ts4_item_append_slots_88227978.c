@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* Swing_DLL.xex 0x88227978: Swing_DLL.xex 0x88227978: Appends a 0x24-byte item (growing via 88228C40 when full): zeroes its id, constructs its short vector (88260B38), resizes it to 8 and fills every slot with -1; returns the new item.
  * /Oc. Dinkumware resize template; the 16-byte allocator block sets the 0xA0 frame. */
 typedef struct Alloc { int unused[4]; } Alloc;   /* 16-byte allocator/param block, passed uninitialised */
@@ -34,7 +35,7 @@ Item *fn_88227978(ItemVec *v)
         ts4_vector_grow_append_88228C40(v, v->last);
     e = v->last;
     if (e) {
-        Alloc al;
+        Alloc al TS4_DEFAULT_STORAGE;
         unsigned i, n;
         e->id = 0;
         fn_88260B38(&e->slots, &al);

@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* W9A: constructors written with inline sub-object helpers (see da1_a.c). Plain route, /Oc. */
 extern char lbl_880D7600[];
 extern char lbl_880F4BCC[];
@@ -39,7 +40,7 @@ static __inline void w9_obj44_init(W9Obj44 *s)
     s->w04 = 0; s->w08 = 0; s->w0c = 0; s->w10 = 0;
 }
 static __inline void w9_vec_free(W9Vec *v) { if (v->b) ts4_destroy_owned_object(v->b); }
-static __inline void w9_vec3_free(W9Vec3 *m) { w9_vec_free(&m->v2); w9_vec_free(&m->v1); w9_vec_free(&m->v0); }
+TS4_UNUSED_HELPER static __inline void w9_vec3_free(W9Vec3 *m) { w9_vec_free(&m->v2); w9_vec_free(&m->v1); w9_vec_free(&m->v0); }
 
 
 typedef struct W9Obj8869AF98 { void *vt; W9U32 w04, w08; W9Obj44 a, b, c; W9U32 wd8; } W9Obj8869AF98;

@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* Swing_DLL.xex 0x881B9C48 (size 0xf4): std::sort over the 0x94-byte records of
  * ts4_r94_introsort_loop_881BA538. For a non-empty range it runs the introsort
  * loop with depth 2*floor(log2(n)), then the final insertion sort: the
@@ -65,11 +66,11 @@ void ts4_r94_sort_881B9C48(Q5sNmo19R94 *first, Q5sNmo19R94 *last)
 {
     if (first != last) {
         {
-            Q5sNmo19R94Pred p1;
+            Q5sNmo19R94Pred p1 TS4_DEFAULT_STORAGE;
             ts4_r94_introsort_loop_881BA538(first, last, 0, q5s_nmo19_lg(last - first) * 2, p1);
         }
         {
-            Q5sNmo19R94Pred p2;
+            Q5sNmo19R94Pred p2 TS4_DEFAULT_STORAGE;
             q5s_nmo19_r94_final_isort(first, last, p2);
         }
     }

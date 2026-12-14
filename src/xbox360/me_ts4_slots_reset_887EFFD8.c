@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x887EFFD8: Swing_DLL.xex 0x887EFFD8: Empties the byte vectors at +0x90/+0x9C, resets every 0x1C-byte slot of the self-relative table at +0x68 (id = -1, owner = 0), deletes and clears the cached object at +0x6C.
  * /Oc. Hoisted unsigned count with i != n; slot address via an inline (table + offset + i*0x1C). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Obj Obj;
 typedef struct ObjVtbl { void (*destroy)(Obj *self, int flags); } ObjVtbl;
 struct Obj { const ObjVtbl *vt; };

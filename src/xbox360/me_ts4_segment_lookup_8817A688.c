@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x8817A688: piecewise-linear lookup in a self-relative list of 20-byte segments. */
 /* Picks the last segment whose x0 <= x, clamps x - x0 to [0, x1 - x0] and returns y0 + t * slope. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 struct Ts4Seg20 { float x0; float x1; float y0; float slope; float extra; };
 struct Ts4SegList { int offset; int count; };
 static const float kZero = 0.0f;

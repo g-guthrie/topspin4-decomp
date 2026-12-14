@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* NEAR MISS fn_8865C818 serve-scoring AddPoint (ME, 2026-11-18), fn_check /Oc: 13 off, size matches.
  * fn_equiv --flags /Oc --seed 1 --trials 1000: EQUIVALENT (30 valid of 415, 6/6 blocks).
  * Fixed so far: the counter increment through a plain block-local pointer (keeps the owner/vtbl loads after
@@ -9,6 +10,9 @@
  * ends when the scorer leads by two and has reached the game configuration's target (+0x1D4); the
  * winner (the server) and the receiving side's rotation slot are recorded.
  */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-but-set-variable"
+#endif
 #include "rt1_scoring.h"
 
 struct Ts4ServeSide {                  /* stride 8 */
@@ -34,7 +38,7 @@ struct Ts4ServeScoring {
     int loser_rotation;                /* +0x18 */
 };
 
-static struct Rt1ScorePlayer *ts4_score_player(struct Rt1ScoreState *s, int i)
+TS4_UNUSED_HELPER static struct Rt1ScorePlayer *ts4_score_player(struct Rt1ScoreState *s, int i)
 {
     return (struct Rt1ScorePlayer *)((char *)s + (s->players_rel + i * 24));
 }
@@ -42,7 +46,7 @@ static struct Rt1ScorePlayer *ts4_score_players(struct Rt1ScoreState *s)
 {
     return (struct Rt1ScorePlayer *)((char *)s + s->players_rel);
 }
-static struct Rt1ScorePlayer *ts4_score_player2(struct Rt1ScoreState *s, int i)
+TS4_UNUSED_HELPER static struct Rt1ScorePlayer *ts4_score_player2(struct Rt1ScoreState *s, int i)
 {
     return (struct Rt1ScorePlayer *)((char *)s + s->players_rel) + i;
 }
@@ -51,8 +55,8 @@ static struct Ts4ServeSide *ts4_serve_side(struct Ts4ServeBlock *b, int i)
     return (struct Ts4ServeSide *)((char *)b + (b->sides_rel + i * 8));
 }
 
-static void ts4_count(int *p) { (*p)++; }
-static void ts4_count2(struct Ts4ServeScoring *s) { s->points_played++; }
+TS4_UNUSED_HELPER static void ts4_count(int *p) { (*p)++; }
+TS4_UNUSED_HELPER static void ts4_count2(struct Ts4ServeScoring *s) { s->points_played++; }
 /* Swing_DLL.xex 0x8865C818 */
 void ts4_serve_scoring_add_point_8865C818(struct Ts4ServeScoring *self)
 {

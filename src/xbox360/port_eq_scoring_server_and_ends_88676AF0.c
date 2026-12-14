@@ -12,6 +12,9 @@
  * every odd number of games, counted as ceil(games/2) per set plus the tie-break end changes);
  * flags ends_changed when side 0's end differs from before.
  */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-variable"
+#endif
 #include "rt1_scoring.h"
 
 #define TS4_COURT_DEUCE 0x23BAED9Eu

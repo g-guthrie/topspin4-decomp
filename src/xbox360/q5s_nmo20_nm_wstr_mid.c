@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* ts4_wstr_mid_8819C828 @ 0x8819C828 (/Oc, LTCG route).
  * ATL CStringT<wchar_t>::Mid(first, count): whole-string case shares the data (AddRef via 8819C5F0).
  */
@@ -10,7 +11,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 typedef struct Q5sNmo20WsStr { u16 *data; } Q5sNmo20WsStr;
 #define Q5S_NMO20_WS_LEN(d) (*(int *)((char *)(d) - 0xC))
 extern u16 *fn_8819C528(Q5sNmo20WsStr *s, int n);
-static __inline void q5s_nmo20_ws_setlen(Q5sNmo20WsStr *s, int n)
+TS4_UNUSED_HELPER static __inline void q5s_nmo20_ws_setlen(Q5sNmo20WsStr *s, int n)
 {
     Q5S_NMO20_WS_LEN(s->data) = n;
     { u16 *d; u16 **pd = &d; *pd = s->data; d[n] = 0; }

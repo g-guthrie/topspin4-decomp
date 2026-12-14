@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x8899E740: Resets the owner's stats block: clears the counters, marks it 0xAAAAAAAA, clears the range and every 12-byte slot's two values in the self-relative table at +0x44, then the current triple.
  * /Oc. Inline clear helpers on embedded {a,b}/{a,b,c} structs give one reload per group and the clrrwi copy; the null test is signed (cmpwi). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wpointer-to-int-cast"
+#endif
 typedef struct Slot { int id; int a; int b; } Slot;
 typedef struct SlotTab { int first; int count; } SlotTab;
 typedef struct Stats {

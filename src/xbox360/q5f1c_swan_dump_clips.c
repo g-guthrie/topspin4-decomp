@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* Swan clip table: write a text dump of every clip to a file (Swing_DLL.xex 0x886DADB8, 0x17c bytes).
  * Opens the dump file through the engine file service (lbl_88D45B1C + 0x224, slot 0x34, mode 3), writes the
  * header text, one formatted line per 0x8c-byte clip record (the two words at +0x84 and +0x88) of the
@@ -33,11 +34,11 @@ extern void *memcpy(void *dst, const void *src, unsigned int n);
 extern void *memcpy(void *dst, const void *src, unsigned long n);
 #endif
 
-static __inline Q5f1cClip *q5f1c_clips_begin(Q5f1cClipTable *t)
+TS4_UNUSED_HELPER static __inline Q5f1cClip *q5f1c_clips_begin(Q5f1cClipTable *t)
 {
     return t->rel != -1 ? (Q5f1cClip *)((char *)t + t->rel) : 0;
 }
-static __inline Q5f1cClip *q5f1c_clips_end(Q5f1cClipTable *t)
+TS4_UNUSED_HELPER static __inline Q5f1cClip *q5f1c_clips_end(Q5f1cClipTable *t)
 {
     return t->rel != -1 ? (Q5f1cClip *)((char *)t + t->rel) + t->count : 0;
 }

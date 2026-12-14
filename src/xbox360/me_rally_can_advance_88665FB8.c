@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* 0x88665FB8 (hand match): whether the rally may advance: only while enabled, with exactly two
  * participants, when the two sides' score entries add up to more than the next step and the
  * rally is not locked. */
@@ -14,7 +15,7 @@ static __inline Score *at(Rel *t, int i) { return (Score *)((char *)t + t->offse
 static __inline int val(Score *s) { return *(int *)((char *)s + s->value.offset); }
 static __inline int sidev(Obj *o, Player *p) { return val(at(&o->rally->scores, p->info->side)); }
 static __inline int total(Obj *o) { return sidev(o, o->a) + sidev(o, o->b); }
-static __inline int total2(Rel *t, int a, int b) { return val(at(t, a)) + val(at(t, b)); }
+TS4_UNUSED_HELPER static __inline int total2(Rel *t, int a, int b) { return val(at(t, a)) + val(at(t, b)); }
 u8 ts4_rally_can_advance_88665FB8(Obj *o)
 {
     u8 r = 0;

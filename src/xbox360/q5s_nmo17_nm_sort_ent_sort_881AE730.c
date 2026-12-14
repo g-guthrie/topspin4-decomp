@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* 0x881AE730 std::sort over 12-byte sort entries {a, b, int key} ordered by key (STLport sort shape): when
  * the range is not empty, run the introsort loop fn_881AF9E8 with depth 2*floor(log2(n)), then the final
  * insertion sort: ts4_sort_ent_insertion_sort_881B0400 on the first 16 entries and an inlined unguarded
@@ -37,11 +38,11 @@ void ts4_sort_ent_sort_881AE730(Q5sNmo17K12 *first, Q5sNmo17K12 *last)
 {
     if (first != last) {
         {
-            Q5sNmo17K12Pred p1;
+            Q5sNmo17K12Pred p1 TS4_DEFAULT_STORAGE;
             fn_881AF9E8(first, last, 0, q5s_nmo17_lg(last - first) * 2, p1);
         }
         {
-            Q5sNmo17K12Pred p2;
+            Q5sNmo17K12Pred p2 TS4_DEFAULT_STORAGE;
             q5s_nmo17_k12_final_isort(first, last, p2);
         }
     }

@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x88839BC0: interns (prefix, or literal lbl_880E1564 when there is no prefix) + literal lbl_880E106C: a bounded copy into a 124-byte buffer, strncat, then 88608590(0, buf) into *out.
  * /Oc. Sibling of 88839AD8; `124 - (int)strlen(buf)` gives the clrrwi. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define strlen ts4_host_strlen
+#endif
 unsigned int strlen(const char *s);
 char *ts4_crt_strncat_88564EF0(char *dst, const char *src, unsigned int count);
 int ts4_crc32_cstr_seed_88608590(int, const char *);

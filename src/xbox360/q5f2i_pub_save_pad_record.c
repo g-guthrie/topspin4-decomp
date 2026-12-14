@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* Swing_DLL.xex 0x888F5BE8 (pub): if the object's vslot 27 accepts the current pad (blob +0xC), open the
  * pad's save entry, load it into a stack container, copy the blob's current record (base + 0x190) into the
  * pad's record slot (base + pad * 0x64, pad < 7, else null) and into the container root, then rewind,
@@ -33,7 +34,7 @@ extern void ts4_if_get_u32_off0_8892FE20(Factory *f, File *file, u32 a, u32 b, u
 extern void ts4_svc_gate_save_88925640(Factory *f, File *file);
 extern void ts4_glue_owner_clear_88929E70(Factory *f);
 extern void ts4_loop_call_seq_lbl_880D6268_8892AF80(Factory *f);
-static __inline char *get(Blob *b, u32 i) { if (i < 7) return (char *)b + i * 0x64 + b->off; return 0; }
+TS4_UNUSED_HELPER static __inline char *get(Blob *b, u32 i) { if (i < 7) return (char *)b + i * 0x64 + b->off; return 0; }
 static __inline char *base(Blob *b) { return (char *)b + b->off; }
 static __inline char *get4(Blob *b, u32 i) { char *r = 0; if (i < 7) r = base(b) + i * 0x64; return r; }
 void ts4_pub_save_pad_record_888F5BE8(Self *self);

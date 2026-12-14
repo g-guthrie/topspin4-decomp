@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* Swing_DLL.xex 0x8892E8F8 (glue): save a container to a path. fs defaults to lbl_88D45B1C+0x224. If the
  * file system does not report the path as flat (vslot 17), copy the directory part (up to the last '\\')
  * into a 0x200 buffer, create it (vslot 16 with a text object) and open through vslot 13 with a text
@@ -40,8 +41,8 @@ void ts4_assign_formatted_text(Text *t, const char *s);
 void ts4_destroy_owned_object(void *p);
 int ts4_svc_gate_save_88925640(void *self, File *file);
 int ts4_glue_save_to_path_8892E8F8(void *self, const char *path, Fs *fs);
-static __forceinline u8 nonnull(const char *p) { return p != 0; }
-static __inline int nn2(const char *p) { if (p) return 1; return 0; }
+TS4_UNUSED_HELPER static __forceinline u8 nonnull(const char *p) { return p != 0; }
+TS4_UNUSED_HELPER static __inline int nn2(const char *p) { if (p) return 1; return 0; }
 static __forceinline char *copy_n(char *dst, const char *src, u32 n)
 {
     char *d = dst;

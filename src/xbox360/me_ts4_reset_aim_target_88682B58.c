@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* 0x88682B58 (hand match, LTCG route /Oc /Ob1, context me_ts4_rng_range_8861E598.c): builds a new aim point from the
  * body position. z is minus a random value in [cfg->lo, cfg->hi] (ts4_rng_range_8861E598), flipped when the
  * layout flag is set with hash 0xD826E563. x is minus the front offset when the current row's count reaches
@@ -27,7 +28,7 @@ typedef struct Own { char p[8]; Pl *pl; char p2[0x18 - 0xc]; Cfg *cfg; char p3[0
 typedef struct V3 { float x, y, z; } V3;
 typedef struct Self { char p[0x1c]; Own *o; V3 aim; u8 f2c; } Self;
 float ts4_rng_range_8861E598(Rng *r, float lo, float hi);
-static __inline void store3(V3 *d, __vector4 v)
+TS4_UNUSED_HELPER static __inline void store3(V3 *d, __vector4 v)
 {
     V3 t;
     __stvewx(__vspltw(v, 0), &t, 0);

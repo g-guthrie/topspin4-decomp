@@ -1,5 +1,8 @@
 /* 0x881A6858: std::vector<64-byte item, copied as 8 doublewords> reallocating insert with an at_end flag; direct allocator 0x881A6B90. Same _Insert_n grow path as 0x88283980. */
 /* Matched on /Oc plain and LTCG (work/army/ME/v.py chk); __int64 w[8] gives the ldu/stdu copy loop. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#endif
 typedef struct Item { __int64 w[8]; } Item;
 typedef struct Vec { Item *begin; Item *end; Item *cap; } Vec;
 Item *ts4_if_call_seq_u32_lbl_88D45B38_881A6B90(void *alloc, unsigned n);

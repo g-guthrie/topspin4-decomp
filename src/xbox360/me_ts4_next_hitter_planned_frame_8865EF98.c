@@ -1,3 +1,4 @@
+#include "host_compat.h"
 typedef unsigned char ts4_u8;
 typedef unsigned int ts4_u32;
 /* Next hitter planned-hit lookup (ME). */
@@ -36,9 +37,9 @@ static struct Ts4PlanRecord *ts4_plan_record(int *rel, int i)
 static int ts4_plan_count(struct Ts4PlanPlayer *p) { return (int)(p->end - p->begin); }
 static struct Ts4PlanShot *ts4_plan_shot(struct Ts4PlanPlayer *p, int i) { return p->begin[i]; }
 
-static struct Ts4PlanShot *ts4_plan_shot2(struct Ts4PlanShot ***b, int i) { return (*b)[i]; }
-static struct Ts4PlanShot **ts4_plan_shot3(struct Ts4PlanPlayer *p) { return p->begin; }
-static void ts4_set_none(int *p) { *p = -1; }
+TS4_UNUSED_HELPER static struct Ts4PlanShot *ts4_plan_shot2(struct Ts4PlanShot ***b, int i) { return (*b)[i]; }
+TS4_UNUSED_HELPER static struct Ts4PlanShot **ts4_plan_shot3(struct Ts4PlanPlayer *p) { return p->begin; }
+TS4_UNUSED_HELPER static void ts4_set_none(int *p) { *p = -1; }
 /* Swing_DLL.xex 0x8865EF98: frame of the next hitter's first planned shot. */
 ts4_u8 ts4_next_hitter_planned_frame_8865EF98(struct Ts4PlanMatch *match, int *frame_out)
 {

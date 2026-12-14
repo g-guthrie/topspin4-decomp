@@ -2,6 +2,9 @@
  * each id of the relative-offset id table in turn and queries its cost; keeps the smallest cost that is
  * not -1 and stops at a zero cost. On a zero cost it clears the "ready" flag on this side's panel and,
  * in doubles (mode 2), on the partner's panel too. Returns the chosen cost (-1 when none). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Rel { volatile int offset; unsigned int count; } Rel;
 typedef struct Data { char p[0x5b0]; Rel ids; } Data;
 typedef struct Sel { char p[0x380]; int id; char p2[0xfbc - 0x384]; unsigned char locked; } Sel;

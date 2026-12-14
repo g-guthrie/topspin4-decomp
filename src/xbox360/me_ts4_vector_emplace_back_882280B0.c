@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* 0x882280B0: std::vector<4-byte item> emplace_back: grow step inlined when end == cap (out-of-line ucopy, old storage released by the tidy call), then the ctor inlined as a zero store to word 0 and a call on the item; returns the new last item. */
 /* Matched on /Oc plain only (work/army/ME/v.py chk); ga.py EMPLACE + EBODY + UCOPY + TIDY (model 0x88259518). */
 typedef struct Item { int w[1]; } Item;
@@ -9,7 +10,7 @@ void *ts4_if_call_seq_fn_88883CD0_8860D250(void *g);
 void *ts4_node_alloc_for_owner_88613570(void *alloc, unsigned size, unsigned align, void *owner);
 static __inline Item *allocate(Alloc *a, unsigned n) { return (Item *)ts4_node_alloc_for_owner_88613570(a->h, n * 4, 4, a); }
 void fn_8825DA28(Item *p);
-static __inline void construct(Item *d, const Item *s) { *d = *s; }
+TS4_UNUSED_HELPER static __inline void construct(Item *d, const Item *s) { *d = *s; }
 Item *fn_882342F0(Item *first, Item *last, Item *dest);
 static __inline void grow(Vec *v, Item *where)
 {

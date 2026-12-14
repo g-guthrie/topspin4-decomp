@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* q5s nmo34 0x887E70C0: begin a slot round. Resets the slot table (ts4_slots_reset_887D0468) and the
  * per-round words/flags, sets blk(+0xa8)->b225 from the context's live flag (+0x1c set, +0x1d clear), the
  * player's +0x444 value against script constant 267 or +0x160, the mode word (+0x58) and the +0x99/+0x9a
@@ -24,7 +25,7 @@ extern void fn_887D97C8(Q5sNmo34MfSelf *);
 extern void ts4_rng_fill_table_887CECA8(Q5sNmo34MfSelf *);
 extern u8 ts4_attach_first_usable_887E6FE8(Q5sNmo34MfSelf *);
 static __inline u8 q5s_nmo34_mf_live(Q5sNmo34MfCtx *c) { return c->b1c && !c->b1d; }
-static __inline u8 q5s_nmo34_mf_ok(Q5sNmo34MfCtx *c) { return !c->b99 || c->b9a; }
+TS4_UNUSED_HELPER static __inline u8 q5s_nmo34_mf_ok(Q5sNmo34MfCtx *c) { return !c->b99 || c->b9a; }
 
 u8 ts4_slots_begin_887E70C0(Q5sNmo34MfSelf *self)
 {

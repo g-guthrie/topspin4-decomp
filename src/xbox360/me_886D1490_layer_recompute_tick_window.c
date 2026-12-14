@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* 0x886D1490: recomputes a layer's tick window. The span length is the clip-time window scaled by
  * the clip's time ratio - 1; the base tick is the parent layer's warped time (0 without a parent); the
  * end and length ticks follow from it, and the parent's limit is set to base + length. */
@@ -18,7 +19,7 @@ typedef struct Layer {
 extern float g_ts4_script_constants[];
 extern float g_ts4_event_value;
 float ts4_layer_time_warp_886D1408(Layer *l, float t);
-static __inline void set_span(Layer *l, float one) { l->span = (l->w_end - l->w_start) * (l->inner->desc->time_ratio - one); }
+TS4_UNUSED_HELPER static __inline void set_span(Layer *l, float one) { l->span = (l->w_end - l->w_start) * (l->inner->desc->time_ratio - one); }
 static __inline float ratio_m1(Layer *l, float one) { return l->inner->desc->time_ratio - one; }
 void ts4_layer_recompute_tick_window(Layer *l)
 {

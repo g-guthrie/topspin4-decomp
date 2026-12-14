@@ -2,6 +2,9 @@
  * 16-byte binding {group tag, id, weight = event default, active = 0} to the owner's fixed-capacity
  * binding array, dropping entries once the array is full. Matched by naming the memcpy size and source
  * in locals first (puts `li r5,0x10` before `addi r4`). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 void *memcpy(void *dst, const void *src, unsigned long n);
 typedef struct IdList { int offset; int count; } IdList;
 typedef struct Group { IdList ids; char p[0xc - 8]; unsigned int tag; } Group;

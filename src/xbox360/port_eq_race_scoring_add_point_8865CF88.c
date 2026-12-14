@@ -1,10 +1,11 @@
+#include "host_compat.h"
 /* near-miss: 76 off, size 0x180 vs 0x17c; fn_equiv EQUIVALENT (seed 2: 187 valid/748, 13/13 blocks) */
 /*
  * ME: race-scoring AddPoint (0x8865CF88); shared types as 0x8865C818. Counts the point; only the serving side scores. The match
  * ends when the scorer leads by two and has reached the game configuration's target (+0x1D4); the
  * winner (the server) and the receiving side's rotation slot are recorded.
  */
-#include "/home/user/topspin4-decomp/src/xbox360/rt1_scoring.h"
+#include "rt1_scoring.h"
 
 struct Ts4ServeSide {                  /* stride 8 */
     int rotation;                      /* +0x00 serve-rotation slot */
@@ -29,7 +30,7 @@ struct Ts4ServeScoring {
     int loser_rotation;                /* +0x18 */
 };
 
-static struct Rt1ScorePlayer *ts4_score_player(struct Rt1ScoreState *s, int i)
+TS4_UNUSED_HELPER static struct Rt1ScorePlayer *ts4_score_player(struct Rt1ScoreState *s, int i)
 {
     return (struct Rt1ScorePlayer *)((char *)s + (s->players_rel + i * 24));
 }
@@ -37,17 +38,17 @@ static struct Rt1ScorePlayer *ts4_score_players(struct Rt1ScoreState *s)
 {
     return (struct Rt1ScorePlayer *)((char *)s + s->players_rel);
 }
-static struct Rt1ScorePlayer *ts4_score_player2(struct Rt1ScoreState *s, int i)
+TS4_UNUSED_HELPER static struct Rt1ScorePlayer *ts4_score_player2(struct Rt1ScoreState *s, int i)
 {
     return (struct Rt1ScorePlayer *)((char *)s + s->players_rel) + i;
 }
-static struct Ts4ServeSide *ts4_serve_side(struct Ts4ServeBlock *b, int i)
+TS4_UNUSED_HELPER static struct Ts4ServeSide *ts4_serve_side(struct Ts4ServeBlock *b, int i)
 {
     return (struct Ts4ServeSide *)((char *)b + (b->sides_rel + i * 8));
 }
 
-static void ts4_count(int *p) { (*p)++; }
-static void ts4_count2(struct Ts4ServeScoring *s) { s->points_played++; }
+TS4_UNUSED_HELPER static void ts4_count(int *p) { (*p)++; }
+TS4_UNUSED_HELPER static void ts4_count2(struct Ts4ServeScoring *s) { s->points_played++; }
 static int ts4_max(int a, int b) { return a < b ? b : a; }
 static struct Ts4ServeScoring *ts4_self(struct Ts4ServeScoring *s) { return s; }
 

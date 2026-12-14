@@ -1,6 +1,11 @@
+#include "host_compat.h"
 /* 0x886D2A08 (hand match): creates one named object through the owner's factory and appends a
  * (value, object) pair to the owner's list for every value in the source block. The object takes its
  * name from the source block, or the empty string when the block has none. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#pragma GCC diagnostic ignored "-Wmisleading-indentation"
+#endif
 typedef struct Named { char p[8]; int state; } Named;
 typedef struct Pair { int value; Named *object; } Pair;
 typedef struct Vec { void *first; Pair *end; Pair *cap; } Vec;
@@ -13,7 +18,7 @@ typedef struct Rel { volatile int offset; } Rel;
 typedef struct Src { Rel items; int count; } Src;
 extern char lbl_880C1320[];
 static __forceinline Item *item_at(Rel *t, int index) { int off = t->offset; return (Item *)((char *)t + (index * 8 + off)); }
-static __forceinline Item *item_at2(Rel *t, int index) { return (Item *)((char *)t + (index * 8 + t->offset)); }
+TS4_UNUSED_HELPER static __forceinline Item *item_at2(Rel *t, int index) { return (Item *)((char *)t + (index * 8 + t->offset)); }
 void fn_882642E0(Vec *v, int n);
 void fn_88648998(Named *n, const char *name);
 void ts4_vector_grow_append_881784B0(Vec *v, Pair *at, Pair *value);

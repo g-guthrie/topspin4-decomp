@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x8883A328: interns literal lbl_880E1064 + optional suffix + separator lbl_880DFE48 + decimal index (itoa), all bounded to a 124-byte buffer, via 88608590(0, buf) into *out.
  * /Oc. Each strncat room is `124 - (int)strlen(buf)` (clrrwi). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define strlen ts4_host_strlen
+#endif
 unsigned int strlen(const char *s);
 char *ts4_crt_itoa_8856BD18(int val, char *buf, int radix);
 char *ts4_crt_strncat_88564EF0(char *dst, const char *src, unsigned int count);

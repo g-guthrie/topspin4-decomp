@@ -1,5 +1,8 @@
 /* 0x884A21A8: Pooled deleting destructor: frees the word lists at +0xc and +0x0 (kind 0x17, each skipped if externally owned); with flags bit 0 returns the object to the kind-3 per-thread free list (fn_8841A3F8 when full); returns the object. */
 /* Matched on /Oc (agAH). Per-buffer inline free helper plus list_full/list_push (pool list at +0x38 + 8*kind). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 extern unsigned int lbl_88CACF08;
 void *KeTlsGetValue(unsigned int index);
 void fn_8841A590(void *allocator, void *object, unsigned int size, int kind);

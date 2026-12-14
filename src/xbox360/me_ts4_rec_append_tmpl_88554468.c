@@ -1,5 +1,8 @@
 /* 0x88554468: appends a 0x70-byte record: flag, optional value, tag byte, 0x68-byte template copy, then advances the cursor */
 /* Matched on /Oc (agAH). Cursor advanced with w->cur++ re-read from memory. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define memcpy ts4_host_memcpy
+#endif
 typedef unsigned int size_t;
 void *memcpy(void *d, const void *s, size_t n);
 typedef struct Rec { char body[0x68]; int value; unsigned char tag; signed char has; char pad[2]; } Rec;

@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* Q5S math r7: point inside an oriented box (abs via the fsel table-select helper). */
 #include "vx1_vector.h"
 #ifdef _MSC_VER
@@ -27,7 +28,7 @@ static __inline Vec3 to_vec3(__vector4 v)
     return r;
 }
 
-static __inline void store3(void *p, __vector4 v)
+TS4_UNUSED_HELPER static __inline void store3(void *p, __vector4 v)
 {
     __stvewx(__vspltw(v, 0), p, 0);
     __stvewx(__vspltw(v, 1), p, 4);

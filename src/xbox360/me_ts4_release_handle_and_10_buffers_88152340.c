@@ -1,5 +1,8 @@
 /* 0x88152340: dispatch the registry handle at +0x558, then release and clear the buffer handle of each of the ten 16-byte slots at +0x564 */
 /* Matched on /Oc (agAL). Plain route; same source shape as 881522C8. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wint-to-pointer-cast"
+#endif
 typedef struct Ts4Registry { char p[0x24]; void *fallback; } Ts4Registry;
 extern Ts4Registry *lbl_88D45B38;
 void *ts4_find_range_owner_8860D360(Ts4Registry *registry, void *key);

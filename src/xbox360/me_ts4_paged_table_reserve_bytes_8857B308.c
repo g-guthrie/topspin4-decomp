@@ -1,5 +1,8 @@
 /* 0x8857B308: Byte size to reserve for a paged table: page-aligned data plus 64-byte records, plus up to three index levels of 0xAA entries per page and 0x1A fixed pages. */
 /* Matched on /O1 (agAH). u64 base truncated to u32 gives the clrrwi copy. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#endif
 static unsigned int align_page(unsigned int x)
 {
     return (x + 0xFFF) & ~0xFFFu;

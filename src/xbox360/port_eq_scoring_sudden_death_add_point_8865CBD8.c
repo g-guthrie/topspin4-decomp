@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* near-miss: 13 off (vcall loads vtbl before owner->info; point-pointer scheduling); fn_equiv: EQUIVALENT ts4_streak_scoring_add_point_8865CBD8 vs 0x8865CBD8 size 0xf4: 42 valid trial(s) of 403, coverage 100% (3/3 blocks) */
 /* NEAR MISS fn_8865C818 serve-scoring AddPoint (ME, 2026-11-18), fn_check /Oc: 13 off, size matches.
  * fn_equiv --flags /Oc --seed 1 --trials 1000: EQUIVALENT (30 valid of 415, 6/6 blocks).
@@ -10,7 +11,7 @@
  * ends when the scorer leads by two and has reached the game configuration's target (+0x1D4); the
  * winner (the server) and the receiving side's rotation slot are recorded.
  */
-#include "/home/user/topspin4-decomp/src/xbox360/rt1_scoring.h"
+#include "rt1_scoring.h"
 
 struct Ts4ServeSide {                  /* stride 8 */
     int rotation;                      /* +0x00 serve-rotation slot */
@@ -35,7 +36,7 @@ struct Ts4ServeScoring {
     int loser_rotation;                /* +0x18 */
 };
 
-static struct Rt1ScorePlayer *ts4_score_player(struct Rt1ScoreState *s, int i)
+TS4_UNUSED_HELPER static struct Rt1ScorePlayer *ts4_score_player(struct Rt1ScoreState *s, int i)
 {
     return (struct Rt1ScorePlayer *)((char *)s + (s->players_rel + i * 24));
 }
@@ -43,7 +44,7 @@ static struct Rt1ScorePlayer *ts4_score_players(struct Rt1ScoreState *s)
 {
     return (struct Rt1ScorePlayer *)((char *)s + s->players_rel);
 }
-static struct Rt1ScorePlayer *ts4_score_player2(struct Rt1ScoreState *s, int i)
+TS4_UNUSED_HELPER static struct Rt1ScorePlayer *ts4_score_player2(struct Rt1ScoreState *s, int i)
 {
     return (struct Rt1ScorePlayer *)((char *)s + s->players_rel) + i;
 }
@@ -52,8 +53,8 @@ static struct Ts4ServeSide *ts4_serve_side(struct Ts4ServeBlock *b, int i)
     return (struct Ts4ServeSide *)((char *)b + (b->sides_rel + i * 8));
 }
 
-static void ts4_count(int *p) { (*p)++; }
-static void ts4_count2(struct Ts4ServeScoring *s) { s->points_played++; }
+TS4_UNUSED_HELPER static void ts4_count(int *p) { (*p)++; }
+TS4_UNUSED_HELPER static void ts4_count2(struct Ts4ServeScoring *s) { s->points_played++; }
 /* Sudden-death scoring: each won point adds one to the winner and wipes the loser's run; first to
    the target ends the match. Swing_DLL.xex 0x8865CBD8 */
 void ts4_streak_scoring_add_point_8865CBD8(struct Ts4ServeScoring *self)

@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* Swing_DLL.xex 0x887F0CA0 (anlz): find the entry for a key in the node's self-relative entry table
  * (+0xE4, 0x14-byte entries, key at +0xC). For nodes of kind lbl_88C6BF50 three keys are first replaced by
  * their aliases. Matching entries are collected in a 16-slot on-stack list; one match is returned as is,
@@ -35,7 +36,7 @@ static __forceinline Q5f2jFeEnt *q5f2j_fe_end(Q5f2jFeTab *t)
 }
 static __forceinline void q5f2j_fe_list_init(Q5f2jFeList *l)
 {
-    Q5f2jFeBuf init;
+    Q5f2jFeBuf init TS4_DEFAULT_STORAGE;
     l->buf = init;
     l->first = l->buf.p;
     l->last = l->buf.p;

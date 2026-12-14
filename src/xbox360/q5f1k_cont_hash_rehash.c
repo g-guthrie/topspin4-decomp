@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* Q5 F1k: intrusive hash table, rebuild into n buckets (n a power of two), 0x881DAA70 (cont; Swing_DLL.xex).
  * Sister of 0x881DAC88 with the bucket count as a parameter and the table fields at +0 / +0xC. */
 typedef unsigned char u8;
@@ -51,7 +52,7 @@ static __inline void q5f1k_free(void *n)
         }
     }
 }
-static __inline void q5f1k_link(Q5f1kHNode **nb, Q5f1kHNode *n, u32 k)
+TS4_UNUSED_HELPER static __inline void q5f1k_link(Q5f1kHNode **nb, Q5f1kHNode *n, u32 k)
 {
     Q5f1kHNode *head = nb[k];
     n->next = head;
@@ -59,8 +60,8 @@ static __inline void q5f1k_link(Q5f1kHNode **nb, Q5f1kHNode *n, u32 k)
     n->prev = 0;
     nb[k] = n;
 }
-static __inline Q5f1kHNode **q5f1k_at(Q5f1kHTab *t, int i) { return &t->buckets[i]; }
-static __inline Q5f1kHNode *q5f1k_head(Q5f1kHNode **b, int i) { return b[i]; }
+TS4_UNUSED_HELPER static __inline Q5f1kHNode **q5f1k_at(Q5f1kHTab *t, int i) { return &t->buckets[i]; }
+TS4_UNUSED_HELPER static __inline Q5f1kHNode *q5f1k_head(Q5f1kHNode **b, int i) { return b[i]; }
 
 void ts4_hash_rehash_881DAA70(Q5f1kHTab *self, u32 count)
 {

@@ -2,6 +2,9 @@
  * source's finder vcall, hands it with its relative offset to fn_886BCC98, initialises the +0x1c sub-object and the
  * +0x104 graph slot (hash 0xE4F01642). Sibling of 886BACC0. */
 
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wint-conversion"
+#endif
 typedef unsigned int u32;
 typedef struct Ts4GraphSet { char pad[0x8c]; char a[0xd4-0x8c]; char b[4]; } Tbl;
 typedef struct Q Q;

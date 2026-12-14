@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x88593688: free every chunk's data and the chunk itself (tag 0x24970000), last first, then the chunk array
  * /O1; while (l->count-- != 0) with the index re-read for the second free. The caller (885938B0) passes a second argument, unused here. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#endif
 typedef unsigned int u32;
 typedef struct Chunk { void *data; } Chunk;
 typedef struct ChunkList { Chunk **chunks; u32 count; } ChunkList;

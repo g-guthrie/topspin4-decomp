@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* Swing_DLL.xex 0x8827A2E8: vector<8-byte item>::resize(n) with a default-constructed (uninitialised) item: erase the tail or _Insert_n (ts4_pair8vec_fill_insert_8827A980) at end.
  * /Oc. 88280428 resize template; the element layout is not known (any 8-byte POD gives the ldu/std copy). */
 typedef struct Item8 { unsigned int a, b; } Item8;
@@ -13,7 +14,7 @@ static __inline Item8 *copy8(Item8 *f, Item8 *l, Item8 *d)
 
 void fn_8827A2E8(Vec8 *v, unsigned int n)
 {
-    Item8 val;   /* default-constructed, no initialiser */
+    Item8 val TS4_DEFAULT_STORAGE;   /* default-constructed, no initialiser */
     if (n < (unsigned int)(v->last - v->first))
         v->last = copy8(v->last, v->last, v->first + n);
     else

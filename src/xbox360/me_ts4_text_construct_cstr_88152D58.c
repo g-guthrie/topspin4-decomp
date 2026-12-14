@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x88152D58: string(const char *s): empty text, reserve strlen(s) + 1, copy the characters and terminate.
  * /Oc. Write the length as `s + (int)strlen(s)` with the strlen intrinsic: that gives the clrrwi before the add. The zero stores need the end-slot form. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define strlen ts4_host_strlen
+#endif
 typedef struct Text { char *p; char *last; char *end; } Text;
 unsigned int strlen(const char *s);
 void ts4_if_call_seq_lbl_880D19E0_88155A40(Text *t, unsigned int n);

@@ -1,8 +1,13 @@
 /* 0x887043D8: resolve the xdata view (type hash 0x7009C65D) of a handle, read its string value
  * through vtable slot 0x50 and map it onto an enum stored at +0x78; unknown strings leave the field unchanged. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef unsigned int u32; typedef unsigned char u8;
 extern int strcmp(const char *, const char *);
+#ifdef _MSC_VER
 #pragma intrinsic(strcmp)
+#endif
 typedef struct XNode { void **vt; } XNode;
 /* 12-byte reference record filled by ts4_handle_forward_88150770 (frame size needs the third word). */
 typedef struct { XNode *node; u32 offset; u32 extra; } XRef;

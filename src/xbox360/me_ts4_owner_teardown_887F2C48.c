@@ -1,5 +1,9 @@
 /* Swing_DLL.xex 0x887F2C48: Swing_DLL.xex 0x887F2C48: Unlinks (link id = -1), detaches and deletes every object in the vector at +0x78 and empties it, resets the slots (887EFFD8), empties the byte vector at +0x84, closes and releases the session at +0xA8, clears the active flag and trims the vector at +0x10.
  * /Oc. The first session test is signed (cmpwi), the second unsigned: (int)o->session != 0, then o->session. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#pragma GCC diagnostic ignored "-Wpointer-to-int-cast"
+#endif
 typedef struct Link { char pad[0x1c]; int id; } Link;
 typedef struct Obj Obj;
 typedef struct ObjVtbl {

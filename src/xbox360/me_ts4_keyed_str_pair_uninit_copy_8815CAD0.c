@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x8815CAD0: uninitialized_copy over 32-byte entries {key, string name, string value, flag}; strings copy-constructed with reserve (ts4_if_call_seq_lbl_880D19E0_8815C9E8) + memmove + NUL.
  * /Oc. The string copy reads src->last before src->first; that picks the first+0x14 induction base. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Str { char *first; char *last; char *end; } Str;
 typedef struct Entry { unsigned int key; Str name; Str value; unsigned char flag; } Entry;
 void ts4_if_call_seq_lbl_880D19E0_8815C9E8(Str *s, unsigned int n);

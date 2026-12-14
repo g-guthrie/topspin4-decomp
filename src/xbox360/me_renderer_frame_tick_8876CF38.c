@@ -1,4 +1,7 @@
 
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wint-to-pointer-cast"
+#endif
 typedef struct V V;
 typedef struct { void (*f0)(V *); void (*f1)(V *); void (*f2)(V *); } VT;
 struct V { const VT *vt; char pad[0x18]; unsigned char b1c; };

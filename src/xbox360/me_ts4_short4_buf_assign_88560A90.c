@@ -1,5 +1,8 @@
 /* 0x88560A90: Assignment operator of a pool buffer of 8-byte (four u16) elements: regrows to the source count when capacity is short (old storage freed unless externally owned, kind 0x17), copies count and elements; returns dst. */
 /* Matched on /Oc (agAH). Same assign helper as 8847B028, forced inline (a lone static call is not inlined here); the struct element copy unrolls to four lhz/sth. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 extern unsigned int lbl_88CACF08;
 void *KeTlsGetValue(unsigned int index);
 void fn_8841A590(void *allocator, void *object, unsigned int size, int kind);

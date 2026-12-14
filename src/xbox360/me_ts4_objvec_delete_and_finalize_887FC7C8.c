@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x887FC7C8: Swing_DLL.xex 0x887FC7C8: Shuts down and deletes every object in the vector at +0x2C, empties it and the byte vector at +0x68, then runs the owner finalizer (887FC600).
  * /Oc. Same template as 887F7170. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Obj Obj;
 typedef struct ObjVtbl {
     void (*destroy)(Obj *self, int flags);   /* 0x00 */

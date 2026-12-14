@@ -1,5 +1,8 @@
 /* 0x885610E8: Flood-fills the half-edge mesh from start: pops an edge, marks every edge of its face loop visited, and pushes each unvisited twin, using a 1024-entry stack buffer that grows into pool storage (freed, kind 0x17, if it grew). */
 /* Matched on /Oc (agAH). Inline-storage stack: init count, capFlags, then data; pop written as data[count - 1] then count--. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 extern unsigned int lbl_88CACF08;
 void *KeTlsGetValue(unsigned int index);
 void fn_8841A590(void *allocator, void *object, unsigned int size, int kind);

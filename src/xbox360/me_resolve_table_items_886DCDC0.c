@@ -1,5 +1,8 @@
 /* 0x886DCDC0 (hand match): for every 0x30-byte item of the relative-offset table, resolves its two
  * references against the given 12-byte key (passed by value), then looks up its record in the owner's registry. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __forceinline inline
+#endif
 typedef struct Tag { int a, b, c; } Tag;
 typedef struct Item { char p[0x10]; char key[4]; char ref_a[0xc]; char ref_b[0xc]; void *record; } Item;
 typedef struct Rel { int offset; unsigned int count; } Rel;

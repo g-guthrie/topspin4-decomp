@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x8827DAE8: copies the 512-byte name at +0x40 into out (strncpy 88563498), terminates it at 511, then strncat()s the suffix into the space that is left.
  * /Oc. `511 - (int)strlen(out)` gives the clrrwi + subfic. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define strlen ts4_host_strlen
+#endif
 typedef struct NameSource { char pad[0x40]; char name[0x200]; } NameSource;
 unsigned int strlen(const char *s);
 char *ts4_copy_bytes(char *dst, const char *src, unsigned int n); /* strncpy */

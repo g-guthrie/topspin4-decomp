@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x888C8B30: forwards self->key (+0x40) by hash 0x5236BE2C, clears flag 0xB01F4F95, writes self->mode to
  * field 0xC0EB0F74, then calls the service for 0xF59526D0 and vt[11] with a mode-dependent address and 25. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wpointer-to-int-cast"
+#endif
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef struct Out { u32 f0, f4, f8; } Out;

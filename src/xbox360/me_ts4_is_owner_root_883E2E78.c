@@ -3,7 +3,7 @@
 typedef struct N N;
 typedef struct O { char p[0x30]; N *root; } O;
 struct N { char p[0x18]; O *o; char p1c[0x54 - 0x1c]; N *up; };
-static N *root(N *n) { N *p; if (!n->up) return n; for (p = n->up; p->up; p = p->up) ; return p; }
+static N *root(N *n) { N *p; if (!n->up) return n; for (p = n->up; p->up; p = p->up) {} return p; }
 unsigned char fn_883E2E78(N *n)
 {
     N *top = root(n);

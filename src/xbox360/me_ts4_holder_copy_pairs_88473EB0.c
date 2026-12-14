@@ -1,5 +1,8 @@
 /* 0x88473EB0: Assigns the 16-byte (two u64) element list at +0x74 of dst from src. */
 /* Matched on /Oc (agAH). Pool-buffer assign helper: if capacity < src count, free old storage unless externally owned and allocate src count elements (kind 0x17, keeping bit 30 of the capacity word); then count = src count and copy elements via locals n, d, s with an indexed loop (d[i] = s[i]); a pointer-increment loop gives lwzu/stwu. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#endif
 extern unsigned int lbl_88CACF08;
 void *KeTlsGetValue(unsigned int index);
 void fn_8841A590(void *allocator, void *object, unsigned int size, int kind);

@@ -1,3 +1,4 @@
+#include "host_compat.h"
 
 typedef unsigned int u32;
 typedef struct Item { char pad[0xc]; u32 live; } Item;
@@ -5,7 +6,7 @@ typedef struct Vec { Item **begin, **end; } Vec;
 typedef struct O { u32 pad[22]; Vec v; } O;
 void *fn_88562DC0(void *dst, const void *src, unsigned int n);
 extern void fn_887EC7A0(O *o, Item *it);
-static __inline void vec_erase(Vec *v, Item **p)
+TS4_UNUSED_HELPER static __inline void vec_erase(Vec *v, Item **p)
 {
     Item **n = p + 1;
     if (n != v->end) fn_88562DC0(p, n, (char *)v->end - (char *)n);

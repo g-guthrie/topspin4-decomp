@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* nmo31: append records to the self-relative lists at mgr+0x1F4 (16-byte list at +0xC, 20-byte list at +0). The 16-byte push re-reads the count through an inline accessor (clrrwi copy). LTCG route, no context. */
 typedef unsigned int u32;
 
@@ -16,7 +17,7 @@ extern Q5sNmo31Rl_Root *lbl_88D45A14;
 static __inline Q5sNmo31Rl_E16 *q5s_nmo31_rl_at16(int *b, u32 i) { return (Q5sNmo31Rl_E16 *)((char *)b + *b) + i; }
 static __inline Q5sNmo31Rl_E20 *q5s_nmo31_rl_at20(int *b, u32 i) { return (Q5sNmo31Rl_E20 *)((char *)b + *b) + i; }
 static __inline Q5sNmo31Rl_Lists *q5s_nmo31_rl_get(Q5sNmo31Rl_Lists *l) { return l; }
-static __inline Q5sNmo31Rl_Lists *q5s_nmo31_rl_lists(void) { return &lbl_88D45A14->mgr->lists; }
+TS4_UNUSED_HELPER static __inline Q5sNmo31Rl_Lists *q5s_nmo31_rl_lists(void) { return &lbl_88D45A14->mgr->lists; }
 
 void ts4_rl_push16_887D54F8(Q5sNmo31Rl_Src *s, u32 i)
 {

@@ -1,5 +1,8 @@
 /* 0x88662320 (hand match): release every 0x14-byte entry of the owner's vector, erase the
  * whole range, then reset the two counters that follow it. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#pragma GCC diagnostic ignored "-Wsign-compare"
+#endif
 typedef struct Entry { char p[0x14]; } Entry;
 typedef struct Vec { Entry *first; Entry *last; } Vec;
 typedef struct Owner { char p[8]; Vec v; int pad10; int count; int total; } Owner;

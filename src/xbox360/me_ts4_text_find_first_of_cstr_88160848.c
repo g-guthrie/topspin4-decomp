@@ -1,5 +1,8 @@
 /* Swing_DLL.xex 0x88160848: string::find_first_of(const char *set): index of the first character that is in set, or -1 (also for an empty string).
  * /Oc. `(int)strlen(set)` gives the clrrwi; the find_first_of inline must end with `return last;` (not `first`) to get the target's mr of last. */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define strlen ts4_host_strlen
+#endif
 typedef struct Text { char *p; char *last; char *end; } Text;
 unsigned int strlen(const char *s);
 

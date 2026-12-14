@@ -1,5 +1,8 @@
 /* 0x8860BAB8: uniform random int in [lo, hi] (hi <= lo yields lo). Steps the generator at rng+4 (xorshift x^=x>>15; x^=x<<17) and rng+8 (LCG *69069), takes (lcg ^ x) modulo the 64-bit span count.
  * Matched on plain /Oc and LTCG routes (work/army/ME/v.py chk, matching-b129). */
+#ifndef _MSC_VER /* host syntax check only (tests/test_symbol_map.py) */
+#define __int64 long long
+#endif
 typedef struct Rng { unsigned seed; unsigned x; unsigned lcg; } Rng;
 static unsigned rng_next(Rng *r)
 {

@@ -1,3 +1,4 @@
+#include "host_compat.h"
 /* Swing_DLL.xex 0x88262ED8: vector<pair of __vector4>::resize(n) with a default-constructed element: erase the tail or _Insert_n (ts4_vector_vec4pair_insert_n_88264068) at end.
  * /Oc. The 32-byte element is not passinreg, so its copy is written member-wise (two lvx128/stvx128) to avoid a word loop. */
 #include "ts4_vector.h"
@@ -17,7 +18,7 @@ static __inline Pair4 *copyv(Pair4 *f, Pair4 *l, Pair4 *d)
 
 void fn_88262ED8(VecV *v, unsigned int n)
 {
-    Pair4 val;   /* default-constructed, no initialiser */
+    Pair4 val TS4_DEFAULT_STORAGE;   /* default-constructed, no initialiser */
     if (n < (unsigned int)(v->last - v->first))
         v->last = copyv(v->last, v->last, v->first + n);
     else
