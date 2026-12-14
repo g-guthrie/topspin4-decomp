@@ -10372,3 +10372,5 @@ ts4l_loop_call_seq_ts4l_msg_ctor_5_83123220_83125870 = .text:0x83125870; // type
 ts4l_if_get_u32_offa0_83129DE0 = .text:0x83129DE0; // type:function size:0x3C
 ts4l_if_get_u32_off10_8314A0A0 = .text:0x8314A0A0; // type:function size:0x34
 ts4l_if_get_u32_off5580_832A4F00 = .text:0x832A4F00; // type:function size:0x34
+ts4l_get_chunk_8317A8C0 = .text:0x8317A8C0; // type:function size:0xA4
+ts4l_get_counts_8317B7A0 = .text:0x8317B7A0; // type:function size:0xD0

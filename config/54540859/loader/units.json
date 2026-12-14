@@ -15711,6 +15711,16 @@
         "ts4l_if_get_u32_off10_8314A0A0": 52,
         "ts4l_if_get_u32_off5580_832A4F00": 52
       }
+    },
+    {
+      "source": "src/loader/audio_pair14.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_get_chunk_8317A8C0": 164,
+        "ts4l_get_counts_8317B7A0": 208
+      }
     }
   ]
 }

@@ -9660,3 +9660,9 @@ src/loader/scan13_o1_000.c:
 	.text       start:0x83129DE0 end:0x83129E20
 	.text       start:0x8314A0A0 end:0x8314A0D8
 	.text       start:0x832A4F00 end:0x832A4F38
+
+src/loader/audio_pair14.c:
+	.pdata      start:0x8308FE80 end:0x8308FE88
+	.pdata      start:0x8308FEE8 end:0x8308FEF0
+	.text       start:0x8317A8C0 end:0x8317A968
+	.text       start:0x8317B7A0 end:0x8317B870
