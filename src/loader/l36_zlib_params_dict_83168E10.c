@@ -30,7 +30,7 @@ typedef struct z_stream_s {
 extern const config lbl_83005F68[10];
 extern int ts4l_zlib_deflate_83167580(z_stream *strm, int flush);
 extern uLong fn_83169DA8(uLong adler, const Byte *buf, uInt len);
-extern void fn_8316CC38(void *blocks, const Byte *d, uInt n);
+extern void ts4l_call_seq_u32_off28_8316CC38(void *blocks, const Byte *d, uInt n);
 
 int ts4l_zlib_deflateParams_83168E10(z_stream *strm, int level, int strategy)
 {
@@ -70,7 +70,7 @@ int ts4l_zlib_inflateSetDictionary_831699A0(z_stream *z, const Byte *dictionary,
         length = (1 << ((struct inflate_state *)z->state)->wbits) - 1;
         dictionary += dictLength - length;
     }
-    fn_8316CC38(((struct inflate_state *)z->state)->blocks, dictionary, length);
+    ts4l_call_seq_u32_off28_8316CC38(((struct inflate_state *)z->state)->blocks, dictionary, length);
     ((struct inflate_state *)z->state)->mode = 7;
     return 0;
 }

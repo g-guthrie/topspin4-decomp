@@ -15541,6 +15541,63 @@
       "symbols": {
         "ts4l_loop_call_seq_u8_off4_83160F10": 180
       }
+    },
+    {
+      "source": "src/loader/scan12_000.c",
+      "flags": [],
+      "symbols": {
+        "ts4l_if_call_seq_u32_off0_830A1C78": 148,
+        "ts4l_if_call_seq_u32_off350c_830C01A0": 128,
+        "ts4l_get_u32_off8_831B05F8": 40,
+        "ts4l_set_u16_off0_831BD3C0": 40,
+        "ts4l_if_call_seq_fn_833E10B0_831BF658": 124,
+        "ts4l_if_call_seq_u32_off10_831D55B8": 92,
+        "ts4l_set_u16_off0_832548F8": 40,
+        "ts4l_if_call_seq_fn_833E10B0_83256750": 124,
+        "ts4l_set_u16_off0_8326DCC0": 40,
+        "ts4l_if_call_seq_u32_off4ffc_83275210": 116,
+        "ts4l_if_call_seq_u32_off4ffc_8329F9A8": 116,
+        "ts4l_if_call_seq_u16_off34_832A1860": 124,
+        "ts4l_if_call_seq_u32_offf6c_832A19E8": 184,
+        "ts4l_if_call_seq_u32_off5510_832A24F8": 168,
+        "ts4l_if_call_seq_u32_offea8_83351840": 188,
+        "ts4l_if_call_seq_u32_off970_83492428": 244
+      }
+    },
+    {
+      "source": "src/loader/scan12_o1_000.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4l_if_call_seq_u8_off2abd_830BA2F0": 232,
+        "ts4l_get_u32_off4db4_830C2AB0": 32,
+        "ts4l_get_u32_off4db4_830C73A8": 32,
+        "ts4l_loop_get_u32_off0_830E0030": 48,
+        "ts4l_if_call_seq_ts4l_import_XNetLogonGetTitleID_83516BE8_830FC1D8": 116,
+        "ts4l_if_get_u32_offc_830FC5D0": 60,
+        "ts4l_if_call_seq_ts4_call_seq_fn_830FF250_83120EC8_830FD3F0": 124,
+        "ts4l_if_get_u32_off0_83101A60": 96,
+        "ts4l_if_call_seq_u32_off4_83102188": 204,
+        "ts4l_if_get_u32_off0_8311A170": 68,
+        "ts4l_if_get_u32_off0_8311A1B8": 76,
+        "ts4l_if_get_u32_off0_8311D620": 68,
+        "ts4l_if_get_u32_off0_8311FAC0": 68,
+        "ts4l_get_83122D70": 36,
+        "ts4l_get_8312CEB8": 124,
+        "ts4l_if_get_u32_off0_8313FFD0": 68,
+        "ts4l_if_get_u32_off0_83145970": 68,
+        "ts4l_if_get_u32_lbl_835312C4_8314E3A0": 104,
+        "ts4l_call_seq_u32_off28_8316CC38": 76,
+        "ts4l_if_call_seq_u16_off0_8317ECE8": 152,
+        "ts4l_if_call_seq_u32_off30_831834A8": 132,
+        "ts4l_if_set_fn_831F4D48_831F5490": 168,
+        "ts4l_if_call_seq_u32_off38_8321F930": 196,
+        "ts4l_if_call_seq_ts4_get_u32_lbl_8354BA9C_83413808_8327F9B0": 100,
+        "ts4l_if_call_seq_u32_off3cb0_832A15E8": 152,
+        "ts4l_call_seq_fn_833E1598_833E1728": 44,
+        "ts4l_call_seq_ts4_get_u32_lbl_8354BA9C_83413808_83415CD0": 56
+      }
     }
   ]
 }

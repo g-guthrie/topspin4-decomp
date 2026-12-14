@@ -12,7 +12,7 @@ typedef struct __vector4 { float v[4]; } __vector4;
 #endif
 
 double fn_833E10B0(double);
-double fn_833E1728(double);
+double ts4l_call_seq_fn_833E1598_833E1728(double);
 double fn_833E2998(double);
 double fn_833E30E8(double);
 double fn_833E3458(double);
@@ -24,7 +24,7 @@ double fn_833E6B80(double);
 double fn_833E6C68(double);
 double fn_8346A828(double);
 /* Loader_DLL.xex 0x830A5FE8 */
-float ts4l_float_wrap_830A5FE8(double x) { return (float)fn_833E1728(x); }
+float ts4l_float_wrap_830A5FE8(double x) { return (float)ts4l_call_seq_fn_833E1598_833E1728(x); }
 
 /* Loader_DLL.xex 0x830A6010 */
 float ts4l_float_wrap_830A6010(double x) { return (float)fn_833E10B0(x); }
@@ -78,7 +78,7 @@ float ts4l_float_wrap_8318BB18(double x) { return (float)fn_833E68F8(x); }
 float ts4l_float_wrap_831CF738(double x) { return (float)fn_833E5F30(x); }
 
 /* Loader_DLL.xex 0x831D5688 */
-float ts4l_float_wrap_831D5688(double x) { return (float)fn_833E1728(x); }
+float ts4l_float_wrap_831D5688(double x) { return (float)ts4l_call_seq_fn_833E1598_833E1728(x); }
 
 /* Loader_DLL.xex 0x832031B8 */
 float ts4l_float_wrap_832031B8(double x) { return (float)fn_833E6C68(x); }

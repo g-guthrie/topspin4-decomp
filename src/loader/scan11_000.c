@@ -70,7 +70,7 @@ ts4_word fn_832D89A8();
 ts4_word fn_832FA4B0();
 ts4_word fn_832FE848();
 ts4_word fn_832FE900();
-double fn_833E1728(float);
+double ts4l_call_seq_fn_833E1598_833E1728(float);
 ts4_word fn_833E3A30();
 ts4_word fn_833E3AD0();
 double fn_833E6DA0();
@@ -106,7 +106,7 @@ ts4_word ts4l_loop_call_seq_u32_offdb0_83353D00();
 ts4_word ts4l_overlapped_status_8340D680();
 ts4_word ts4l_va_format_830A3620(ts4_word, ts4_word, ...);
 
-/* Loader_DLL.xex 0x830A0360: if_call_seq lbl_83086AD8, fn_833E1728, lbl_83084840, lbl_83084840 */
+/* Loader_DLL.xex 0x830A0360: if_call_seq lbl_83086AD8, ts4l_call_seq_fn_833E1598_833E1728, lbl_83084840, lbl_83084840 */
 float ts4l_if_call_seq_lbl_83086AD8_830A0360(float f1)
 {
     float t1;
@@ -116,7 +116,7 @@ float ts4l_if_call_seq_lbl_83086AD8_830A0360(float f1)
     if (f1 == t1) {
         return (*(float *)((char *)(ts4_word)((ts4_word)lbl_83084840) + 104));
     }
-    t2 = fn_833E1728(f1);
+    t2 = ts4l_call_seq_fn_833E1598_833E1728(f1);
     return (((float)t2) * (*(float *)((char *)(ts4_word)((ts4_word)lbl_83084840) + 108)));
 }
 
