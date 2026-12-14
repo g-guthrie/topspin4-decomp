@@ -10375,3 +10375,7 @@ ts4l_if_get_u32_off5580_832A4F00 = .text:0x832A4F00; // type:function size:0x34
 ts4l_get_chunk_8317A8C0 = .text:0x8317A8C0; // type:function size:0xA4
 ts4l_get_counts_8317B7A0 = .text:0x8317B7A0; // type:function size:0xD0
 fn_830CABE0 = .text:0x830CABE0; // type:function size:0xD4
+fn_83119820 = .text:0x83119820; // type:function size:0x108
+fn_8311D2F0 = .text:0x8311D2F0; // type:function size:0x108
+fn_8311ECC8 = .text:0x8311ECC8; // type:function size:0x108
+fn_8313FD78 = .text:0x8313FD78; // type:function size:0x108

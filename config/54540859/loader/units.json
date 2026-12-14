@@ -15730,6 +15730,18 @@
       "symbols": {
         "fn_830CABE0": 212
       }
+    },
+    {
+      "source": "src/loader/indexed_remove_16.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_83119820": 264,
+        "fn_8311D2F0": 264,
+        "fn_8311ECC8": 264,
+        "fn_8313FD78": 264
+      }
     }
   ]
 }

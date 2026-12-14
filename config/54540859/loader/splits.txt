@@ -9669,3 +9669,13 @@ src/loader/audio_pair14.c:
 
 src/loader/device_reset_830CABE0.c:
 	.text       start:0x830CABE0 end:0x830CACB8
+
+src/loader/indexed_remove_16.c:
+	.pdata      start:0x8308D148 end:0x8308D150
+	.pdata      start:0x8308D310 end:0x8308D318
+	.pdata      start:0x8308D418 end:0x8308D420
+	.pdata      start:0x8308E1C0 end:0x8308E1C8
+	.text       start:0x83119820 end:0x83119928
+	.text       start:0x8311D2F0 end:0x8311D3F8
+	.text       start:0x8311ECC8 end:0x8311EDD0
+	.text       start:0x8313FD78 end:0x8313FE80
