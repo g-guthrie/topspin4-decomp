@@ -54162,6 +54162,27 @@ MATCHING_UNITS = (
             "fn_885D07A0": 200,
         },
     },
+    {
+        "source": "src/xbox360/audio_status_17.c",
+        "object": "audio_status_17.obj",
+        "extra_flags": ["/O1"],
+        "symbols": {
+            "fn_885AB6F0": 188,
+            "fn_88599E20": 148,
+            "fn_885A5A70": 212,
+        },
+    },
+    {
+        "source": "src/xbox360/audio_release_17.c",
+        "object": "audio_release_17.obj",
+        "symbols": {"fn_885AC618": 176},
+    },
+    {
+        "source": "src/xbox360/shared_texture_finish_17.c",
+        "object": "shared_texture_finish_17.obj",
+        "extra_flags": ["/O1"],
+        "symbols": {"fn_882D11D8": 256},
+    },
 )
 
 

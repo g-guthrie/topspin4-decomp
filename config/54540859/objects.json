@@ -20636,6 +20636,18 @@
       "src/xbox360/audio_create_16.c": {
         "status": "Matching",
         "source": "xbox360/audio_create_16.c"
+      },
+      "src/xbox360/audio_status_17.c": {
+        "status": "Matching",
+        "source": "xbox360/audio_status_17.c"
+      },
+      "src/xbox360/audio_release_17.c": {
+        "status": "Matching",
+        "source": "xbox360/audio_release_17.c"
+      },
+      "src/xbox360/shared_texture_finish_17.c": {
+        "status": "Matching",
+        "source": "xbox360/shared_texture_finish_17.c"
       }
     }
   }

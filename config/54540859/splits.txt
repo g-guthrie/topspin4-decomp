@@ -61572,3 +61572,19 @@ src/xbox360/audio_create_16.c:
 	.text       start:0x885CE740 end:0x885CE804
 	.text       start:0x885CEAC0 end:0x885CEB94
 	.text       start:0x885D07A0 end:0x885D0868
+
+src/xbox360/audio_status_17.c:
+	.pdata      start:0x8811E1D0 end:0x8811E1D8
+	.pdata      start:0x8811E588 end:0x8811E590
+	.pdata      start:0x8811E870 end:0x8811E878
+	.text       start:0x88599E20 end:0x88599EB4
+	.text       start:0x885A5A70 end:0x885A5B44
+	.text       start:0x885AB6F0 end:0x885AB7AC
+
+src/xbox360/audio_release_17.c:
+	.pdata      start:0x8811E8C8 end:0x8811E8D0
+	.text       start:0x885AC618 end:0x885AC6C8
+
+src/xbox360/shared_texture_finish_17.c:
+	.pdata      start:0x88110FF0 end:0x88110FF8
+	.text       start:0x882D11D8 end:0x882D12D8
