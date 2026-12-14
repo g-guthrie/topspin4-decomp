@@ -7,11 +7,15 @@
 typedef struct Targets {
     unsigned char prefix[0x10];
     u64 dirty;
-    unsigned char pad18[0x28dc - 0x18];
+    unsigned char pad18[0x28b4 - 0x18];
+    u32 companion;
+    unsigned char pad28b8[0x28dc - 0x28b8];
     u32 colors;
     unsigned char pad28e0[0x2934 - 0x28e0];
     u32 depth;
-    unsigned char pad2938[0x2f04 - 0x2938];
+    unsigned char pad2938[0x2944 - 0x2938];
+    u32 field_2944;
+    unsigned char pad2948[0x2f04 - 0x2948];
     u32 requested[6];
     unsigned char pad2f1c[0x3148 - 0x2f1c];
     u32 bound[5];
@@ -49,6 +53,17 @@ int main(void) {
             setters[slot]((char *)&actual, value);
             assert(memcmp(&actual, &expected, sizeof actual) == 0);
         }
+    }
+    for (unsigned k = 0; k < 512; ++k) {
+        Targets actual, expected;
+        u32 value = k < 256 ? k : (k | 0x80000000u);
+        memset(&actual, 255 - (k & 255), sizeof actual);
+        memcpy(&expected, &actual, sizeof actual);
+        expected.companion = value ? 4096 : 0;
+        expected.field_2944 = (expected.field_2944 & 0xffffffc0u) | value;
+        expected.dirty |= 0x100000000080ULL;
+        ts4_cfg_set_field_2944_8828C5F0((char *)&actual, value);
+        assert(memcmp(&actual, &expected, sizeof actual) == 0);
     }
     return 0;
 }
