@@ -54219,6 +54219,38 @@ MATCHING_UNITS = (
         "object": "player_properties_887B5438.obj",
         "symbols": {"fn_887B5438": 1952},
     },
+    {
+        "source": "src/xbox360/constraint_pivot_884B5700.c",
+        "object": "constraint_pivot_884B5700.obj",
+        "extra_flags": ["/QVMXReserve"],
+        "symbols": {"fn_884B5700": 460},
+    },
+    {
+        "source": "src/xbox360/copy_fields_8846B678.c",
+        "object": "copy_fields_8846B678.obj",
+        "extra_flags": ["/QVMXReserve"],
+        "symbols": {"fn_8846B678": 408},
+    },
+    {
+        "source": "src/xbox360/physics_properties_21.c",
+        "object": "physics_properties_21.obj",
+        "symbols": {
+            "fn_8842A678": 160,
+            "fn_8842B238": 424,
+            "fn_8842B3E0": 160,
+        },
+    },
+    {
+        "source": "src/xbox360/playlist_reader_8834F478.c",
+        "object": "playlist_reader_8834F478.obj",
+        "symbols": {"fn_8834F478": 608},
+    },
+    {
+        "source": "src/xbox360/shared_cache_directory_21.c",
+        "object": "shared_cache_directory_21.obj",
+        "extra_flags": ["/O1"],
+        "symbols": {"fn_8857C9B8": 196},
+    },
 )
 
 

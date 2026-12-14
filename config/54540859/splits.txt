@@ -61621,3 +61621,25 @@ src/xbox360/shared_audio_control_19.c:
 src/xbox360/player_properties_887B5438.c:
 	.pdata      start:0x88128F28 end:0x88128F30
 	.text       start:0x887B5438 end:0x887B5BD8
+
+src/xbox360/constraint_pivot_884B5700.c:
+	.pdata      start:0x8811A488 end:0x8811A490
+	.text       start:0x884B5700 end:0x884B58CC
+
+src/xbox360/copy_fields_8846B678.c:
+	.text       start:0x8846B678 end:0x8846B810
+
+src/xbox360/physics_properties_21.c:
+	.pdata      start:0x88116E08 end:0x88116E10
+	.pdata      start:0x88116E68 end:0x88116E70
+	.pdata      start:0x88116E70 end:0x88116E78
+	.text       start:0x8842A678 end:0x8842A718
+	.text       start:0x8842B238 end:0x8842B480
+
+src/xbox360/playlist_reader_8834F478.c:
+	.pdata      start:0x88113430 end:0x88113438
+	.text       start:0x8834F478 end:0x8834F6D8
+
+src/xbox360/shared_cache_directory_21.c:
+	.pdata      start:0x8811D5F8 end:0x8811D600
+	.text       start:0x8857C9B8 end:0x8857CA7C

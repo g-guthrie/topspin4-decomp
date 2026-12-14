@@ -6688,6 +6688,15 @@
     ],
     "src/xbox360/shared_audio_control_19.c": [
       "/O1"
+    ],
+    "src/xbox360/constraint_pivot_884B5700.c": [
+      "/QVMXReserve"
+    ],
+    "src/xbox360/copy_fields_8846B678.c": [
+      "/QVMXReserve"
+    ],
+    "src/xbox360/shared_cache_directory_21.c": [
+      "/O1"
     ]
   },
   "jeff_version": "0.3.5 with patches/jeff-v0.3.5-topspin4.patch",
@@ -42912,15 +42921,22 @@
     {"source":"src/xbox360/related_18_o1.c","symbol":"fn_88291248","text_range":"0x88291248-0x8829128C","pdata_range":null,"matched_code_bytes":68,"function_match_percent":100.0},
     {"source":"src/xbox360/shared_audio_control_19.c","symbol":"fn_885A5B58","text_range":"0x885A5B58-0x885A5BF0","pdata_range":"0x8811E590-0x8811E598","matched_code_bytes":152,"function_match_percent":100.0},
     {"source":"src/xbox360/shared_audio_control_19.c","symbol":"fn_885A7280","text_range":"0x885A7280-0x885A7318","pdata_range":"0x8811E590-0x8811E598","matched_code_bytes":152,"function_match_percent":100.0},
-    {"source":"src/xbox360/player_properties_887B5438.c","symbol":"fn_887B5438","text_range":"0x887B5438-0x887B5BD8","pdata_range":"0x88128F28-0x88128F30","matched_code_bytes":1952,"function_match_percent":100.0}
+    {"source":"src/xbox360/player_properties_887B5438.c","symbol":"fn_887B5438","text_range":"0x887B5438-0x887B5BD8","pdata_range":"0x88128F28-0x88128F30","matched_code_bytes":1952,"function_match_percent":100.0},
+    {"source":"src/xbox360/constraint_pivot_884B5700.c","symbol":"fn_884B5700","text_range":"0x884B5700-0x884B58CC","pdata_range":"0x8811A488-0x8811A490","matched_code_bytes":460,"function_match_percent":100.0},
+    {"source":"src/xbox360/copy_fields_8846B678.c","symbol":"fn_8846B678","text_range":"0x8846B678-0x8846B810","matched_code_bytes":408,"function_match_percent":100.0},
+    {"source":"src/xbox360/physics_properties_21.c","symbol":"fn_8842A678","text_range":"0x8842A678-0x8842A718","pdata_range":"0x88116E08-0x88116E10","matched_code_bytes":160,"function_match_percent":100.0},
+    {"source":"src/xbox360/physics_properties_21.c","symbol":"fn_8842B238","text_range":"0x8842B238-0x8842B3E0","pdata_range":"0x88116E08-0x88116E10","matched_code_bytes":424,"function_match_percent":100.0},
+    {"source":"src/xbox360/physics_properties_21.c","symbol":"fn_8842B3E0","text_range":"0x8842B3E0-0x8842B480","pdata_range":"0x88116E68-0x88116E70","matched_code_bytes":160,"function_match_percent":100.0},
+    {"source":"src/xbox360/playlist_reader_8834F478.c","symbol":"fn_8834F478","text_range":"0x8834F478-0x8834F6D8","pdata_range":"0x88113430-0x88113438","matched_code_bytes":608,"function_match_percent":100.0},
+    {"source":"src/xbox360/shared_cache_directory_21.c","symbol":"fn_8857C9B8","text_range":"0x8857C9B8-0x8857CA7C","pdata_range":"0x8811D5F8-0x8811D600","matched_code_bytes":196,"function_match_percent":100.0}
   ],
-  "matched_code_bytes": 3943656,
+  "matched_code_bytes": 3946072,
   "module_total_code_bytes": 10154020,
-  "module_matched_code_percent": 38.83837,
+  "module_matched_code_percent": 38.862167,
   "module_total_functions": 46733,
-  "module_matched_functions": 35756,
-  "module_matched_functions_percent": 76.511246,
-  "module_total_units": 28212,
-  "module_complete_units": 5161,
-  "note": "The canonical whole-module report verifies all thirty-five thousand seven hundred fifty-six functions at 100%; functions with .pdata also have relocation-aware matching sections. Progress reports code bytes only; source units are provisional measurement units until original object boundaries are independently proven."
+  "module_matched_functions": 35763,
+  "module_matched_functions_percent": 76.52622,
+  "module_total_units": 28222,
+  "module_complete_units": 5166,
+  "note": "The canonical whole-module report verifies all thirty-five thousand seven hundred sixty-three functions at 100%; functions with .pdata also have relocation-aware matching sections. Progress reports code bytes only; source units are provisional measurement units until original object boundaries are independently proven."
 }
