@@ -41,7 +41,8 @@ ts4_word fn_831821A0();
 ts4_word fn_83182410();
 ts4_word fn_83182BA0();
 ts4_word fn_83183080();
-ts4_word fn_83183160();
+struct Obj;
+int fn_83183160(struct Obj *self, const unsigned char *iid, void **out);
 ts4_word fn_83183360();
 ts4_word fn_83183418();
 ts4_word fn_83183EF8();
@@ -1851,15 +1852,15 @@ ts4_word ts4_tailcall_fn_83183360_83183400(ts4_word a0)
 }
 
 /* Loader_DLL.xex 0x83183408: tailcall fn_83183160 */
-ts4_word ts4_tailcall_fn_83183160_83183408(ts4_word a0, ts4_word a1)
+int ts4_tailcall_fn_83183160_83183408(ts4_word self, const unsigned char *iid, void **out)
 {
-    return fn_83183160((ts4_word)(a0 + -32), (ts4_word)a1);
+    return fn_83183160((struct Obj *)(self - 32), iid, out);
 }
 
 /* Loader_DLL.xex 0x83183410: tailcall fn_83183160 */
-ts4_word ts4_tailcall_fn_83183160_83183410(ts4_word a0, ts4_word a1)
+int ts4_tailcall_fn_83183160_83183410(ts4_word self, const unsigned char *iid, void **out)
 {
-    return fn_83183160((ts4_word)(a0 + -36), (ts4_word)a1);
+    return fn_83183160((struct Obj *)(self - 36), iid, out);
 }
 
 /* Loader_DLL.xex 0x831834A0: tailcall fn_83183418 */

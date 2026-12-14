@@ -11,7 +11,7 @@ typedef unsigned long ts4_word;
 extern char lbl_83544F68[];
 extern char lbl_83544FA8[];
 ts4_word fn_830A43E0();
-ts4_word fn_830A50C0();
+void fn_830A50C0(void);
 ts4_word fn_830C2E28();
 ts4_word fn_830C3660();
 

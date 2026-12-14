@@ -9791,3 +9791,23 @@ src/loader/png_rows_19.c:
 	.pdata      start:0x83099598 end:0x830995A0
 	.text       start:0x834470D0 end:0x83447220
 	.text       start:0x83450848 end:0x834509D0
+
+src/loader/audio_query_20.cpp:
+	.pdata      start:0x830902C8 end:0x830902D0
+	.text       start:0x83183160 end:0x83183238
+
+src/loader/pool_spin_20.c:
+	.pdata      start:0x8308A1F8 end:0x8308A200
+	.text       start:0x830A50C0 end:0x830A5238
+
+src/loader/reference_init_20.c:
+	.pdata      start:0x8308F8A8 end:0x8308F8B0
+	.text       start:0x8316F010 end:0x8316F0A8
+
+src/loader/release_arrays_20.c:
+	.pdata      start:0x8308D208 end:0x8308D210
+	.pdata      start:0x8308D658 end:0x8308D668
+	.pdata      start:0x8308E3E8 end:0x8308E3F0
+	.text       start:0x8311B1D8 end:0x8311B248
+	.text       start:0x83122B58 end:0x83122C38
+	.text       start:0x83143330 end:0x831433A0

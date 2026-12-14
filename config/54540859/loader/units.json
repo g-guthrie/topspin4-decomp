@@ -15908,6 +15908,41 @@
         "fn_834470D0": 336,
         "fn_83450848": 392
       }
+    },
+    {
+      "source": "src/loader/audio_query_20.cpp",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_83183160": 212
+      }
+    },
+    {
+      "source": "src/loader/pool_spin_20.c",
+      "flags": [],
+      "symbols": {
+        "fn_830A50C0": 372
+      }
+    },
+    {
+      "source": "src/loader/reference_init_20.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_8316F010": 148
+      }
+    },
+    {
+      "source": "src/loader/release_arrays_20.c",
+      "flags": [],
+      "symbols": {
+        "fn_8311B1D8": 112,
+        "fn_83122B58": 112,
+        "fn_83122BC8": 112,
+        "fn_83143330": 112
+      }
     }
   ]
 }

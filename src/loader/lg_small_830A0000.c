@@ -41,7 +41,7 @@ ts4_word fn_830A4680();
 ts4_word fn_830A4848();
 ts4_word fn_830A4A10();
 ts4_word fn_830A4AA0();
-ts4_word fn_830A50C0();
+void fn_830A50C0(void);
 ts4_word fn_830A76C0();
 ts4_word fn_830AA9F0();
 ts4_word ts4l_if_atomic_interlocked_dec_830AAAE8();
@@ -1283,9 +1283,9 @@ ts4_word ts4_if_tail_fn_8340CE90_830A50A0(int a0)
 }
 
 /* Loader_DLL.xex 0x830A5238: tailcall fn_830A50C0 */
-ts4_word ts4_tailcall_fn_830A50C0_830A5238(ts4_word a0)
+void ts4_tailcall_fn_830A50C0_830A5238(void)
 {
-    return fn_830A50C0((ts4_word)a0);
+    fn_830A50C0();
 }
 
 /* Loader_DLL.xex 0x830A5240: fn  */
