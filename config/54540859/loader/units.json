@@ -15754,6 +15754,34 @@
         "fn_831F3D18": 212,
         "fn_831F5FA0": 200
       }
+    },
+    {
+      "source": "src/loader/audio_status_17.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_8318A860": 188,
+        "fn_83176A78": 148,
+        "fn_83181A88": 212
+      }
+    },
+    {
+      "source": "src/loader/audio_release_17.c",
+      "flags": [],
+      "symbols": {
+        "fn_8318BC90": 176,
+        "fn_8323A748": 176
+      }
+    },
+    {
+      "source": "src/loader/texture_finish_17.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_8342F1D8": 256
+      }
     }
   ]
 }

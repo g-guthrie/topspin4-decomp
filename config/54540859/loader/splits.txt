@@ -9689,3 +9689,21 @@ src/loader/audio_create_16.c:
 	.text       start:0x831F3838 end:0x831F3900
 	.text       start:0x831F3D18 end:0x831F3DF0
 	.text       start:0x831F5FA0 end:0x831F6068
+
+src/loader/audio_status_17.c:
+	.pdata      start:0x8308FD28 end:0x8308FD30
+	.pdata      start:0x830901E0 end:0x830901E8
+	.pdata      start:0x83090680 end:0x83090688
+	.text       start:0x83176A78 end:0x83176B10
+	.text       start:0x83181A88 end:0x83181B60
+	.text       start:0x8318A860 end:0x8318A920
+
+src/loader/audio_release_17.c:
+	.pdata      start:0x83090740 end:0x83090748
+	.pdata      start:0x830930F0 end:0x830930F8
+	.text       start:0x8318BC90 end:0x8318BD40
+	.text       start:0x8323A748 end:0x8323A7F8
+
+src/loader/texture_finish_17.c:
+	.pdata      start:0x830989F8 end:0x83098A00
+	.text       start:0x8342F1D8 end:0x8342F2D8
