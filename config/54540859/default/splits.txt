@@ -277,3 +277,12 @@ src/default/runtime_18.c:
 	.text       start:0x820121C0 end:0x82012228
 	.text       start:0x8201D5D8 end:0x8201D658
 	.text       start:0x82022890 end:0x82022990
+
+src/default/boot_forward_20.c:
+	.pdata      start:0x82003330 end:0x82003338
+	.text       start:0x820153A0 end:0x820153D8
+	.text       start:0x82025520 end:0x82025528
+	.text       start:0x820259C0 end:0x820259C8
+	.text       start:0x82025A08 end:0x82025A10
+	.text       start:0x82028330 end:0x82028338
+	.text       start:0x820291D8 end:0x820291E0
