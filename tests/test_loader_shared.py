@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import Mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from check_loader_shared import Image, split_piece  # noqa: E402
+from check_loader_shared import Image, bind_float_literals, split_piece  # noqa: E402
 
 
 def object_with(tail, relocs=()):
@@ -16,6 +16,30 @@ def object_with(tail, relocs=()):
 
 
 class LoaderSharedTests(unittest.TestCase):
+    def test_float_literal_requires_matching_image_data_and_relocation(self):
+        sym = dict(name="__real@3f800000", section=1, value=0)
+        sec = dict(name=".rdata", data=bytes.fromhex("3f800000"), rel=[])
+        obj = dict(symbols={3: sym}, sections=[sec])
+        image = Mock()
+        image.words.return_value = (0x3f800000,)
+        site = dict(offset=12, kind="REFHI", symbol_va=0x830009e0, addends=[0])
+        names = {}
+        refs = [(12, 3, 16), (12, 0, 18)]
+        bind_float_literals(obj, refs, [site], names, image)
+        image.words.assert_called_once_with(0x830009e0, 4)
+        self.assertEqual(names, {"__real@3f800000": 0x830009e0})
+        for change in (dict(offset=16), dict(addends=[4]), dict(symbol_va=0x830009ec)):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                bind_float_literals(obj, refs, [dict(site, **change)], names, image)
+        for change in (dict(data=bytes.fromhex("3f000000")), dict(name=".data"),
+                       dict(rel=[(0, 1, 2)])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                other = dict(obj, sections=[dict(sec, **change)])
+                bind_float_literals(other, refs, [site], {}, image)
+        image.words.return_value = (0x3f000000,)
+        with self.assertRaises(ValueError):
+            bind_float_literals(obj, refs, [site], {}, image)
+
     def test_flat_launcher_maps_the_rva_instead_of_the_disk_offset(self):
         image = bytearray(0x304)
         struct.pack_into("<I", image, 0x3c, 0x40)

@@ -31,6 +31,33 @@ def split_piece(obj, name, size, address, image):
         return (code[:size], offset, relocs), True
 
 
+def bind_float_literals(rebuilt, refs, original, names, image):
+    """Resolve MSVC single-precision pool symbols at corresponding REFHI sites."""
+    sites = {e["offset"]: e for e in original if e["kind"] == "REFHI"}
+    for offset, index, kind in refs:
+        if kind != 16:
+            continue
+        sym = rebuilt["symbols"][index]
+        name = sym["name"]
+        if not name.startswith("__real@"):
+            continue
+        site = sites.get(offset)
+        if not site or not site["addends"] or any(site["addends"]):
+            raise ValueError(f"{name}: expected a direct reference to a literal")
+        address = site["symbol_va"]
+        if not 0 < sym["section"] <= len(rebuilt["sections"]):
+            raise ValueError(f"{name}: missing constant definition")
+        sec = rebuilt["sections"][sym["section"] - 1]
+        data = sec["data"]
+        # Only accept a standalone read-only word with no internal relocations.
+        if (sec["name"] != ".rdata" or sym["value"] or sec["rel"] or len(data) != 4
+                or name != "__real@" + data.hex()
+                or image.words(address, 4) != struct.unpack(">I", data)):
+            raise ValueError(f"{name}: literal differs from original at {address:08X}")
+        if names.setdefault(name, address) != address:
+            raise ValueError(f"{name}: conflicting literal addresses")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--module", choices=MODULES, default="loader")
@@ -61,6 +88,7 @@ def main():
         path = Path(unit["source"]).with_suffix(".obj")
         target = P.coff(work / "split/obj" / path)
         rebuilt = P.coff(work / "rebuilt" / path.name)
+        unit_names = names.copy()
         for name, size in unit["symbols"].items():
             addr = names[name]
             if addr != int(name[-8:], 16):
@@ -70,7 +98,8 @@ def main():
                 raise SystemExit(f"{name}: split differs from the original image")
             code, start, refs = text_piece(rebuilt, name, size)
             a, b, _ = P.normalize(data, off, rel, target["symbols"], names, addr, True)
-            x, y, _ = P.normalize(code, start, refs, rebuilt["symbols"], names, addr, False)
+            bind_float_literals(rebuilt, refs, a, unit_names, image)
+            x, y, _ = P.normalize(code, start, refs, rebuilt["symbols"], unit_names, addr, False)
             if a != x or b != y:
                 raise SystemExit(f"{name}: code or effective relocation differs")
             count += 1
