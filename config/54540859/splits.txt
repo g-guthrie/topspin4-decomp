@@ -61302,3 +61302,42 @@ src/xbox360/format_bool_slot_887B6060.c:
 
 src/xbox360/flagged_ctor_88997F20.c:
 	.text       start:0x88997F20 end:0x88997F90
+
+src/xbox360/contact_callbacks.c:
+	.text       start:0x88459E90 end:0x88459ED0
+	.text       start:0x8845CE08 end:0x8845CE48
+	.text       start:0x8845F650 end:0x8845F690
+	.text       start:0x88467858 end:0x88467898
+
+src/xbox360/record_init_4c.c:
+	.text       start:0x889551D8 end:0x8895523C
+	.text       start:0x88955588 end:0x889555EC
+	.text       start:0x889556F8 end:0x8895575C
+	.text       start:0x889557B0 end:0x88955814
+
+src/xbox360/vmx_clear.c:
+	.text       start:0x88439BE0 end:0x88439BF0
+	.text       start:0x88446AF0 end:0x88446B00
+	.text       start:0x88446B28 end:0x88446B48
+	.text       start:0x88446B88 end:0x88446BA4
+	.text       start:0x884BFFE0 end:0x884C0000
+
+src/xbox360/vmx_slot_access.c:
+	.text       start:0x88439A98 end:0x88439AA8
+	.text       start:0x8843A5C0 end:0x8843A5F4
+	.text       start:0x8843D2D8 end:0x8843D30C
+	.text       start:0x8843EB78 end:0x8843EB88
+	.text       start:0x8843FC98 end:0x8843FCA8
+	.text       start:0x88440818 end:0x88440828
+	.text       start:0x88442640 end:0x88442650
+	.text       start:0x8844BEE8 end:0x8844BEF8
+	.text       start:0x88464DA0 end:0x88464DB0
+	.text       start:0x8846A708 end:0x8846A718
+	.text       start:0x884754F0 end:0x88475510
+	.text       start:0x88476128 end:0x884761A0
+	.text       start:0x884761B0 end:0x884761D8
+	.text       start:0x884779C8 end:0x884779E4
+	.text       start:0x88478A80 end:0x88478A9C
+	.text       start:0x88482728 end:0x88482778
+	.text       start:0x884E2170 end:0x884E218C
+	.text       start:0x8854D710 end:0x8854D72C

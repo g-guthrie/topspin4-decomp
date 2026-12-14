@@ -20500,6 +20500,22 @@
       "src/xbox360/flagged_ctor_88997F20.c": {
         "status": "Matching",
         "source": "xbox360/flagged_ctor_88997F20.c"
+      },
+      "src/xbox360/contact_callbacks.c": {
+        "status": "Matching",
+        "source": "xbox360/contact_callbacks.c"
+      },
+      "src/xbox360/record_init_4c.c": {
+        "status": "Matching",
+        "source": "xbox360/record_init_4c.c"
+      },
+      "src/xbox360/vmx_clear.c": {
+        "status": "Matching",
+        "source": "xbox360/vmx_clear.c"
+      },
+      "src/xbox360/vmx_slot_access.c": {
+        "status": "Matching",
+        "source": "xbox360/vmx_slot_access.c"
       }
     }
   }
