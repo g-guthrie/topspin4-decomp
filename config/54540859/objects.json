@@ -20612,6 +20612,10 @@
       "src/xbox360/vector12_vmx_000.c": {
         "status": "Matching",
         "source": "xbox360/vector12_vmx_000.c"
+      },
+      "src/xbox360/lane12_vmx_000.c": {
+        "status": "Matching",
+        "source": "xbox360/lane12_vmx_000.c"
       }
     }
   }

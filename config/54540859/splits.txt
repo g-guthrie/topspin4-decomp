@@ -61530,3 +61530,18 @@ src/xbox360/vector12_vmx_000.c:
 	.text       start:0x885575A8 end:0x885575E8
 	.text       start:0x88561420 end:0x885614B0
 	.text       start:0x889D4FA0 end:0x889D4FBC
+
+src/xbox360/lane12_vmx_000.c:
+	.pdata      start:0x88117C70 end:0x88117C78
+	.pdata      start:0x88118E78 end:0x88118E80
+	.pdata      start:0x88119D78 end:0x88119D80
+	.pdata      start:0x8811FB60 end:0x8811FB68
+	.text       start:0x884040F0 end:0x88404138
+	.text       start:0x8841F998 end:0x8841FA20
+	.text       start:0x88425AF8 end:0x88425B34
+	.text       start:0x88439A58 end:0x88439A98
+	.text       start:0x8844CF28 end:0x8844CFAC
+	.text       start:0x88466A58 end:0x88466A78
+	.text       start:0x88478BE0 end:0x88478C4C
+	.text       start:0x884A48E8 end:0x884A4950
+	.text       start:0x885E85B8 end:0x885E8638

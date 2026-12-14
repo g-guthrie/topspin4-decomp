@@ -54109,6 +54109,22 @@ MATCHING_UNITS = (
             "ts4_addr_lbl_88001A00_889D4FA0": 28,
         },
     },
+    {
+        "source": "src/xbox360/lane12_vmx_000.c",
+        "object": "lane12_vmx_000.obj",
+        "extra_flags": ["/QVMXReserve"],
+        "symbols": {
+            "ts4_loop_get_u32_off10_884040F0": 72,
+            "ts4_if_get_88439A58": 64,
+            "ts4_get_u32_off0_8844CF28": 132,
+            "ts4_if_call_seq_u32_off20_88478BE0": 108,
+            "ts4_call_seq_fn_885F4AB8_884A48E8": 104,
+            "ts4_call_seq_ts4_rotate_88420E98_885E85B8": 128,
+            "fn_8841F998": 136,
+            "fn_88425AF8": 60,
+            "fn_88466A58": 32,
+        },
+    },
 )
 
 
