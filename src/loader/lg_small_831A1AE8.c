@@ -16,11 +16,11 @@ extern char lbl_83085988[];
 extern char lbl_8352A0A8[];
 extern char lbl_83531690[];
 ts4_word fn_8310D380();
-ts4_word fn_83120518();
+ts4_word ts4_tailcall_fn_8340D710_83120518();
 ts4_word fn_83120540();
 ts4_word fn_8316F128();
-ts4_word fn_831A1878();
-ts4_word fn_831A1880();
+ts4_word ts4_fn_831A1878();
+ts4_word ts4_fn_831A1880();
 ts4_word fn_831B22D8();
 ts4_word fn_831B2F70();
 ts4_word fn_831B3018();
@@ -37,7 +37,7 @@ ts4_word fn_831B5348();
 ts4_word fn_831B6320();
 ts4_word fn_831B73D8();
 ts4_word fn_831B88B0();
-ts4_word fn_831BAF50();
+void ts4l_pool_release_831BAF50(unsigned *);
 ts4_word fn_831C1690();
 ts4_word ts4l_curve_eval_fixed_831C6E20();
 ts4_word fn_831C7888();
@@ -48,16 +48,16 @@ ts4_word fn_831EF1A8();
 ts4_word fn_831EF280();
 ts4_word fn_831EF3D8();
 ts4_word fn_831EF578();
-ts4_word fn_831F2E18();
-ts4_word fn_831F3B08();
-ts4_word fn_831F45E8();
+void ts4l_pool_release_831F2E18(unsigned *);
+void ts4l_pool_release_831F3B08(unsigned *);
+void ts4l_pool_release_831F45E8(unsigned *);
 ts4_word fn_831FF158();
 ts4_word fn_832087B0();
 ts4_word fn_83208B08();
-ts4_word fn_8320C048();
-ts4_word fn_8320C058();
-ts4_word fn_8320C068();
-ts4_word fn_8320C2A8();
+void ts4_set_u32_off60_8320C048(ts4_word);
+void ts4_set_u32_off60_8320C058(ts4_word);
+ts4_word ts4_get_u32_off60_8320C068();
+ts4_word ts4l_loop_get_u32_off8_8320C2A8();
 ts4_word fn_832107B0();
 ts4_word fn_83210E98();
 ts4_word fn_832118B8();
@@ -65,39 +65,39 @@ ts4_word fn_83218488();
 ts4_word fn_83219130();
 ts4_word fn_83219850();
 ts4_word fn_8321AA60();
-ts4_word fn_8321B8C8();
+ts4_word ts4l_if_call_seq_fn_83413818_8321B8C8();
 ts4_word fn_8321BC08();
 ts4_word fn_8321C3C8();
-ts4_word fn_8321CB40();
+ts4_word ts4l_if_call_seq_fn_8321BC08_8321CB40();
 ts4_word fn_8321CE60();
 ts4_word fn_8321D538();
-ts4_word fn_8321D5E8();
-ts4_word fn_8321D608();
+ts4_word ts4_get_u32_off0_8321D5E8();
+ts4_word ts4_get_u32_off0_8321D608();
 ts4_word fn_8321DB70();
-ts4_word fn_8321DCD0();
-ts4_word fn_8321DCE0();
-ts4_word fn_8321DD88();
-ts4_word fn_833E25A8();
+ts4_word ts4_get_u32_off0_8321DCD0();
+ts4_word ts4_get_u32_off0_8321DCE0();
+ts4_word ts4_get_u32_off0_8321DD88();
+ts4_word ts4_tailcall_fn_833E2510_833E25A8();
 ts4_word fn_833E3A30();
 ts4_word ts4l_crt_strcpy_s_833E71B8();
-ts4_word fn_8340A360();
-ts4_word fn_8340AED8();
+ts4_word ts4l_if_get_u32_lbl_8352D220_8340A360();
+ts4_word ts4_if_call_seq_NtSetEvent_8340AED8();
 ts4_word fn_8340CEF0();
 ts4_word fn_8340D380();
 ts4_word fn_8340D540();
 ts4_word fn_8340D710();
 ts4_word ts4l_if_tail_fn_83413AE8_8340D830();
 
-/* Loader_DLL.xex 0x831A1AE8: tailcall fn_831A1880 */
+/* Loader_DLL.xex 0x831A1AE8: tailcall ts4_fn_831A1880 */
 ts4_word ts4_tailcall_fn_831A1880_831A1AE8(ts4_word a0)
 {
-    return fn_831A1880((ts4_word)(a0 + -4));
+    return ts4_fn_831A1880((ts4_word)(a0 + -4));
 }
 
-/* Loader_DLL.xex 0x831A1B08: tailcall fn_831A1878 */
+/* Loader_DLL.xex 0x831A1B08: tailcall ts4_fn_831A1878 */
 ts4_word ts4_tailcall_fn_831A1878_831A1B08(ts4_word a0)
 {
-    return fn_831A1878((ts4_word)(a0 + -4));
+    return ts4_fn_831A1878((ts4_word)(a0 + -4));
 }
 
 /* Loader_DLL.xex 0x831B13C0: fn  */
@@ -454,7 +454,7 @@ ts4_word ts4_if_tail_fn_831B88B0_831B9FE0(ts4_word a0, ts4_word a1, ts4_word a2,
 }
 
 /* Loader_DLL.xex 0x831BAF08: set u32@0x0, u32@0x4, u32@0x8, u32@0xc, u32@0x14 */
-void ts4_set_u32_off0_831BAF08(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3)
+ts4_word ts4_set_u32_off0_831BAF08(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3)
 {
     *(ts4_word *)((char *)(ts4_word)(a0) + 0) = (ts4_word)a1;
     *(ts4_word *)((char *)(ts4_word)(a0) + 4) = (ts4_word)a2;
@@ -462,7 +462,7 @@ void ts4_set_u32_off0_831BAF08(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a
     *(ts4_word *)((char *)(ts4_word)(a0) + 12) = (ts4_word)0;
     *(ts4_word *)((char *)(ts4_word)(a0) + 20) = (ts4_word)0;
     *(float *)((char *)(ts4_word)(a0) + 16) = (*(float *)lbl_830009F8);
-    return;
+    return a0;
 }
 
 /* Loader_DLL.xex 0x831BAF30: addr lbl_83531690, fn_8316F128 */
@@ -471,14 +471,15 @@ ts4_word ts4_addr_lbl_83531690_831BAF30(ts4_word a0, ts4_word a1, ts4_word a2)
     return fn_8316F128((ts4_word)(ts4_word)lbl_83531690, (ts4_word)a0, (ts4_word)a1, (ts4_word)a2);
 }
 
-/* Loader_DLL.xex 0x831BB1A0: if_tail fn_831BAF50, fn_831BAF50 */
-ts4_word ts4_if_tail_fn_831BAF50_831BB1A0(ts4_word a0, int a1, ts4_word a2)
+/* Loader_DLL.xex 0x831BB1A0: if_tail ts4l_pool_release_831BAF50, ts4l_pool_release_831BAF50 */
+void ts4_if_tail_fn_831BAF50_831BB1A0(ts4_word a0, int a1, ts4_word a2)
 {
     (void)a0;
     if ((int)a1 == 0) {
-        return fn_831BAF50((ts4_word)a2);
+        ts4l_pool_release_831BAF50((unsigned *)a2);
+        return;
     }
-    return fn_831BAF50((ts4_word)a2);
+    ts4l_pool_release_831BAF50((unsigned *)a2);
 }
 
 /* Loader_DLL.xex 0x831BB230: tailcall fn_8340D710 */
@@ -861,7 +862,7 @@ ts4_word ts4_fn_831CF6C0(ts4_word a0)
     t2 = *(unsigned char *)((char *)loc14 + 3);
     t3 = *(unsigned char *)((char *)loc14 + 1);
     t4 = *(unsigned char *)((char *)loc14 + 0);
-    return (((((((((((((t4 << 8) | (t4 >> 24)) & 0xff00) | (t3 & 0xffff00ff)) & 0xffff) << 8) | ((((((t4 << 8) | (t4 >> 24)) & 0xff00) | (t3 & 0xffff00ff)) & 0xffff) >> 24)) & 0xffffff00) | (t1 & 0xff)) << 8) | ((((((((((t4 << 8) | (t4 >> 24)) & 0xff00) | (t3 & 0xffff00ff)) & 0xffff) << 8) | ((((((t4 << 8) | (t4 >> 24)) & 0xff00) | (t3 & 0xffff00ff)) & 0xffff) >> 24)) & 0xffffff00) | (t1 & 0xff)) >> 24)) & 0xffffff00) | (t2 & 0xff));
+    return ((ts4_word)t4 << 24) | ((ts4_word)t3 << 16) | ((ts4_word)t1 << 8) | t2;
 }
 
 /* Loader_DLL.xex 0x831CF778: fn  */
@@ -1187,14 +1188,15 @@ ts4_word ts4_addr_lbl_83531690_831F2DF8(ts4_word a0, ts4_word a1, ts4_word a2)
     return fn_8316F128((ts4_word)(ts4_word)lbl_83531690, (ts4_word)a0, (ts4_word)a1, (ts4_word)a2);
 }
 
-/* Loader_DLL.xex 0x831F2F68: if_tail fn_831F2E18, fn_831F2E18 */
-ts4_word ts4_if_tail_fn_831F2E18_831F2F68(ts4_word a0, int a1, ts4_word a2)
+/* Loader_DLL.xex 0x831F2F68: if_tail ts4l_pool_release_831F2E18, ts4l_pool_release_831F2E18 */
+void ts4_if_tail_fn_831F2E18_831F2F68(ts4_word a0, int a1, ts4_word a2)
 {
     (void)a0;
     if ((int)a1 == 0) {
-        return fn_831F2E18((ts4_word)a2);
+        ts4l_pool_release_831F2E18((unsigned *)a2);
+        return;
     }
-    return fn_831F2E18((ts4_word)a2);
+    ts4l_pool_release_831F2E18((unsigned *)a2);
 }
 
 /* Loader_DLL.xex 0x831F3538: get u32@0x98, u32@0x98 */
@@ -1250,12 +1252,12 @@ void ts4_set_u32_off74_831F36C8(ts4_word a0)
     return;
 }
 
-/* Loader_DLL.xex 0x831F36D8: get u32@0x84, u32@0x4, u32@0x0, fn_8320C2A8 */
+/* Loader_DLL.xex 0x831F36D8: get u32@0x84, u32@0x4, u32@0x0, ts4l_loop_get_u32_off8_8320C2A8 */
 ts4_word ts4_get_u32_off84_831F36D8(ts4_word a0)
 {
     *(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(a0) + 132))) + 4) = (ts4_word)0;
     *(ts4_word *)((char *)(ts4_word)(a0) + 0) = (ts4_word)0;
-    return fn_8320C2A8((ts4_word)a0);
+    return ts4l_loop_get_u32_off8_8320C2A8((ts4_word)a0);
 }
 
 /* Loader_DLL.xex 0x831F3AE0: get u32@0x20 */
@@ -1270,51 +1272,55 @@ ts4_word ts4_addr_lbl_83531690_831F3AE8(ts4_word a0, ts4_word a1, ts4_word a2)
     return fn_8316F128((ts4_word)(ts4_word)lbl_83531690, (ts4_word)a0, (ts4_word)a1, (ts4_word)a2);
 }
 
-/* Loader_DLL.xex 0x831F3C00: if_tail fn_831F3B08, fn_831F3B08 */
-ts4_word ts4_if_tail_fn_831F3B08_831F3C00(ts4_word a0, int a1, ts4_word a2)
+/* Loader_DLL.xex 0x831F3C00: if_tail ts4l_pool_release_831F3B08, ts4l_pool_release_831F3B08 */
+void ts4_if_tail_fn_831F3B08_831F3C00(ts4_word a0, int a1, ts4_word a2)
 {
     (void)a0;
     if ((int)a1 == 0) {
-        return fn_831F3B08((ts4_word)a2);
+        ts4l_pool_release_831F3B08((unsigned *)a2);
+        return;
     }
-    return fn_831F3B08((ts4_word)a2);
+    ts4l_pool_release_831F3B08((unsigned *)a2);
 }
 
-/* Loader_DLL.xex 0x831F3C88: if_tail fn_831F3B08, fn_831F3B08 */
-ts4_word ts4_if_tail_fn_831F3B08_831F3C88(ts4_word a0, int a1, ts4_word a2)
+/* Loader_DLL.xex 0x831F3C88: if_tail ts4l_pool_release_831F3B08, ts4l_pool_release_831F3B08 */
+void ts4_if_tail_fn_831F3B08_831F3C88(ts4_word a0, int a1, ts4_word a2)
 {
     (void)a0;
     if ((int)a1 == 0) {
-        return fn_831F3B08((ts4_word)a2);
+        ts4l_pool_release_831F3B08((unsigned *)a2);
+        return;
     }
-    return fn_831F3B08((ts4_word)a2);
+    ts4l_pool_release_831F3B08((unsigned *)a2);
 }
 
-/* Loader_DLL.xex 0x831F42E0: if_set u32@0x104, fn_8320C048 */
-ts4_word ts4_if_set_u32_off104_831F42E0(ts4_word a0, ts4_word a1)
+/* Loader_DLL.xex 0x831F42E0: if_set u32@0x104, ts4_set_u32_off60_8320C048 */
+void ts4_if_set_u32_off104_831F42E0(ts4_word a0, ts4_word a1)
 {
     if ((ts4_word)a1 == 0) {
-        return fn_8320C048((ts4_word)a0);
+        ts4_set_u32_off60_8320C048((ts4_word)a0);
+        return;
     }
     *(ts4_word *)((char *)(ts4_word)(a0) + 260) = (ts4_word)1;
-    return a0;
+    return;
 }
 
-/* Loader_DLL.xex 0x831F42F8: if_set u32@0x104, fn_8320C058 */
-ts4_word ts4_if_set_u32_off104_831F42F8(ts4_word a0, ts4_word a1)
+/* Loader_DLL.xex 0x831F42F8: if_set u32@0x104, ts4_set_u32_off60_8320C058 */
+void ts4_if_set_u32_off104_831F42F8(ts4_word a0, ts4_word a1)
 {
     if ((ts4_word)a1 == 0) {
-        return fn_8320C058((ts4_word)a0);
+        ts4_set_u32_off60_8320C058((ts4_word)a0);
+        return;
     }
     *(ts4_word *)((char *)(ts4_word)(a0) + 260) = (ts4_word)0;
-    return a0;
+    return;
 }
 
-/* Loader_DLL.xex 0x831F4310: if_get u32@0x104, fn_8320C068 */
+/* Loader_DLL.xex 0x831F4310: if_get u32@0x104, ts4_get_u32_off60_8320C068 */
 ts4_word ts4_if_get_u32_off104_831F4310(ts4_word a0, ts4_word a1)
 {
     if ((ts4_word)a1 == 0) {
-        return fn_8320C068((ts4_word)a0);
+        return ts4_get_u32_off60_8320C068((ts4_word)a0);
     }
     return (*(ts4_word *)((char *)(ts4_word)(a0) + 260));
 }
@@ -1521,27 +1527,28 @@ void ts4_fn_831F4CF0(void)
     return;
 }
 
-/* Loader_DLL.xex 0x831F4F60: if_tail fn_831F45E8, fn_831F45E8 */
-ts4_word ts4_if_tail_fn_831F45E8_831F4F60(ts4_word a0, int a1, ts4_word a2)
+/* Loader_DLL.xex 0x831F4F60: if_tail ts4l_pool_release_831F45E8, ts4l_pool_release_831F45E8 */
+void ts4_if_tail_fn_831F45E8_831F4F60(ts4_word a0, int a1, ts4_word a2)
 {
     (void)a0;
     if ((int)a1 == 0) {
-        return fn_831F45E8((ts4_word)a2);
+        ts4l_pool_release_831F45E8((unsigned *)a2);
+        return;
     }
-    return fn_831F45E8((ts4_word)a2);
+    ts4l_pool_release_831F45E8((unsigned *)a2);
 }
 
-/* Loader_DLL.xex 0x831F4F78: if_get u32@0x24, fn_831F45E8, u32@0x24 */
-ts4_word ts4_if_get_u32_off24_831F4F78(ts4_word a0)
+/* Loader_DLL.xex 0x831F4F78: if_get u32@0x24, ts4l_pool_release_831F45E8, u32@0x24 */
+void ts4_if_get_u32_off24_831F4F78(ts4_word a0)
 {
     int t1;
 
     t1 = *(ts4_word *)((char *)(ts4_word)(a0) + 36);
     if ((int)t1 != 0) {
         *(ts4_word *)((char *)(ts4_word)(a0) + 36) = (ts4_word)0;
-        return a0;
+        return;
     }
-    return fn_831F45E8((ts4_word)a0);
+    ts4l_pool_release_831F45E8((unsigned *)a0);
 }
 
 /* Loader_DLL.xex 0x831F6270: fn  */
@@ -1898,13 +1905,13 @@ ts4_word ts4_get_u8_off2_8320C470(ts4_word a0, ts4_word a1)
     return ((int)((((signed char)t1) << 16) | (*(unsigned short *)((char *)(ts4_word)(((a1 + (a1 << 1)) + a0)) + 0))) >> 4);
 }
 
-/* Loader_DLL.xex 0x8320D710: if_tailcall fn_8321B8C8 */
+/* Loader_DLL.xex 0x8320D710: if_tailcall ts4l_if_call_seq_fn_83413818_8321B8C8 */
 ts4_word ts4_if_tailcall_fn_8321B8C8_8320D710(ts4_word a0, ts4_word a1)
 {
     if ((ts4_word)a1 == 0) {
         return 258;
     }
-    return fn_8321B8C8((ts4_word)a0, (ts4_word)a1);
+    return ts4l_if_call_seq_fn_83413818_8321B8C8((ts4_word)a0, (ts4_word)a1);
 }
 
 /* Loader_DLL.xex 0x8320E1F8: if_get u32@0x38, u32@0x34 */
@@ -2149,10 +2156,10 @@ ts4_word ts4_tailcall_fn_8321AA60_8321B350(ts4_word a0)
     return fn_8321AA60((ts4_word)a0);
 }
 
-/* Loader_DLL.xex 0x8321B6D8: tailcall fn_833E25A8 */
+/* Loader_DLL.xex 0x8321B6D8: tailcall ts4_tailcall_fn_833E2510_833E25A8 */
 ts4_word ts4_tailcall_fn_833E25A8_8321B6D8(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3)
 {
-    return fn_833E25A8((ts4_word)a0, (ts4_word)a1, (ts4_word)a2, (ts4_word)a3);
+    return ts4_tailcall_fn_833E2510_833E25A8((ts4_word)a0, (ts4_word)a1, (ts4_word)a2, (ts4_word)a3);
 }
 
 /* Loader_DLL.xex 0x8321B6E0: tailcall ts4l_crt_strcpy_s_833E71B8 */
@@ -2173,16 +2180,16 @@ ts4_word ts4_tailcall_fn_8340CEF0_8321B6F0(void)
     return fn_8340CEF0((ts4_word)0, (ts4_word)1, (ts4_word)0, (ts4_word)0);
 }
 
-/* Loader_DLL.xex 0x8321B708: tailcall fn_8340A360 */
+/* Loader_DLL.xex 0x8321B708: tailcall ts4l_if_get_u32_lbl_8352D220_8340A360 */
 ts4_word ts4_tailcall_fn_8340A360_8321B708(ts4_word a0)
 {
-    return fn_8340A360((ts4_word)a0);
+    return ts4l_if_get_u32_lbl_8352D220_8340A360((ts4_word)a0);
 }
 
-/* Loader_DLL.xex 0x8321B710: tailcall fn_8340AED8 */
+/* Loader_DLL.xex 0x8321B710: tailcall ts4_if_call_seq_NtSetEvent_8340AED8 */
 ts4_word ts4_tailcall_fn_8340AED8_8321B710(ts4_word a0)
 {
-    return fn_8340AED8((ts4_word)a0);
+    return ts4_if_call_seq_NtSetEvent_8340AED8((ts4_word)a0);
 }
 
 /* Loader_DLL.xex 0x8321B718: tailcall fn_8340D380 */
@@ -2191,10 +2198,10 @@ ts4_word ts4_tailcall_fn_8340D380_8321B718(void)
     return fn_8340D380((ts4_word)0, (ts4_word)0, (ts4_word)((2147418112) | 65535), (ts4_word)0);
 }
 
-/* Loader_DLL.xex 0x8321B730: tailcall fn_8340A360 */
+/* Loader_DLL.xex 0x8321B730: tailcall ts4l_if_get_u32_lbl_8352D220_8340A360 */
 ts4_word ts4_tailcall_fn_8340A360_8321B730(ts4_word a0)
 {
-    return fn_8340A360((ts4_word)a0);
+    return ts4l_if_get_u32_lbl_8352D220_8340A360((ts4_word)a0);
 }
 
 /* Loader_DLL.xex 0x8321B738: call_seq u32@0x0, fn_8340D540 */
@@ -2224,16 +2231,16 @@ void ts4_set_u32_off0_8321B918(ts4_word a0, ts4_word a1)
     return;
 }
 
-/* Loader_DLL.xex 0x8321BB48: tailcall fn_8321D5E8 */
+/* Loader_DLL.xex 0x8321BB48: tailcall ts4_get_u32_off0_8321D5E8 */
 ts4_word ts4_tailcall_fn_8321D5E8_8321BB48(ts4_word a0)
 {
-    return fn_8321D5E8((ts4_word)a0);
+    return ts4_get_u32_off0_8321D5E8((ts4_word)a0);
 }
 
-/* Loader_DLL.xex 0x8321BB50: tailcall fn_8321D608 */
+/* Loader_DLL.xex 0x8321BB50: tailcall ts4_get_u32_off0_8321D608 */
 ts4_word ts4_tailcall_fn_8321D608_8321BB50(ts4_word a0)
 {
-    return fn_8321D608((ts4_word)a0);
+    return ts4_get_u32_off0_8321D608((ts4_word)a0);
 }
 
 /* Loader_DLL.xex 0x8321BB58: tailcall fn_8321DB70 */
@@ -2242,28 +2249,28 @@ ts4_word ts4_tailcall_fn_8321DB70_8321BB58(ts4_word a0)
     return fn_8321DB70((ts4_word)a0);
 }
 
-/* Loader_DLL.xex 0x8321BB60: tailcall fn_8321DCD0 */
+/* Loader_DLL.xex 0x8321BB60: tailcall ts4_get_u32_off0_8321DCD0 */
 ts4_word ts4_tailcall_fn_8321DCD0_8321BB60(ts4_word a0)
 {
-    return fn_8321DCD0((ts4_word)a0);
+    return ts4_get_u32_off0_8321DCD0((ts4_word)a0);
 }
 
-/* Loader_DLL.xex 0x8321BB68: tailcall fn_8321DCE0 */
+/* Loader_DLL.xex 0x8321BB68: tailcall ts4_get_u32_off0_8321DCE0 */
 ts4_word ts4_tailcall_fn_8321DCE0_8321BB68(ts4_word a0)
 {
-    return fn_8321DCE0((ts4_word)a0);
+    return ts4_get_u32_off0_8321DCE0((ts4_word)a0);
 }
 
-/* Loader_DLL.xex 0x8321BB70: tailcall fn_8321DD88 */
+/* Loader_DLL.xex 0x8321BB70: tailcall ts4_get_u32_off0_8321DD88 */
 ts4_word ts4_tailcall_fn_8321DD88_8321BB70(ts4_word a0)
 {
-    return fn_8321DD88((ts4_word)a0);
+    return ts4_get_u32_off0_8321DD88((ts4_word)a0);
 }
 
-/* Loader_DLL.xex 0x8321BB78: tailcall fn_83120518 */
+/* Loader_DLL.xex 0x8321BB78: tailcall ts4_tailcall_fn_8340D710_83120518 */
 ts4_word ts4_tailcall_fn_83120518_8321BB78(ts4_word a0)
 {
-    return fn_83120518((ts4_word)a0);
+    return ts4_tailcall_fn_8340D710_83120518((ts4_word)a0);
 }
 
 /* Loader_DLL.xex 0x8321BB80: tailcall fn_83120540 */
@@ -2338,7 +2345,7 @@ ts4_word ts4_addr_lbl_83085988_8321CB30(void)
     return fn_8310D380((ts4_word)(ts4_word)lbl_83085988);
 }
 
-/* Loader_DLL.xex 0x8321D500: if_call_seq fn_8321CB40 */
+/* Loader_DLL.xex 0x8321D500: if_call_seq ts4l_if_call_seq_fn_8321BC08_8321CB40 */
 ts4_word ts4_if_call_seq_fn_8321CB40_8321D500(ts4_word a0, ts4_word a1, ts4_word a2, ts4_word a3, ts4_word a4, ts4_word a5, ts4_word a6, ts4_word a7)
 {
 
@@ -2350,7 +2357,7 @@ ts4_word ts4_if_call_seq_fn_8321CB40_8321D500(ts4_word a0, ts4_word a1, ts4_word
     (void)a6;
     (void)a7;
     if ((ts4_word)a0 != 0) {
-        fn_8321CB40((ts4_word)a0, (ts4_word)1);
+        ts4l_if_call_seq_fn_8321BC08_8321CB40((ts4_word)a0, (ts4_word)1);
     }
     return 0;
 }
