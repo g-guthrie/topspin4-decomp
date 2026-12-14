@@ -61617,3 +61617,7 @@ src/xbox360/shared_audio_control_19.c:
 	.pdata      start:0x8811E650 end:0x8811E658
 	.text       start:0x885A5B58 end:0x885A5BF0
 	.text       start:0x885A7280 end:0x885A7318
+
+src/xbox360/player_properties_887B5438.c:
+	.pdata      start:0x88128F28 end:0x88128F30
+	.text       start:0x887B5438 end:0x887B5BD8

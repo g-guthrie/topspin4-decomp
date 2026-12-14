@@ -54214,6 +54214,11 @@ MATCHING_UNITS = (
             "fn_885A7280": 152,
         },
     },
+    {
+        "source": "src/xbox360/player_properties_887B5438.c",
+        "object": "player_properties_887B5438.obj",
+        "symbols": {"fn_887B5438": 1952},
+    },
 )
 
 
