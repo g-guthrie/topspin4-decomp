@@ -470,6 +470,24 @@
       "symbols": {
         "fn_82024AA0": 120
       }
+    },
+    {
+      "source": "src/default/block_time_21.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_82023188": 120
+      }
+    },
+    {
+      "source": "src/default/cache_directory_21.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_820127B0": 196
+      }
     }
   ]
 }

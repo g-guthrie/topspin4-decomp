@@ -290,3 +290,11 @@ src/default/boot_forward_20.c:
 src/default/symbolic_link_21.c:
 	.pdata      start:0x820038B8 end:0x820038C0
 	.text       start:0x82024AA0 end:0x82024B18
+
+src/default/block_time_21.c:
+	.pdata      start:0x82003820 end:0x82003828
+	.text       start:0x82023188 end:0x82023200
+
+src/default/cache_directory_21.c:
+	.pdata      start:0x820031E0 end:0x820031E8
+	.text       start:0x820127B0 end:0x82012878
