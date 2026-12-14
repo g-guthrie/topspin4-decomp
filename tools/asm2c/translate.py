@@ -1124,11 +1124,18 @@ class Gen:
                 if mn == 'lfd' and off in sl and sl[off].startswith('((ts4_s64)'):
                     self.setf(st, ops[0], sl[off], 'i64'); return
                 if mn == 'ld' and off % 4 == 0 and self.local_ref(off, 'ts4_word') is not None:
+                    # Capture a same-register reload here. A deferred struct
+                    # argument would lose its value at the next branch join.
+                    if (ops[0], off) in self.block_spills:
+                        expr = self.local_ref(off, 'ts4_u64')
+                        setr(ops[0], self.newv(out, 'ts4_u64', expr, pure=False))
+                        return
                     # 8 bytes of a stack struct loaded into an argument register (struct by value)
                     setr(ops[0], ('sloc', off)); return
                 if mn == 'std' and not lfd_ and self.local_ref(off, 'ts4_u64') is not None:
-                    # a 64-bit value (parameter register) stored into a stack local
-                    self.ptype[ops[0]] = 'ts4_u64'
+                    self.block_spills.add((ops[0], off))
+                    if ops[0] not in regs:
+                        self.ptype[ops[0]] = 'ts4_u64'
                     v = rd(ops[0]); nohi(v)
                     out.append(f'{self.local_ref(off, "ts4_u64")} = (ts4_u64){v};'); return
                 if mn == 'std' and lfd_ and isinstance(lv0, (str, V)) and not (isinstance(lv0, str) and lv0.startswith('__')):
@@ -1994,8 +2001,9 @@ class Gen:
 
     def exec_insns(self, insns, st, out):
         self.nsteps += len(insns)
-        if self.nsteps > 6000:     # arms that never rejoin duplicate the code behind them
+        if self.nsteps > max(6000, len(self.insns)):     # arms that never rejoin duplicate the code behind them
             raise Skip('too big')
+        self.block_spills = set()
         for ins in insns:
             self.step(ins, st, out)
 

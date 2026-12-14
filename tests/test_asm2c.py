@@ -689,6 +689,14 @@ int main(void) {
         with self.assertRaisesRegex(translate.Skip, "rldimi wrap"):
             gen(["rldimi r3,r4,32,32", "blr"])
 
+    def test_stack_reload_survives_branch_join(self):
+        result = gen(["stwu r1,-0xa0(r1)", "mr r5,r4", "addi r6,r1,0x50", "cmpwi cr6,r3,0",
+                      f"beq cr6,0x10 -> {tgt(8)}", "std r5,0x50(r1)", "li r5,3", "ld r5,0x50(r1)",
+                      "add r3,r3,r5", "addi r1,r1,0xa0", "blr"])
+        self.assertIn("ts4_word a1", result["sig"])
+        self.assertIn("= *(ts4_u64 *)", result["body"])
+        self.assertIn("return (a0 + p", result["body"])
+
     def test_vmx_helper_pair_preserves_arguments(self):
         body = ["lwz r3,0x10(r4)"]
         wrapped = ["subi r12,r1,0xd0", "bl 0x0 -> 0x88000100   ; REL24 __savevmx_114",
