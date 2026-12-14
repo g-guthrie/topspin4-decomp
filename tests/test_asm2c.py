@@ -1372,6 +1372,20 @@ class K6Tests(unittest.TestCase):
         self.assertIn("            if ((ts4_word)t2 != 1) {\n                break;\n            }\n", body)
         self.assertIn("        } else {\n            *(ts4_word *)((char *)(ts4_word)(a0) + 4) = (ts4_word)a3;\n        }\n", body)
 
+    def test_stack_grouping_preserves_original_offsets_and_references(self):
+        import xforms
+        body = ("    ts4_word loc58[2];\n    ts4_word loc50[2];\n\n"
+                "    fn(&loc58[0], loc50, loc500);\n")
+        grouped = xforms.t_group_locals(body)
+        self.assertIn("struct { ts4_word loc50[2]; ts4_word loc58[2]; } frame;", grouped)
+        self.assertIn("fn(&frame.loc58[0], frame.loc50, loc500);", grouped)
+        self.assertIn(grouped, xforms.deterministic(body))
+        self.assertIsNone(xforms.t_group_locals(grouped))
+        for other in (body.replace("loc58", "loc60"), body.replace("loc58", "loc54"),
+                      body.replace("ts4_word loc50", "float loc50"),
+                      body + "        ts4_word loc50[2];\n"):
+            self.assertIsNone(xforms.t_group_locals(other))
+
     def test_signed_status_does_not_merge_shared_temporaries(self):
         import xforms
         body = """    ts4_word p3;

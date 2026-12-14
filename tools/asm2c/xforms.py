@@ -643,10 +643,32 @@ def t_signed_status(body):
     return None
 
 
+def t_group_locals(body):
+    """Preserve the offset order of contiguous stack arrays as one C object."""
+    if 'frame' in body:
+        return None
+    declarations = list(LOC.finditer(body))
+    if any(m[1] != 'ts4_word' for m in declarations):
+        return None
+    arrays = sorted((int(m[2][3:], 16), int(m[3]), m[2]) for m in declarations)
+    if len(arrays) < 2 or any(not count or offset % 4 for offset, count, _ in arrays):
+        return None
+    if any(a + 4 * size != b for (a, size, _), (b, _, _) in zip(arrays, arrays[1:])):
+        return None
+    # Never change lifetimes by moving block-local declarations to the top.
+    if declarations[-1].end() > body.find('\n\n') or re.search(
+            r'(?m)^ {5,}\w[\w ]* loc[0-9a-f]+\[\d+\];$', body):
+        return None
+    fields = ' '.join(f'ts4_word {name}[{size}];' for _, size, name in arrays)
+    refs = r'\b(?:' + '|'.join(name for _, _, name in arrays) + r')\b'
+    rest = re.sub(refs, lambda m: 'frame.' + m[0], LOC.sub('', body))
+    return '    struct { ' + fields + ' } frame;\n' + rest.lstrip('\n')
+
+
 def deterministic(b, sites=()):
     """Single-shot rewrites worth trying first on every near miss (one candidate each)."""
     out = []
-    for f in (t_signed_status, t_strlen, t_strl_cse, t_compound, t_earlyinv, t_cse, t_nz):
+    for f in (t_signed_status, t_group_locals, t_strlen, t_strl_cse, t_compound, t_earlyinv, t_cse, t_nz):
         x = f(b)
         if x:
             out.append(x)
