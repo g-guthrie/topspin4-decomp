@@ -143,7 +143,7 @@ def near_misses(out, n2a):
     return res
 
 
-def check_chunks(res, addrs, work, tag, chunk, jobs, flags=(), near=None):
+def check_chunks(res, addrs, work, tag, chunk, jobs, flags=(), near=None, compile_timeout=60, timed_out=None):
     """Verify addrs in files of `chunk` (C and C++ results in separate files);
     returns the set of matched addresses.  `near` (a dict) collects near misses
     {addr: differing-instruction count}."""
@@ -151,15 +151,28 @@ def check_chunks(res, addrs, work, tag, chunk, jobs, flags=(), near=None):
     for cpp in (False, True):
         sel = [a for a in addrs if is_cpp(res[a]) == cpp]
         groups += [(cpp, sel[i:i + chunk]) for i in range(0, len(sel), chunk)]
-    def one(ix):
-        cpp, grp = groups[ix]
-        path = work / f'{tag}_{ix:03d}.{"cpp" if cpp else "c"}'
-        out, maps = emit.run_group(res, grp, path, flags=flags, cpp=cpp)
+    def check_group(cpp, grp, key):
+        path = work / f'{tag}_{key}.{"cpp" if cpp else "c"}'
+        try:
+            out, maps = emit.run_group(res, grp, path, flags=flags, cpp=cpp,
+                                       compile_timeout=compile_timeout)
+        except TimeoutError as exc:
+            if len(grp) == 1:
+                print(f'{exc} (0x{grp[0]:08X}, unverified)', file=sys.stderr, flush=True)
+                if timed_out is not None:
+                    timed_out.add(grp[0])
+                return set()
+            mid = len(grp) // 2
+            return (check_group(cpp, grp[:mid], key + 'a') |
+                    check_group(cpp, grp[mid:], key + 'b'))
         ok, _, _ = emit.parse_check(out)
         n2a = {n: a for n, a in maps}
         if near is not None:
             near.update(near_misses(out, n2a))
         return {n2a[n] for n in ok if n in n2a}
+    def one(ix):
+        return check_group(*groups[ix], f'{ix:03d}')
+
     with ThreadPoolExecutor(jobs) as ex:
         return set().union(*ex.map(one, range(len(groups)))) if groups else set()
 
@@ -197,12 +210,16 @@ def main():
     ap.add_argument('--flagsets', default=',O1', help='comma list of compiler flag sets: "" (base), O1, Oc, O1Oc, VMX, O1VMX')
     ap.add_argument('--skip-addrs', default='', help='file of extra addresses (hex per line) to skip, e.g. ones already matched elsewhere')
     ap.add_argument('--only-addrs', default='', help='file of addresses (hex per line): verification passes try only these')
+    ap.add_argument('--compile-timeout', type=int, default=60,
+                    help='seconds per search compile before splitting a batch (0 disables)')
     ap.add_argument('--fresh', action='store_true')
     ap.add_argument('--changed-only', action='store_true',
                     help='check only translations that differ from the pre-T1 translator (variant letter x, no F)')
     ap.add_argument('--no-final', action='store_true', help='only the verification passes')
     ap.add_argument('--final-only', action='store_true', help='skip the verification passes, only write files for the cached matches')
     a = ap.parse_args()
+    if a.compile_timeout < 0:
+        ap.error("--compile-timeout must be nonnegative")
     spec_dir = a.spec_dir or ROOT / 'work' / 'specs' / a.family
     a.work.mkdir(parents=True, exist_ok=True)
     state_f = a.work / 'state.pkl'
@@ -245,7 +262,12 @@ def main():
                 if key not in state['tried'].setdefault(ad, set()):
                     state['tried'][ad].add(key); fresh[ad] = r
             near = {}
-            ok = check_chunks(fresh, sorted(fresh), a.work, f'v{v}{fs}', a.chunk, a.jobs, flags, near)
+            timed_out = set()
+            ok = check_chunks(fresh, sorted(fresh), a.work, f'v{v}{fs}', a.chunk, a.jobs, flags, near,
+                              a.compile_timeout, timed_out)
+            for ad in timed_out:
+                state['tried'][ad].discard((fs, digest(fresh[ad])))
+                lastfail[ad] = ('timeout', 'compiler timed out')
             nm = state.setdefault('near', {})   # addr -> (differing instructions, flag set, result)
             for ad, nd in near.items():
                 if ad not in nm or nd < nm[ad][0]:
@@ -287,8 +309,9 @@ def main():
                 tot += len(ok); tbytes += sum(sizes[n2a[n]] for n in ok)
                 print(f'{path.name}: {len(ok)}/{len(maps)} MATCH, bad {len(bad)}, cc {"ok" if cc else "FAIL"}', flush=True)
         print(f'FINAL matched {tot} functions, {tbytes} bytes')
-    cat = collections.Counter(categorize(r) if k == 'translate' else 'GENERATED-NOMATCH'
-                              for ad, (k, r) in lastfail.items())
+    labels = {'timeout': 'COMPILER-TIMEOUT', 'nomatch': 'GENERATED-NOMATCH'}
+    cat = collections.Counter(categorize(r) if k == 'translate' else labels[k]
+                              for k, r in lastfail.values())
     print('failure categories:')
     for k, n in cat.most_common(): print(f'  {n:6d}  {k}')
 

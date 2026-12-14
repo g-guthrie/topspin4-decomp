@@ -280,13 +280,17 @@ def build(res, group, path, cpp=False):
     return maps, rng
 
 
-def check(path, maps, flags=()):
+def check(path, maps, flags=(), compile_timeout=0):
     """Run tools/fn_check.py; `flags` are extra compiler flags such as ('/O1',)."""
     args = [f'{n}=0x{a:08X}' for n, a in maps]
+    if compile_timeout:
+        args += ['--compile-timeout', str(compile_timeout)]
     if flags:
         args += ['--flags', *flags]
     p = subprocess.run([sys.executable, str(ROOT / 'tools' / 'fn_check.py'), str(path), '--no-diff', *args],
                        capture_output=True, text=True, cwd=ROOT)
+    if p.returncode == 124:
+        raise TimeoutError(p.stderr.strip())
     return p.stdout + p.stderr
 
 
@@ -306,7 +310,7 @@ def cc_ok(path):
     return True, ''
 
 
-def run_group(res, group, path, tries=8, flags=(), cpp=False):
+def run_group(res, group, path, tries=8, flags=(), cpp=False, compile_timeout=0):
     """build + check; on compiler errors drop the offending functions and retry.
     Returns (fn_check output, maps)."""
     group = list(group)
@@ -324,7 +328,7 @@ def run_group(res, group, path, tries=8, flags=(), cpp=False):
                 break
             group = [a for a in group if a not in bad]
             maps, rng = build(res, group, path, cpp)
-        out = check(path, maps, flags)
+        out = check(path, maps, flags, compile_timeout)
         if 'compile failed' not in out:
             return out, maps
         lines = [int(x) for x in re.findall(r'\((\d+)\) : error', out)]

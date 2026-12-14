@@ -132,7 +132,7 @@ def exit_on_sigterm() -> None:
         signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
 
 
-def compile_candidate(source: Path, flags: list[str]) -> Path:
+def compile_candidate(source: Path, flags: list[str], timeout=None) -> Path:
     """Compile `source` in a fresh work/fncheck-* directory and return the object path.
     The directory is removed when the process exits (also after a failed compile or check,
     or an exception in a tool that imports this function) unless KEEP_SCRATCH is set."""
@@ -147,6 +147,7 @@ def compile_candidate(source: Path, flags: list[str]) -> Path:
     result = subprocess.run(
         [str(WIBO), str(CL), *BASE_FLAGS, *flags, *includes, local.name],
         cwd=workdir,
+        timeout=timeout,
         env=env,
         capture_output=True,
         text=True,
@@ -298,17 +299,21 @@ def main() -> int:
     parser.add_argument("mappings", nargs="+", help="candidate_name=target_name_or_0xaddr")
     parser.add_argument("--flags", nargs="*", default=[], help="extra cl flags, e.g. /GS-")
     parser.add_argument("--quiet", action="store_true", help="omit listings for matches")
+    parser.add_argument("--compile-timeout", type=int, default=0,
+                        help="stop the candidate compiler after N seconds (0 disables)")
     parser.add_argument("--no-diff", action="store_true", help="omit side-by-side failure listings")
     parser.add_argument("--keep", action="store_true",
                         help="keep the work/fncheck-* scratch directory (object, copied source)")
     args = parser.parse_args()
+    if args.compile_timeout < 0:
+        parser.error("--compile-timeout must be nonnegative")
     global KEEP_SCRATCH
     KEEP_SCRATCH = args.keep
     exit_on_sigterm()
 
     # The compiler works on a private copy and needs no split data.
     with ThreadPoolExecutor(max_workers=1) as pool:
-        pending = pool.submit(compile_candidate, args.source, args.flags)
+        pending = pool.submit(compile_candidate, args.source, args.flags, args.compile_timeout or None)
         split_units()
         symbols = load_symbols()
         find_function = function_lookup(symbols)
@@ -319,7 +324,11 @@ def main() -> int:
         for entry in symbols:
             any_address.setdefault(entry[0], entry[2])
         aliases = icf_alias.AliasMap()
-        obj_path = pending.result()
+        try:
+            obj_path = pending.result()
+        except subprocess.TimeoutExpired:
+            print(f"compiler timed out after {args.compile_timeout}s: {args.source}", file=sys.stderr)
+            return 124
     obj = read_coff(obj_path)
     defined = obj.function_names()
 

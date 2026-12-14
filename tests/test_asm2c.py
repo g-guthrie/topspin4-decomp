@@ -1241,6 +1241,31 @@ class PermTests(unittest.TestCase):
         self.assertIsNone(perm.m_swap("    t1 = x;\n    y = t1;", "", __import__("random").Random(0)))
         self.assertEqual(perm.m_swap("    a = 1;\n    b = 2;", "", __import__("random").Random(0))[0], "    b = 2;\n    a = 1;")
 
+    def test_compiler_timeout_isolates_one_candidate(self):
+        from unittest.mock import patch
+        import contextlib
+        import io
+
+        def check(res, group, path, flags, cpp, compile_timeout):
+            self.assertEqual(compile_timeout, 3)
+            self.assertEqual(flags, ["/O1"])
+            if 3 in group:
+                raise TimeoutError("timeout")
+            lines = ["FAIL f2 vs fn_2 @ 2: 2 differing instructions" if a == 2
+                     else f"MATCH f{a} vs fn_{a} @ {a} size 0x4" for a in group]
+            return "\n".join(lines), [(f"f{a}", a) for a in group]
+
+        res = {a: {} for a in range(1, 5)}
+        errors = io.StringIO()
+        near, timed_out = {}, set()
+        with patch.object(emit, "run_group", check), contextlib.redirect_stderr(errors):
+            ok = run.check_chunks(res, sorted(res), Path("."), "test", 4, 1,
+                                  ["/O1"], near, 3, timed_out)
+        self.assertEqual(ok, {1, 4})
+        self.assertEqual(near, {2: 2})
+        self.assertEqual(timed_out, {3})
+        self.assertIn("0x00000003", errors.getvalue())
+
     def test_partial_funclet_and_seh_matches_are_rejected(self):
         import perm
         out = ("MATCH f vs fn_1 @ 1 size 0x8\nFAIL f+0x8 (funclet) vs fn_2 @ 9: size mismatch\n"
