@@ -1667,11 +1667,11 @@ ts4_word ts4_get_u32_offd0_88473468(ts4_word a0)
 }
 
 /* Swing_DLL.xex 0x88473638: get u32@0xd0, u32@0x30, vcall, fn_88473508 */
-ts4_word ts4_get_u32_offd0_88473638(ts4_word a0)
+ts4_word ts4_get_u32_offd0_88473638(ts4_word a0, ts4_word position)
 {
     ts4_word t4;
 
-    ((ts4_word (*)(ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(a0) + 208))) + 48))))((ts4_word)(a0 + 208));
+    ((ts4_word (*)(ts4_word, ts4_word))((*(ts4_word *)((char *)(ts4_word)((*(ts4_word *)((char *)(ts4_word)(a0) + 208))) + 48))))((ts4_word)(a0 + 208), position);
     t4 = fn_88473508((ts4_word)a0);
     return t4;
 }

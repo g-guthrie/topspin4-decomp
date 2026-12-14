@@ -64,7 +64,7 @@ ts4_word fn_8841C678();
 ts4_word fn_8841ED08();
 ts4_word fn_88420E00();
 ts4_word fn_884214A8();
-ts4_word fn_8846B678();
+void fn_8846B678(ts4_word source, ts4_word dest);
 ts4_word fn_8846D4A0();
 ts4_word fn_88470870();
 ts4_word fn_884758C0();

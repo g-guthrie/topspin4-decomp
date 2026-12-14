@@ -33,7 +33,7 @@ ts4_word ts4_xvariant_copy_n_881C6808();
 ts4_word ts4_sb38_resize_881C68D0();
 ts4_word fn_8841A510();
 ts4_word fn_8841C678();
-ts4_word fn_8846B678();
+void fn_8846B678(ts4_word source, ts4_word dest);
 ts4_word fn_8846D4A0();
 ts4_word fn_884758C0();
 ts4_word fn_884B3FF8();
