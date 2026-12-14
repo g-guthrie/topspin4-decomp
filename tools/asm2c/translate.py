@@ -296,6 +296,14 @@ def vuse_def(ins):
     return vs[1:], vs[:1]
 
 
+def loop_condition(text, updates):
+    """Replace complete expressions once, without rewriting the new temporaries."""
+    if not updates:
+        return text
+    terms = '|'.join(map(re.escape, sorted(updates, key=len, reverse=True)))
+    return re.sub(r'(?<!\w)(?:' + terms + r')(?!\w)', lambda m: updates[m[0]], text)
+
+
 def rotate_word(value, shift):
     """PowerPC word rotates operate on unsigned low 32 bits even after narrow loads."""
     if not shift:
@@ -1047,7 +1055,7 @@ class Gen:
             return
         if mn.endswith('.') and mn not in ('andi.', 'andis.'):
             base = mn[:-1]
-            if base in ('stwcx', 'stdcx', 'subfe', 'subfc', 'addze'):
+            if base in ('stwcx', 'stdcx', 'subfc'):
                 raise Skip(mn)
             if base in ('subic', 'addic'):   # no carry consumer is modelled: plain add/sub + cr0 compare
                 base = 'subi' if base == 'subic' else 'addi'
@@ -1326,7 +1334,10 @@ class Gen:
             qm = qmultiple(rd(ops[1]))
             if qm and qm[1] == qm[3] and qm[0] == rd(ops[2]):
                 setr(ops[0], f'((int){qm[0]} % {qm[1]})' if qm[2] else f'((ts4_word){qm[0]} % {qm[1]})'); return
-        if mn in ('add', 'subf', 'and', 'or', 'xor', 'andc', 'nor', 'mullw', 'divw', 'divwu', 'slw', 'srw', 'sraw'):
+        if mn == 'xor' and ops[1] == ops[2]:
+            setr(ops[0], '0')
+            return
+        if mn in ('add', 'subf', 'and', 'or', 'xor', 'andc', 'orc', 'nor', 'mullw', 'divw', 'divwu', 'slw', 'srw', 'sraw'):
             a = rd(ops[1]); b = rd(ops[2])
             if mn in ('and', 'or', 'xor', 'andc', 'nor'):
                 # A shifted high word can also be a numeric mask. Keep its
@@ -1346,7 +1357,7 @@ class Gen:
                     if m and m.group(1) == b and m.group(2) == m.group(3):
                         setr(ops[0], f'({sg}{b} % {sg}{m.group(2)})'); return
             e = {'add': f'({a} + {b})', 'subf': f'({b} - {a})', 'and': f'({a} & {b})', 'or': f'({a} | {b})',
-                 'xor': f'({a} ^ {b})', 'andc': f'({a} & ~{b})', 'nor': f'(~({a} | {b}))',
+                 'xor': f'({a} ^ {b})', 'orc': f'({a} | ~{b})', 'andc': f'({a} & ~{b})', 'nor': f'(~({a} | {b}))',
                  'mullw': f'((int){a} * (int){b})', 'divw': f'((int){a} / (int){b})', 'divwu': f'({a} / {b})',
                  'slw': f'({a} << {b})', 'srw': f'({a} >> {b})', 'sraw': f'((int){a} >> {b})'}[mn]
             setr(ops[0], e); return
@@ -1927,7 +1938,9 @@ class Gen:
         while f'f{nf + 1}' in st['fwritten'] and nf < 13 and st['fregs'].get(f'f{nf + 1}', (None, 'float'))[1] in ('float', 'double', 'fret'):
             nf += 1
         if mn == 'bl' and self.mode != 3:
-            nf = max(nf, self.env.farity(sym))
+            inferred = self.env.farity(sym)
+            # Mode 4 trusts known direct callees over unrelated live FPRs.
+            nf = inferred if self.mode == 4 and self.env.arity(sym) is not None else max(nf, inferred)
         if vnfix is not None:
             nf = 0
         fslots = set()
@@ -2990,9 +3003,7 @@ class Gen:
             if lexit != exitb and not (bare(lexit) and bare(exitb)):
                 raise Skip('loop body exit')
             subs = self._backedge(sb, lv, body)
-            cs = cfg.cstr(cfg.neg(econt))
-            for ex in sorted(subs, key=len, reverse=True):
-                cs = cs.replace(ex, subs[ex])
+            cs = loop_condition(cfg.cstr(cfg.neg(econt)), subs)
             body.append(('if', cs, ['break;']))
         elif r != 'cont':
             raise Skip('loop body exit')
@@ -3021,9 +3032,7 @@ class Gen:
             raise Skip('loop shape')
         econt, exitb = self.latch; self.latch = None
         subs = self._backedge(sb, lv, body)
-        cs = cfg.cstr(econt)
-        for ex in sorted(subs, key=len, reverse=True):
-            cs = cs.replace(ex, subs[ex])
+        cs = loop_condition(cfg.cstr(econt), subs)
         out.append(('do', cs, body))
         return exitb, self._exit_state(sb, lv)
 
@@ -3172,21 +3181,20 @@ def u64_params(res):
     return res
 
 
-def _gen1(lines_all, env, mode=0, orient=0, infer_signed=True, vol=0):
-    strict = False
+def _gen1(lines_all, env, mode=0, orient=0, infer_signed=True, vol=0, strict=False):
     try:
-        g = Gen(lines_all, env, mode, orient, infer_signed=infer_signed, vol=vol)
+        g = Gen(lines_all, env, mode, orient, infer_signed=infer_signed, vol=vol, strict=strict)
         try:
             top = g.run()
         except Skip as e:
             if str(e) != 'both ret':
                 raise
             # r3 is only a leftover call result; the function returns f1: do not merge r3
-            g = Gen(lines_all, env, mode, orient, infer_signed=infer_signed, vol=vol)
+            g = Gen(lines_all, env, mode, orient, infer_signed=infer_signed, vol=vol, strict=strict)
             g.fret_pref = True
             top = g.run()
     except Skip as e:
-        if not str(e).startswith('read r'):
+        if strict or not str(e).startswith('read r'):
             raise
         # a register written by an absorbed condition block is still needed afterwards:
         # keep such blocks as nested ifs
@@ -3284,6 +3292,13 @@ def _gen1(lines_all, env, mode=0, orient=0, infer_signed=True, vol=0):
         scoped.append(n)
     decls = [f'{t} {n};' for n, t in g.fphis] + [f'__vector4 {n};' for n in g.vdecls] + [f'ts4_word {n};' for n in phis] + [f'ts4_word {n}[{g.local_ext[g.locbase[n]]}];' for n in g.localnames if n not in scoped] + decls
     body = ''.join('    ' + d + '\n' for d in decls) + ('\n' if decls else '') + '\n'.join(body_l) + '\n'
+    # A load folded into one short-circuit condition may also be used by
+    # its successor. Preserve the defining block in that case.
+    temps = set(re.findall(r'\bt\d+\b', body))
+    if temps.difference(re.findall(r'\b(t\d+);', '\n'.join(decls))):
+        if strict:
+            raise Skip('missing scratch temporary')
+        return _gen1(lines_all, env, mode, orient, infer_signed, vol, strict=True)
     maxp = max(readp) if readp else 2
     def ptype(j):
         n = f'a{j - 3}'

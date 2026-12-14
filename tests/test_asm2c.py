@@ -700,6 +700,36 @@ int main(void) {
         self.assertIn(">> 31", code["body"])
         self.assertEqual(translate.rotate_word("x", 0), "x")
 
+    def test_loop_condition_replacements_do_not_rewrite_temporaries(self):
+        changes = {"t8": "p31", "1": "p19", "(t8 + 1)": "p9"}
+        self.assertEqual(translate.loop_condition("p31 + t8 + (t8 + 1) + t80 + 1", changes),
+                         "p31 + p31 + p9 + t80 + p19")
+
+    def test_xor_self_and_or_complement(self):
+        self.assertIn("return 0;", gen(["xor r3,r30,r30", "blr"])["body"])
+        self.assertIn("a0 | ~a1", gen(["orc r3,r3,r4", "blr"])["body"])
+
+    def test_record_signed_division(self):
+        result = gen(["srawi r10,r3,1", "addze. r3,r10", f"ble 0x8 -> {tgt(4)}",
+                      "li r3,1", "blr"])
+        self.assertIn("/ 2", result["body"])
+        with self.assertRaises(translate.Skip):
+            gen(["addze. r3,r10", "blr"])
+
+    def test_shared_scratch_load_survives_two_short_circuit_tests(self):
+        result = gen(["cmplwi cr6,r3,0", f"beq cr6,0x1c -> {tgt(8)}", "lhz r4,0(r3)",
+                      "cmplwi cr6,r4,4", f"blt cr6,0x10 -> {tgt(8)}", "cmplwi cr6,r4,9",
+                      f"bgt cr6,0x8 -> {tgt(8)}", "blr", "li r3,0", "blr"])
+        self.assertIn("unsigned short t1;", result["body"])
+        self.assertIn("t1 >= 4 && (ts4_word)t1 <= 9", result["body"])
+
+    def test_known_callee_mode_ignores_unrelated_float(self):
+        caller = prog(["lfs f1,0(r3)", "li r3,1", "bl 0x0 -> 0x88001000   ; REL24 fn_88001000", "blr"])
+        env = translate.Env(lambda _: prog(["lwz r3,0(r3)", "blr"]))
+        result = translate.gen(caller, env, mode=4)
+        self.assertIn("fn_88001000((ts4_word)1);", result["body"])
+        self.assertNotIn("fprotos", result)
+
     def test_stack_reload_survives_branch_join(self):
         result = gen(["stwu r1,-0xa0(r1)", "mr r5,r4", "addi r6,r1,0x50", "cmpwi cr6,r3,0",
                       f"beq cr6,0x10 -> {tgt(8)}", "std r5,0x50(r1)", "li r5,3", "ld r5,0x50(r1)",
