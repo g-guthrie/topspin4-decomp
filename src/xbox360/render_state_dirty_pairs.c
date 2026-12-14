@@ -4,24 +4,7 @@
  * The original stores the intermediate value before adding the second bit.
  * Keep that store with a compiler barrier, without a second load or CPU fence.
  */
-typedef unsigned int u32;
-typedef unsigned long long u64;
-#define FIELD(p, offset) (*(u32 *)((p) + (offset)))
-
-#ifdef _MSC_VER
-void _WriteBarrier(void);
-#pragma intrinsic(_WriteBarrier)
-#else
-#define _WriteBarrier() ((void)0)
-#endif
-
-#define MARK_PAIR(s, first, second) do { \
-    u64 *dirty = (u64 *)((s) + 0x10); \
-    u64 pending = *dirty | (first); \
-    *dirty = pending; \
-    _WriteBarrier(); \
-    *dirty = pending | (second); \
-} while (0)
+#include "render_state_dirty_pairs.h"
 
 void ts4_cfg_set_color_bit3_8828BB88(char *s, u32 v)
 {

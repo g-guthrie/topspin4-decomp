@@ -11,7 +11,7 @@ class SwingSmallTests(unittest.TestCase):
     def test_field_writes_and_header_lengths(self):
         with tempfile.TemporaryDirectory() as tmp:
             exe = Path(tmp) / "check"
-            for name in ("bytes_after_header", "render_state_dirty_pairs"):
+            for name in ("bytes_after_header", "render_state_dirty_pairs", "render_state_target_masks"):
                 with self.subTest(name=name):
                     src = Path(__file__).parent / "c" / (name + ".c")
                     subprocess.run(["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
