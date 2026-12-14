@@ -6682,6 +6682,12 @@
     ],
     "src/xbox360/shared_texture_finish_17.c": [
       "/O1"
+    ],
+    "src/xbox360/related_18_o1.c": [
+      "/O1"
+    ],
+    "src/xbox360/shared_audio_control_19.c": [
+      "/O1"
     ]
   },
   "jeff_version": "0.3.5 with patches/jeff-v0.3.5-topspin4.patch",
@@ -42892,15 +42898,28 @@
     {"source":"src/xbox360/audio_status_17.c","symbol":"fn_88599E20","text_range":"0x88599E20-0x88599EB4","pdata_range":"0x8811E1D0-0x8811E1D8","matched_code_bytes":148,"function_match_percent":100.0},
     {"source":"src/xbox360/audio_status_17.c","symbol":"fn_885A5A70","text_range":"0x885A5A70-0x885A5B44","pdata_range":"0x8811E1D0-0x8811E1D8","matched_code_bytes":212,"function_match_percent":100.0},
     {"source":"src/xbox360/audio_release_17.c","symbol":"fn_885AC618","text_range":"0x885AC618-0x885AC6C8","pdata_range":"0x8811E8C8-0x8811E8D0","matched_code_bytes":176,"function_match_percent":100.0},
-    {"source":"src/xbox360/shared_texture_finish_17.c","symbol":"fn_882D11D8","text_range":"0x882D11D8-0x882D12D8","pdata_range":"0x88110FF0-0x88110FF8","matched_code_bytes":256,"function_match_percent":100.0}
+    {"source":"src/xbox360/shared_texture_finish_17.c","symbol":"fn_882D11D8","text_range":"0x882D11D8-0x882D12D8","pdata_range":"0x88110FF0-0x88110FF8","matched_code_bytes":256,"function_match_percent":100.0},
+    {"source":"src/xbox360/related_18.c","symbol":"fn_885BFE20","text_range":"0x885BFE20-0x885BFE48","matched_code_bytes":40,"function_match_percent":100.0},
+    {"source":"src/xbox360/related_18_o1.c","symbol":"fn_8859AA28","text_range":"0x8859AA28-0x8859AB24","pdata_range":"0x8811D428-0x8811D430","matched_code_bytes":252,"function_match_percent":100.0},
+    {"source":"src/xbox360/related_18_o1.c","symbol":"fn_885D01A0","text_range":"0x885D01A0-0x885D0274","pdata_range":"0x8811D428-0x8811D430","matched_code_bytes":212,"function_match_percent":100.0},
+    {"source":"src/xbox360/related_18_o1.c","symbol":"fn_8857A338","text_range":"0x8857A338-0x8857A3F0","pdata_range":"0x8811D428-0x8811D430","matched_code_bytes":184,"function_match_percent":100.0},
+    {"source":"src/xbox360/related_18_o1.c","symbol":"fn_8859BC18","text_range":"0x8859BC18-0x8859BCCC","pdata_range":"0x8811D428-0x8811D430","matched_code_bytes":180,"function_match_percent":100.0},
+    {"source":"src/xbox360/related_18_o1.c","symbol":"fn_885CFC90","text_range":"0x885CFC90-0x885CFD38","pdata_range":"0x8811D428-0x8811D430","matched_code_bytes":168,"function_match_percent":100.0},
+    {"source":"src/xbox360/related_18_o1.c","symbol":"fn_8857C3D8","text_range":"0x8857C3D8-0x8857C464","pdata_range":"0x8811D428-0x8811D430","matched_code_bytes":140,"function_match_percent":100.0},
+    {"source":"src/xbox360/related_18_o1.c","symbol":"fn_885AA098","text_range":"0x885AA098-0x885AA10C","pdata_range":"0x8811D428-0x8811D430","matched_code_bytes":116,"function_match_percent":100.0},
+    {"source":"src/xbox360/related_18_o1.c","symbol":"fn_885CF480","text_range":"0x885CF480-0x885CF4F4","pdata_range":null,"matched_code_bytes":116,"function_match_percent":100.0},
+    {"source":"src/xbox360/related_18_o1.c","symbol":"fn_88584630","text_range":"0x88584630-0x8858469C","pdata_range":"0x8811D428-0x8811D430","matched_code_bytes":108,"function_match_percent":100.0},
+    {"source":"src/xbox360/related_18_o1.c","symbol":"fn_88291248","text_range":"0x88291248-0x8829128C","pdata_range":null,"matched_code_bytes":68,"function_match_percent":100.0},
+    {"source":"src/xbox360/shared_audio_control_19.c","symbol":"fn_885A5B58","text_range":"0x885A5B58-0x885A5BF0","pdata_range":"0x8811E590-0x8811E598","matched_code_bytes":152,"function_match_percent":100.0},
+    {"source":"src/xbox360/shared_audio_control_19.c","symbol":"fn_885A7280","text_range":"0x885A7280-0x885A7318","pdata_range":"0x8811E590-0x8811E598","matched_code_bytes":152,"function_match_percent":100.0}
   ],
-  "matched_code_bytes": 3939816,
+  "matched_code_bytes": 3941704,
   "module_total_code_bytes": 10154020,
-  "module_matched_code_percent": 38.800552,
+  "module_matched_code_percent": 38.819145,
   "module_total_functions": 46733,
-  "module_matched_functions": 35742,
-  "module_matched_functions_percent": 76.481285,
-  "module_total_units": 28210,
-  "module_complete_units": 5157,
-  "note": "The canonical whole-module report verifies all thirty-five thousand seven hundred forty-two functions at 100%; functions with .pdata also have relocation-aware matching sections. Progress reports code bytes only; source units are provisional measurement units until original object boundaries are independently proven."
+  "module_matched_functions": 35755,
+  "module_matched_functions_percent": 76.50911,
+  "module_total_units": 28213,
+  "module_complete_units": 5160,
+  "note": "The canonical whole-module report verifies all thirty-five thousand seven hundred fifty-five functions at 100%; functions with .pdata also have relocation-aware matching sections. Progress reports code bytes only; source units are provisional measurement units until original object boundaries are independently proven."
 }

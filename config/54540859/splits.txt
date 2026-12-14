@@ -61588,3 +61588,32 @@ src/xbox360/audio_release_17.c:
 src/xbox360/shared_texture_finish_17.c:
 	.pdata      start:0x88110FF0 end:0x88110FF8
 	.text       start:0x882D11D8 end:0x882D12D8
+
+src/xbox360/related_18.c:
+	.text       start:0x885BFE20 end:0x885BFE48
+
+src/xbox360/related_18_o1.c:
+	.pdata      start:0x8811D428 end:0x8811D430
+	.pdata      start:0x8811D5B0 end:0x8811D5B8
+	.pdata      start:0x8811D8F0 end:0x8811D8F8
+	.pdata      start:0x8811E210 end:0x8811E218
+	.pdata      start:0x8811E260 end:0x8811E268
+	.pdata      start:0x8811E790 end:0x8811E798
+	.pdata      start:0x8811F208 end:0x8811F210
+	.pdata      start:0x8811F238 end:0x8811F240
+	.text       start:0x88291248 end:0x8829128C
+	.text       start:0x8857A338 end:0x8857A3F0
+	.text       start:0x8857C3D8 end:0x8857C464
+	.text       start:0x88584630 end:0x8858469C
+	.text       start:0x8859AA28 end:0x8859AB24
+	.text       start:0x8859BC18 end:0x8859BCCC
+	.text       start:0x885AA098 end:0x885AA10C
+	.text       start:0x885CF480 end:0x885CF4F4
+	.text       start:0x885CFC90 end:0x885CFD38
+	.text       start:0x885D01A0 end:0x885D0274
+
+src/xbox360/shared_audio_control_19.c:
+	.pdata      start:0x8811E590 end:0x8811E598
+	.pdata      start:0x8811E650 end:0x8811E658
+	.text       start:0x885A5B58 end:0x885A5BF0
+	.text       start:0x885A7280 end:0x885A7318

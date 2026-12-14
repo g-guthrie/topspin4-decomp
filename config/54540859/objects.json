@@ -20648,6 +20648,18 @@
       "src/xbox360/shared_texture_finish_17.c": {
         "status": "Matching",
         "source": "xbox360/shared_texture_finish_17.c"
+      },
+      "src/xbox360/related_18.c": {
+        "status": "Matching",
+        "source": "xbox360/related_18.c"
+      },
+      "src/xbox360/related_18_o1.c": {
+        "status": "Matching",
+        "source": "xbox360/related_18_o1.c"
+      },
+      "src/xbox360/shared_audio_control_19.c": {
+        "status": "Matching",
+        "source": "xbox360/shared_audio_control_19.c"
       }
     }
   }
