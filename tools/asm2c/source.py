@@ -51,18 +51,18 @@ class Disasm:
     def __init__(self, cache_path=None):
         self.cache_path = cache_path
         self.cache = {}
+        self.lookup = None
         if cache_path and Path(cache_path).is_file():
             self.cache = pickle.load(open(cache_path, "rb"))
 
     def lines(self, name):
         if name in self.cache:
             return self.cache[name]
-        import functools, fn_asm
-        if not getattr(fn_asm.load_symbols, 'cache_info', None):
-            # fn_asm.find_function re-parses symbols.txt on every call; memoise it
-            fn_asm.load_symbols = functools.lru_cache(maxsize=None)(fn_asm.load_symbols)
+        import fn_asm
+        if self.lookup is None:
+            self.lookup = fn_asm.function_lookup(load_symbols())
         try:
-            _, address, data, relocs = fn_asm.find_function(name)
+            _, address, data, relocs = self.lookup(name)
             res = fn_asm.disassemble(data, address, relocs)
         except (SystemExit, Exception):
             res = None
