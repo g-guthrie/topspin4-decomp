@@ -9679,3 +9679,13 @@ src/loader/indexed_remove_16.c:
 	.text       start:0x8311D2F0 end:0x8311D3F8
 	.text       start:0x8311ECC8 end:0x8311EDD0
 	.text       start:0x8313FD78 end:0x8313FE80
+
+src/loader/audio_create_16.c:
+	.pdata      start:0x83091C08 end:0x83091C10
+	.pdata      start:0x83091C50 end:0x83091C58
+	.pdata      start:0x83091C90 end:0x83091C98
+	.pdata      start:0x83091D88 end:0x83091D90
+	.text       start:0x831F32F0 end:0x831F33C0
+	.text       start:0x831F3838 end:0x831F3900
+	.text       start:0x831F3D18 end:0x831F3DF0
+	.text       start:0x831F5FA0 end:0x831F6068
