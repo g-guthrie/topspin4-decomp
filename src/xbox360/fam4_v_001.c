@@ -99,7 +99,7 @@ ts4_word ts4_if_call_seq_u32_off0_884F5220();
 ts4_word fn_885630C0();
 ts4_word fn_885651F8();
 ts4_word fn_88566FE8();
-ts4_word fn_88582018();
+void fn_88582018(ts4_word);
 void fn_885820B0(ts4_word);
 ts4_word ts4_crc32_cstr_seed_88608590();
 ts4_word ts4_handle_fwd_slot5c_8860AB08();
