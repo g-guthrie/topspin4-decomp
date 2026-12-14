@@ -1756,6 +1756,12 @@ class Gen:
                     s_ = st['regs'][rb][1]; self.externs[s_] = 1; addr = f'(ts4_word){s_}'
                 else:
                     raise Skip('hi value')
+            # The frame scan sees the address calculation, but indexed VMX
+            # accesses consume four words even when no scalar access follows.
+            local = re.fullmatch(r'\(ts4_word\)&(\w+)\[(\d+)\]', addr)
+            if local and local[1] in self.locbase:
+                base = self.locbase[local[1]]
+                self.local_ext[base] = max(self.local_ext[base], int(local[2]) + 4)
             if b == 'lvx':
                 self.vset(st, out, ops[0], f'*(__vector4 *)((ts4_word)({addr}))')
             else:

@@ -34,6 +34,15 @@ def gen(texts, **kw):
 
 
 class TranslateTests(unittest.TestCase):
+    def test_vector_lane_updates_reserve_the_full_stack_vector(self):
+        for store in ('stwx r3, r11, r9', 'stfsx f1, r11, r9'):
+            with self.subTest(store=store):
+                r = gen(['subi r10, r1, 0x10', 'slwi r11, r4, 2',
+                         'subi r9, r1, 0x10', 'subi r8, r1, 0x10',
+                         'stvx128 v1, r0, r10', store, 'lvx128 v1, r0, r8', 'blr'])
+                self.assertIn('ts4_word locm10[4];', r['body'])
+
+
     def test_getter(self):
         r = translate.gen([line(0x88000000, "80630008", "lwz     r3,8(r3)"),
                            line(0x88000004, "4e800020", "blr")], ENV)
