@@ -297,6 +297,7 @@ def main() -> int:
     parser.add_argument("mappings", nargs="+", help="candidate_name=target_name_or_0xaddr")
     parser.add_argument("--flags", nargs="*", default=[], help="extra cl flags, e.g. /GS-")
     parser.add_argument("--quiet", action="store_true", help="omit listings for matches")
+    parser.add_argument("--no-diff", action="store_true", help="omit side-by-side failure listings")
     parser.add_argument("--keep", action="store_true",
                         help="keep the work/fncheck-* scratch directory (object, copied source)")
     args = parser.parse_args()
@@ -457,6 +458,8 @@ def main() -> int:
             if problems:
                 failures += 1
                 print(f"FAIL {label} vs {target_name} @ {address:08X}: " + "; ".join(problems))
+                if args.no_diff:
+                    return False
                 t_lines = disassemble(t_code, address, t_relocs)
                 c_lines = disassemble(c_code, address, c_relocs)
                 width = max((len(l) for l in t_lines), default=0)

@@ -285,7 +285,7 @@ def check(path, maps, flags=()):
     args = [f'{n}=0x{a:08X}' for n, a in maps]
     if flags:
         args += ['--flags', *flags]
-    p = subprocess.run([sys.executable, str(ROOT / 'tools' / 'fn_check.py'), str(path), *args],
+    p = subprocess.run([sys.executable, str(ROOT / 'tools' / 'fn_check.py'), str(path), '--no-diff', *args],
                        capture_output=True, text=True, cwd=ROOT)
     return p.stdout + p.stderr
 
