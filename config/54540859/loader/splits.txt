@@ -9698,3 +9698,51 @@ src/loader/zlib_tree_build_18.c:
 	.text       start:0x834646E8 end:0x83464B18
 	.text       start:0x83464DB8 end:0x83464E58
 	.text       start:0x83464EF0 end:0x83465A80
+
+src/loader/descriptors_18.c:
+	.pdata      start:0x8308C040 end:0x8308C048
+	.pdata      start:0x8308E3F8 end:0x8308E400
+	.text       start:0x83103E58 end:0x83103F10
+	.text       start:0x83143510 end:0x831435C8
+
+src/loader/related_18.c:
+	.pdata      start:0x83090940 end:0x83090948
+	.text       start:0x83195A08 end:0x83195A80
+	.text       start:0x831F4B28 end:0x831F4B98
+	.text       start:0x833F5230 end:0x833F53F0
+
+src/loader/related_18_o1.c:
+	.pdata      start:0x8308B9C0 end:0x8308B9C8
+	.pdata      start:0x83098778 end:0x83098780
+	.text       start:0x830FA930 end:0x830FA9E0
+	.text       start:0x83423DF0 end:0x83423E58
+
+src/loader/resample_18.c:
+	.pdata      start:0x83098980 end:0x83098988
+	.pdata      start:0x83099FA8 end:0x83099FB0
+	.text       start:0x8342D188 end:0x8342D2A0
+	.text       start:0x83472050 end:0x834720D0
+	.text       start:0x83474E08 end:0x83474F30
+
+src/loader/scalar_18.c:
+	.pdata      start:0x8308A308 end:0x8308A310
+	.pdata      start:0x8308AB88 end:0x8308AB90
+	.pdata      start:0x83093C68 end:0x83093C70
+	.text       start:0x830A6700 end:0x830A6748
+	.text       start:0x830C2C60 end:0x830C2C90
+	.text       start:0x831DDA08 end:0x831DDA60
+	.text       start:0x83236318 end:0x83236340
+	.text       start:0x832686E8 end:0x83268718
+	.text       start:0x832751B0 end:0x83275210
+	.text       start:0x83326A40 end:0x83326A98
+	.text       start:0x8341B6A0 end:0x8341B6D0
+
+src/loader/stream_18.c:
+	.pdata      start:0x8308BDB8 end:0x8308BDC0
+	.text       start:0x83101420 end:0x83101478
+	.text       start:0x8317E650 end:0x8317E680
+	.text       start:0x831A2C10 end:0x831A2C50
+	.text       start:0x83452038 end:0x83452070
+
+src/loader/wide_class_18.c:
+	.text       start:0x833F51C0 end:0x833F51F8

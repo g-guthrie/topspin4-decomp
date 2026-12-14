@@ -15760,6 +15760,81 @@
         "ts4l_zlib_tr_align_834653D8": 812,
         "fn_83465708": 888
       }
+    },
+    {
+      "source": "src/loader/descriptors_18.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_83103E58": 184,
+        "fn_83143510": 184
+      }
+    },
+    {
+      "source": "src/loader/related_18.c",
+      "flags": [],
+      "symbols": {
+        "fn_833F5230": 448,
+        "fn_83195A08": 116,
+        "fn_831F4B28": 112
+      }
+    },
+    {
+      "source": "src/loader/related_18_o1.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_830FA930": 172,
+        "fn_83423DF0": 104
+      }
+    },
+    {
+      "source": "src/loader/resample_18.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_83474E08": 292,
+        "fn_8342D188": 276,
+        "fn_83472050": 124
+      }
+    },
+    {
+      "source": "src/loader/scalar_18.c",
+      "flags": [],
+      "symbols": {
+        "fn_832751B0": 92,
+        "fn_831DDA08": 88,
+        "fn_830A6700": 68,
+        "fn_832686E8": 48,
+        "fn_830C2C60": 44,
+        "fn_8341B6A0": 44,
+        "fn_83236318": 40,
+        "fn_83326A40": 84
+      }
+    },
+    {
+      "source": "src/loader/stream_18.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_83101420": 84,
+        "fn_831A2C10": 60,
+        "fn_83452038": 52,
+        "fn_8317E650": 44
+      }
+    },
+    {
+      "source": "src/loader/wide_class_18.c",
+      "flags": [
+        "/Os"
+      ],
+      "symbols": {
+        "fn_833F51C0": 56
+      }
     }
   ]
 }
