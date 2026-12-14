@@ -1,0 +1,227 @@
+# Xenon VMX128 subset for the A2ALT 64-bit language with 32-bit addresses.
+# v0..31 share the existing AltiVec register file. Extended registers use
+# a separate range. Operations without scalar p-code stay symbolic.
+define register offset=0x9000 size=16 [ xv32 xv33 xv34 xv35 xv36 xv37 xv38 xv39 xv40 xv41 xv42 xv43
+    xv44 xv45 xv46 xv47 xv48 xv49 xv50 xv51 xv52 xv53 xv54 xv55 xv56 xv57 xv58 xv59 xv60 xv61 xv62
+    xv63 xv64 xv65 xv66 xv67 xv68 xv69 xv70 xv71 xv72 xv73 xv74 xv75 xv76 xv77 xv78 xv79 xv80 xv81
+    xv82 xv83 xv84 xv85 xv86 xv87 xv88 xv89 xv90 xv91 xv92 xv93 xv94 xv95 xv96 xv97 xv98 xv99 xv100
+    xv101 xv102 xv103 xv104 xv105 xv106 xv107 xv108 xv109 xv110 xv111 xv112 xv113 xv114 xv115 xv116
+    xv117 xv118 xv119 xv120 xv121 xv122 xv123 xv124 xv125 xv126 xv127 ];
+define pcodeop xenon_vaddfp128;
+define pcodeop xenon_vcfsx128;
+define pcodeop xenon_vcfux128;
+define pcodeop xenon_vcmpgtfp128;
+define pcodeop xenon_vector_compare_flags;
+define pcodeop xenon_vmaddcfp128;
+define pcodeop xenon_vmaddfp128;
+define pcodeop xenon_vmaxfp128;
+define pcodeop xenon_vminfp128;
+define pcodeop xenon_vmrghw128;
+define pcodeop xenon_vmrglw128;
+define pcodeop xenon_vmsum3fp128;
+define pcodeop xenon_vmsum4fp128;
+define pcodeop xenon_vmulfp128;
+define pcodeop xenon_vnmsubfp128;
+define pcodeop xenon_vperm128;
+define pcodeop xenon_vpermwi128;
+define pcodeop xenon_vpkd3d128;
+define pcodeop xenon_vrlimi128;
+define pcodeop xenon_vsel128;
+define pcodeop xenon_vsldoi128;
+define pcodeop xenon_vslw128;
+define pcodeop xenon_vspltisw128;
+define pcodeop xenon_vspltw128;
+define pcodeop xenon_vsrw128;
+define pcodeop xenon_vsubfp128;
+define pcodeop xenon_vupkd3d128;
+define pcodeop xenon_vupkhsh128;
+define pcodeop xenon_vupklsh128;
+
+attach variables [xc] [vs32 vs33 vs34 vs35 vs36 vs37 vs38 vs39];
+attach variables [xd1 xa1 xb1] [xv32 xv33 xv34 xv35 xv36 xv37 xv38 xv39 xv40 xv41 xv42 xv43 xv44
+    xv45 xv46 xv47 xv48 xv49 xv50 xv51 xv52 xv53 xv54 xv55 xv56 xv57 xv58 xv59 xv60 xv61 xv62 xv63];
+attach variables [xd2 xa2 xb2] [xv64 xv65 xv66 xv67 xv68 xv69 xv70 xv71 xv72 xv73 xv74 xv75 xv76
+    xv77 xv78 xv79 xv80 xv81 xv82 xv83 xv84 xv85 xv86 xv87 xv88 xv89 xv90 xv91 xv92 xv93 xv94 xv95];
+attach variables [xd3 xa3 xb3] [xv96 xv97 xv98 xv99 xv100 xv101 xv102 xv103 xv104 xv105 xv106 xv107
+    xv108 xv109 xv110 xv111 xv112 xv113 xv114 xv115 xv116 xv117 xv118 xv119 xv120 xv121 xv122 xv123
+    xv124 xv125 xv126 xv127];
+xd: vrD is vrD & xdhi=0 { export vrD; }
+xd: xd1 is xd1 & xdhi=1 { export xd1; }
+xd: xd2 is xd2 & xdhi=2 { export xd2; }
+xd: xd3 is xd3 & xdhi=3 { export xd3; }
+xa: vrA is vrA & xahi=0 & xatop=0 { export vrA; }
+xa: xa1 is xa1 & xahi=1 & xatop=0 { export xa1; }
+xa: xa2 is xa2 & xahi=0 & xatop=1 { export xa2; }
+xa: xa3 is xa3 & xahi=1 & xatop=1 { export xa3; }
+xb: vrB is vrB & xbhi=0 { export vrB; }
+xb: xb1 is xb1 & xbhi=1 { export xb1; }
+xb: xb2 is xb2 & xbhi=2 { export xb2; }
+xb: xb3 is xb3 & xbhi=3 { export xb3; }
+:lvx128 xd,RA_OR_ZERO,B is OP=4 & xmemory=12 & xbhi=3 & xd & RA_OR_ZERO & B {
+    local address:8 = RA_OR_ZERO + B;
+    xd = *[ram]:16 (address & 0xfffffffffffffff0);
+}
+:stvx128 xd,RA_OR_ZERO,B is OP=4 & xmemory=28 & xbhi=3 & xd & RA_OR_ZERO & B {
+    local address:8 = RA_OR_ZERO + B;
+    *[ram]:16 (address & 0xfffffffffffffff0) = xd;
+}
+:lvxl128 xd,RA_OR_ZERO,B is OP=4 & xmemory=44 & xbhi=3 & xd & RA_OR_ZERO & B {
+    local address:8 = RA_OR_ZERO + B;
+    xd = *[ram]:16 (address & 0xfffffffffffffff0);
+}
+:stvxl128 xd,RA_OR_ZERO,B is OP=4 & xmemory=60 & xbhi=3 & xd & RA_OR_ZERO & B {
+    local address:8 = RA_OR_ZERO + B;
+    *[ram]:16 (address & 0xfffffffffffffff0) = xd;
+}
+:lvlx128 xd,RA_OR_ZERO,B is OP=4 & xmemory=64 & xbhi=3 & xd & RA_OR_ZERO & B {
+    local address:8 = RA_OR_ZERO + B;
+    local aligned:8 = address & 0xfffffffffffffff0;
+    local block:16 = *[ram]:16 aligned;
+    local bits:8 = (address & 15) << 3;
+    xd = block << bits;
+}
+:lvrx128 xd,RA_OR_ZERO,B is OP=4 & xmemory=68 & xbhi=3 & xd & RA_OR_ZERO & B {
+    local address:8 = RA_OR_ZERO + B;
+    local aligned:8 = address & 0xfffffffffffffff0;
+    local block:16 = *[ram]:16 aligned;
+    local bits:8 = (address & 15) << 3;
+    xd = block >> (128 - bits);
+}
+:stvlx128 xd,RA_OR_ZERO,B is OP=4 & xmemory=80 & xbhi=3 & xd & RA_OR_ZERO & B {
+    local address:8 = RA_OR_ZERO + B;
+    local aligned:8 = address & 0xfffffffffffffff0;
+    local block:16 = *[ram]:16 aligned;
+    local bits:8 = (address & 15) << 3;
+    *[ram]:16 aligned = ((block >> (128 - bits)) << (128 - bits)) | (xd >> bits);
+}
+:stvrx128 xd,RA_OR_ZERO,B is OP=4 & xmemory=84 & xbhi=3 & xd & RA_OR_ZERO & B {
+    local address:8 = RA_OR_ZERO + B;
+    local aligned:8 = address & 0xfffffffffffffff0;
+    local block:16 = *[ram]:16 aligned;
+    local bits:8 = (address & 15) << 3;
+    *[ram]:16 aligned = ((block << bits) >> bits) | (xd << (128 - bits));
+}
+:lvewx128 xd,RA_OR_ZERO,B is OP=4 & xmemory=8 & xbhi=3 & xd & RA_OR_ZERO & B {
+    local address:8 = RA_OR_ZERO + B;
+    xd = *[ram]:16 (address & 0xfffffffffffffff0);
+}
+:stvewx128 xd,RA_OR_ZERO,B is OP=4 & xmemory=24 & xbhi=3 & xd & RA_OR_ZERO & B {
+    local address:8 = RA_OR_ZERO + B;
+    local offset:8 = (12 - (address & 12)) << 3;
+    local word:16 = xd >> offset;
+    *[ram]:4 (address & 0xfffffffffffffffc) = word:4;
+}
+:stvlx vrD,RA_OR_ZERO,B is OP=31 & XOP_0_10=1294 & vrD & RA_OR_ZERO & B {
+    local address:8 = RA_OR_ZERO + B;
+    local aligned:8 = address & 0xfffffffffffffff0;
+    local block:16 = *[ram]:16 aligned;
+    local bits:8 = (address & 15) << 3;
+    *[ram]:16 aligned = ((block >> (128 - bits)) << (128 - bits)) | (vrD >> bits);
+}
+:stvrx vrD,RA_OR_ZERO,B is OP=31 & XOP_0_10=1358 & vrD & RA_OR_ZERO & B {
+    local address:8 = RA_OR_ZERO + B;
+    local aligned:8 = address & 0xfffffffffffffff0;
+    local block:16 = *[ram]:16 aligned;
+    local bits:8 = (address & 15) << 3;
+    *[ram]:16 aligned = ((block << bits) >> bits) | (vrD << (128 - bits));
+}
+:vaddfp128 xd,xa,xb is OP=5 & xop=0 & xbit4=1 & xd & xa & xb {
+    xd = xenon_vaddfp128(xa,xb);
+}
+:vsubfp128 xd,xa,xb is OP=5 & xop=1 & xbit4=1 & xd & xa & xb {
+    xd = xenon_vsubfp128(xa,xb);
+}
+:vmulfp128 xd,xa,xb is OP=5 & xop=2 & xbit4=1 & xd & xa & xb {
+    xd = xenon_vmulfp128(xa,xb);
+}
+:vmsum3fp128 xd,xa,xb is OP=5 & xop=6 & xbit4=1 & xd & xa & xb {
+    xd = xenon_vmsum3fp128(xa,xb);
+}
+:vmsum4fp128 xd,xa,xb is OP=5 & xop=7 & xbit4=1 & xd & xa & xb {
+    xd = xenon_vmsum4fp128(xa,xb);
+}
+:vand128 xd,xa,xb is OP=5 & xop=8 & xbit4=1 & xd & xa & xb {
+    xd=xa & xb;
+}
+:vandc128 xd,xa,xb is OP=5 & xop=9 & xbit4=1 & xd & xa & xb {
+    xd=xa & ~xb;
+}
+:vnor128 xd,xa,xb is OP=5 & xop=10 & xbit4=1 & xd & xa & xb {
+    xd=~(xa | xb);
+}
+:vor128 xd,xa,xb is OP=5 & xop=11 & xbit4=1 & xd & xa & xb {
+    xd=xa | xb;
+}
+:vxor128 xd,xa,xb is OP=5 & xop=12 & xbit4=1 & xd & xa & xb {
+    xd=xa ^ xb;
+}
+:vmaddfp128 xd,xa,xb is OP=5 & xop=3 & xbit4=1 & xd & xa & xb {
+    xd = xenon_vmaddfp128(xa,xb,xd);
+}
+:vmaddcfp128 xd,xa,xb is OP=5 & xop=4 & xbit4=1 & xd & xa & xb {
+    xd = xenon_vmaddcfp128(xa,xd,xb);
+}
+:vnmsubfp128 xd,xa,xb is OP=5 & xop=5 & xbit4=1 & xd & xa & xb {
+    xd = xenon_vnmsubfp128(xa,xb,xd);
+}
+:vsel128 xd,xa,xb is OP=5 & xop=13 & xbit4=1 & xd & xa & xb {
+    xd = xenon_vsel128(xa,xb,xd);
+}
+:vmaxfp128 xd,xa,xb is OP=6 & xop=10 & xbit4=0 & xd & xa & xb {
+    xd = xenon_vmaxfp128(xa,xb);
+}
+:vminfp128 xd,xa,xb is OP=6 & xop=11 & xbit4=0 & xd & xa & xb {
+    xd = xenon_vminfp128(xa,xb);
+}
+:vmrghw128 xd,xa,xb is OP=6 & xop=12 & xbit4=0 & xd & xa & xb {
+    xd = xenon_vmrghw128(xa,xb);
+}
+:vmrglw128 xd,xa,xb is OP=6 & xop=13 & xbit4=0 & xd & xa & xb {
+    xd = xenon_vmrglw128(xa,xb);
+}
+:vslw128 xd,xa,xb is OP=6 & xop=3 & xbit4=1 & xd & xa & xb {
+    xd = xenon_vslw128(xa,xb);
+}
+:vsrw128 xd,xa,xb is OP=6 & xop=7 & xbit4=1 & xd & xa & xb {
+    xd = xenon_vsrw128(xa,xb);
+}
+:vperm128 xd,xa,xb,xc is OP=5 & xbit9=0 & xbit4=0 & xd & xa & xb & xc {
+    xd = xenon_vperm128(xa,xb,xc);
+}
+:vsldoi128 xd,xa,xb,xshift is OP=4 & xbit4=1 & xd & xa & xb & xshift {
+    xd = xenon_vsldoi128(xa,xb,xshift:1);
+}
+:vupkhsh128 xd,xb is OP=6 & xmemory=122 & xd & xb {
+    xd = xenon_vupkhsh128(xb);
+}
+:vupklsh128 xd,xb is OP=6 & xmemory=126 & xd & xb {
+    xd = xenon_vupklsh128(xb);
+}
+:vcfsx128 xd,xb,ximm is OP=6 & xmemory=43 & xd & xb & ximm {
+    xd = xenon_vcfsx128(xb,ximm:1);
+}
+:vcfux128 xd,xb,ximm is OP=6 & xmemory=47 & xd & xb & ximm {
+    xd = xenon_vcfux128(xb,ximm:1);
+}
+:vspltw128 xd,xb,ximm is OP=6 & xmemory=115 & xd & xb & ximm {
+    xd = xenon_vspltw128(xb,ximm:1);
+}
+:vspltisw128 xd,xb,ximm is OP=6 & xmemory=119 & xd & xb & ximm {
+    xd = xenon_vspltisw128(ximm:1);
+}
+:vupkd3d128 xd,xb,ximm is OP=6 & xmemory=127 & xd & xb & ximm {
+    xd = xenon_vupkd3d128(xb,ximm:1);
+}
+:vpermwi128 xd,xb,ximm,xperm is OP=6 & xpair=1 & xpairhi=1 & xd & xb & ximm & xperm {
+    xd = xenon_vpermwi128(xb,ximm:1,xperm:1);
+}
+:vrlimi128 xd,xb,ximm,xrot is OP=6 & xpair=1 & xtrihi=7 & xd & xb & ximm & xrot {
+    xd = xenon_vrlimi128(xd,xb,ximm:1,xrot:1);
+}
+:vpkd3d128 xd,xb,ximm,xrot is OP=6 & xpair=1 & xtrihi=6 & xd & xb & ximm & xrot {
+    xd = xenon_vpkd3d128(xd,xb,ximm:1,xrot:1);
+}
+:vcmpgtfp128. xd,xa,xb is OP=6 & xcmp=2 & xbit4=0 & xrecord=1 & xd & xa & xb {
+    xd=xenon_vcmpgtfp128(xa,xb);
+    cr6=xenon_vector_compare_flags(xd);
+}
