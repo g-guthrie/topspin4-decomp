@@ -278,6 +278,129 @@
       "symbols": {
         "ts4d_strip_block_marker_count_8201DE28": 176
       }
+    },
+    {
+      "source": "src/default/bootstrap_000.c",
+      "flags": [],
+      "symbols": {
+        "ts4d_if_set_u32_off88_8201F438": 84,
+        "ts4d_if_get_u32_off18_82028260": 208,
+        "ts4d_if_call_seq_fn_820196D8_82028F80": 84,
+        "ts4d_tailcall_fn_82014EE8_82028FD8": 20,
+        "ts4d_if_get_u32_lbl_82031240_82029038": 104,
+        "ts4d_if_addr_lbl_82002CA8_82029358": 192,
+        "ts4d_tailcall_fn_82029418_820294E0": 4,
+        "ts4d_call_seq_fn_82010008_820294E8": 44,
+        "ts4d_addr_lbl_82031248_82029518": 16
+      }
+    },
+    {
+      "source": "src/default/bootstrap_001.c",
+      "flags": [],
+      "symbols": {
+        "ts4d_if_addr_lbl_82031248_82029418": 200
+      }
+    },
+    {
+      "source": "src/default/bootstrap_o1_000.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_fn_82010000": 4,
+        "ts4d_tailcall_fn_820101A8_82010460": 4,
+        "ts4d_if_get_u32_off4_82010468": 24,
+        "ts4d_if_call_seq_u8_off8_820104F0": 132,
+        "ts4d_if_call_seq_u8_off8_82010578": 84,
+        "ts4d_if_call_seq_fn_820110A0_82010850": 56,
+        "ts4d_tailcall_KeBugCheck_82010888": 8,
+        "ts4d_tailcall_fn_820116F8_82010890": 8,
+        "ts4d_tailcall_fn_82011478_82010898": 8,
+        "ts4d_call_seq_fn_82010C08_820108A0": 60,
+        "ts4d_tailcall_fn_82010940_82010B08": 12,
+        "ts4d_if_call_seq_ts4d_lookup_pair_table_22_82010B48_82010B90": 44,
+        "ts4d_if_call_seq_ts4d_lookup_pair_table_22_82010B48_82010BC0": 68,
+        "ts4d_if_call_seq_u32_lbl_820301F0_82011058": 68,
+        "ts4d_if_call_seq_fn_820110A0_82011178": 60,
+        "ts4d_if_tailcall_fn_82011278_82011EB8": 16,
+        "ts4d_if_call_seq_XexUnloadImage_82012398": 56,
+        "ts4d_if_call_seq_XexLoadImage_82012440": 68,
+        "ts4d_if_get_u32_off1c_82012538": 52,
+        "ts4d_if_call_seq_u32_off0_82012878": 124,
+        "ts4d_call_seq_lbl_82030DD8_82013540": 92,
+        "ts4d_get_u32_0x4_820135A0": 16,
+        "ts4d_call_seq_lbl_82030DD8_820135B0": 116,
+        "ts4d_loop_call_seq_lbl_82001F40_82013D58": 168,
+        "ts4d_if_call_seq_RtlEnterCriticalSection_82014380": 84,
+        "ts4d_if_call_seq_RtlEnterCriticalSection_820143D8": 88,
+        "ts4d_if_call_seq_lbl_82030DD8_82015048": 100,
+        "ts4d_get_u32_import_KeTimeStampBundle_820196D8": 16,
+        "ts4d_if_call_seq_u32_lbl_82030F24_82019898": 108,
+        "ts4d_tailcall_MmFreePhysicalMemory_82019908": 12,
+        "ts4d_tailcall_fn_8201D878_82019A98": 4,
+        "ts4d_if_get_u32_off8_82019AA0": 144,
+        "ts4d_if_get_u32_lbl_82030630_82019C00": 72,
+        "ts4d_get_u32_lbl_82033D8C_8201D3E8": 12,
+        "ts4d_if_call_seq_lbl_820305DC_8201D568": 108,
+        "ts4d_call_seq_RtlInitAnsiString_8201D798": 64,
+        "ts4d_tailcall_fn_82026270_8201D818": 12,
+        "ts4d_if_get_u32_lbl_82030630_8201D898": 108,
+        "ts4d_if_call_seq_u32_off18_8201E238": 136,
+        "ts4d_call_seq_lbl_82030F28_8201E2C0": 104,
+        "ts4d_if_call_seq_ExAllocatePoolTypeWithTag_8201E328": 144,
+        "ts4d_if_call_seq_u32_off50_820204A8": 120,
+        "ts4d_addr_lbl_82030F28_820205D8": 16,
+        "ts4d_fn_8202065C": 4,
+        "ts4d_if_call_seq_RtlEnterCriticalSection_820207D8": 96,
+        "ts4d_if_call_seq_fn_82022478_82022820": 108,
+        "ts4d_if_call_seq_u32_off50_82022F18": 256,
+        "ts4d_if_call_seq_u32_off0_82023E48": 144,
+        "ts4d_if_call_seq_u32_off0_82024218": 120,
+        "ts4d_if_call_seq_u32_lbl_82030F7C_82024D48": 64,
+        "ts4d_if_call_seq_lbl_82030F78_82024D88": 208,
+        "ts4d_if_call_seq_fn_82027A58_82025C10": 88,
+        "ts4d_if_call_seq_RtlInitAnsiString_82025C68": 140,
+        "ts4d_if_get_RtlInitAnsiString_82025DB0": 176,
+        "ts4d_if_get_u32_off0_82025EC8": 104,
+        "ts4d_get_u32_import_ExLoadedCommandLine_82025FC8": 12,
+        "ts4d_if_get_fn_82026130_82026208": 88,
+        "ts4d_call_seq_RtlInitAnsiString_82027B48": 88,
+        "ts4d_tailcall_fn_82025E60_82027C60": 8,
+        "ts4d_if_fn_82027DA0": 24,
+        "ts4d_call_seq_u32_off0_820290A0": 60,
+        "ts4d_call_seq_ts4d_crt_nh_malloc_82010208_820290E0": 68
+      }
+    },
+    {
+      "source": "src/default/bootstrap_o1_001.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "ts4d_addr_lbl_82000608_820105D0": 16,
+        "ts4d_if_call_seq_lbl_82000608_820105E0": 88,
+        "ts4d_if_call_seq_fn_82010578_82010638": 76,
+        "ts4d_call_seq_lbl_820005EC_82010688": 72,
+        "ts4d_call_seq_lbl_820005EC_820106D0": 84,
+        "ts4d_set_u32_lbl_82030780_82010C08": 12,
+        "ts4d_if_call_seq_lbl_82000F10_82011000": 88,
+        "ts4d_set_u32_lbl_82030794_820113C0": 12,
+        "ts4d_loop_call_seq_lbl_820301F8_82011408": 108,
+        "ts4d_addr_lbl_820301F8_82011478": 20,
+        "ts4d_if_call_seq_lbl_820301F8_820116F8": 96,
+        "ts4d_addr_fn_82011760_820117B8": 20,
+        "ts4d_set_u32_lbl_82030924_820117D0": 12,
+        "ts4d_if_call_seq_lbl_82030DD8_820183E0": 216,
+        "ts4d_if_call_seq_RtlInitUnicodeString_8201D3F8": 108,
+        "ts4d_tailcall_fn_8201D828_8201D4E8": 4,
+        "ts4d_tailcall_fn_8201D840_8201D908": 4,
+        "ts4d_if_call_seq_fn_82024218_82024290": 80,
+        "ts4d_if_call_seq_NtSetEvent_820259C8": 60,
+        "ts4d_get_u16_off0_82026260": 12,
+        "ts4d_if_get_u32_lbl_82030630_82027A58": 92,
+        "ts4d_call_seq_u32_off38_82027BA0": 160,
+        "ts4d_addr_lbl_82030760_82029528": 24
+      }
     }
   ]
 }

@@ -1,11 +1,13 @@
 """Synthetic COFF alignment cases for the separate Loader body check."""
 from pathlib import Path
 import sys
+import struct
+import tempfile
 import unittest
 from unittest.mock import Mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from check_loader_shared import split_piece  # noqa: E402
+from check_loader_shared import Image, split_piece  # noqa: E402
 
 
 def object_with(tail, relocs=()):
@@ -14,6 +16,21 @@ def object_with(tail, relocs=()):
 
 
 class LoaderSharedTests(unittest.TestCase):
+    def test_flat_launcher_maps_the_rva_instead_of_the_disk_offset(self):
+        image = bytearray(0x304)
+        struct.pack_into("<I", image, 0x3c, 0x40)
+        struct.pack_into("<H", image, 0x46, 1)
+        struct.pack_into("<H", image, 0x54, 0xe0)
+        struct.pack_into("<I", image, 0x40 + 24 + 28, 0x82000000)
+        struct.pack_into("<8sIIII", image, 0x40 + 24 + 0xe0, b".text", 4, 0x300, 4, 0x200)
+        struct.pack_into(">I", image, 0x200, 1)
+        struct.pack_into(">I", image, 0x300, 2)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample"
+            path.write_bytes(image)
+            self.assertEqual(Image(path).words(0x82000300, 4), (1,))
+            self.assertEqual(Image(path, flat=True).words(0x82000300, 4), (2,))
+
     def test_retail_and_split_must_both_have_zero_padding(self):
         image = Mock()
         image.words.return_value = (0,)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cross-check shared Loader function bodies and relocations after loader_matching.py."""
+"""Cross-check shared Loader routines or all registered default.xex launcher routines."""
 import argparse
 import hashlib
 import struct
@@ -7,9 +7,10 @@ from pathlib import Path
 
 import ppc_exact_coff as P
 from decomp_survey import Image
-from loader_matching import ROOT, load_units
+from loader_matching import MODULES, ROOT, load_units
 from verify_exact_objects import text_piece
 
+LAUNCHER_SHA256 = "efa8eff475d78da0a1202fd545ff16bb41301da6546e3355fba7e1bbda12e90f"
 DLL_SHA256 = "e49a53cdca2c1686e46a2514ca77f0736ff90433b477f5f171b0084c10cf5cfa"
 
 
@@ -32,17 +33,22 @@ def split_piece(obj, name, size, address, image):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--work-dir", type=Path, default=ROOT / "work/loader")
-    parser.add_argument("--dll", type=Path, default=ROOT / "orig/54540859/Loader_DLL.dll")
+    parser.add_argument("--module", choices=MODULES, default="loader")
+    parser.add_argument("--work-dir", type=Path)
+    parser.add_argument("--dll", type=Path)
     args = parser.parse_args()
-    if hashlib.sha256(args.dll.read_bytes()).hexdigest() != DLL_SHA256:
-        raise SystemExit("unexpected Loader image")
-    image = Image(args.dll)
-    work = args.work_dir
+    launcher = args.module == "default"
+    filename = Path(MODULES[args.module]).with_suffix(".dll")
+    dll = args.dll or ROOT / "orig/54540859" / filename
+    expected = LAUNCHER_SHA256 if launcher else DLL_SHA256
+    if hashlib.sha256(dll.read_bytes()).hexdigest() != expected:
+        raise SystemExit(f"unexpected {filename} image")
+    image = Image(dll, flat=launcher)
+    work = args.work_dir or ROOT / "work" / args.module
     names, _ = P.symbols_index(work / "analysis/symbols.txt")
     count = padded = total = 0
-    for unit in load_units():
-        if not unit["source"].startswith("src/loader/shared_"):
+    for unit in load_units(args.module):
+        if not launcher and not unit["source"].startswith("src/loader/shared_"):
             continue
         path = Path(unit["source"]).with_suffix(".obj")
         target = P.coff(work / "split/obj" / path)
@@ -63,8 +69,8 @@ def main():
             total += size
             padded += pad
     if not count:
-        raise SystemExit("no shared Loader functions checked")
-    print(f"Verified {count} Loader functions, {total} bytes, {padded} split alignment words")
+        raise SystemExit("no functions checked")
+    print(f"Verified {count} {args.module} functions, {total} bytes, {padded} split alignment words")
 
 
 if __name__ == "__main__":

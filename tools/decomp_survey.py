@@ -101,10 +101,10 @@ def load_functions(symbols=ROOT / 'config/54540859/symbols.txt', match=ROOT / 'c
 
 
 class Image:
-    """Big-endian code words from the decompressed PE (Swing_DLL.dll)."""
+    """Big-endian code words from a PE file or a flat, RVA-mapped image."""
 
-    def __init__(self, path=ROOT / 'orig/54540859/Swing_DLL.dll'):
-        b = self.b = open(path, 'rb').read()
+    def __init__(self, path=ROOT / 'orig/54540859/Swing_DLL.dll', *, flat=False):
+        b = self.b = Path(path).read_bytes()
         e = struct.unpack_from('<I', b, 0x3C)[0]
         ns, osz = struct.unpack_from('<H', b, e + 6)[0], struct.unpack_from('<H', b, e + 20)[0]
         base = struct.unpack_from('<I', b, e + 24 + 28)[0]
@@ -112,6 +112,8 @@ class Image:
         self.secs = []
         for i in range(ns):
             n, vs, va, rs, rp = struct.unpack_from('<8sIIII', b, sec + 40 * i)
+            if flat:
+                rs, rp = vs, va
             self.secs.append((n.rstrip(b'\0').decode(), base + va, vs, rs, rp))
 
     def words(self, addr, size):

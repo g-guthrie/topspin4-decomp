@@ -1,11 +1,11 @@
 /* Launcher bindings for l29_t8_crt_833E73F8. */
 #define ts4l_crt_nh_malloc_833E73F8 ts4d_crt_nh_malloc_82010208
 #define lbl_835444F0 lbl_82030784
-#define ts4_get_u32_lbl_8354BA9C_83413808 fn_8201D3E8
-#define ts4l_if_call_seq_fn_833E8E50_833E8EC8 fn_82010BC0
-#define ts4_if_call_seq_fn_833E8E50_833E8E98 fn_82010B90
-#define ts4_tailcall_KeBugCheck_833E8688 fn_82010888
+#define ts4_get_u32_lbl_8354BA9C_83413808 ts4d_get_u32_lbl_82033D8C_8201D3E8
+#define ts4l_if_call_seq_fn_833E8E50_833E8EC8 ts4d_if_call_seq_ts4d_lookup_pair_table_22_82010B48_82010BC0
+#define ts4_if_call_seq_fn_833E8E50_833E8E98 ts4d_if_call_seq_ts4d_lookup_pair_table_22_82010B48_82010B90
+#define ts4_tailcall_KeBugCheck_833E8688 ts4d_tailcall_KeBugCheck_82010888
 #define fn_83411680 fn_8201BF18
 #define fn_833E80A0 fn_82010C18
-#define ts4_if_call_seq_fn_833E8350_833E9F90 fn_82010850
+#define ts4_if_call_seq_fn_833E8350_833E9F90 ts4d_if_call_seq_fn_820110A0_82010850
 #include "../loader/l29_t8_crt_833E73F8.c"

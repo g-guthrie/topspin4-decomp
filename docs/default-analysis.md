@@ -33,3 +33,27 @@ The first 31 launcher bindings cover 3,964 bytes. They use shared C
 implementations with launcher-specific relocation names. Each function
 must pass the launcher's own build and comparison. A matching result for
 one of the DLLs cannot establish a launcher match.
+
+## Bootstrap routines
+
+The second pass recovered 95 more launcher functions (7,076 bytes) using
+`tools/asm2c/run.py` with the launcher split, the base and /O1 settings, and
+a final compilation of each group. Together with the shared bindings, the
+result is 126 functions and 11,040 of 104,596 measured code bytes. The
+generated C models parameters as machine words. Instruction matching alone
+does not establish high-level parameter types or a runnable launcher.
+
+To check the function bodies against the [RC1 basefile](recomp-build.md),
+put the flat launcher image at `orig/54540859/default.dll` or supply its
+location with `--dll`. Its SHA-256 is
+`efa8eff475d78da0a1202fd545ff16bb41301da6546e3355fba7e1bbda12e90f`.
+The basefile stores sections at their virtual offsets. The Loader DLL uses
+on-disk section offsets.
+
+```sh
+python3 tools/check_loader_shared.py --module default
+```
+
+The check verified all 126 functions, including effective relocation targets
+and addends, and separately checked 62 trailing alignment words. Its scope
+excludes a whole-image relink.
