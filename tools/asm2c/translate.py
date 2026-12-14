@@ -52,7 +52,7 @@ def arity(lines,lookup,written=None,depth=0):
     mx=0
     for ln in lines:
         mn,ops,rk,sym=parse(ln)
-        if mn=='bl' and sym and sym.startswith(('__savegprlr', '__savefpr')): continue   # prologue helper: args stay live
+        if mn=='bl' and sym and sym.startswith(('__savegprlr', '__savefpr', '__savevmx')): continue   # prologue helper: args stay live
         if mn in('bl','bctrl','blr','bctr'): break
         if mn=='b':
             if rk=='REL24' and depth<3:
@@ -98,7 +98,7 @@ def farity(lines, lookup=None, depth=0):
             if mn in ('bl', 'b') and rk == 'REL24' and lookup and depth < 3 and not sym.startswith('__'):
                 sub = farity(lookup(sym), lookup, depth + 1)
                 mx = max([mx] + [n for n in range(1, sub + 1) if f'f{n}' not in written])
-            if mn == 'bl' and sym and sym.startswith(('__savegprlr', '__savefpr')):
+            if mn == 'bl' and sym and sym.startswith(('__savegprlr', '__savefpr', '__savevmx')):
                 continue
             break
         fr = [o for o in ops if re.fullmatch(r'f\d+', o)]
@@ -353,7 +353,7 @@ class Gen:
         if unrelocated(lines):
             raise Skip('unrelocated original')
         self.lines = annotate(lines, env)
-        self.insns = self.fuse_vr_saves(self.fuse_fpr_saves(self.fuse_varargs(self.fuse_switches(self.fuse_copies(self.fuse_atomics(cfg.decode(self.lines, parse)))))))
+        self.insns = self.fuse_vr_saves(self.fuse_register_saves(self.fuse_varargs(self.fuse_switches(self.fuse_copies(self.fuse_atomics(cfg.decode(self.lines, parse)))))))
         self.order, self.blocks = cfg.build_blocks(self.insns)
         self.preds = cfg.preds_of(self.blocks)
         self.has_ctr_loop = any(i.mn in ('bdnz', 'bdz') for i in self.insns)
@@ -484,12 +484,11 @@ class Gen:
         return out
 
     @staticmethod
-    def fuse_fpr_saves(insns):
-        """`subi r12,r1,X; bl __savefpr_N` / `__restfpr_N` save and restore f(N)..f31 below the
-        general register save area: prologue / epilogue only, dropped."""
+    def fuse_register_saves(insns):
+        """Drop paired r12 setup and compiler FPR/VMX register-save or restore calls."""
         out = []
         for i in insns:
-            if i.mn == 'bl' and (i.sym or '').startswith(('__savefpr', '__restfpr')) and out \
+            if i.mn == 'bl' and re.fullmatch(r'__(?:save|rest)(?:fpr|vmx)_\d+', i.sym or '') and out \
                     and out[-1].mn == 'subi' and out[-1].ops[:2] == ['r12', 'r1']:
                 out.pop(); continue
             out.append(i)
@@ -610,7 +609,7 @@ class Gen:
                 if m and base <= int(m.group(1), 0) < base + 0x90 and i.ops[0] not in stores:
                     stores[i.ops[0]] = (i.mn, int(m.group(1), 0))
             if i.mn.startswith('b'):
-                if not (i.sym or '').startswith(('__savegprlr', '__savefpr')):
+                if not (i.sym or '').startswith(('__savegprlr', '__savefpr', '__savevmx')):
                     break
                 continue                     # the register save helper touches no argument
             written |= dst_regs([i])
@@ -1580,7 +1579,7 @@ class Gen:
                 F = int(m.group(1), 0)
         fw = set()
         for i in self.insns:
-            if i.mn.startswith('b') and not (i.sym or '').startswith(('__savegprlr', '__savefpr')):
+            if i.mn.startswith('b') and not (i.sym or '').startswith(('__savegprlr', '__savefpr', '__savevmx')):
                 break
             m = re.fullmatch(r'(\w+)\(r1\)', i.ops[1]) if i.mn == 'stfs' and len(i.ops) == 2 else None
             if m and i.ops[0] not in fw and re.fullmatch(r'f([1-9]|1[0-3])', i.ops[0]):

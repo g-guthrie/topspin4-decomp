@@ -660,6 +660,12 @@ int main(void) {
         r = gen(t, mode=2)
         self.assertIn("&a1)", r["body"])
 
+    def test_vmx_helper_pair_preserves_arguments(self):
+        body = ["lwz r3,0x10(r4)"]
+        wrapped = ["subi r12,r1,0xd0", "bl 0x0 -> 0x88000100   ; REL24 __savevmx_114",
+                   *body, "subi r12,r1,0xd0", "bl 0x0 -> 0x88000200   ; REL24 __restvmx_114", "blr"]
+        self.assertEqual(gen(wrapped)["body"], gen(body + ["blr"])["body"])
+
     def test_savefpr_prologue_and_float_live_across_call(self):
         t = ["mflr r12", "stw r12,-0x8(r1)", "std r31,-0x10(r1)", "subi r12,r1,0x10",
              "bl 0x0 -> 0x8856b328   ; REL24 __savefpr_31", "stwu r1,-0x80(r1)", "mr r31,r4",
