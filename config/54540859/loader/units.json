@@ -15835,6 +15835,16 @@
       "symbols": {
         "fn_833F51C0": 56
       }
+    },
+    {
+      "source": "src/loader/audio_control_19.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_83181B70": 152,
+        "fn_83183858": 152
+      }
     }
   ]
 }

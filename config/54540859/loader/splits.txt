@@ -9746,3 +9746,9 @@ src/loader/stream_18.c:
 
 src/loader/wide_class_18.c:
 	.text       start:0x833F51C0 end:0x833F51F8
+
+src/loader/audio_control_19.c:
+	.pdata      start:0x830901E8 end:0x830901F0
+	.pdata      start:0x830902F8 end:0x83090300
+	.text       start:0x83181B70 end:0x83181C08
+	.text       start:0x83183858 end:0x831838F0
