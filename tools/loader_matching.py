@@ -30,6 +30,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import ltcg_route
+
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "54540859"
 MODULE = "Loader_DLL.xex"
@@ -91,17 +93,31 @@ def objdiff_project(split_config: dict, rebuilt: dict[str, Path]) -> dict:
 
 
 def check_units(report: dict, units: list[dict]) -> list[str]:
-    found = {f["name"]: f for u in report.get("units", []) for f in u.get("functions", [])}
+    found = {}
     problems = []
+    for entry in report.get("units", []):
+        source = entry.get("metadata", {}).get("source_path")
+        if not source:
+            continue
+        for function in entry.get("functions", []):
+            key = source, function["name"]
+            if key in found:
+                problems.append(f"{source}: duplicate result for {key[1]}")
+            found[key] = function
     for unit in units:
         for name, size in unit["symbols"].items():
-            function = found.get(name)
+            function = found.get((unit["source"], name))
             if function is None:
                 problems.append(f"{name}: missing from the report")
             elif function.get("size") != str(size):
                 problems.append(f"{name}: size {function.get('size')} != {size}")
             elif function.get("fuzzy_match_percent") != 100.0:
                 problems.append(f"{name}: {function.get('fuzzy_match_percent')}%")
+    measures = report["measures"]
+    count = sum(len(u["symbols"]) for u in units)
+    size = sum(sum(u["symbols"].values()) for u in units)
+    if count != measures["matched_functions"] or str(size) != measures["matched_code"]:
+        problems.append("measured function or byte count differs from the unit table")
     return problems
 
 
@@ -116,7 +132,10 @@ def main() -> int:
     parser.add_argument("--fresh-analysis", action="store_true")
     parser.add_argument("--record", action="store_true",
                         help="write config/54540859/loader/match.json from a clean run")
+    parser.add_argument("--jobs", type=int, default=1, help="concurrent compiler jobs (default 1)")
     args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
 
     target = json.loads((ROOT / "config" / "target.json").read_text())
     expected = target["modules"][MODULE]
@@ -139,13 +158,16 @@ def main() -> int:
 
     compiler = args.compiler_dir / "cl.exe"
     units = load_units()
-    rebuilt = {}
-    for unit in units:
-        obj = rebuilt_dir / (Path(unit["source"]).stem + ".obj")
-        rebuilt[unit["source"]] = obj
+
+    def build_one(unit):
+        obj = rebuilt_dir / unit["object"]
         run([str(args.wrapper), str(compiler), *BASE_FLAGS, *unit.get("flags", []),
              f"/Fo{Path(obj).relative_to(ROOT) if obj.is_relative_to(ROOT) else obj}",
              unit["source"]])
+        return unit["source"], obj
+
+    jobs = [dict(unit, object=Path(unit["source"]).stem + ".obj") for unit in units]
+    rebuilt = ltcg_route.build_objects(jobs, build_one, args.jobs)
 
     split_config = json.loads((split / "config.json").read_text())
     (project_dir / "objdiff.json").write_text(json.dumps(objdiff_project(split_config, rebuilt), indent=2) + "\n")
@@ -154,8 +176,8 @@ def main() -> int:
     report = json.loads(report_path.read_text())
     problems = check_units(report, units)
     measures = report["measures"]
-    matched = sum(size for unit in units for size in unit["symbols"].values())
-    functions = sum(len(unit["symbols"]) for unit in units)
+    matched = int(measures["matched_code"])
+    functions = measures["matched_functions"]
     print(f"Loader: {functions} matched functions, {matched}/{measures.get('total_code')} code bytes, "
           f"{measures.get('total_functions')} functions, {measures.get('total_units')} units")
     if problems:
