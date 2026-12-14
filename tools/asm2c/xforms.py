@@ -617,10 +617,36 @@ TRANSFORMS = [(t_bool, 2), (t_strlen, 2), (t_strl_cse, 1), (t_compound, 2), (t_n
               (t_ldfirst, 3), (t_idx, 3), (t_stswap, 2), (t_ptrtemp, 1), (t_blockcse, 2), (t_uncse, 2), (t_ldswap, 2), (t_exprcse, 2)]
 
 
+def t_signed_status(body):
+    """Merge a checked call result into the signed status returned by both arms."""
+    # Restrict the rewrite to one allocation failure and one call, where the
+    # temporary is only used for a sign test and the final status assignment.
+    for alias in re.finditer(r'(?m)^( +)(p\d+) = \(ts4_word\)(t\d+);$', body):
+        indent, status, tmp = alias.groups()
+        marker = f'{indent}{status} = (ts4_word)((2147942400) | 14);'
+        call = re.search(rf'(?m)^{indent}{tmp} = \w+\(.*\);$', body)
+        if not call or call.end() >= alias.start() or marker not in body[:call.start()]:
+            continue
+        between = body[call.end():alias.start()]
+        if not re.search(rf'if \(\(int\){tmp} (?:<|>=) 0\)', between):
+            continue
+        if re.search(rf'\b{status}\b', between) or len(re.findall(rf'\b{tmp}\b', body)) != 4:
+            continue
+        if f'    ts4_word {tmp};\n' not in body or f'    ts4_word {status};\n' not in body:
+            continue
+        uses = [line.strip() for line in body.splitlines() if re.search(rf'\b{status}\b', line)]
+        if len(uses) != 4 or not re.fullmatch(rf'(?:return |p\d+ = \(ts4_word\)){status};', uses[-1]):
+            continue
+        text = body[:alias.start()] + body[alias.end() + 1:]
+        text = text.replace(f'    ts4_word {tmp};\n', '').replace(f'ts4_word {status};', f'int {status};')
+        return re.sub(rf'\b{tmp}\b', status, text)
+    return None
+
+
 def deterministic(b, sites=()):
     """Single-shot rewrites worth trying first on every near miss (one candidate each)."""
     out = []
-    for f in (t_strlen, t_strl_cse, t_compound, t_earlyinv, t_cse, t_nz):
+    for f in (t_signed_status, t_strlen, t_strl_cse, t_compound, t_earlyinv, t_cse, t_nz):
         x = f(b)
         if x:
             out.append(x)

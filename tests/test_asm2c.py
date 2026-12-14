@@ -1365,6 +1365,29 @@ class K6Tests(unittest.TestCase):
         self.assertIn("            if ((ts4_word)t2 != 1) {\n                break;\n            }\n", body)
         self.assertIn("        } else {\n            *(ts4_word *)((char *)(ts4_word)(a0) + 4) = (ts4_word)a3;\n        }\n", body)
 
+    def test_signed_status_does_not_merge_shared_temporaries(self):
+        import xforms
+        body = """    ts4_word p3;
+    ts4_word t2;
+    if (!a0) {
+        p3 = (ts4_word)((2147942400) | 14);
+    } else {
+        t2 = init(a0);
+        if ((int)t2 < 0) {
+            release(a0);
+        }
+        p3 = (ts4_word)t2;
+    }
+    return p3;
+"""
+        candidate = xforms.t_signed_status(body)
+        self.assertIn("int p3;", candidate)
+        self.assertIn("p3 = init(a0);", candidate)
+        self.assertNotIn("t2", candidate)
+        self.assertIsNone(xforms.t_signed_status(body.replace("release(a0)", "release(t2)")))
+        self.assertIsNone(xforms.t_signed_status(body.replace("release(a0)", "release(p3)")))
+        self.assertIsNone(xforms.t_signed_status(body.replace("return p3;", "return p3 >> 1;")))
+
     def test_xforms_bool_temporary(self):
         import xforms
         body = ("    ts4_word p1;\n    ts4_word p2;\n\n    if ((int)a0 == 0) {\n        p1 = (ts4_word)1;\n"
