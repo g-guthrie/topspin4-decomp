@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from matching import MATCHING_UNITS
+from ltcg_route import all_units
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,15 +24,16 @@ def main() -> int:
         (ROOT / "config" / "54540859" / "objects.json").read_text()
     )["swing"]["objects"]
 
-    sources = [unit["source"] for unit in MATCHING_UNITS]
+    units = all_units(MATCHING_UNITS)
+    sources = [unit["source"] for unit in units]
     symbols = {
         symbol: size
-        for unit in MATCHING_UNITS
+        for unit in units
         for symbol, size in unit["symbols"].items()
     }
     if len(sources) != len(set(sources)):
         fail("canonical matching metadata contains a duplicate source")
-    if len(symbols) != sum(len(unit["symbols"]) for unit in MATCHING_UNITS):
+    if len(symbols) != sum(len(unit["symbols"]) for unit in units):
         fail("canonical matching metadata contains a duplicate symbol")
     if set(sources) != set(objects):
         fail("canonical matching sources differ from objects.json")
@@ -48,30 +50,25 @@ def main() -> int:
         "input_source_objects": len(sources),
         "input_matching_functions": expected_functions,
         "input_matching_code_bytes": expected_bytes,
-        "map_matching_public_functions": expected_functions,
     }
-    if forced.get("snapshot"):
-        # The probe was measured at an earlier matching state and is kept as a
-        # historical record; it must describe a subset of the current matches.
-        for key, expected in expected_forced.items():
-            if not isinstance(forced.get(key), int) or forced[key] > expected:
-                fail(f"forced link snapshot {key} is {forced.get(key)!r}, exceeds {expected}")
-        if forced["map_matching_public_functions"] != forced["input_matching_functions"]:
-            fail("forced link snapshot map count differs from its input count")
-    else:
-        for key, expected in expected_forced.items():
-            if key == "map_matching_public_functions":
-                # tools/link_probe.py counts file-local (static) matched functions
-                # separately; together they must cover every matching function.
-                reached = forced.get(key, 0) + forced.get("map_matching_static_functions", 0)
-                if reached != expected:
-                    fail(f"forced link probe map public+static functions is {reached}, expected {expected}")
-                continue
-            if forced.get(key) != expected:
-                fail(f"forced link probe {key} is {forced.get(key)!r}, expected {expected}")
+    # Historical link probes predate some of the current matches. They still
+    # must account for every function that was in the probe at the time.
+    snapshot = forced.get("snapshot", False)
+    for key, expected in expected_forced.items():
+        value = forced.get(key)
+        if type(value) is not int or not 0 < value <= expected:
+            fail(f"invalid link count {key}={value!r}, current total {expected}")
+        if not snapshot and value != expected:
+            fail(f"forced link probe {key} is {value}, expected {expected}")
+    public = forced.get("map_matching_public_functions")
+    static = forced.get("map_matching_static_functions", 0)
+    if any(type(value) is not int or value < 0 for value in (public, static)):
+        fail("invalid public or static function count")
+    if public + static != forced["input_matching_functions"]:
+        fail("link map public and static functions differ from the probe input count")
 
     base_sources = status["input_sources"]
-    by_source = {unit["source"]: unit for unit in MATCHING_UNITS}
+    by_source = {unit["source"]: unit for unit in units}
     if not base_sources or any(source not in by_source for source in base_sources):
         fail("base link probe contains an unknown or empty source set")
     base_symbols = {

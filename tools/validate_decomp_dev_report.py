@@ -12,6 +12,23 @@ PROGRESS_PATH = ROOT / "config" / "progress.json"
 REPORT_PATH = ROOT / "reports" / "54540859" / "report.json.gz"
 
 
+def check_inventory(matches: list[dict], units: list[dict]) -> None:
+    expected = {
+        entry["symbol"]: (entry["source"], entry["matched_code_bytes"])
+        for entry in matches
+    }
+    if len(matches) != len(expected):
+        raise SystemExit("duplicate symbol in match.json")
+    for unit in units:
+        source = unit["name"].removeprefix("Swing_DLL/")
+        for function in unit.get("functions", []):
+            name = function["name"]
+            if expected.pop(name, None) != (source, int(function["size"])):
+                raise SystemExit(f"unexpected symbol, source or size for {name} in {source}")
+    if expected:
+        raise SystemExit(f"missing report symbol: {min(expected)}")
+
+
 def main() -> int:
     progress = json.loads(PROGRESS_PATH.read_text(encoding="utf-8"))
     import gzip
@@ -41,6 +58,8 @@ def main() -> int:
     if any(function.get("fuzzy_match_percent") != 100.0 for function in functions):
         raise SystemExit("public report contains a function that is not an exact match")
 
+    match = json.loads((ROOT / "config" / "54540859" / "match.json").read_text())
+    check_inventory(match["matches"], units)
     print(
         "Validated decomp.dev report: "
         f"{measures['matched_functions']} exact functions, "

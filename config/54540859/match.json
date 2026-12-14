@@ -15068,7 +15068,6 @@
     {"source":"src/xbox360/fk_019.c","symbol":"ts4_get_u32_off28_88659B80","text_range":"0x88659B80-0x88659B8C","pdata_range":null,"matched_code_bytes":12,"function_match_percent":100.0},
     {"source":"src/xbox360/fk_019.c","symbol":"ts4_get_u32_off28_88659B90","text_range":"0x88659B90-0x88659B9C","pdata_range":null,"matched_code_bytes":12,"function_match_percent":100.0},
     {"source":"src/xbox360/fk_019.c","symbol":"ts4_get_u32_off28_88659BA0","text_range":"0x88659BA0-0x88659BAC","pdata_range":null,"matched_code_bytes":12,"function_match_percent":100.0},
-    {"source":"src/xbox360/fk_019.c","symbol":"ts4_set_u8_off2_88659C24","text_range":"0x88659C24-0x88659C44","pdata_range":null,"matched_code_bytes":32,"function_match_percent":100.0},
     {"source":"src/xbox360/fk_019.c","symbol":"ts4_if_get_u32_off20_88659C48","text_range":"0x88659C48-0x88659CA0","pdata_range":null,"matched_code_bytes":88,"function_match_percent":100.0},
     {"source":"src/xbox360/fk_019.c","symbol":"ts4_set_u32_off20_88659CA0","text_range":"0x88659CA0-0x88659CB0","pdata_range":null,"matched_code_bytes":16,"function_match_percent":100.0},
     {"source":"src/xbox360/fk_019.c","symbol":"ts4_set_u8_off73f_88659D00","text_range":"0x88659D00-0x88659D0C","pdata_range":null,"matched_code_bytes":12,"function_match_percent":100.0},
