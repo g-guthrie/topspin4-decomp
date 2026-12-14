@@ -701,6 +701,22 @@ class K5Tests(unittest.TestCase):
         self.assertTrue(r["sig"].startswith("ts4_u64 NAME"))
         self.assertIn("((ts4_s64)((ts4_u64)1 << 63) >>", r["body"])
 
+    def test_rldicr_drops_only_proven_zero_or_masked_wrap_bits(self):
+        for load, shift in (('lbz', 56), ('lhz', 48), ('lwz', 32)):
+            with self.subTest(load=load):
+                # Avoid the special 32-bit shift used for struct arguments.
+                r = gen([f'{load} r10,0(r3)', f'rldicr r3,r10,{shift - 1},63', 'blr'])
+                self.assertIn(f'<< {shift - 1}', r['body'])
+                self.assertTrue(r['sig'].startswith('ts4_u64 '))
+                with self.assertRaisesRegex(translate.Skip, 'rldicr'):
+                    gen([f'{load} r10,0(r3)', f'rldicr r3,r10,{shift + 1},63', 'blr'])
+        r = gen(['ld r10,0(r3)', 'rldicr r3,r10,47,4', 'blr'])
+        self.assertTrue(r['sig'].startswith('ts4_u64 '))
+        self.assertIn('0xf800000000000000ULL', r['body'])
+        self.assertIn('<< 47', r['body'])
+        with self.assertRaisesRegex(translate.Skip, 'rldicr'):
+            gen(['ld r10,0(r3)', 'rldicr r3,r10,8,63', 'blr'])
+
     def test_float_param_kept_in_f31_across_calls(self):
         # f(a0, float f, ..., a4, a5): f survives the first call in f31, then goes to the
         # second callee in the GPR slot r5 left free; r7/r8 move down to r6/r7

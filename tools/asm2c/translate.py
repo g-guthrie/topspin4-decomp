@@ -1443,6 +1443,21 @@ class Gen:
                 setr(ops[0], f'((ts4_u64){a} << {sh})'); return  # rotate of a small constant
             if sh == 0:                                          # clrrdi
                 setr(ops[0], f'((ts4_u64){a} & {hex(((1 << 64) - 1) ^ ((1 << (63 - me)) - 1))})'); return
+            # PowerPC numbers the mask end from the most significant bit.
+            # The low sh bits wrap, but the mask can discard them entirely.
+            if sh + me < 63:
+                mask = ((1 << (me + 1)) - 1) << (63 - me)
+                setr(ops[0], f'((ts4_u64){hex(mask)}ULL & ((ts4_u64){a} << {sh}))')
+                return
+            # Zero-extending loads also leave no wrap bits if the shift fits.
+            value = regs.get(ops[1])
+            if isinstance(value, V) and me == 63:
+                width = {'unsigned char': 8, 'unsigned short': 16}.get(value.t)
+                if getattr(value, 'maddr', (0, 0, ''))[2] == 'lwz':
+                    width = 32
+                if width and sh + width <= 64:
+                    setr(ops[0], f'((ts4_u64){a} << {sh})')
+                    return
             raise Skip('rldicr')
         if mn == 'rldicl' and not isinstance(regs.get(ops[1]), tuple) and ops[2:] != ['0', '32']:
             sh, mb = num(ops[2]), num(ops[3])
