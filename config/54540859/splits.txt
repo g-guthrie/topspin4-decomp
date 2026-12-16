@@ -61833,3 +61833,29 @@ src/xbox360/validated_dispatch_43.c:
 src/xbox360/validated_dispatch_43_o1.c:
 	.pdata      start:0x8811F708 end:0x8811F710
 	.text       start:0x885E0718 end:0x885E0878
+
+src/xbox360/recovered_44.c:
+	.pdata      start:0x8810BF60 end:0x8810BF68
+	.pdata      start:0x8810F9F0 end:0x8810F9F8
+	.pdata      start:0x88113CD0 end:0x88113CD8
+	.pdata      start:0x881165F0 end:0x881165F8
+	.pdata      start:0x88116CD8 end:0x88116CE0
+	.pdata      start:0x88116E38 end:0x88116E40
+	.pdata      start:0x88117148 end:0x88117150
+	.pdata      start:0x88119538 end:0x88119540
+	.text       start:0x881EDBF0 end:0x881EDCD8
+	.text       start:0x882805D8 end:0x882806A4
+	.text       start:0x88383180 end:0x88383288
+	.text       start:0x8841C588 end:0x8841C5E8
+	.text       start:0x88428708 end:0x88428784
+	.text       start:0x8842AC78 end:0x8842AD44
+	.text       start:0x88433698 end:0x88433774
+	.text       start:0x8848B1A8 end:0x8848B2B4
+	.text       start:0x8854DD10 end:0x8854DDE4
+
+src/xbox360/recovered_44_o1.c:
+	.pdata      start:0x88110150 end:0x88110158
+	.pdata      start:0x88132BB0 end:0x88132BB8
+	.text       start:0x8828DF30 end:0x8828DFAC
+	.text       start:0x883C6F70 end:0x883C6FDC
+	.text       start:0x88995C78 end:0x88995CB8
