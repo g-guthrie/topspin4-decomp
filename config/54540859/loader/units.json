@@ -16295,6 +16295,30 @@
       "symbols": {
         "fn_8346CC58": 148
       }
+    },
+    {
+      "source": "src/loader/recovered_50.c",
+      "flags": [],
+      "symbols": {
+        "fn_83221098": 120
+      }
+    },
+    {
+      "source": "src/loader/recovered_50_8322F0A8.c",
+      "flags": [],
+      "symbols": {
+        "fn_8322F0A8": 148
+      }
+    },
+    {
+      "source": "src/loader/recovered_50_o1.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_83148E48": 84,
+        "fn_833E74C0": 92
+      }
     }
   ]
 }

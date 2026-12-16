@@ -10015,3 +10015,17 @@ src/loader/recovered_49_833EA3E8.c:
 src/loader/recovered_49_8346CC58.c:
 	.pdata      start:0x83099D28 end:0x83099D30
 	.text       start:0x8346CC58 end:0x8346CCF0
+
+src/loader/recovered_50.c:
+	.pdata      start:0x83092770 end:0x83092778
+	.text       start:0x83221098 end:0x83221110
+
+src/loader/recovered_50_8322F0A8.c:
+	.pdata      start:0x83092D90 end:0x83092D98
+	.text       start:0x8322F0A8 end:0x8322F140
+
+src/loader/recovered_50_o1.c:
+	.pdata      start:0x8308E798 end:0x8308E7A0
+	.pdata      start:0x830971E0 end:0x830971E8
+	.text       start:0x83148E48 end:0x83148EA0
+	.text       start:0x833E74C0 end:0x833E7520
