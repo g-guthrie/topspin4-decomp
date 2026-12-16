@@ -488,6 +488,15 @@
       "symbols": {
         "fn_820127B0": 196
       }
+    },
+    {
+      "source": "src/default/page_cursor_82014530.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_82014530": 248
+      }
     }
   ]
 }

@@ -298,3 +298,7 @@ src/default/block_time_21.c:
 src/default/cache_directory_21.c:
 	.pdata      start:0x820031E0 end:0x820031E8
 	.text       start:0x820127B0 end:0x82012878
+
+src/default/page_cursor_82014530.c:
+	.pdata      start:0x820032F0 end:0x820032F8
+	.text       start:0x82014530 end:0x82014628
