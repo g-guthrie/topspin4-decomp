@@ -20808,6 +20808,18 @@
       "src/xbox360/recovered_48_885D0000.c": {
         "status": "Matching",
         "source": "xbox360/recovered_48_885D0000.c"
+      },
+      "src/xbox360/recovered_49_88166DF8.c": {
+        "status": "Matching",
+        "source": "xbox360/recovered_49_88166DF8.c"
+      },
+      "src/xbox360/recovered_49_88211820.c": {
+        "status": "Matching",
+        "source": "xbox360/recovered_49_88211820.c"
+      },
+      "src/xbox360/recovered_49_8826C388.c": {
+        "status": "Matching",
+        "source": "xbox360/recovered_49_8826C388.c"
       }
     }
   }
