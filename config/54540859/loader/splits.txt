@@ -10029,3 +10029,10 @@ src/loader/recovered_50_o1.c:
 	.pdata      start:0x830971E0 end:0x830971E8
 	.text       start:0x83148E48 end:0x83148EA0
 	.text       start:0x833E74C0 end:0x833E7520
+
+src/loader/recovered_52_o1.c:
+	.pdata      start:0x8308DB10 end:0x8308DB18
+	.pdata      start:0x8308DE30 end:0x8308DE38
+	.text       start:0x830CC088 end:0x830CC0C8
+	.text       start:0x83129D20 end:0x83129DE0
+	.text       start:0x83133A40 end:0x83133BB8
