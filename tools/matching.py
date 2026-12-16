@@ -54424,6 +54424,20 @@ MATCHING_UNITS = (
             "fn_885E6428": 116,
         },
     },
+    {
+        "source": "src/xbox360/close_paths_42.c",
+        "object": "close_paths_42.obj",
+        "symbols": {
+            "fn_881EE030": 248,
+            "fn_884B7880": 128,
+        },
+    },
+    {
+        "source": "src/xbox360/close_paths_42_o1.c",
+        "object": "close_paths_42_o1.obj",
+        "extra_flags": ["/O1"],
+        "symbols": {"fn_889D01A0": 80},
+    },
 )
 
 

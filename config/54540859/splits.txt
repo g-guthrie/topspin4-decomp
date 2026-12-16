@@ -61812,3 +61812,13 @@ src/xbox360/conditional_calls_41_o1.c:
 	.text       start:0x885E5FB8 end:0x885E6024
 	.text       start:0x885E63A0 end:0x885E6414
 	.text       start:0x885E6428 end:0x885E649C
+
+src/xbox360/close_paths_42.c:
+	.pdata      start:0x8810BF98 end:0x8810BFA0
+	.pdata      start:0x8811A518 end:0x8811A520
+	.text       start:0x881EE030 end:0x881EE128
+	.text       start:0x884B7880 end:0x884B7900
+
+src/xbox360/close_paths_42_o1.c:
+	.pdata      start:0x88134210 end:0x88134218
+	.text       start:0x889D01A0 end:0x889D01F0

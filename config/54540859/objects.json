@@ -20752,6 +20752,14 @@
       "src/xbox360/conditional_calls_41_o1.c": {
         "status": "Matching",
         "source": "xbox360/conditional_calls_41_o1.c"
+      },
+      "src/xbox360/close_paths_42.c": {
+        "status": "Matching",
+        "source": "xbox360/close_paths_42.c"
+      },
+      "src/xbox360/close_paths_42_o1.c": {
+        "status": "Matching",
+        "source": "xbox360/close_paths_42_o1.c"
       }
     }
   }
