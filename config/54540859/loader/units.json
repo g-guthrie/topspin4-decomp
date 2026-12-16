@@ -16330,6 +16330,25 @@
         "fn_83129D20": 192,
         "fn_83133A40": 376
       }
+    },
+    {
+      "source": "src/loader/recovered_53.c",
+      "flags": [],
+      "symbols": {
+        "fn_8348BBD8": 216
+      }
+    },
+    {
+      "source": "src/loader/recovered_53_o1.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_83136960": 288,
+        "fn_831430C8": 100,
+        "fn_8314C6F0": 144,
+        "fn_834774E0": 68
+      }
     }
   ]
 }
