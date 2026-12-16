@@ -20776,6 +20776,14 @@
       "src/xbox360/recovered_44_o1.c": {
         "status": "Matching",
         "source": "xbox360/recovered_44_o1.c"
+      },
+      "src/xbox360/recovered_45.c": {
+        "status": "Matching",
+        "source": "xbox360/recovered_45.c"
+      },
+      "src/xbox360/recovered_45_o1.c": {
+        "status": "Matching",
+        "source": "xbox360/recovered_45_o1.c"
       }
     }
   }

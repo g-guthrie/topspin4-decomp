@@ -54478,6 +54478,21 @@ MATCHING_UNITS = (
             "fn_88995C78": 64,
         },
     },
+    {
+        "source": "src/xbox360/recovered_45.c",
+        "object": "recovered_45.obj",
+        "symbols": {
+            "fn_88411B70": 204,
+            "fn_88921B98": 384,
+            "fn_88944B40": 132,
+        },
+    },
+    {
+        "source": "src/xbox360/recovered_45_o1.c",
+        "object": "recovered_45_o1.obj",
+        "extra_flags": ["/O1"],
+        "symbols": {"fn_8838B248": 152},
+    },
 )
 
 
