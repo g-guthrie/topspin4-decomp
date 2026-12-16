@@ -1558,10 +1558,10 @@ ts4_word ts4_if_call_seq_u32_off0_884288F8(ts4_word a0, ts4_word a1, ts4_word a2
 }
 
 /* Swing_DLL.xex 0x88428960: get u32@0x0, u8@0x0 */
-void ts4_get_u32_off0_88428960(ts4_word a0, ts4_word a1)
+ts4_word ts4_get_u32_off0_88428960(ts4_word a0, ts4_word a1)
 {
     *(unsigned char *)((char *)(ts4_word)(a0) + 0) = (unsigned char)((*(ts4_word *)((char *)(ts4_word)(a1) + 0)) != 0);
-    return;
+    return a0;
 }
 
 /* Swing_DLL.xex 0x88428978: get u32@0x0 */

@@ -61762,3 +61762,37 @@ src/xbox360/loop_records_38_o1.c:
 	.text       start:0x883EE528 end:0x883EE5B0
 	.text       start:0x88431B10 end:0x88431B88
 	.text       start:0x8856F7D8 end:0x8856F838
+
+src/xbox360/mirror_property_8842A718.c:
+	.pdata      start:0x88116E10 end:0x88116E18
+	.text       start:0x8842A718 end:0x8842A824
+
+src/xbox360/dispatch_39.c:
+	.pdata      start:0x88117F10 end:0x88117F18
+	.pdata      start:0x8812FAA0 end:0x8812FAA8
+	.text       start:0x88454418 end:0x88454488
+	.text       start:0x888EE650 end:0x888EE710
+
+src/xbox360/call_paths_40.c:
+	.pdata      start:0x8810DF88 end:0x8810DF90
+	.pdata      start:0x8810E880 end:0x8810E888
+	.pdata      start:0x88112DD8 end:0x88112DE0
+	.pdata      start:0x88113C78 end:0x88113C80
+	.pdata      start:0x88113EB0 end:0x88113EB8
+	.pdata      start:0x88119510 end:0x88119518
+	.pdata      start:0x88119570 end:0x88119578
+	.pdata      start:0x88130B38 end:0x88130B40
+	.text       start:0x882346E8 end:0x8823481C
+	.text       start:0x88261890 end:0x882619C0
+	.text       start:0x88333350 end:0x883333D8
+	.text       start:0x88381620 end:0x883816C8
+	.text       start:0x8838BC40 end:0x8838BCC0
+	.text       start:0x8848ACF0 end:0x8848AD94
+	.text       start:0x8848BC48 end:0x8848BD08
+	.text       start:0x88929308 end:0x8892939C
+
+src/xbox360/call_paths_40_o1.c:
+	.pdata      start:0x88115658 end:0x88115660
+	.pdata      start:0x8811CDD8 end:0x8811CDE0
+	.text       start:0x883EA4E0 end:0x883EA5B0
+	.text       start:0x88567748 end:0x88567794

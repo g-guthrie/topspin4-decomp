@@ -20728,6 +20728,22 @@
       "src/xbox360/loop_records_38_o1.c": {
         "status": "Matching",
         "source": "xbox360/loop_records_38_o1.c"
+      },
+      "src/xbox360/mirror_property_8842A718.c": {
+        "status": "Matching",
+        "source": "xbox360/mirror_property_8842A718.c"
+      },
+      "src/xbox360/dispatch_39.c": {
+        "status": "Matching",
+        "source": "xbox360/dispatch_39.c"
+      },
+      "src/xbox360/call_paths_40.c": {
+        "status": "Matching",
+        "source": "xbox360/call_paths_40.c"
+      },
+      "src/xbox360/call_paths_40_o1.c": {
+        "status": "Matching",
+        "source": "xbox360/call_paths_40_o1.c"
       }
     }
   }
