@@ -282,6 +282,15 @@ class StructurizerTests(unittest.TestCase):
         self.assertEqual(r1["protos"]["fn_vararg"], 7)
         self.assertLess(r3["protos"]["fn_vararg"], r1["protos"]["fn_vararg"])
 
+    def test_unsuffixed_gpr_save_keeps_registers_out_of_last_array(self):
+        for suffix, words in [("", 6), ("_14", 6), ("_29", 36)]:
+            with self.subTest(suffix=suffix):
+                r = gen(["mflr r12", f"bl 0x0 -> 0x88001000   ; REL24 __savegprlr{suffix}",
+                         "stwu r1,-0x120(r1)", "addi r3,r1,0x70",
+                         "bl 0x0 -> 0x88002000   ; REL24 fn_88002000",
+                         "addi r1,r1,0x120", f"b 0x0 -> 0x88003000   ; REL24 __restgprlr{suffix}"], mode=2)
+                self.assertIn(f"ts4_word loc70[{words}];", r["body"])
+
     def test_interior_halfword_pointer_shares_the_whole_array(self):
         r = gen(["addi r6,r1,0xe0", "addi r7,r1,0xe2", "stw r3,0xe0(r1)",
                  "stw r3,0xe4(r1)", "stw r3,0xe8(r1)", "sthx r4,r6,r5",

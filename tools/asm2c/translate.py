@@ -809,9 +809,10 @@ class Gen:
             m = re.search(r'\bstwu\s+r1,\s*-(\w+)\(r1\)', ln)
             if m:
                 n = int(m.group(1), 0)
-            m = re.search(r'REL24\s+__savegprlr_(\d+)', ln)
+            # The unsuffixed symbol aliases the full save entry at r14.
+            m = re.search(r'REL24\s+__savegprlr(?:_(\d+))?\b', ln)
             if m:
-                saved = 8 + 8 * (32 - int(m.group(1)))
+                saved = 8 + 8 * (32 - int(m.group(1) or 14))
         if n is None or any('__savevmx' in ln for ln in self.lines[:12]):
             return None
         fpr = [int(m.group(1)) for ln in self.lines[:12] for m in [re.search(r'REL24\s+__savefpr_(\d+)', ln)] if m]
