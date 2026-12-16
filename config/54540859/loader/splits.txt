@@ -9943,3 +9943,7 @@ src/loader/recovered_44_o1.c:
 	.text       start:0x8315DED8 end:0x8315DFA8
 	.text       start:0x83175C88 end:0x83175D00
 	.text       start:0x83486630 end:0x83486670
+
+src/loader/recovered_45_o1.c:
+	.text       start:0x83101DD8 end:0x83101E78
+	.text       start:0x831444C0 end:0x83144508
