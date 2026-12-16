@@ -9849,3 +9849,7 @@ src/loader/ordered_stack_21_o1.c:
 	.text       start:0x83163070 end:0x83163140
 	.text       start:0x833F1C00 end:0x833F1C60
 	.text       start:0x83400E00 end:0x83400ED0
+
+src/loader/clamp_offsets_24.c:
+	.pdata      start:0x8309B2F8 end:0x8309B308
+	.text       start:0x834E9C88 end:0x834E9E28

@@ -15981,6 +15981,14 @@
         "fn_83400E00": 104,
         "fn_83400E68": 104
       }
+    },
+    {
+      "source": "src/loader/clamp_offsets_24.c",
+      "flags": [],
+      "symbols": {
+        "fn_834E9C88": 204,
+        "fn_834E9D58": 204
+      }
     }
   ]
 }
