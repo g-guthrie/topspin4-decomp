@@ -9898,3 +9898,13 @@ src/loader/loop_records_38_o1.c:
 	.pdata      start:0x8308E078 end:0x8308E080
 	.text       start:0x830E54B8 end:0x830E5550
 	.text       start:0x8313D908 end:0x8313DA18
+
+src/loader/loop_records_38.c:
+	.text       start:0x831CDBD0 end:0x831CDC38
+	.text       start:0x83218C70 end:0x83218CB8
+	.text       start:0x83268938 end:0x832689A0
+	.text       start:0x832A0A68 end:0x832A0AB8
+	.text       start:0x832A5EC8 end:0x832A5F38
+	.text       start:0x832A7CB0 end:0x832A7D88
+	.text       start:0x832A8120 end:0x832A8188
+	.text       start:0x832A8648 end:0x832A8690
