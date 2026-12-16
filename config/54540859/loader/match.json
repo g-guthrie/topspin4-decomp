@@ -3,11 +3,11 @@
   "module": "Loader_DLL.xex",
   "module_sha256": "8f9ed530c9cf32cf2ae33534ba1ca99e3abdcf2f5859bc8f68658e23187fd092",
   "compiler": "Xbox 360 MSVC 16.00.10224.00",
-  "matched_functions": 10474,
-  "matched_code_bytes": 688200,
+  "matched_functions": 10475,
+  "matched_code_bytes": 688336,
   "module_total_code_bytes": 4650076,
-  "module_matched_code_percent": 14.79975811,
+  "module_matched_code_percent": 14.80268279,
   "module_total_functions": 17222,
-  "module_total_units": 4017,
+  "module_total_units": 4018,
   "basis": "objdiff-cli 3.7.1 over all Jeff 0.3.5 split units for Loader_DLL.xex"
 }

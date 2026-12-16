@@ -9884,3 +9884,7 @@ src/loader/mark_flag_831F4AE0.c:
 src/loader/release_chain_83104AA8.c:
 	.pdata      start:0x8308C108 end:0x8308C110
 	.text       start:0x83104AA8 end:0x83104B98
+
+src/loader/retain_match_83154158.c:
+	.pdata      start:0x8308EDE0 end:0x8308EDE8
+	.text       start:0x83154158 end:0x831541E0

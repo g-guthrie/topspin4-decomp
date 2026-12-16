@@ -16059,6 +16059,15 @@
       "symbols": {
         "fn_83104AA8": 240
       }
+    },
+    {
+      "source": "src/loader/retain_match_83154158.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_83154158": 136
+      }
     }
   ]
 }
