@@ -497,6 +497,15 @@
       "symbols": {
         "fn_82014530": 248
       }
+    },
+    {
+      "source": "src/default/address_tag_82012650.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_82012650": 24
+      }
     }
   ]
 }

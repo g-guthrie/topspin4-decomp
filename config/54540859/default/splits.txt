@@ -302,3 +302,6 @@ src/default/cache_directory_21.c:
 src/default/page_cursor_82014530.c:
 	.pdata      start:0x820032F0 end:0x820032F8
 	.text       start:0x82014530 end:0x82014628
+
+src/default/address_tag_82012650.c:
+	.text       start:0x82012650 end:0x82012668
