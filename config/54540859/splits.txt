@@ -61710,3 +61710,7 @@ src/xbox360/word_fields_33_o1.c:
 	.text       start:0x882CBD78 end:0x882CBE9C
 	.text       start:0x883E4EC8 end:0x883E4F58
 	.text       start:0x885DD438 end:0x885DD494
+
+src/xbox360/insert_node_881C8E18.c:
+	.pdata      start:0x8810B3B0 end:0x8810B3B8
+	.text       start:0x881C8E18 end:0x881C8EF4
