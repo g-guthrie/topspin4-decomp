@@ -20704,6 +20704,10 @@
       "src/xbox360/stack_calls_22_o1.c": {
         "status": "Matching",
         "source": "xbox360/stack_calls_22_o1.c"
+      },
+      "src/xbox360/word_fields_33_o1.c": {
+        "status": "Matching",
+        "source": "xbox360/word_fields_33_o1.c"
       }
     }
   }

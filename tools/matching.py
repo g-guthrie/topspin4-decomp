@@ -54308,6 +54308,18 @@ MATCHING_UNITS = (
             "fn_88582018": 148,
         },
     },
+    {
+        "source": "src/xbox360/word_fields_33_o1.c",
+        "object": "word_fields_33_o1.obj",
+        "extra_flags": ["/O1"],
+        "symbols": {
+            "fn_882C7DE8": 136,
+            "fn_882C7E70": 368,
+            "fn_882CBD78": 292,
+            "fn_883E4EC8": 144,
+            "fn_885DD438": 92,
+        },
+    },
 )
 
 

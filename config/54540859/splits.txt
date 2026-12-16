@@ -61702,3 +61702,11 @@ src/xbox360/stack_calls_22_o1.c:
 	.pdata      start:0x8811D7C0 end:0x8811D7C8
 	.text       start:0x88431D40 end:0x88431D98
 	.text       start:0x88582018 end:0x885820AC
+
+src/xbox360/word_fields_33_o1.c:
+	.pdata      start:0x881152E0 end:0x881152E8
+	.pdata      start:0x8811F560 end:0x8811F568
+	.text       start:0x882C7DE8 end:0x882C7FE0
+	.text       start:0x882CBD78 end:0x882CBE9C
+	.text       start:0x883E4EC8 end:0x883E4F58
+	.text       start:0x885DD438 end:0x885DD494
