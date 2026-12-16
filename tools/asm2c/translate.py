@@ -304,10 +304,16 @@ def loop_condition(text, updates):
     return re.sub(r'(?<!\w)(?:' + terms + r')(?!\w)', lambda m: updates[m[0]], text)
 
 
-def rotate_word(value, shift):
+def rotate_word(value, shift, source=None):
     """PowerPC word rotates operate on unsigned low 32 bits even after narrow loads."""
     if not shift:
         return value
+    # A zero-extended byte or halfword cannot wrap until its top bit
+    # crosses bit 31. Avoid duplicating the expression in large loops.
+    if isinstance(source, V):
+        width = {'unsigned char': 8, 'unsigned short': 16}.get(source.t, 32)
+        if width + shift <= 32:
+            return f'((unsigned int){value} << {shift})'
     return f'(((unsigned int){value} << {shift}) | ((unsigned int){value} >> {32 - shift}))'
 
 
@@ -712,6 +718,35 @@ class Gen:
             return f'{name}.w[{b // 4}]'
         return f'*({t} *)((char *)&{name} + {b})'
 
+    def _preincremented_arrays(self, accs):
+        """Map pre-loop cursors to their first store, not the preceding slot."""
+        words = {off for off, _, mn in accs if mn == 'lwz'}
+        cursors = {}
+        for header, body in self.loops.items():
+            for pred in set(self.preds[header]) - body:
+                pre = self.blocks[pred]
+                if cfg.succs(pre) != [header]:
+                    continue
+                for k, ins in enumerate(pre.insns):
+                    if ins.mn != 'addi' or ins.ops[1] != 'r1' or ins.rk:
+                        continue
+                    reg = ins.ops[0]
+                    start = int(ins.ops[2], 0) + 4
+                    if reg == 'r1' or start not in words or start % 4:
+                        continue
+                    uses = [i for b in body for i in self.blocks[b].insns
+                            if reg in self.src_regs(i) or reg in dst_regs([i])]
+                    if not uses or any(i.mn != 'stwu' or i.ops[0] == reg or
+                                       i.ops[1] not in (f'4({reg})', f'0x4({reg})') for i in uses):
+                        continue
+                    if any(i.mn in ('bl', 'bctrl') or reg in dst_regs([i]) or reg in self.src_regs(i)
+                           for i in pre.insns[k + 1:]):
+                        continue
+                    if any(i.mn in ('bl', 'bctrl') for b in body for i in self.blocks[b].insns):
+                        continue
+                    cursors[ins.addr] = start
+        return cursors
+
     def _stack_layout(self):
         """Every `addi rX,r1,off` takes the address of a word array starting at
         off and extending to the next such base / last access.  Accesses that are
@@ -727,6 +762,8 @@ class Gen:
                 for m in [re.search(r'\b(lwz|stw|lbz|stb|lhz|lha|sth|lfs|lfd|stfs|stfd)\s+\w+,\s*(-?\w+)\(r1\)', l)] if m]
         accs = [a for a in accs if (a[0] >= 0 or not self.has_frame) and a[0] not in self.home_off]
         bases = [b for b in bases if b not in self.home_off]
+        self.array_starts = self._preincremented_arrays(accs)
+        bases = sorted(set(bases) | set(self.array_starts.values()))
         argshape = lambda a: a[2] == 'stw' and a[0] >= 0x54 and (a[0] - 0x54) % 8 == 0
         def covered(o):
             return any(b <= o for b in bases)
@@ -1279,6 +1316,15 @@ class Gen:
             if ops[1] == 'r1' and rk is None and num(ops[2]) in self.home_off and mn == 'addi':
                 name, b = self.home_off[num(ops[2])]
                 setr(ops[0], f'(ts4_word)&{name}' if b == 0 else f'((ts4_word)&{name} + {b})')
+            elif ins.addr in self.array_starts:
+                start = self.array_starts[ins.addr]
+                loc = self.local_of(start)
+                if loc is None:
+                    raise Skip('stack cursor')
+                name, _, offset = loc
+                if name not in self.localnames:
+                    self.localnames.append(name)
+                setr(ops[0], f'((ts4_word){name} + {offset} - 4)')
             elif ops[1] == 'r1' and rk is None:
                 loc = self.local_of(num(ops[2]) * (-1 if mn == 'subi' else 1))
                 if loc is None:
@@ -1429,7 +1475,7 @@ class Gen:
             setr(ops[0], f'(({a} & {hex((1 << (32 - b)) - 1)}) << {n})'); return
         if mn == 'rotlwi':
             a = rd(ops[1]); nohi(a); n = num(ops[2])
-            setr(ops[0], rotate_word(a, n)); return
+            setr(ops[0], rotate_word(a, n, regs.get(ops[1]))); return
         if mn == 'rlwinm' and isinstance(regs.get(ops[1]), tuple) and regs[ops[1]][0] == 'clz' \
                 and ops[3] == ops[4] and (26 - num(ops[2])) % 32 == num(ops[3]):
             # bit 26 of cntlzw(x) is (x == 0); moved to bit mb
@@ -1441,14 +1487,14 @@ class Gen:
                 mask = ((1 << (me - mb + 1)) - 1) << (31 - me)
             else:
                 mask = 0xFFFFFFFF ^ (((1 << (mb - me - 1)) - 1) << (31 - mb + 1))
-            r = rotate_word(a, sh)
+            r = rotate_word(a, sh, regs.get(ops[1]))
             if not sh and a in self.masks:
                 setr(ops[0], f'({self.masks[a]} ? {hex(mask)} : 0)'); return
             setr(ops[0], f'({r} & {hex(mask)})'); return
         if mn == 'rlwimi':
             a = rd(ops[0]); b = rd(ops[1]); nohi(a, b); sh, mb, me = num(ops[2]), num(ops[3]), num(ops[4])
             mask = ((1 << (me - mb + 1)) - 1) << (31 - me) if mb <= me else 0xFFFFFFFF ^ (((1 << (mb - me - 1)) - 1) << (32 - mb))
-            r = rotate_word(b, sh)
+            r = rotate_word(b, sh, regs.get(ops[1]))
             setr(ops[0], f'(({r} & {hex(mask)}) | ({a} & {hex(~mask & 0xFFFFFFFF)}))'); return
         if mn == 'cntlzw':
             a = rd(ops[1]); nohi(a); setr(ops[0], ('clz', a)); return

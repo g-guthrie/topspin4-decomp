@@ -704,8 +704,18 @@ int main(void) {
     def test_rotate_narrow_value_uses_unsigned_word(self):
         code = gen(["lhz r5,0(r3)", "rotlwi r4,r5,1", "stw r4,4(r3)", "blr"])
         self.assertIn("(unsigned int)", code["body"])
-        self.assertIn(">> 31", code["body"])
+        self.assertIn("<< 1", code["body"])
+        self.assertNotIn(">> 31", code["body"])
         self.assertEqual(translate.rotate_word("x", 0), "x")
+
+    def test_rotate_only_drops_bits_known_to_be_zero(self):
+        for op, shift, wraps in [("lbz", 24, False), ("lbz", 25, True),
+                                 ("lhz", 16, False), ("lhz", 17, True),
+                                 ("lha", 1, True), ("lwz", 1, True)]:
+            with self.subTest(op=op, shift=shift):
+                code = gen([f"{op} r5,0(r3)", f"rotlwi r4,r5,{shift}", "stw r4,4(r3)", "blr"])
+                self.assertEqual(f">> {32 - shift}" in code["body"], wraps)
+                self.assertIn("(unsigned int)", code["body"])
 
     def test_loop_condition_replacements_do_not_rewrite_temporaries(self):
         changes = {"t8": "p31", "1": "p19", "(t8 + 1)": "p9"}
@@ -745,6 +755,19 @@ int main(void) {
         result = translate.gen(caller, env, mode=4)
         self.assertIn("fn_88001000((ts4_word)1);", result["body"])
         self.assertNotIn("fprotos", result)
+
+    def test_preincremented_store_targets_the_reloaded_array(self):
+        code = ["stwu r1,-0x90(r1)", "addi r9,r1,0x5c", "mtctr r4", "lwz r5,0(r3)",
+                "stwu r5,4(r9)", "addi r3,r3,4", f"bdnz -0xc -> {tgt(3)}",
+                "lwz r3,0x60(r1)", "addi r1,r1,0x90", "blr"]
+        body = gen(code)["body"]
+        self.assertIn("(ts4_word)loc60 + 0 - 4", body)
+        self.assertIn("= loc60[0];", body)
+        self.assertNotIn("loc5c", body)
+        for replacement in ("stw r5,4(r9)", "stwu r5,8(r9)", "stwu r9,4(r9)"):
+            mixed = code.copy()
+            mixed[4] = replacement
+            self.assertFalse(translate.Gen(prog(mixed), ENV).array_starts)
 
     def test_stack_reload_survives_branch_join(self):
         result = gen(["stwu r1,-0xa0(r1)", "mr r5,r4", "addi r6,r1,0x50", "cmpwi cr6,r3,0",
