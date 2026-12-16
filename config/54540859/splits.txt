@@ -61714,3 +61714,27 @@ src/xbox360/word_fields_33_o1.c:
 src/xbox360/insert_node_881C8E18.c:
 	.pdata      start:0x8810B3B0 end:0x8810B3B8
 	.text       start:0x881C8E18 end:0x881C8EF4
+
+src/xbox360/loop_paths_36_o1.c:
+	.pdata      start:0x8811EB38 end:0x8811EB40
+	.pdata      start:0x8811F408 end:0x8811F410
+	.pdata      start:0x8811F618 end:0x8811F620
+	.pdata      start:0x8811F620 end:0x8811F628
+	.pdata      start:0x8811F628 end:0x8811F630
+	.pdata      start:0x8811F688 end:0x8811F690
+	.pdata      start:0x8811F6A8 end:0x8811F6B0
+	.pdata      start:0x8811F7C8 end:0x8811F7D0
+	.pdata      start:0x8811F858 end:0x8811F860
+	.pdata      start:0x8811F860 end:0x8811F868
+	.text       start:0x883E2E20 end:0x883E2E74
+	.text       start:0x885B66F0 end:0x885B6768
+	.text       start:0x885DA4A8 end:0x885DA56C
+	.text       start:0x885DEB50 end:0x885DEE78
+	.text       start:0x885DFA48 end:0x885DFB6C
+	.text       start:0x885DFE20 end:0x885DFF10
+	.text       start:0x885E1EC0 end:0x885E1F88
+	.text       start:0x885E40E8 end:0x885E41F0
+
+src/xbox360/renderer_handle_887696F8.c:
+	.pdata      start:0x881273C8 end:0x881273D0
+	.text       start:0x887696F8 end:0x88769794
