@@ -16014,6 +16014,33 @@
         "fn_83423960": 112,
         "fn_83427768": 292
       }
+    },
+    {
+      "source": "src/loader/packed_commands_33.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_830AB660": 60,
+        "fn_830CD4F8": 104,
+        "fn_830CD560": 116
+      }
+    },
+    {
+      "source": "src/loader/packed_limits_33.c",
+      "flags": [],
+      "symbols": {
+        "fn_8330FEE0": 76
+      }
+    },
+    {
+      "source": "src/loader/packed_limits_33_o1.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_830B14B8": 112
+      }
     }
   ]
 }

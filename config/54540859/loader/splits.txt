@@ -9867,3 +9867,13 @@ src/loader/word_fields_33_o1.c:
 	.text       start:0x83126060 end:0x83126218
 	.text       start:0x83423740 end:0x834239D0
 	.text       start:0x83427768 end:0x83427890
+
+src/loader/packed_commands_33.c:
+	.text       start:0x830AB660 end:0x830AB6A0
+	.text       start:0x830CD4F8 end:0x830CD5D8
+
+src/loader/packed_limits_33.c:
+	.text       start:0x8330FEE0 end:0x8330FF30
+
+src/loader/packed_limits_33_o1.c:
+	.text       start:0x830B14B8 end:0x830B1528
