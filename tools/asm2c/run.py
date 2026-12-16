@@ -45,7 +45,8 @@ def translate_all(names, dis, env, variant):
     inference, v = volatile stores, V = volatile loads and stores, L = volatile loads,
     R = a loop break whose exit only returns is written as that return, J = arms that return
     early still join at their shared tail block, j = join shared tails inside loops,
-    P = retain multiply-add results as locals, w = void returns and tail calls as statements,
+    P = retain multiply-add results as locals, B = retain signed carry comparison results,
+    w = void returns and tail calls as statements,
     z = zero word stores (and the store after each) volatile, F = stack-frame model (frame plans
     chosen by an early frame check, see frame_select), x = without the T1 loop-exit join."""
     mode, orient, signed = int(variant[0]), int(variant[1]), 'u' not in variant
@@ -58,7 +59,7 @@ def translate_all(names, dis, env, variant):
         try:
             res[addr] = translate.gen(lines, env, mode, orient, signed, vol, rbrk='R' in variant, cjoin='J' in variant,
                                        vret='w' in variant, volz='z' in variant, xjoin='x' not in variant,
-                                       ljoin='j' in variant, products='P' in variant)
+                                       ljoin='j' in variant, products='P' in variant, carry_local='B' in variant)
         except translate.Skip as e:
             fails[addr] = str(e)
         except Exception as e:  # generator bug: keep going, report as category

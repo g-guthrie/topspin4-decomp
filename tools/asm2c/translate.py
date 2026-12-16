@@ -372,6 +372,7 @@ class Gen:
     rbrk = False      # variant letter R: a break to a loop exit that only returns is written as the return
     vret = False      # variant letter w: returns and tail calls are void
     products = False
+    carry_local = False
     xjoin = True      # (T1) arms that left the loops for good join at their post-dominator
 
     def __init__(self, lines, env, mode=0, orient=0, word_ret=False, infer_signed=True, vol=0, strict=False):
@@ -1485,7 +1486,9 @@ class Gen:
                 regs['__ca'] = ('div', a, n, ops[0])
             setr(ops[0], {'slwi': f'({a} << {n})', 'srwi': f'(({a}) >> {n})', 'srawi': f'((int){a} >> {n})'}[mn]); return
         if mn == 'clrlwi' and ops[2] == '31' and isinstance(regs.get(ops[1]), tuple) and regs[ops[1]][0] == 'cbit':
-            setr(ops[0], regs[ops[1]][1]); return          # low bit of a carry comparison idiom
+            bit = regs[ops[1]][1]  # low bit of a signed carry comparison
+            setr(ops[0], self.newv(out, 'int', bit) if self.carry_local else bit)
+            return
         if mn == 'clrlwi' and ops[2] == '31' and isinstance(regs.get(ops[1]), str) and regs[ops[1]] in self.masks:
             setr(ops[0], self.masks[regs[ops[1]]]); return    # low bit of a `subfe` mask: its condition
         if mn in ('clrlwi', 'clrrwi'):
@@ -3214,13 +3217,14 @@ def drop_unused_phis(stmts, phis, fphis):
 
 
 def gen(lines_all, env, mode=0, orient=0, infer_signed=True, vol=0, rbrk=False, cjoin=False, vret=False, volz=False,
-        xjoin=True, ljoin=False, products=False):
+        xjoin=True, ljoin=False, products=False, carry_local=False):
     """`ljoin` (variant j) looks for shared loop tails on the first attempt.
     `products` (variant P) keeps word multiply-add results in locals.
     `vret` (variant w): returns and tail calls are void (r3 is never a result).
     `volz` (variant z): see post_volz.  `xjoin` False (variant x) restores the pre-T1
     structurizer, which duplicated the shared tails of arms that left a loop."""
     Gen.rbrk = rbrk; Gen.cjoin = cjoin; Gen.vret = vret; Gen.xjoin = xjoin
+    Gen.carry_local = carry_local
     Gen.products = products
     Gen.ljoin = ljoin
     try:
@@ -3229,6 +3233,7 @@ def gen(lines_all, env, mode=0, orient=0, infer_signed=True, vol=0, rbrk=False, 
         Gen.rbrk = False; Gen.cjoin = False; Gen.vret = False; Gen.xjoin = True
         Gen.ljoin = False
         Gen.products = False
+        Gen.carry_local = False
     if volz:
         b = post_volz(res['body'])
         if b == res['body']:

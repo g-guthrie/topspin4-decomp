@@ -905,6 +905,14 @@ int main(void) {
                  "addze r6,r7", "clrlwi r3,r6,31", "blr"])
         self.assertIn("< (int)a1);", r["body"])
 
+    def test_reused_signed_carry_bit(self):
+        t = ["subfc r9,r4,r3", "eqv r8,r4,r3", "srwi r7,r8,31", "addze r6,r7",
+             "clrlwi r6,r6,31", "slwi r7,r6,2", "add r3,r7,r6", "blr"]
+        body = gen(t, carry_local=True)["body"]
+        self.assertEqual(body.count("(int)a0 < (int)a1"), 1)
+        self.assertIn("((t1 << 2) + t1)", body)
+        self.assertEqual(gen(t)["body"].count("(int)a0 < (int)a1"), 2)
+
     def test_u64_shifts_and_return(self):
         r = gen(["subf r11,r3,r4", "li r10,0x1", "rldicl r9,r11,0,32", "rldicr r10,r10,63,63",
                  "rldicl r8,r3,0,32", "srad r7,r10,r9", "srd r3,r7,r8", "blr"])
