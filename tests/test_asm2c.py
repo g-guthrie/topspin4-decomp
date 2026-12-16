@@ -919,6 +919,14 @@ int main(void) {
         self.assertTrue(r["sig"].startswith("ts4_u64 NAME"))
         self.assertIn("((ts4_s64)((ts4_u64)1 << 63) >>", r["body"])
 
+    def test_rldicr_indexed_word_wrap_boundary(self):
+        r = gen(['lwzx r10,r3,r4', 'rldicr r3,r10,32,63', 'blr'])
+        self.assertTrue(r['sig'].startswith('ts4_u64 '))
+        self.assertIn('<< 32', r['body'])
+        for load, shift in [('lwzx', 33), ('ldx', 32), ('lhax', 32)]:
+            with self.subTest(load=load, shift=shift), self.assertRaisesRegex(translate.Skip, 'rldicr'):
+                gen([f'{load} r10,r3,r4', f'rldicr r3,r10,{shift},63', 'blr'])
+
     def test_rldicr_drops_only_proven_zero_or_masked_wrap_bits(self):
         for load, shift in (('lbz', 56), ('lhz', 48), ('lwz', 32)):
             with self.subTest(load=load):

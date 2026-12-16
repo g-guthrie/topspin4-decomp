@@ -1275,7 +1275,10 @@ class Gen:
             return
         if mn in IDX_LD:
             t = IDX_LD[mn]; a = rd(ops[1]); b = rd(ops[2]); nohi(a, b)
-            setr(ops[0], self.newv(out, t, f'*({self.q("l")}{t} *)((char *)(ts4_word)({a}) + {b})')); self.kinds.append('get')
+            v = self.newv(out, t, f'*({self.q("l")}{t} *)((char *)(ts4_word)({a}) + {b})')
+            # Indexed words are zero-extended too, but have no fixed struct offset.
+            v.indexed_word = mn == 'lwzx'
+            setr(ops[0], v); self.kinds.append('get')
             return
         if mn in IDX_FLD:
             t = IDX_FLD[mn]; a = rd(ops[1]); b = rd(ops[2]); nohi(a, b)
@@ -1574,7 +1577,7 @@ class Gen:
             value = regs.get(ops[1])
             if isinstance(value, V) and me == 63:
                 width = {'unsigned char': 8, 'unsigned short': 16}.get(value.t)
-                if getattr(value, 'maddr', (0, 0, ''))[2] == 'lwz':
+                if getattr(value, 'indexed_word', False) or getattr(value, 'maddr', (0, 0, ''))[2] == 'lwz':
                     width = 32
                 if width and sh + width <= 64:
                     setr(ops[0], f'((ts4_u64){a} << {sh})')
