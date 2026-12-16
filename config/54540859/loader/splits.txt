@@ -9908,3 +9908,7 @@ src/loader/loop_records_38.c:
 	.text       start:0x832A7CB0 end:0x832A7D88
 	.text       start:0x832A8120 end:0x832A8188
 	.text       start:0x832A8648 end:0x832A8690
+
+src/loader/clear_slot_83275540.c:
+	.pdata      start:0x83093CA0 end:0x83093CA8
+	.text       start:0x83275540 end:0x832755A0
