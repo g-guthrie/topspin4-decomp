@@ -2575,6 +2575,12 @@ class Gen:
         # do-while latch: a conditional back edge to the loop being emitted
         if self.active:
             h = self.active[-1]
+            # A long conditional back edge is encoded as a short branch
+            # over an unconditional jump. Its fallthrough starts the next
+            # iteration, even if the other arm continues an enclosing loop.
+            if (B in self.blocks and not self.blocks[B].insns
+                    and self.blocks[B].term == ('jmp', h) and A == B + 4):
+                B = h
             if A == h or B == h:
                 self.latch = (e if A == h else cfg.neg(e), B if A == h else A)
                 return 'latch'

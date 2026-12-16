@@ -1411,13 +1411,27 @@ class K6Tests(unittest.TestCase):
         self.assertIn("while (", gen(t, mode=2)["body"])
         self.assertFalse(translate.Gen.ljoin)
 
+    def test_nested_long_back_edges_keep_both_loop_conditions(self):
+        b = lambda m, i: f"{m} 0x0 -> {tgt(i)}"
+        t = ["li r6,0", "li r7,0", "stw r7,0(r3)", "addi r7,r7,1", "addi r3,r3,4",
+             "cmplw cr6,r7,r4", b("bge cr6,", 8), b("b", 2), "addi r6,r6,1",
+             "cmplw cr6,r6,r5", b("bge cr6,", 12), b("b", 1), "mr r3,r6", "blr"]
+        body = gen(t, mode=2)["body"]
+        self.assertEqual(body.count("do {"), 2)
+        self.assertIn("< (ts4_word)a1);", body)
+        self.assertIn("< (ts4_word)a2);", body)
+        self.assertLess(body.index("a1);"), body.index("a2);"))
+        self.assertNotIn("while (1)", body)
+
     def test_loop_join_variant_shares_update_after_two_early_returns(self):
+        # The fallthrough has a real instruction before its jump. A bare
+        # jump would be recognized as a long back edge in both variants.
         b = lambda m, i: f"{m} 0x0 -> {tgt(i)}"
         t = ["lwz r6,0(r3)", "cmpwi cr6,r6,4", b("beq cr6,", 7),
-             "cmpwi cr6,r6,0", b("beq cr6,", 17), "addi r6,r6,2", b("b", 10),
-             "cmpwi cr6,r4,1", b("beq cr6,", 17), "addi r6,r6,3",
-             "stw r6,8(r3)", "addi r3,r3,12", "subic. r4,r4,1", b("beq", 15),
-             b("b", 0), "li r3,1", "blr", "li r3,0", "blr"]
+             "cmpwi cr6,r6,0", b("beq cr6,", 18), "addi r6,r6,2", b("b", 10),
+             "cmpwi cr6,r4,1", b("beq cr6,", 18), "addi r6,r6,3",
+             "stw r6,8(r3)", "addi r3,r3,12", "subic. r4,r4,1", b("beq", 16),
+             "mr r9,r6", b("b", 0), "li r3,1", "blr", "li r3,0", "blr"]
         class Disasm:
             def lines(self, name):
                 return prog(t)
