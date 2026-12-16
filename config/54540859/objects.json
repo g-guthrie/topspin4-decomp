@@ -20684,6 +20684,26 @@
       "src/xbox360/shared_cache_directory_21.c": {
         "status": "Matching",
         "source": "xbox360/shared_cache_directory_21.c"
+      },
+      "src/xbox360/ordered_stack_21.c": {
+        "status": "Matching",
+        "source": "xbox360/ordered_stack_21.c"
+      },
+      "src/xbox360/ordered_stack_21_o1.c": {
+        "status": "Matching",
+        "source": "xbox360/ordered_stack_21_o1.c"
+      },
+      "src/xbox360/resize_records_22.c": {
+        "status": "Matching",
+        "source": "xbox360/resize_records_22.c"
+      },
+      "src/xbox360/stack_calls_22.c": {
+        "status": "Matching",
+        "source": "xbox360/stack_calls_22.c"
+      },
+      "src/xbox360/stack_calls_22_o1.c": {
+        "status": "Matching",
+        "source": "xbox360/stack_calls_22_o1.c"
       }
     }
   }

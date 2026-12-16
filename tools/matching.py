@@ -54251,6 +54251,63 @@ MATCHING_UNITS = (
         "extra_flags": ["/O1"],
         "symbols": {"fn_8857C9B8": 196},
     },
+    {
+        "source": "src/xbox360/ordered_stack_21.c",
+        "object": "ordered_stack_21.obj",
+        "symbols": {
+            "fn_88431F08": 240,
+            "fn_884333F0": 192,
+            "fn_884366C0": 292,
+            "fn_88442658": 196,
+            "fn_884D7ED0": 104,
+            "fn_885820B0": 124,
+            "fn_886FFD20": 224,
+            "fn_8871A280": 172,
+            "fn_88832FE0": 196,
+            "fn_8890CEA0": 312,
+            "fn_8894C528": 228,
+        },
+    },
+    {
+        "source": "src/xbox360/ordered_stack_21_o1.c",
+        "object": "ordered_stack_21_o1.obj",
+        "extra_flags": ["/O1"],
+        "symbols": {
+            "fn_88576868": 92,
+            "fn_8857C5A0": 144,
+            "fn_8858A040": 120,
+        },
+    },
+    {
+        "source": "src/xbox360/resize_records_22.c",
+        "object": "resize_records_22.obj",
+        "symbols": {
+            "fn_88158FF8": 200,
+            "fn_881590C0": 192,
+        },
+    },
+    {
+        "source": "src/xbox360/stack_calls_22.c",
+        "object": "stack_calls_22.obj",
+        "symbols": {
+            "fn_8830DD50": 368,
+            "fn_8873D0A0": 296,
+            "fn_887DC1F0": 220,
+            "fn_886F6FA8": 260,
+            "fn_8830DC08": 324,
+            "fn_88708658": 280,
+            "fn_884D1058": 300,
+        },
+    },
+    {
+        "source": "src/xbox360/stack_calls_22_o1.c",
+        "object": "stack_calls_22_o1.obj",
+        "extra_flags": ["/O1"],
+        "symbols": {
+            "fn_88431D40": 88,
+            "fn_88582018": 148,
+        },
+    },
 )
 
 

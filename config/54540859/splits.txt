@@ -61643,3 +61643,62 @@ src/xbox360/playlist_reader_8834F478.c:
 src/xbox360/shared_cache_directory_21.c:
 	.pdata      start:0x8811D5F8 end:0x8811D600
 	.text       start:0x8857C9B8 end:0x8857CA7C
+
+src/xbox360/ordered_stack_21.c:
+	.pdata      start:0x88117090 end:0x88117098
+	.pdata      start:0x88117120 end:0x88117128
+	.pdata      start:0x88117318 end:0x88117320
+	.pdata      start:0x881178E0 end:0x881178E8
+	.pdata      start:0x8811AF58 end:0x8811AF60
+	.pdata      start:0x8811D7C8 end:0x8811D7D0
+	.pdata      start:0x88125B60 end:0x88125B68
+	.pdata      start:0x88126270 end:0x88126278
+	.pdata      start:0x8812BC18 end:0x8812BC20
+	.pdata      start:0x881301B0 end:0x881301B8
+	.pdata      start:0x88131C20 end:0x88131C28
+	.text       start:0x88431F08 end:0x88431FF8
+	.text       start:0x884333F0 end:0x884334B0
+	.text       start:0x884366C0 end:0x884367E4
+	.text       start:0x88442658 end:0x8844271C
+	.text       start:0x884D7ED0 end:0x884D7F38
+	.text       start:0x885820B0 end:0x8858212C
+	.text       start:0x886FFD20 end:0x886FFE00
+	.text       start:0x8871A280 end:0x8871A32C
+	.text       start:0x88832FE0 end:0x888330A4
+	.text       start:0x8890CEA0 end:0x8890CFD8
+	.text       start:0x8894C528 end:0x8894C60C
+
+src/xbox360/ordered_stack_21_o1.c:
+	.pdata      start:0x8811D320 end:0x8811D328
+	.pdata      start:0x8811D5C8 end:0x8811D5D0
+	.pdata      start:0x8811DB70 end:0x8811DB78
+	.text       start:0x88576868 end:0x885768C4
+	.text       start:0x8857C5A0 end:0x8857C630
+	.text       start:0x8858A040 end:0x8858A0B8
+
+src/xbox360/resize_records_22.c:
+	.pdata      start:0x88107248 end:0x88107250
+	.pdata      start:0x88107250 end:0x88107258
+	.text       start:0x88158FF8 end:0x88159180
+
+src/xbox360/stack_calls_22.c:
+	.pdata      start:0x88112188 end:0x88112190
+	.pdata      start:0x88112190 end:0x88112198
+	.pdata      start:0x8811AC38 end:0x8811AC40
+	.pdata      start:0x88125808 end:0x88125810
+	.pdata      start:0x88125DF0 end:0x88125DF8
+	.pdata      start:0x88126C30 end:0x88126C38
+	.pdata      start:0x88129978 end:0x88129980
+	.text       start:0x8830DC08 end:0x8830DD4C
+	.text       start:0x8830DD50 end:0x8830DEC0
+	.text       start:0x884D1058 end:0x884D1184
+	.text       start:0x886F6FA8 end:0x886F70AC
+	.text       start:0x88708658 end:0x88708770
+	.text       start:0x8873D0A0 end:0x8873D1C8
+	.text       start:0x887DC1F0 end:0x887DC2CC
+
+src/xbox360/stack_calls_22_o1.c:
+	.pdata      start:0x88117080 end:0x88117088
+	.pdata      start:0x8811D7C0 end:0x8811D7C8
+	.text       start:0x88431D40 end:0x88431D98
+	.text       start:0x88582018 end:0x885820AC
