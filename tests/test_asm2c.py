@@ -1340,6 +1340,20 @@ class PermTests(unittest.TestCase):
 class K6Tests(unittest.TestCase):
     """Round K6: cache/barrier intrinsics, 64-bit ops, indexed update forms, loop joins, xforms."""
 
+    def test_word_product_variant_reuses_scaled_addresses(self):
+        t = ["lwz r9,0(r5)", "mullw r7,r3,r4", "add r7,r7,r9", "li r8,128",
+             "dcbt r0,r7", "dcbt r8,r7", "addi r7,r7,4", "dcbt r8,r7", "li r3,0", "blr"]
+        body = gen(t, mode=2, products=True)["body"]
+        self.assertEqual(body.count(" * (int)a1"), 1)
+        self.assertIn("t2 = (((int)a0 * (int)a1) + (*(ts4_word *)((char *)(ts4_word)(a2) + 0)));", body)
+        self.assertIn("__dcbt((int)(0), (void *)(t2));", body)
+        self.assertIn("__dcbt((int)(128), (void *)((t2 + 4)));", body)
+        self.assertEqual(gen(t, mode=2)["body"].count(" * (int)a1"), 3)
+
+    def test_word_product_variant_preserves_wide_address_addition(self):
+        t = ["ld r8,0(r5)", "mullw r7,r3,r4", "add r7,r8,r7", "std r7,8(r5)", "blr"]
+        self.assertEqual(gen(t, products=True)["body"], gen(t)["body"])
+
     def test_cache_and_barrier_intrinsics(self):
         r = gen(["dcbt r0,r3", "lwz r3,0(r3)", "blr"], mode=2)
         self.assertIn("__dcbt((int)(0), (void *)(a0));", r["body"])

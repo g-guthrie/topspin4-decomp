@@ -371,6 +371,7 @@ class Gen:
     ljoin = False     # retry after 'irregular exit': inside loops, arms whose other paths return join at their shared block
     rbrk = False      # variant letter R: a break to a loop exit that only returns is written as the return
     vret = False      # variant letter w: returns and tail calls are void
+    products = False
     xjoin = True      # (T1) arms that left the loops for good join at their post-dominator
 
     def __init__(self, lines, env, mode=0, orient=0, word_ret=False, infer_signed=True, vol=0, strict=False):
@@ -1418,6 +1419,20 @@ class Gen:
                  'xor': f'({a} ^ {b})', 'orc': f'({a} | ~{b})', 'andc': f'({a} & ~{b})', 'nor': f'(~({a} | {b}))',
                  'mullw': f'((int){a} * (int){b})', 'divw': f'((int){a} / (int){b})', 'divwu': f'({a} / {b})',
                  'slw': f'({a} << {b})', 'srw': f'({a} >> {b})', 'sraw': f'((int){a} >> {b})'}[mn]
+            # Repeated scaled addresses otherwise duplicate the multiply
+            # in every use, including across branches and prefetch runs.
+            if self.products and mn == 'add':
+                for product, offset, reg in ((a, b, ops[2]), (b, a, ops[1])):
+                    if (not product.startswith('((int)') or ' * (int)' not in product
+                            or 'ts4_u64' in product or 'ts4_s64' in product):
+                        continue
+                    # Keep widened address arithmetic out of this word-only variant.
+                    source = regs.get(reg)
+                    if re.fullmatch(r'\(\(int\)\w+ >> \d+\)', offset):
+                        e = self.newv(out, 'int', e)
+                    elif (isinstance(source, V) and source.t == 'ts4_word') or re.fullmatch(r'(?:lv|p)\d+', offset):
+                        e = self.newv(out, 'ts4_word', e)
+                    break
             setr(ops[0], e); return
         if mn == 'neg':
             a = rd(ops[1]); nohi(a); setr(ops[0], f'(-(int){a})'); return
@@ -3199,18 +3214,21 @@ def drop_unused_phis(stmts, phis, fphis):
 
 
 def gen(lines_all, env, mode=0, orient=0, infer_signed=True, vol=0, rbrk=False, cjoin=False, vret=False, volz=False,
-        xjoin=True, ljoin=False):
+        xjoin=True, ljoin=False, products=False):
     """`ljoin` (variant j) looks for shared loop tails on the first attempt.
+    `products` (variant P) keeps word multiply-add results in locals.
     `vret` (variant w): returns and tail calls are void (r3 is never a result).
     `volz` (variant z): see post_volz.  `xjoin` False (variant x) restores the pre-T1
     structurizer, which duplicated the shared tails of arms that left a loop."""
     Gen.rbrk = rbrk; Gen.cjoin = cjoin; Gen.vret = vret; Gen.xjoin = xjoin
+    Gen.products = products
     Gen.ljoin = ljoin
     try:
         res = _gen(lines_all, env, mode, orient, infer_signed, vol)
     finally:
         Gen.rbrk = False; Gen.cjoin = False; Gen.vret = False; Gen.xjoin = True
         Gen.ljoin = False
+        Gen.products = False
     if volz:
         b = post_volz(res['body'])
         if b == res['body']:
