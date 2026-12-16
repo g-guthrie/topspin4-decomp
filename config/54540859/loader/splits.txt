@@ -9912,3 +9912,14 @@ src/loader/loop_records_38.c:
 src/loader/clear_slot_83275540.c:
 	.pdata      start:0x83093CA0 end:0x83093CA8
 	.text       start:0x83275540 end:0x832755A0
+
+src/loader/close_paths_42_o1.c:
+	.pdata      start:0x8308CEF0 end:0x8308CEF8
+	.pdata      start:0x8308DE38 end:0x8308DE40
+	.pdata      start:0x8308EA78 end:0x8308EA80
+	.text       start:0x830B1560 end:0x830B15A0
+	.text       start:0x830F6B10 end:0x830F6B48
+	.text       start:0x83115368 end:0x83115400
+	.text       start:0x83122100 end:0x83122138
+	.text       start:0x83133BB8 end:0x83133C58
+	.text       start:0x8314E340 end:0x8314E3A0
