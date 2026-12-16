@@ -282,6 +282,15 @@ class StructurizerTests(unittest.TestCase):
         self.assertEqual(r1["protos"]["fn_vararg"], 7)
         self.assertLess(r3["protos"]["fn_vararg"], r1["protos"]["fn_vararg"])
 
+    def test_interior_halfword_pointer_shares_the_whole_array(self):
+        r = gen(["addi r6,r1,0xe0", "addi r7,r1,0xe2", "stw r3,0xe0(r1)",
+                 "stw r3,0xe4(r1)", "stw r3,0xe8(r1)", "sthx r4,r6,r5",
+                 "sthx r4,r7,r5", "lhz r3,0xea(r1)", "blr"])
+        self.assertIn("ts4_word loce0[3];", r["body"])
+        self.assertNotIn("loce2", r["body"])
+        self.assertIn("((ts4_word)loce0 + 2)", r["body"])
+        self.assertIn("(char *)loce0 + 10", r["body"])
+
     def test_typed_stack_locals(self):
         t = ["stfd f1,0x50(r1)", "lwz r3,0x54(r1)", "lbz r4,0x58(r1)", "stb r4,0x59(r1)", "blr"]
         r = gen(t)

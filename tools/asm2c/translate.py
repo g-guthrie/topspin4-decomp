@@ -780,6 +780,10 @@ class Gen:
                 end = o + sz if end is None or o >= end + 4 else max(end, o + sz)
         bases = sorted(set(bases) | set(extra))
         acc = [(o, sz) for o, sz, mn in accs]
+        # A pointer inside a wider load/store is an alias. Splitting there
+        # would send indexed writes and fixed-offset reads to different arrays.
+        interior = {o + i for o, sz in acc for i in range(1, sz)}
+        bases = bases[:1] + [b for b in bases[1:] if b not in interior]
         self.bases = bases
         self.local_ext = {}
         for i, b in enumerate(bases):
