@@ -9923,3 +9923,23 @@ src/loader/close_paths_42_o1.c:
 	.text       start:0x83122100 end:0x83122138
 	.text       start:0x83133BB8 end:0x83133C58
 	.text       start:0x8314E340 end:0x8314E3A0
+
+src/loader/recovered_44.c:
+	.pdata      start:0x83091130 end:0x83091138
+	.text       start:0x831B1CF8 end:0x831B1D58
+	.text       start:0x832307A8 end:0x83230808
+
+src/loader/recovered_44_o1.c:
+	.pdata      start:0x8308DA28 end:0x8308DA30
+	.pdata      start:0x8308EA98 end:0x8308EAA0
+	.pdata      start:0x8308FCB0 end:0x8308FCB8
+	.text       start:0x830B4A00 end:0x830B4A30
+	.text       start:0x830D7E90 end:0x830D7EA8
+	.text       start:0x830EBAD0 end:0x830EBB18
+	.text       start:0x830F6C08 end:0x830F6C30
+	.text       start:0x83126A08 end:0x83126A90
+	.text       start:0x8314E520 end:0x8314E580
+	.text       start:0x8315DC68 end:0x8315DD18
+	.text       start:0x8315DED8 end:0x8315DFA8
+	.text       start:0x83175C88 end:0x83175D00
+	.text       start:0x83486630 end:0x83486670
