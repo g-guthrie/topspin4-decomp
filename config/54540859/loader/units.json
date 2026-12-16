@@ -16068,6 +16068,27 @@
       "symbols": {
         "fn_83154158": 136
       }
+    },
+    {
+      "source": "src/loader/byte_loops_38.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_83244730": 40,
+        "fn_8327F350": 32,
+        "fn_83329A58": 32
+      }
+    },
+    {
+      "source": "src/loader/loop_records_38_o1.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_830E54B8": 148,
+        "fn_8313D908": 272
+      }
     }
   ]
 }

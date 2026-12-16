@@ -9888,3 +9888,13 @@ src/loader/release_chain_83104AA8.c:
 src/loader/retain_match_83154158.c:
 	.pdata      start:0x8308EDE0 end:0x8308EDE8
 	.text       start:0x83154158 end:0x831541E0
+
+src/loader/byte_loops_38.c:
+	.text       start:0x83244730 end:0x83244758
+	.text       start:0x8327F350 end:0x8327F370
+	.text       start:0x83329A58 end:0x83329A78
+
+src/loader/loop_records_38_o1.c:
+	.pdata      start:0x8308E078 end:0x8308E080
+	.text       start:0x830E54B8 end:0x830E5550
+	.text       start:0x8313D908 end:0x8313DA18
