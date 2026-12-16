@@ -304,10 +304,17 @@ def loop_condition(text, updates):
     return re.sub(r'(?<!\w)(?:' + terms + r')(?!\w)', lambda m: updates[m[0]], text)
 
 
-def rotate_word(value, shift, source=None):
+def rotate_word(value, shift, source=None, mask=0xFFFFFFFF):
     """PowerPC word rotates operate on unsigned low 32 bits even after narrow loads."""
     if not shift:
         return value
+    # The caller applies the mask. Avoid duplicating the source if only
+    # one side of the rotation contributes to the selected bits.
+    wrapped = (1 << shift) - 1
+    if not (mask & wrapped):
+        return f'((unsigned int){value} << {shift})'
+    if not (mask & ~wrapped):
+        return f'((unsigned int){value} >> {32 - shift})'
     # A zero-extended byte or halfword cannot wrap until its top bit
     # crosses bit 31. Avoid duplicating the expression in large loops.
     if isinstance(source, V):
@@ -1492,14 +1499,14 @@ class Gen:
                 mask = ((1 << (me - mb + 1)) - 1) << (31 - me)
             else:
                 mask = 0xFFFFFFFF ^ (((1 << (mb - me - 1)) - 1) << (31 - mb + 1))
-            r = rotate_word(a, sh, regs.get(ops[1]))
+            r = rotate_word(a, sh, regs.get(ops[1]), mask)
             if not sh and a in self.masks:
                 setr(ops[0], f'({self.masks[a]} ? {hex(mask)} : 0)'); return
             setr(ops[0], f'({r} & {hex(mask)})'); return
         if mn == 'rlwimi':
             a = rd(ops[0]); b = rd(ops[1]); nohi(a, b); sh, mb, me = num(ops[2]), num(ops[3]), num(ops[4])
             mask = ((1 << (me - mb + 1)) - 1) << (31 - me) if mb <= me else 0xFFFFFFFF ^ (((1 << (mb - me - 1)) - 1) << (32 - mb))
-            r = rotate_word(b, sh, regs.get(ops[1]))
+            r = rotate_word(b, sh, regs.get(ops[1]), mask)
             setr(ops[0], f'(({r} & {hex(mask)}) | ({a} & {hex(~mask & 0xFFFFFFFF)}))'); return
         if mn == 'cntlzw':
             a = rd(ops[1]); nohi(a); setr(ops[0], ('clz', a)); return

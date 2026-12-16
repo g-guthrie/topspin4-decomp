@@ -322,6 +322,20 @@ class OpcodeTests(unittest.TestCase):
         self.assertIn("/ (int)a1", r["body"])
         self.assertIn(">> 2", r["body"])
 
+    def test_masked_rotates_keep_only_contributing_shift_terms(self):
+        # Inserting the low half in the high half discards all wrapped bits.
+        insert = gen(["rlwimi r3,r4,16,0,15", "blr"])["body"]
+        self.assertIn("<< 16", insert)
+        self.assertNotIn(">> 16", insert)
+        self.assertIn("0xffff", insert)
+        low = gen(["rlwinm r3,r3,16,16,31", "blr"])["body"]
+        self.assertIn(">> 16", low)
+        self.assertNotIn("<< 16", low)
+        split = gen(["rlwinm r3,r3,16,28,3", "blr"])["body"]
+        self.assertIn(">> 16", split)
+        self.assertIn("<< 16", split)
+        self.assertIn("0xf000000f", split)
+
     def test_rlwinm_mask(self):
         r = gen(["rlwinm r3,r3,3,0,27", "blr"])
         self.assertIn("0xfffffff0", r["body"])
