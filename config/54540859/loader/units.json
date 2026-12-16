@@ -16249,6 +16249,52 @@
       "symbols": {
         "fn_83451EF8": 320
       }
+    },
+    {
+      "source": "src/loader/recovered_49_83119928.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_83119928": 264
+      }
+    },
+    {
+      "source": "src/loader/recovered_49_83193E30.c",
+      "flags": [],
+      "symbols": {
+        "fn_83193E30": 160
+      }
+    },
+    {
+      "source": "src/loader/recovered_49_832A26A8.c",
+      "flags": [],
+      "symbols": {
+        "fn_832A26A8": 260
+      }
+    },
+    {
+      "source": "src/loader/recovered_49_833EA3D0.c",
+      "flags": [],
+      "symbols": {
+        "fn_833EA3D0": 24
+      }
+    },
+    {
+      "source": "src/loader/recovered_49_833EA3E8.c",
+      "flags": [],
+      "symbols": {
+        "fn_833EA3E8": 24
+      }
+    },
+    {
+      "source": "src/loader/recovered_49_8346CC58.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_8346CC58": 148
+      }
     }
   ]
 }

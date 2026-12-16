@@ -9994,3 +9994,24 @@ src/loader/recovered_48_83262160.c:
 src/loader/recovered_48_83451EF8.c:
 	.pdata      start:0x830995E0 end:0x830995E8
 	.text       start:0x83451EF8 end:0x83452038
+
+src/loader/recovered_49_83119928.c:
+	.pdata      start:0x8308D150 end:0x8308D158
+	.text       start:0x83119928 end:0x83119A30
+
+src/loader/recovered_49_83193E30.c:
+	.text       start:0x83193E30 end:0x83193ED0
+
+src/loader/recovered_49_832A26A8.c:
+	.pdata      start:0x83094420 end:0x83094428
+	.text       start:0x832A26A8 end:0x832A27B0
+
+src/loader/recovered_49_833EA3D0.c:
+	.text       start:0x833EA3D0 end:0x833EA3E8
+
+src/loader/recovered_49_833EA3E8.c:
+	.text       start:0x833EA3E8 end:0x833EA400
+
+src/loader/recovered_49_8346CC58.c:
+	.pdata      start:0x83099D28 end:0x83099D30
+	.text       start:0x8346CC58 end:0x8346CCF0
