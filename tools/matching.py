@@ -54518,6 +54518,30 @@ MATCHING_UNITS = (
             "fn_885DA130": 120,
         },
     },
+    {
+        "source": "src/xbox360/recovered_48_8822A548.c",
+        "object": "recovered_48_8822A548.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"fn_8822A548": 604},
+    },
+    {
+        "source": "src/xbox360/recovered_48_88234040.c",
+        "object": "recovered_48_88234040.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"fn_88234040": 592},
+    },
+    {
+        "source": "src/xbox360/recovered_48_885996B8.c",
+        "object": "recovered_48_885996B8.obj",
+        "extra_flags": ["/O1"],
+        "symbols": {"fn_885996B8": 116},
+    },
+    {
+        "source": "src/xbox360/recovered_48_885D0000.c",
+        "object": "recovered_48_885D0000.obj",
+        "extra_flags": ["/O1"],
+        "symbols": {"fn_885D0000": 140},
+    },
 )
 
 

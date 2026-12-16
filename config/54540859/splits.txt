@@ -61895,3 +61895,19 @@ src/xbox360/recovered_47_o1.c:
 	.text       start:0x8858C0C8 end:0x8858C13C
 	.text       start:0x8858CBA0 end:0x8858CCD8
 	.text       start:0x885DA130 end:0x885DA1A8
+
+src/xbox360/recovered_48_8822A548.c:
+	.pdata      start:0x8810DC20 end:0x8810DC28
+	.text       start:0x8822A548 end:0x8822A7A4
+
+src/xbox360/recovered_48_88234040.c:
+	.pdata      start:0x8810DF60 end:0x8810DF68
+	.text       start:0x88234040 end:0x88234290
+
+src/xbox360/recovered_48_885996B8.c:
+	.pdata      start:0x8811E180 end:0x8811E188
+	.text       start:0x885996B8 end:0x8859972C
+
+src/xbox360/recovered_48_885D0000.c:
+	.pdata      start:0x8811F220 end:0x8811F228
+	.text       start:0x885D0000 end:0x885D008C
