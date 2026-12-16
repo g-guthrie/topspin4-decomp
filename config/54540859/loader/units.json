@@ -16050,6 +16050,15 @@
       "symbols": {
         "fn_831F4AE0": 72
       }
+    },
+    {
+      "source": "src/loader/release_chain_83104AA8.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_83104AA8": 240
+      }
     }
   ]
 }

@@ -9880,3 +9880,7 @@ src/loader/packed_limits_33_o1.c:
 
 src/loader/mark_flag_831F4AE0.c:
 	.text       start:0x831F4AE0 end:0x831F4B28
+
+src/loader/release_chain_83104AA8.c:
+	.pdata      start:0x8308C108 end:0x8308C110
+	.text       start:0x83104AA8 end:0x83104B98
