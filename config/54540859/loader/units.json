@@ -16041,6 +16041,15 @@
       "symbols": {
         "fn_830B14B8": 112
       }
+    },
+    {
+      "source": "src/loader/mark_flag_831F4AE0.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_831F4AE0": 72
+      }
     }
   ]
 }

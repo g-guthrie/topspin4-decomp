@@ -9877,3 +9877,6 @@ src/loader/packed_limits_33.c:
 
 src/loader/packed_limits_33_o1.c:
 	.text       start:0x830B14B8 end:0x830B1528
+
+src/loader/mark_flag_831F4AE0.c:
+	.text       start:0x831F4AE0 end:0x831F4B28
