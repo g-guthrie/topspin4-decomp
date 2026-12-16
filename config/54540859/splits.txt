@@ -61822,3 +61822,14 @@ src/xbox360/close_paths_42.c:
 src/xbox360/close_paths_42_o1.c:
 	.pdata      start:0x88134210 end:0x88134218
 	.text       start:0x889D01A0 end:0x889D01F0
+
+src/xbox360/validated_dispatch_43.c:
+	.pdata      start:0x88130CE8 end:0x88130CF0
+	.pdata      start:0x88130CF0 end:0x88130CF8
+	.pdata      start:0x881316C0 end:0x881316C8
+	.text       start:0x8892DB10 end:0x8892DC70
+	.text       start:0x8893F548 end:0x8893F5D8
+
+src/xbox360/validated_dispatch_43_o1.c:
+	.pdata      start:0x8811F708 end:0x8811F710
+	.text       start:0x885E0718 end:0x885E0878

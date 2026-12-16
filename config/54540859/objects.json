@@ -20760,6 +20760,14 @@
       "src/xbox360/close_paths_42_o1.c": {
         "status": "Matching",
         "source": "xbox360/close_paths_42_o1.c"
+      },
+      "src/xbox360/validated_dispatch_43.c": {
+        "status": "Matching",
+        "source": "xbox360/validated_dispatch_43.c"
+      },
+      "src/xbox360/validated_dispatch_43_o1.c": {
+        "status": "Matching",
+        "source": "xbox360/validated_dispatch_43_o1.c"
       }
     }
   }
