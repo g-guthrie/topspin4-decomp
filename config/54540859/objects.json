@@ -20744,6 +20744,14 @@
       "src/xbox360/call_paths_40_o1.c": {
         "status": "Matching",
         "source": "xbox360/call_paths_40_o1.c"
+      },
+      "src/xbox360/lua_member_8885EC68.c": {
+        "status": "Matching",
+        "source": "xbox360/lua_member_8885EC68.c"
+      },
+      "src/xbox360/conditional_calls_41_o1.c": {
+        "status": "Matching",
+        "source": "xbox360/conditional_calls_41_o1.c"
       }
     }
   }

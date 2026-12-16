@@ -54407,6 +54407,23 @@ MATCHING_UNITS = (
             "fn_88567748": 76,
         },
     },
+    {
+        "source": "src/xbox360/lua_member_8885EC68.c",
+        "object": "lua_member_8885EC68.obj",
+        "symbols": {"fn_8885EC68": 112},
+    },
+    {
+        "source": "src/xbox360/conditional_calls_41_o1.c",
+        "object": "conditional_calls_41_o1.obj",
+        "extra_flags": ["/O1"],
+        "symbols": {
+            "fn_88400608": 100,
+            "fn_88400670": 100,
+            "fn_885E5FB8": 108,
+            "fn_885E63A0": 116,
+            "fn_885E6428": 116,
+        },
+    },
 )
 
 

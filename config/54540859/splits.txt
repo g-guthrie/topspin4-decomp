@@ -61796,3 +61796,19 @@ src/xbox360/call_paths_40_o1.c:
 	.pdata      start:0x8811CDD8 end:0x8811CDE0
 	.text       start:0x883EA4E0 end:0x883EA5B0
 	.text       start:0x88567748 end:0x88567794
+
+src/xbox360/lua_member_8885EC68.c:
+	.pdata      start:0x8812CE28 end:0x8812CE30
+	.text       start:0x8885EC68 end:0x8885ECD8
+
+src/xbox360/conditional_calls_41_o1.c:
+	.pdata      start:0x88115E48 end:0x88115E50
+	.pdata      start:0x88115E50 end:0x88115E58
+	.pdata      start:0x8811F988 end:0x8811F990
+	.pdata      start:0x8811F9B8 end:0x8811F9C0
+	.pdata      start:0x8811F9C0 end:0x8811F9C8
+	.text       start:0x88400608 end:0x8840066C
+	.text       start:0x88400670 end:0x884006D4
+	.text       start:0x885E5FB8 end:0x885E6024
+	.text       start:0x885E63A0 end:0x885E6414
+	.text       start:0x885E6428 end:0x885E649C
