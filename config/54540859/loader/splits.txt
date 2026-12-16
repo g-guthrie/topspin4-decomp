@@ -9947,3 +9947,23 @@ src/loader/recovered_44_o1.c:
 src/loader/recovered_45_o1.c:
 	.text       start:0x83101DD8 end:0x83101E78
 	.text       start:0x831444C0 end:0x83144508
+
+src/loader/recovered_46.c:
+	.pdata      start:0x83092320 end:0x83092328
+	.pdata      start:0x83093D50 end:0x83093D58
+	.pdata      start:0x83095568 end:0x83095570
+	.text       start:0x832188D0 end:0x83218980
+	.text       start:0x83279BF0 end:0x83279CE0
+	.text       start:0x8332B0D8 end:0x8332B148
+
+src/loader/recovered_46_o1.c:
+	.pdata      start:0x8308A580 end:0x8308A588
+	.pdata      start:0x8308D228 end:0x8308D230
+	.pdata      start:0x8308D3B8 end:0x8308D3C0
+	.pdata      start:0x8308F408 end:0x8308F410
+	.pdata      start:0x8308F668 end:0x8308F670
+	.text       start:0x830AE788 end:0x830AE828
+	.text       start:0x8311B628 end:0x8311B6C8
+	.text       start:0x8311E288 end:0x8311E2F0
+	.text       start:0x83160408 end:0x83160498
+	.text       start:0x83166680 end:0x83166790
