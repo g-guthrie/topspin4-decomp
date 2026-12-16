@@ -3199,15 +3199,18 @@ def drop_unused_phis(stmts, phis, fphis):
 
 
 def gen(lines_all, env, mode=0, orient=0, infer_signed=True, vol=0, rbrk=False, cjoin=False, vret=False, volz=False,
-        xjoin=True):
-    """`vret` (variant w): returns and tail calls are void (r3 is never a result).
+        xjoin=True, ljoin=False):
+    """`ljoin` (variant j) looks for shared loop tails on the first attempt.
+    `vret` (variant w): returns and tail calls are void (r3 is never a result).
     `volz` (variant z): see post_volz.  `xjoin` False (variant x) restores the pre-T1
     structurizer, which duplicated the shared tails of arms that left a loop."""
     Gen.rbrk = rbrk; Gen.cjoin = cjoin; Gen.vret = vret; Gen.xjoin = xjoin
+    Gen.ljoin = ljoin
     try:
         res = _gen(lines_all, env, mode, orient, infer_signed, vol)
     finally:
         Gen.rbrk = False; Gen.cjoin = False; Gen.vret = False; Gen.xjoin = True
+        Gen.ljoin = False
     if volz:
         b = post_volz(res['body'])
         if b == res['body']:
@@ -3228,7 +3231,7 @@ def _gen(lines_all, env, mode=0, orient=0, infer_signed=True, vol=0):
     try:
         return u64_params(_gen1(lines_all, env, mode, orient, infer_signed, vol))
     except Skip as e:
-        if str(e) != 'irregular exit':
+        if Gen.ljoin or str(e) != 'irregular exit':
             raise
     Gen.ljoin = True
     try:

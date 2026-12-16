@@ -1389,6 +1389,32 @@ class K6Tests(unittest.TestCase):
         self.assertIn("while (", gen(t, mode=2)["body"])
         self.assertFalse(translate.Gen.ljoin)
 
+    def test_loop_join_variant_shares_update_after_two_early_returns(self):
+        b = lambda m, i: f"{m} 0x0 -> {tgt(i)}"
+        t = ["lwz r6,0(r3)", "cmpwi cr6,r6,4", b("beq cr6,", 7),
+             "cmpwi cr6,r6,0", b("beq cr6,", 17), "addi r6,r6,2", b("b", 10),
+             "cmpwi cr6,r4,1", b("beq cr6,", 17), "addi r6,r6,3",
+             "stw r6,8(r3)", "addi r3,r3,12", "subic. r4,r4,1", b("beq", 15),
+             b("b", 0), "li r3,1", "blr", "li r3,0", "blr"]
+        class Disasm:
+            def lines(self, name):
+                return prog(t)
+
+        def body(variant):
+            result, errors = run.translate_all([("example", BASE, 4 * len(t))], Disasm(), ENV, variant)
+            self.assertFalse(errors)
+            return result[BASE]["body"]
+
+        joined = body("20j")
+        self.assertEqual(joined.count("+ 8) ="), 1)
+        self.assertEqual(joined.count("+ 12)"), 1)
+        self.assertEqual(joined.count("return 0;"), 2)
+        self.assertIn("return 1;", joined)
+        self.assertIn("+ 2)", joined)
+        self.assertIn("+ 3)", joined)
+        self.assertEqual(body("20").count("+ 8) ="), 2)
+        self.assertFalse(translate.Gen.ljoin)
+
     def test_both_arms_break(self):
         b = lambda m, i: f"{m} 0x0 -> {tgt(i)}"
         t = ["li r4,0", "lwz r11,0(r3)", "cmpwi cr6,r11,0", b("bne cr6,", 10), "cmpwi cr6,r5,1", b("beq cr6,", 8),
