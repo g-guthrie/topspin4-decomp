@@ -61738,3 +61738,27 @@ src/xbox360/loop_paths_36_o1.c:
 src/xbox360/renderer_handle_887696F8.c:
 	.pdata      start:0x881273C8 end:0x881273D0
 	.text       start:0x887696F8 end:0x88769794
+
+src/xbox360/loop_records_38.c:
+	.pdata      start:0x881120E0 end:0x881120E8
+	.pdata      start:0x8811B120 end:0x8811B128
+	.pdata      start:0x88128E80 end:0x88128E88
+	.pdata      start:0x8812D9A0 end:0x8812D9A8
+	.pdata      start:0x8812FD40 end:0x8812FD48
+	.text       start:0x8830B458 end:0x8830B4C4
+	.text       start:0x884DCFA8 end:0x884DD03C
+	.text       start:0x887AE3D0 end:0x887AE430
+	.text       start:0x88881D70 end:0x88881E28
+	.text       start:0x888FA0F8 end:0x888FA1B0
+
+src/xbox360/loop_records_38_o1.c:
+	.pdata      start:0x88111338 end:0x88111340
+	.pdata      start:0x88111380 end:0x88111388
+	.pdata      start:0x881157D0 end:0x881157D8
+	.pdata      start:0x88117060 end:0x88117068
+	.pdata      start:0x8811D138 end:0x8811D140
+	.text       start:0x882DDED8 end:0x882DDF2C
+	.text       start:0x882DE1F8 end:0x882DE24C
+	.text       start:0x883EE528 end:0x883EE5B0
+	.text       start:0x88431B10 end:0x88431B88
+	.text       start:0x8856F7D8 end:0x8856F838
