@@ -16185,6 +16185,70 @@
         "fn_83160408": 140,
         "fn_83166680": 272
       }
+    },
+    {
+      "source": "src/loader/recovered_48_830C0760.c",
+      "flags": [],
+      "symbols": {
+        "fn_830C0760": 36
+      }
+    },
+    {
+      "source": "src/loader/recovered_48_831C6BA8.c",
+      "flags": [
+        "/Oc"
+      ],
+      "symbols": {
+        "fn_831C6BA8": 28
+      }
+    },
+    {
+      "source": "src/loader/recovered_48_831F5800.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_831F5800": 140
+      }
+    },
+    {
+      "source": "src/loader/recovered_48_83251978.c",
+      "flags": [],
+      "symbols": {
+        "fn_83251978": 112
+      }
+    },
+    {
+      "source": "src/loader/recovered_48_832580E8.c",
+      "flags": [],
+      "symbols": {
+        "fn_832580E8": 24
+      }
+    },
+    {
+      "source": "src/loader/recovered_48_832616B8.c",
+      "flags": [
+        "/Oc"
+      ],
+      "symbols": {
+        "fn_832616B8": 28
+      }
+    },
+    {
+      "source": "src/loader/recovered_48_83262160.c",
+      "flags": [],
+      "symbols": {
+        "fn_83262160": 260
+      }
+    },
+    {
+      "source": "src/loader/recovered_48_83451EF8.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_83451EF8": 320
+      }
     }
   ]
 }

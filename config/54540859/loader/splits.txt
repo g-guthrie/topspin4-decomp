@@ -9967,3 +9967,30 @@ src/loader/recovered_46_o1.c:
 	.text       start:0x8311E288 end:0x8311E2F0
 	.text       start:0x83160408 end:0x83160498
 	.text       start:0x83166680 end:0x83166790
+
+src/loader/recovered_48_830C0760.c:
+	.text       start:0x830C0760 end:0x830C0788
+
+src/loader/recovered_48_831C6BA8.c:
+	.text       start:0x831C6BA8 end:0x831C6BC8
+
+src/loader/recovered_48_831F5800.c:
+	.pdata      start:0x83091D30 end:0x83091D38
+	.text       start:0x831F5800 end:0x831F5890
+
+src/loader/recovered_48_83251978.c:
+	.text       start:0x83251978 end:0x832519E8
+
+src/loader/recovered_48_832580E8.c:
+	.text       start:0x832580E8 end:0x83258100
+
+src/loader/recovered_48_832616B8.c:
+	.text       start:0x832616B8 end:0x832616D8
+
+src/loader/recovered_48_83262160.c:
+	.pdata      start:0x830938F0 end:0x830938F8
+	.text       start:0x83262160 end:0x83262268
+
+src/loader/recovered_48_83451EF8.c:
+	.pdata      start:0x830995E0 end:0x830995E8
+	.text       start:0x83451EF8 end:0x83452038
