@@ -9853,3 +9853,17 @@ src/loader/ordered_stack_21_o1.c:
 src/loader/clamp_offsets_24.c:
 	.pdata      start:0x8309B2F8 end:0x8309B308
 	.text       start:0x834E9C88 end:0x834E9E28
+
+src/loader/pack_descriptor.c:
+	.pdata      start:0x83095A98 end:0x83095AA0
+	.text       start:0x83353478 end:0x833534F8
+
+src/loader/word_fields_33_o1.c:
+	.pdata      start:0x8308B2E8 end:0x8308B2F0
+	.pdata      start:0x8308D9E0 end:0x8308D9F0
+	.text       start:0x830B0BA8 end:0x830B0BE8
+	.text       start:0x830C7F18 end:0x830C7F40
+	.text       start:0x830D7D08 end:0x830D7D80
+	.text       start:0x83126060 end:0x83126218
+	.text       start:0x83423740 end:0x834239D0
+	.text       start:0x83427768 end:0x83427890
