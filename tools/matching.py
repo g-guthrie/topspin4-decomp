@@ -54760,6 +54760,14 @@ MATCHING_UNITS = (
             "fn_888DC320": 180,
         },
     },
+    {
+        "source": "src/xbox360/recovered_88.c",
+        "object": "recovered_88.obj",
+        "symbols": {
+            "fn_88162CC8": 384,
+            "fn_881A84E8": 384,
+        },
+    },
 )
 
 
