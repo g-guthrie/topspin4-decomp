@@ -20018,5 +20018,18 @@
   "symbols": {
    "fn_883FEA58": 84
   }
+ },
+ {
+  "source": "src/xbox360/recovered_69_double.c",
+  "object": "recovered_69_double.obj",
+  "context": [],
+  "flags": [
+   "/Os"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "fn_883996F0": 20
+  }
  }
 ]

@@ -54682,6 +54682,15 @@ MATCHING_UNITS = (
             "fn_885B79D8": 228,
         },
     },
+    {
+        "source": "src/xbox360/recovered_69_o1.c",
+        "object": "recovered_69_o1.obj",
+        "extra_flags": ["/O1"],
+        "symbols": {
+            "fn_88595880": 152,
+            "fn_885B85F8": 104,
+        },
+    },
 )
 
 
