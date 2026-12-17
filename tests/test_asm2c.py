@@ -518,6 +518,18 @@ class RunTests(unittest.TestCase):
         self.assertEqual(files, [[1, 3], [2]])
         self.assertEqual(run.split_files([1, 2, 3], matched, names, 1), [[1], [2], [3]])
 
+    def test_double_literal_keeps_low_word_and_alignment(self):
+        class Image:
+            secs = [('.rdata', 0x83000000, 16, 16, 0)]
+
+            def words(self, addr, size):
+                return (0x3ff00000, 1)
+
+        expr = '*(double *)lbl_83000000'
+        self.assertEqual(run.float_literals(expr, Image()), '(1.0000000000000002)')
+        unaligned = '*(double *)lbl_83000004'
+        self.assertEqual(run.float_literals(unaligned, Image()), unaligned)
+
     def test_literal_candidates_only_read_aligned_constant_data(self):
         class Image:
             secs = [('.rdata', 0x88000000, 32, 28, 0), ('.data', 0x88000020, 4, 4, 0)]

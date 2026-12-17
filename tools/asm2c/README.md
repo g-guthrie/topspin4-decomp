@@ -49,7 +49,7 @@ tried before for that flag set. A variant is `<mode><orient>[letters]`:
 
 Use `--float-image orig/54540859/Swing_DLL.dll` for an additional pass over
 the same candidates after the normal run. Supply the corresponding module PE.
-This tries aligned, finite, normal single-precision constants and positive zero
+This tries aligned, finite, normal single- and double-precision constants and positive zero
 from read-only data in place of nonvolatile loads. The ordinary compiler and
 relocation checks still decide which candidates match.
 

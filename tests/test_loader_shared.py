@@ -40,6 +40,25 @@ class LoaderSharedTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             bind_float_literals(obj, refs, [site], {}, image)
 
+    def test_double_literal_checks_both_words_and_symbol_width(self):
+        data = struct.pack(">d", -0.75)
+        symbol = dict(name="__real@" + data.hex(), section=1, value=0)
+        section = dict(name=".rdata", data=data, rel=[])
+        obj = dict(symbols={3: symbol}, sections=[section])
+        image = Mock()
+        image.words.return_value = (0xbfe80000, 0)
+        sites = [dict(offset=8, kind="REFHI", symbol_va=0x83001000, addends=[0])]
+        refs = [(8, 3, 16), (8, 0, 18)]
+        bind_float_literals(obj, refs, sites, {}, image)
+        image.words.assert_called_once_with(0x83001000, 8)
+        image.words.return_value = (0xbfe80000, 1)
+        with self.assertRaises(ValueError):
+            bind_float_literals(obj, refs, sites, {}, image)
+        image.words.return_value = (0xbfe80000,)
+        section["data"] = data[:4]
+        with self.assertRaises(ValueError):
+            bind_float_literals(obj, refs, sites, {}, image)
+
     def test_flat_launcher_maps_the_rva_instead_of_the_disk_offset(self):
         image = bytearray(0x304)
         struct.pack_into("<I", image, 0x3c, 0x40)

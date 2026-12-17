@@ -122,24 +122,29 @@ def frame_select(res, dis, a2name, work, tag, flags, jobs, chunk=200, stats=None
 
 
 _FLOAT_READ = re.compile(
-    r'\*\(float \*\)(?:lbl_([0-9A-F]{8})\b|\(\(char \*\)\(ts4_word\)\(\(ts4_word\)lbl_([0-9A-F]{8})\) \+ (\d+)\))'
+    r'\*\((float|double) \*\)(?:lbl_([0-9A-F]{8})\b|\(\(char \*\)\(ts4_word\)\(\(ts4_word\)lbl_([0-9A-F]{8})\) \+ (\d+)\))'
     r'(?!\s*(?:=(?!=)|[+*/-]=))')
 
 
 def float_literals(body, image):
-    """Try exact binary32 literals for nonvolatile reads of aligned .rdata."""
+    """Try exact binary32/64 literals for nonvolatile reads of aligned .rdata."""
     def replace(match):
-        addr = int(match[1] or match[2], 16) + int(match[3] or 0)
-        if addr % 4 or not any(name == '.rdata' and base <= addr <= base + min(vs, rs) - 4
-                               for name, base, vs, rs, _ in image.secs):
+        addr = int(match[2] or match[3], 16) + int(match[4] or 0)
+        single = match[1] == 'float'
+        size = 4 if single else 8
+        if addr % size or not any(name == '.rdata' and base <= addr <= base + min(vs, rs) - size
+                                  for name, base, vs, rs, _ in image.secs):
             return match[0]
-        bits, = image.words(addr, 4)
+        data = struct.pack('>I' if single else '>II', *image.words(addr, size))
+        bits = int.from_bytes(data, 'big')
         # Skip nonfinite values, subnormals and negative zero.
-        exponent = (bits >> 23) & 255
-        if exponent == 255 or (exponent == 0 and bits):
+        shift, mask = (23, 255) if single else (52, 2047)
+        exponent = (bits >> shift) & mask
+        if exponent == mask or (exponent == 0 and bits):
             return match[0]
-        value, = struct.unpack('>f', struct.pack('>I', bits))
-        return f'({value!r}f)'
+        value, = struct.unpack('>f' if single else '>d', data)
+        suffix = 'f' if single else ''
+        return f'({value!r}{suffix})'
     return _FLOAT_READ.sub(replace, body)
 
 

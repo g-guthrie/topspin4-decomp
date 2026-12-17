@@ -134,7 +134,7 @@ def seed_registry(seed_text, names):
 
 
 def bind_float_literals(rebuilt, refs, original, names, image):
-    """Resolve MSVC single-precision pool symbols at corresponding REFHI sites."""
+    """Resolve MSVC single- and double-precision pool symbols at corresponding REFHI sites."""
     sites = {e["offset"]: e for e in original if e["kind"] == "REFHI"}
     for offset, index, kind in refs:
         if kind != 16:
@@ -151,10 +151,10 @@ def bind_float_literals(rebuilt, refs, original, names, image):
             raise ValueError(f"{name}: missing constant definition")
         sec = rebuilt["sections"][sym["section"] - 1]
         data = sec["data"]
-        # Only accept a standalone read-only word with no internal relocations.
-        if (sec["name"] != ".rdata" or sym["value"] or sec["rel"] or len(data) != 4
+        # Only accept a standalone read-only float or double with no internal relocations.
+        if (sec["name"] != ".rdata" or sym["value"] or sec["rel"] or len(data) not in (4, 8)
                 or name != "__real@" + data.hex()
-                or image.words(address, 4) != struct.unpack(">I", data)):
+                or image.words(address, len(data)) != struct.unpack(">I" if len(data) == 4 else ">II", data)):
             raise ValueError(f"{name}: literal differs from original at {address:08X}")
         if names.setdefault(name, address) != address:
             raise ValueError(f"{name}: conflicting literal addresses")
