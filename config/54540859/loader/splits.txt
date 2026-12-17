@@ -10141,3 +10141,6 @@ src/loader/recovered_81_o1.c:
 src/loader/recovered_85_o1.c:
 	.pdata      start:0x8308DB68 end:0x8308DB70
 	.text       start:0x8312ADC8 end:0x8312AE60
+
+src/loader/recovered_87.c:
+	.text       start:0x832D9408 end:0x832D94F8

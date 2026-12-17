@@ -16501,6 +16501,13 @@
       "symbols": {
         "fn_8312ADC8": 152
       }
+    },
+    {
+      "source": "src/loader/recovered_87.c",
+      "flags": [],
+      "symbols": {
+        "fn_832D9408": 236
+      }
     }
   ]
 }
