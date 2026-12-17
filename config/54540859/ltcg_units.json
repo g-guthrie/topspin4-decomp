@@ -20077,5 +20077,25 @@
   "symbols": {
    "fn_886C7C28": 120
   }
+ },
+ {
+  "source": "src/xbox360/swing_idle_window.c",
+  "object": "swing_idle_window.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/w8c_a.c",
+   "flags(/Ob1):src/xbox360/gp7_anim_busy.cpp",
+   "flags(/Ob1):src/xbox360/swing_layer_window_ctx.c",
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "ts4_anim_layer_index_886C66C0"
+  ],
+  "symbols": {
+   "fn_886C7DD8": 160
+  }
  }
 ]

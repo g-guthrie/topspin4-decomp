@@ -154,6 +154,16 @@ int sc_layer_walk(const ScLayer *const *stack, int count, int selected, int *ind
 float sc_layer_weight(const ScLayer *layer, float fallback);
 int sc_idle_before(const ScLayer *layer, float now, float delay);
 
+typedef struct {
+    uint8_t fc0, fc1;
+    int32_t value_3bc;
+} ScIdleFlags;
+
+/* 886A49C4: after the receiver timing update. Failed gates preserve state. */
+void sc_idle_flags(ScIdleFlags *flags, const ScLayer *layer, float now, float delay,
+                   uint8_t blocked, float local_x, float receiver_c6c, uint32_t side);
+
+
 /* Resolved 48-byte layer records, with 64 XYZW samples per track.
  * Times are finite, nonnegative and sorted. */
 typedef struct {

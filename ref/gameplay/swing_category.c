@@ -927,3 +927,18 @@ int sc_idle_before(const ScLayer *layer, float now, float delay)
     return layer && layer->tag == 0x7C161A2Bu &&
            signbit((delay + 20.0f) - (layer->end - now));
 }
+
+void sc_idle_flags(ScIdleFlags *flags, const ScLayer *layer, float now, float delay,
+                   uint8_t blocked, float local_x, float receiver_c6c, uint32_t side)
+{
+    if (blocked || !signbit(-800.0f - local_x))
+        return;
+    int positive = signbit(200.0f - receiver_c6c) != 0;
+    int negative = signbit(receiver_c6c + 200.0f) != 0;
+    if (!(positive || negative) || !sc_idle_before(layer, now, delay))
+        return;
+    int left = side == 0xDA554856u;
+    flags->fc0 = left ? positive : negative;
+    flags->fc1 = left ? negative : positive;
+    flags->value_3bc = 40;
+}

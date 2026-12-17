@@ -506,6 +506,13 @@ static void test_layer_selection(void)
     CHECK(sc_idle_before(&b, 5, 4.5f));
     CHECK(!sc_idle_before(&b, 5, 5));
     CHECK(!sc_idle_before(&c, 5, 0));
+    ScIdleFlags flags = {2, 3, 17};
+    sc_idle_flags(&flags, &b, 5, 5, 0, -799, 201, 0xDA554856u);
+    CHECK(flags.fc0 == 2 && flags.fc1 == 3 && flags.value_3bc == 17);
+    sc_idle_flags(&flags, &b, 5, 4, 0, -799, 201, 0xDA554856u);
+    CHECK(flags.fc0 == 1 && flags.fc1 == 0 && flags.value_3bc == 40);
+    sc_idle_flags(&flags, &b, 5, 4, 0, -799, 201, 0x750B5A10u);
+    CHECK(flags.fc0 == 0 && flags.fc1 == 1);
 }
 
 static void test_motion_keys(void)

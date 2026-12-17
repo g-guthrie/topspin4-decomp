@@ -62110,3 +62110,7 @@ src/xbox360/recovered_89.c:
 src/xbox360/swing_layer_weight.c:
 	.pdata      start:0x88124A98 end:0x88124AA0
 	.text       start:0x886C7C28 end:0x886C7CA0
+
+src/xbox360/swing_idle_window.c:
+	.pdata      start:0x88124AA8 end:0x88124AB0
+	.text       start:0x886C7DD8 end:0x886C7E78

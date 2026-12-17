@@ -20956,6 +20956,10 @@
       "src/xbox360/swing_layer_weight.c": {
         "status": "Matching",
         "source": "xbox360/swing_layer_weight.c"
+      },
+      "src/xbox360/swing_idle_window.c": {
+        "status": "Matching",
+        "source": "xbox360/swing_idle_window.c"
       }
     }
   }

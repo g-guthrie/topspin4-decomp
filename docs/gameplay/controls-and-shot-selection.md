@@ -1055,11 +1055,25 @@ default. The Xbox compiler matches all 120 bytes of 0x886C7C28 using
 `swing_layer_window_ctx.c` supplies compiler context only.
 For Idle (0x7C161A2B), 0x886C7DD8 tests the sign of
 `(delay + 20) - (end - now)`. Equality does not trigger it.
+The 160-byte Idle test matches in `src/xbox360/swing_idle_window.c`.
+Writing the threshold as 20.0f preserves operand order in the Xbox
+compiler. The time-window helper remains link context only.
+
+After the timing update at 0x886A49C0, the caller requires a zero input
+byte, local X (state +0x8E0) above −800 and a value at +0xC6C strictly
+outside [−200, 200]. The Idle test takes the frame delay at +0xCF0.
+On success, for Left (0xDA554856), a positive crossing sets +0xFC0
+and clears +0xFC1. A negative crossing reverses the pair. Other side
+values reverse this mapping. The actor word +0x3BC becomes 40.
+Failed gates leave these three fields alone. This does not identify the
+downstream action or the units of +0xC6C.
 
 Run `python3 tools/check_layer_selection.py` with the local Swing image.
 It checks the selected index, weight, Idle test, cleared vectors and
 order of calls to 0x886D4978. The harness records each visit without
-executing the event generator. It skips the walk when no layer is
+executing the event generator. A separate replay starts at 0x886A49C4
+with the upstream timing values supplied and checks both flags and
+the actor word. It skips the walk when no layer is
 selected, since the original walk assumes a valid index.
 
 **Player motion before the grid query.** Swing 0x886D7D08 compares the
