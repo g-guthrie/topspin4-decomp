@@ -1041,6 +1041,35 @@ across 1,024 flag combinations. The test checks the complete query sequence
 and final flags. It supplies the result of `0x886DAA48` and does not test
 the row condition evaluator or physical clip fit.
 
+**Event time versus playback frame.** The dispatch in `0x886DAA48`
+first checks animation state +0x3B5. Only when enabled does it call
+`0x886D9958`. It selects channel 0 for immediate play or 1 for autoswing
+and rejects an invalid entry (entry +0x1C clear). For channel 1 the key
+index (+0x0C) selects a 24-byte record. The code interpolates its +0x0C
+and +0x10 floats with entry +0x10, then subtracts host +0x48. The window
+comparison uses this **float**. The return on deferral uses the truncated
+integer. Thus 5.2 frames against a five-frame window returns 5 without
+starting. This sets the default due latch (5 < 8), making the next eligible
+walk immediate. A separate suppression argument prevents selection even in
+the window. The preference loop passes zero for that argument.
+
+On selection, `0x886CEA10` truncates entry +0x18 to a playback frame.
+It subtracts one on equality with state +0x404, then tests the resulting
+frame against +0x400 and subtracts one again on equality. This is ordered,
+not a loop. For a truncated frame of 9, history (9, 8) publishes 7 while
+(8, 9) publishes 8. The routine sets the host dirty byte and frame, maps
+the +0x0E slot index through 12-byte records, writes state +0x448 and calls
+the flag resolver. On return a nonnegative slot selects the +0x48/+0x4C
+angle limits of a 140-byte clip record for state +0x44C/+0x450.
+
+`sc_clip_decide` models the post-search decisions and writes. The caller
+supplies the resolved slot and angle limits. Run
+`python3 tools/check_clip_decision.py` with Unicorn 2 and the local image
+to compare 4,608 cases against the original dispatch and publisher. The
+checker supplies synthetic search records and intercepts the flag resolver.
+It checks both call sites, but does not verify candidate ranking, flag
+resolution or the physical fit of an animation.
+
 Every shipped Fatality row is row 0 with EasyAutoSwing = 1, so a held button always queries Fatality
 immediately.
 

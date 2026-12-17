@@ -199,6 +199,60 @@ static void test_clip_query_flags(void)
     CHECK(r.started && !f.player_8c && !f.partner_8c);
 }
 
+typedef struct {
+    ScClipCandidate clip;
+    ScClipPlayback playback;
+} ClipFixture;
+
+static int query_candidate(void *user, uint32_t category, uint32_t level, int automatic, int window)
+{
+    ClipFixture *fixture = user;
+    CHECK(category == CAT_A && level == 8);
+    return sc_clip_decide(&fixture->clip, automatic, window, 0, &fixture->playback);
+}
+
+static void test_clip_decision(void)
+{
+    ClipFixture fixture = {
+        .clip = {.enabled = 1, .valid = 1, .key_lo = 1, .key_hi = 21, .blend = 0.51f,
+                 .base = 6, .playback = 9.75f, .slot_id = 2, .angle_left = -0.25f, .angle_right = 0.5f},
+        .playback = {.previous_frame = 9, .last_frame = 8, .selected_slot = -1}
+    };
+    ScClipPlayback *p = &fixture.playback;
+    ScClipCandidate *c = &fixture.clip;
+    /* The unrounded 5.2 is outside the window, even though the returned delay is 5. */
+    CHECK(sc_clip_decide(c, 1, 5, 0, p) == 5 && !p->dirty);
+    ScInputs in = base_inputs();
+    ScTuning tuning;
+    sc_default_tuning(&tuning);
+    ScWalkFrame frame = {.rally_active = 1, .player_8c = 1};
+    ScRow row = {CAT_A, 0, SC_COND_NONE, 0, 0};
+    uint32_t level = 8;
+    ScResult r = sc_walk_step(&frame, &row, 1, &in, &tuning, 1, 0, query_candidate, &fixture, &level, 1);
+    CHECK(!r.started && r.autoswing_due && !p->dirty && frame.player_8c);
+    r = sc_walk_step(&frame, &row, 1, &in, &tuning, 1, 0, query_candidate, &fixture, &level, 1);
+    CHECK(r.started && p->dirty && !frame.player_8c && p->channel == 0);
+    CHECK(p->published_frame == 7 && p->selected_slot == 2);
+    CHECK(p->angle_left == -0.25f && p->angle_right == 0.5f);
+
+    p->dirty = 0;
+    p->previous_frame = 8;
+    p->last_frame = 9;
+    c->blend = 0.5f;
+    c->angle_left = -1;
+    c->slot_id = -1;
+    CHECK(sc_clip_decide(c, 1, 5, 1, p) == 5 && !p->dirty);
+    CHECK(sc_clip_decide(c, 0, 5, 1, p) == -1 && !p->dirty);
+    CHECK(sc_clip_decide(c, 1, 5, 0, p) == 0 && p->dirty && p->channel == 1);
+    CHECK(p->published_frame == 8 && p->selected_slot == -1 && p->angle_left == -0.25f);
+    p->dirty = 0;
+    c->valid = 0;
+    CHECK(sc_clip_decide(c, 0, 3, 0, p) == -1 && !p->dirty);
+    c->valid = 1;
+    c->enabled = 0;
+    CHECK(sc_clip_decide(c, 1, 5, 0, p) == -1 && !p->dirty);
+}
+
 static void test_g8(void)
 {
     /* request modes */
@@ -264,6 +318,7 @@ int main(void)
     test_walk();
     test_walk_frames();
     test_clip_query_flags();
+    test_clip_decision();
     if (fails)
         return 1;
     printf("swing_category ok\n");

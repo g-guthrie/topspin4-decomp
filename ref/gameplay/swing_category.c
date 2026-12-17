@@ -95,6 +95,38 @@ int sc_class(int is_volley, int is_smash, uint32_t shot_id, int require_finesse)
     return require_finesse ? 1 : 0;
 }
 
+int sc_clip_decide(const ScClipCandidate *clip, int automatic, int window,
+                   int suppress_start, ScClipPlayback *playback)
+{
+    if (!clip->enabled || !clip->valid)
+        return -1;
+    int result = -1;
+    if (automatic) {
+        float event = fmaf(clip->key_hi - clip->key_lo, clip->blend, clip->key_lo);
+        float delay = event - clip->base;
+        result = (int)delay;
+        if (delay > (float)window)
+            return result;
+    }
+    if (suppress_start)
+        return result;
+
+    int frame = (int)clip->playback;
+    if (frame == playback->previous_frame)
+        --frame;
+    if (frame == playback->last_frame)
+        --frame;
+    playback->channel = automatic;
+    playback->dirty = 1;
+    playback->published_frame = frame;
+    playback->selected_slot = clip->slot_id;
+    if (clip->slot_id >= 0) {
+        playback->angle_left = clip->angle_left;
+        playback->angle_right = clip->angle_right;
+    }
+    return 0;
+}
+
 int sc_query_levels(ScQuery q, void *user, uint32_t category, const uint32_t *levels, int nlevels,
                     int autoswing, int frames)
 {
