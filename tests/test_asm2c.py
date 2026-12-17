@@ -1256,6 +1256,16 @@ int main(void) {
         self.assertIn("fn_88001000((ts4_word)a0, t1, (ts4_word)3)", r["body"].replace("(*(float *)((char *)(ts4_word)(a1) + 0))", "t1"))
         self.assertEqual(r["fprotos"], {"fn_88001000": ["ts4_word", "float", "ts4_word"]})
 
+    def test_loop_uses_current_call_result_before_reusing_f1(self):
+        t = ['mr r30,r3', 'bl 0x0 -> 0x88001000   ; REL24 fn_88001000', 'li r3,1',
+             'bl 0x0 -> 0x88002000   ; REL24 fn_88002000', 'frsp f0,f1', 'lfs f1,0(r30)',
+             'fadds f0,f1,f0', 'stfs f0,0(r30)', 'addi r30,r30,4', 'cmpwi cr6,r30,0',
+             f'bne cr6,0x0 -> {tgt(2)}', 'li r3,0', 'blr']
+        r = gen(t, mode=1)
+        self.assertEqual(r['rtypes']['fn_88002000'], 'double')
+        self.assertIn('fn_88002000((ts4_word)1)', r['body'].split('do {')[1])
+        self.assertNotIn('lf1', r['body'])
+
     def test_float_call_result(self):
         t = ["mflr r12", "stw r12,-0x8(r1)", "stwu r1,-0x60(r1)",
              "bl 0x0 -> 0x88001000   ; REL24 fn_88001000", "frsp f1,f1",

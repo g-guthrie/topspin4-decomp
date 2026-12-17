@@ -2876,7 +2876,18 @@ class Gen:
         hb = self.blocks[h]
         vw = {r for b in L for i in self.blocks[b].insns for r in vuse_def(i)[1]}
         fw = self.float_written(L)
-        fcar = self.loop_carried(L, h, fw, self.f_defs_uses) if fw else set()
+        # A direct call replaces f1 with a pending result. Do not carry a
+        # missing or unconsumed result around the loop just because a later
+        # instruction reads the new result. Keep float arguments live.
+        pending = st['fregs'].get('f1', (None, None))[1] == 'fret'
+
+        def loop_float_effects(i):
+            if i.mn == 'bl' and i.sym and (pending or not self._fhas(st, 'f1')):
+                if not self.env.farity(i.sym):
+                    return {'f1'}, set()
+            return self.f_defs_uses(i)
+
+        fcar = self.loop_carried(L, h, fw, loop_float_effects) if fw else set()
         vcar = self.loop_carried(L, h, vw, vector_defs_uses) if vw else set()
         # classify: while-form when the header tests and exactly one successor leaves the loop
         inside = [s for s in cfg.succs(hb) if s in L]
