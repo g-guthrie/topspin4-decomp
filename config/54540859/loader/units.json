@@ -16492,6 +16492,15 @@
       "symbols": {
         "fn_830DFFE8": 68
       }
+    },
+    {
+      "source": "src/loader/recovered_85_o1.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_8312ADC8": 152
+      }
     }
   ]
 }
