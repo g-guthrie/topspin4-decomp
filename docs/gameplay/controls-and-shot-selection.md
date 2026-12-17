@@ -1024,6 +1024,23 @@ the original reaction check, Receiver registry search, let timer and tail
 using Unicorn 2 and the local Swing image. The harness supplies clip
 availability between the entry and tail. It does not replay clip fitting.
 
+The inside-out window takes priority over +0xBD2 when both bits are set.
+The preference loop at `0x886AC7E0` rejects end-of-point phase 0x85E3E155
+or a nonzero S+0xFBC before calling the clip finder. A gate rejection
+returns -1, so the outer walk can still select an alternate category.
+Each attempted preference is written to S+0x380. If no clip starts, that
+field retains the last attempted level, even if a previous level gave a
+better deferred result. A zero result clears the byte at player+0x80 → +0x8C
+and in doubles also clears the partner's corresponding byte. Positive
+results do not clear either byte.
+
+Run `python3 tools/check_clip_queries.py` with Unicorn 2 and the local
+Swing image. It compares the original category and preference loops for
+two unconditional rows, three levels and eight scripted clip-result maps
+across 1,024 flag combinations. The test checks the complete query sequence
+and final flags. It supplies the result of `0x886DAA48` and does not test
+the row condition evaluator or physical clip fit.
+
 Every shipped Fatality row is row 0 with EasyAutoSwing = 1, so a held button always queries Fatality
 immediately.
 

@@ -145,26 +145,58 @@ static void test_walk_frames(void)
     CHECK(!sc_rally_active(0, 0, 100, 17));
     CHECK(!sc_rally_active(0x8f903dfbu, 100, 101, 18));
 
-    ScResult r = sc_walk_step(&frame, &row, 1, &in, &t, 1, 0, 5, 8, fake_query, &f, &level, 1);
+    ScResult r = sc_walk_step(&frame, &row, 1, &in, &t, 1, 0, fake_query, &f, &level, 1);
     CHECK(!f.calls && r.row == -1 && frame.no_clip_frames == 1);
     in.is_human = 0;
     frame.rally_active = sc_rally_active(0x02315629u, 100, 101, 16);
     frame.timing_base_frame = 30;
-    r = sc_walk_step(&frame, &row, 1, &in, &t, 1, 0, 5, 8, fake_query, &f, &level, 1);
+    r = sc_walk_step(&frame, &row, 1, &in, &t, 1, 0, fake_query, &f, &level, 1);
     CHECK(!f.calls && r.row == -1 && frame.no_clip_frames == 0);
     frame.frames_since_launch++;
-    r = sc_walk_step(&frame, &row, 1, &in, &t, 1, 0, 5, 8, fake_query, &f, &level, 1);
+    r = sc_walk_step(&frame, &row, 1, &in, &t, 1, 0, fake_query, &f, &level, 1);
     CHECK(f.calls == 1 && r.found && !r.started && frame.autoswung);
-    r = sc_walk_step(&frame, &row, 1, &in, &t, 1, 0, 5, 8, fake_query, &f, &level, 1);
+    r = sc_walk_step(&frame, &row, 1, &in, &t, 1, 0, fake_query, &f, &level, 1);
     CHECK(f.calls == 2 && r.started && frame.autoswung);
     f.n = 0;
     frame.timing_base_frame = 29;
     frame.no_clip_frames = 5;
-    r = sc_walk_step(&frame, &row, 1, &in, &t, 1, 0, 5, 8, fake_query, &f, &level, 1);
+    r = sc_walk_step(&frame, &row, 1, &in, &t, 1, 0, fake_query, &f, &level, 1);
     CHECK(!r.found && frame.no_clip_frames == 6);
     frame.timing_base_frame = 30;
-    r = sc_walk_step(&frame, &row, 1, &in, &t, 1, 0, 5, 8, fake_query, &f, &level, 1);
+    r = sc_walk_step(&frame, &row, 1, &in, &t, 1, 0, fake_query, &f, &level, 1);
     CHECK(!r.found && frame.no_clip_frames == 6);
+}
+
+static void test_clip_query_flags(void)
+{
+    ScTuning t;
+    sc_default_tuning(&t);
+    ScInputs in = base_inputs();
+    ScWalkFrame f = {.rally_active = 1, .preference = 42, .player_8c = 1, .partner_8c = 1};
+    ScRow row = {CAT_A, CAT_ALT, SC_COND_NONE, 0, 0};
+    uint32_t levels[] = {8, 7, 6};
+    Fake q = {{CAT_ALT}, 1, 7, 8, 0};
+    in.clip_locked = 1;
+    ScResult r = sc_walk_step(&f, &row, 1, &in, &t, 1, 0, fake_query, &q, levels, 3);
+    CHECK(!q.calls && !r.found && r.category == CAT_ALT && f.preference == 42);
+    in.clip_locked = 0;
+    in.point_ended = 1;
+    r = sc_walk_step(&f, &row, 1, &in, &t, 1, 0, fake_query, &q, levels, 3);
+    CHECK(!q.calls && !r.found && f.player_8c && f.partner_8c);
+
+    in.point_ended = 0;
+    r = sc_walk_step(&f, &row, 1, &in, &t, 1, 0, fake_query, &q, levels, 3);
+    CHECK(q.calls == 6 && r.found && !r.started && !f.autoswung && f.preference == 6);
+    in.is_inside_out = in.flag_bd2 = 1;
+    t.bd2.limit = 7; /* distinguish precedence even though shipped limits tie */
+    r = sc_walk_step(&f, &row, 1, &in, &t, 1, 0, fake_query, &q, levels, 3);
+    CHECK(f.autoswung && !r.started && f.player_8c && f.partner_8c);
+    r = sc_walk_step(&f, &row, 1, &in, &t, 1, 0, fake_query, &q, levels, 3);
+    CHECK(r.started && f.preference == 7 && !f.player_8c && f.partner_8c);
+    in.team_mode_2 = 1;
+    f.player_8c = 1;
+    r = sc_walk_step(&f, &row, 1, &in, &t, 1, 0, fake_query, &q, levels, 3);
+    CHECK(r.started && !f.player_8c && !f.partner_8c);
 }
 
 static void test_g8(void)
@@ -231,6 +263,7 @@ int main(void)
     test_mode_class();
     test_walk();
     test_walk_frames();
+    test_clip_query_flags();
     if (fails)
         return 1;
     printf("swing_category ok\n");

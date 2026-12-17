@@ -66,7 +66,12 @@ typedef struct {
     float local_x;               /* S+0x8E0 LocalPosition[0] */
     int team_mode_2;             /* ctx->+0x4C->+0x2C == 2 */
     int skill_ok;                /* fn_8868F0D8(SkillId) for SkillRequired rows */
+    int flag_bd2;                /* S+0xBD2 */
+    int point_ended;             /* match phase +0x318 == 0x85E3E155 */
+    int clip_locked;             /* S+0xFBC */
 } ScInputs;
+
+typedef struct { int window, limit; } ScClipWindow;
 
 /* Tuning read by the conditions (PlayerTuning, shipped values in shot_tree.yaml). */
 typedef struct {
@@ -76,6 +81,7 @@ typedef struct {
     float window_hi;             /* PT+0x5C4 = 0.1 */
     float window_lo;             /* PT+0x5C8 = -0.3 */
     float fatality_power;        /* code constant lbl_880D0934 = 0.15 */
+    ScClipWindow ordinary, inside_out, bd2; /* PT+0x6D0, +0x6D8, +0x6E0 */
 } ScTuning;
 
 void sc_default_tuning(ScTuning *t);
@@ -122,13 +128,15 @@ typedef struct {
     int timing_base_frame;  /* S+0xD04 */
     uint32_t no_clip_frames; /* controller +0x40 */
     int autoswung;           /* controller +0x59C */
+    uint32_t preference;     /* S+0x380, last attempted level */
+    uint8_t player_8c, partner_8c; /* bytes on each player's +0x80 object */
 } ScWalkFrame;
 
-/* fn_886AFDF8 including entry gates and controller writes. Keep the last
- * two fields between calls. The caller supplies the other four each tick. */
+/* fn_886AFDF8 including entry gates and controller writes. Supply the first
+ * four fields each tick and retain the remaining fields between calls. */
 ScResult sc_walk_step(ScWalkFrame *frame, const ScRow *rows, int nrows,
                       const ScInputs *in, const ScTuning *t, int autoswing_call,
-                      int latched, int window, int limit, ScQuery q, void *user,
+                      int latched, ScQuery q, void *user,
                       const uint32_t *levels, int nlevels);
 
 /* Row loop only.  latched = PC+0x58D, autoswung = PC+0x59C on entry.  window/limit: the AutoSwing

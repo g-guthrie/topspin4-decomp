@@ -12,6 +12,9 @@ void sc_default_tuning(ScTuning *t)
     t->window_hi = 0.1f;
     t->window_lo = -0.3f;
     t->fatality_power = 0.15f;
+    t->ordinary = (ScClipWindow){5, 8};
+    t->inside_out = (ScClipWindow){10, 20};
+    t->bd2 = (ScClipWindow){15, 20};
 }
 
 static float min_speed(const ScInputs *in)
@@ -119,17 +122,37 @@ int sc_rally_active(uint32_t mode, int32_t deadline, int32_t now, int receiver_k
     return receiver_kind != 17 && receiver_kind != 18;
 }
 
+typedef struct {
+    ScWalkFrame *frame;
+    ScQuery query;
+    void *user;
+} ScFrameQuery;
+
+static int query_frame(void *user, uint32_t category, uint32_t level, int automatic, int frames)
+{
+    ScFrameQuery *context = user;
+    context->frame->preference = level;
+    return context->query(context->user, category, level, automatic, frames);
+}
+
 ScResult sc_walk_step(ScWalkFrame *frame, const ScRow *rows, int nrows,
                       const ScInputs *in, const ScTuning *t, int autoswing_call,
-                      int latched, int window, int limit, ScQuery q, void *user,
+                      int latched, ScQuery q, void *user,
                       const uint32_t *levels, int nlevels)
 {
     ScResult result = {0, 0, 0, 0, -1};
     int reacted = in->is_human || (frame->frames_since_launch > 1 &&
                   frame->reaction_time < (float)frame->frames_since_launch);
     if (reacted && frame->rally_active) {
+        ScClipWindow timing = in->is_inside_out ? t->inside_out : (in->flag_bd2 ? t->bd2 : t->ordinary);
+        ScFrameQuery context = {frame, q, user};
         result = sc_walk(rows, nrows, in, t, autoswing_call, latched,
-                         frame->autoswung, window, limit, q, user, levels, nlevels);
+                         frame->autoswung, timing.window, timing.limit, query_frame, &context, levels, nlevels);
+        if (result.started) {
+            frame->player_8c = 0;
+            if (in->team_mode_2)
+                frame->partner_8c = 0;
+        }
     } else {
         frame->no_clip_frames = 0;
     }
@@ -148,6 +171,10 @@ ScResult sc_walk(const ScRow *rows, int nrows, const ScInputs *in, const ScTunin
                  ScQuery q, void *user, const uint32_t *levels, int nlevels)
 {
     ScResult res = {0, 0, 0, 0, -1};
+    /* 0x886AC7E0 returns -1 before visiting any level on either gate.
+     * The caller still traverses eligible rows and their alternatives. */
+    if (in->point_ended || in->clip_locked)
+        nlevels = 0;
     for (int i = 0; i < nrows; ++i) {
         const ScRow *r = &rows[i];
         if (r->cond != SC_COND_NONE && !sc_condition(r->cond, in, t))

@@ -35,7 +35,7 @@ int walk(unsigned mode, int deadline, int now, int kind, int human,
     sc_default_tuning(&tuning);
     ScRow row = {1, 0, SC_COND_NONE, 0, 0};
     uint32_t level = 8;
-    ScResult r = sc_walk_step(&frame, &row, 1, &inputs, &tuning, 1, 0, 5, 8,
+    ScResult r = sc_walk_step(&frame, &row, 1, &inputs, &tuning, 1, 0,
                               answer, &result, &level, 1);
     return (r.row == 0) + 2 * frame.autoswung + 4 * frame.no_clip_frames;
 }
