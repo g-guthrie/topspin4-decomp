@@ -2232,7 +2232,22 @@ class Gen:
         if self.nsteps > max(6000, len(self.insns)):     # arms that never rejoin duplicate the code behind them
             raise Skip('too big')
         self.block_spills = set()
+        saved = {}
         for ins in insns:
+            # A frameless stfd/lfd spill preserves the original register type.
+            # Only forward within the block, across non-mutating instructions.
+            if self.active and not self.has_frame and ins.mn in ('stfd', 'lfd') and ins.ops[1].endswith('(r1)'):
+                f, slot = ins.ops
+                off = int(slot[:-4], 0)
+                if ins.mn == 'stfd':
+                    saved = {k: v for k, v in saved.items() if abs(k - off) >= 8}
+                    if off < 0 and st['fregs'].get(f, (None, None))[1] == 'float':
+                        saved[off] = st['fregs'][f]
+                elif off in saved:
+                    self.setf(st, f, *saved[off])
+                    continue
+            elif saved and not (ins.mn.startswith('f') or ins.mn in ('lfs', 'lfd')):
+                saved.clear()
             self.step(ins, st, out)
 
     # ---- returns / tails -----------------------------------------------------
@@ -2245,8 +2260,8 @@ class Gen:
             raise Skip('vmx tail')
         if tail == 'ret' and 'v1' in st['vwritten'] and 'r3' not in written and 'f1' not in st['fwritten']:
             self.rets.append('__vector4'); out.append(f'return {self.vrd(st, "v1")};')
-        elif tail == 'ret' and self.vret and 'f1' not in st['fwritten']:
-            self.rets.append('void'); out.append('return;')     # variant w: r3 is not a result
+        elif tail == 'ret' and self.vret:
+            self.rets.append('void'); out.append('return;')     # variant w: neither r3 nor f1 is a result
         elif tail == 'ret':
             r3v = st['regs'].get('r3')
             if 'r3' in written and 'f1' in st['fwritten'] and isinstance(r3v, V) and r3v.callsym and (not r3v.used or r3v.t in ('float', 'double')):

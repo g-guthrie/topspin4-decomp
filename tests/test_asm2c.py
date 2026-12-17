@@ -1098,6 +1098,21 @@ int main(void) {
         self.assertTrue(r["sig"].startswith("void "))
         self.assertIn("return;", r["body"])
 
+    def test_void_variant_discards_float_result_only_when_requested(self):
+        t = ['lfs f1,0(r3)', 'stfs f1,4(r3)', 'blr']
+        self.assertTrue(gen(t)['sig'].startswith('float '))
+        r = gen(t, vret=True)
+        self.assertTrue(r['sig'].startswith('void '))
+        self.assertIn(' + 4) = ', r['body'])
+
+    def test_loop_float_spill_requires_unmodified_slot(self):
+        t = ['lfs f4,0(r3)', 'mtctr r4', 'stfd f4,-0x20(r1)', 'fmuls f4,f4,f4',
+             'fadds f5,f4,f4', 'lfd f4,-0x20(r1)', f'bdnz 0x0 -> {tgt(2)}',
+             'stfs f4,8(r3)', 'blr']
+        self.assertNotIn('= (*(double *)', gen(t)['body'])
+        t[4] = 'stw r5,-0x1c(r1)'
+        self.assertIn('= (*(double *)', gen(t)['body'])
+
     def test_volatile_zero_stores_variant(self):
         r = gen(["li r11,0", "li r10,5", "stw r11,4(r3)", "stw r10,8(r3)", "blr"], volz=True)
         self.assertIn("*(volatile ts4_word *)((char *)(ts4_word)(a0) + 4) = (ts4_word)0;", r["body"])
