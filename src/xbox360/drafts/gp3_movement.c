@@ -1,7 +1,7 @@
 /*
  * GP3 DRAFT: player movement planner (PlayerController -> MovementPlanner).
  *
- *   fn_886BF360 (0x20E B)  PlayerController Update (vtable 0x880F4478 slot 2)
+ *   fn_886BF360 (0x238 B)  PlayerController Update (see gp3_player_update_886BF360.c)
  *   fn_886BF260 (0x0FC B)  plan-chain step of the controller
  *   fn_886BD690 (0x4C4 B)  planner frame: dirty flags, rebuild, run the state machine to a fixed point (<= 8 hops)
  *   fn_886B8468 (0x2300 B) the 23-state transition function (ONE function, 39 return points)

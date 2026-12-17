@@ -164,11 +164,42 @@ Object = GP1's evaluator (`this+0x38` = the shot collector (reward vector +0x08,
 ## 5. Player movement: PlayerController -> MovementPlanner
 
 ### 5.1 Call chain (H)
-`fn_886BF360` (PlayerController Update, vtable 0x880F4478 slot 2): sets `+0x59F` once (when a Receiver-like state flag
-`state+0x6F1 == 0` and cmd record `+0xD0` is set -> also `instance_flags+0xD2`), runs `fn_8867DEF0/fn_8867DF68(player->0x58)` and,
-for non-active slots, `fn_8869D720`; calls `fn_886BF260`, `fn_886782D0`; then if the player is active, not human-input-locked
-(`+0x58D`), has a Receiver component (c4ceeec0) whose `+0x84->+0x14 == 0`, and the team's last-hit index (`+0x3BC`) is negative
-sets `state+0xFBA = 1`; finally sets `cmd_record(+0xD0) = (state.swing_id(+0xBC8) != -1 && !state+0x5D9 && a component with hash 4706f500 exists)`.
+#### PlayerController update, 0x886BF360 (vtable 0x880F4478 slot 2)
+
+The release signal spans updates. The slot byte lives at
+`base + *base + 0x140 * player_index + 0xD0`, where `base` is the address
+of the relative offset at `*(match+0x44)+0x104`. The two shifts and addition
+at 0x886BF39C..0x886BF3AC compute (index + index × 4) × 64.
+This is separate from the 0xE0-byte swing command record.
+
+1. At entry, if controller +0x59F is clear, state +0x6F1 (release pending)
+   is clear, and the **previous** slot byte is set, the controller sets
+   +0x59F and writes 1 to instance +0xD2. The update does not clear +0xD2.
+   Controller construction at 0x886A960C and reset at 0x886BCEAC clear
+   +0x59F. At 0x886BD550 the reset path sets release pending again.
+2. A non-human player with match phase byte +0x329 set and situation
+   `Serve` (0xA6A1B2AE) skips the middle update. Otherwise run 0x8867DEF0
+   and 0x8867DF68 on player +0x58. Call 0x8869D720 only for a human
+   whose indexed byte in the relative table at info +4 is clear.
+   Then run 0x886BF260 and 0x886782D0.
+3. In doubles, select the opposite team index. For a human owner with
+   +0x58D latched, an AI partner with `Receiver` (0xC4CEEEC0) registered
+   and no clip playing, and a negative **owner** +0x3BC, set the
+   **partner's** state +0xFBA. Failure leaves that byte unchanged.
+4. At 0x886BF518..0x886BF58C overwrite the current player's slot byte with
+   `swing_id != -1 && !IsVolley && registered(Aiming)`. The registry key
+   is 0x470600F5 (`lis 0x4706`, `ori 0x00F5`). A newly eligible swing can
+   signal on a later update. A previously eligible swing can signal even
+   when the current update clears the slot.
+
+The draft in `src/xbox360/drafts/gp3_player_update_886BF360.c` runs under
+`ref/gameplay/test_player_update.c` with call probes. Reproduce with
+`python3 -m unittest discover -s tests -p test_gameplay_ref.py`.
+The tests cover the control flow and writes, not the implementations of the
+called routines. The meaning of the downstream +0xD2 signal remains open.
+
+#### Plan chain
+
 `fn_886BF260(ctrl)` (H): `if (ctrl+0x28 [planning enabled])`: `r = fn_886A8170(ctrl)` (may a new plan start?), `b = fn_8866BAE0(ctrl, r)`;
 if neither: loop up to **8** iterations `n = fn_886B3CF8(ctrl+0x2C.obj, cur); if n == cur break; fn_88678468; cur = n; fn_886A84C0`
 (a chain of plan nodes in the history ring at `ctrl+0x2C`, index `+0x0C`); otherwise `fn_886B3AE8(ctrl)` and clear `+0x28`.
