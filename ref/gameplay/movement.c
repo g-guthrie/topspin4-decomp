@@ -15,6 +15,41 @@ const char *mv_state_name(int s)
     return (s >= 0 && s < MV_STATE_COUNT) ? n[s] : "?";
 }
 
+static const uint32_t mirrored_side = 0xa2eda1e7u;
+
+float mv_probe_depth(struct mv_v2 player, struct mv_v2 point, struct mv_v2 direction,
+                     uint32_t team_side)
+{
+    struct mv_v2 hit;
+    float t, u;
+    /* The original uses the output even for parallel lines. */
+    mv_line_intersect(point, direction, player, (struct mv_v2){0, 1}, &hit, &t, &u);
+    float dz = hit.z - player.z;
+    return team_side == mirrored_side ? -dz : dz;
+}
+
+void mv_miss_space(struct mv_miss_input *in, float player_x, float ball_x,
+                   uint32_t state_side, uint32_t team_side, float value_c5c,
+                   float depth_offset, const PlCurve16 *ramp)
+{
+    /* 0x8866BEE0 mirrors the ball with S+0x8D0. The test is directional. */
+    float local_ball_x = state_side == mirrored_side ? -ball_x : ball_x;
+    in->near_mirrored_x = value_c5c < 200.0f && player_x - local_ball_x < 100.0f;
+
+    /* 0x886986C8 converts the player to world space with the team's tag.
+     * The zero plane counts as same side. Flip the difference back only
+     * after subtracting in world space. */
+    float world_x = team_side == mirrored_side ? -player_x : player_x;
+    in->reach_within_range = 0;
+    if (world_x * ball_x >= 0.0f) {
+        float dx = world_x - ball_x;
+        float reach = pl_curve16(ramp, fabsf(depth_offset));
+        if (team_side == mirrored_side)
+            dx = -dx;
+        in->reach_within_range = reach <= dx;
+    }
+}
+
 int mv_swing_miss(const struct mv_miss_input *in, int *low_input_frames)
 {
     int special = in->mode == 2 && in->last_hitter_tag == 0x2c59faeau;

@@ -115,7 +115,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / 'movement.so'
         subprocess.run(['cc', '-std=c11', '-O2', '-fPIC', '-shared',
-                        str(ROOT / 'ref/gameplay/movement.c'), '-lm', '-o', str(path)], check=True)
+                        str(ROOT / 'ref/gameplay/movement.c'), str(ROOT / 'ref/gameplay/player.c'), '-lm', '-o', str(path)], check=True)
         miss = ct.CDLL(str(path)).mv_swing_miss
         miss.argtypes = [ct.POINTER(Inputs), ct.POINTER(ct.c_int)]
         for state in range(-1, 24):

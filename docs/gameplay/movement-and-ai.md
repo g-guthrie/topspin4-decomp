@@ -237,6 +237,35 @@ after the VMX128 calculation are supplied to both implementations. The
 comparison covers the dispatch and scalar decision logic, not the spatial
 calculations or downstream animation.
 
+#### Spatial inputs to the movement miss decision
+
+`mv_miss_space` fills both spatial predicates from a snapshot. The two
+mirroring decisions read different objects, so the caller supplies both
+tags. In both cases the mirror tag is 0xA2EDA1E7.
+
+* **Proximity (0x8866BEE0).** Mirror world ball X if state+0x8D0 selects
+  that side. Require state+0xC5C < 200 and local player X minus the adjusted
+  ball X < 100 cm. The difference is signed. A player 150 cm behind the
+  ball can pass where a player exactly 100 cm ahead fails.
+* **Reach (0x886986C8).** The player position helper at 0x8865EC70 uses
+  team+0x24 → +0xB0 to convert local X to world X. A negative product
+  of world player X and ball X rejects immediately. Zero passes. Evaluate
+  the tuning+0x428 ramp at the absolute probe depth. Subtract world ball
+  X from world player X, negate the result for the mirrored team, and
+  accept when the ramp result is less than or equal to that difference.
+* **Probe (0x886925A8).** `mv_probe_depth` intersects the body line with a
+  line from the world player position along positive Z (constant 0x880FC6B0).
+  Return hit Z minus player Z, negated for the mirrored team. The routine
+  uses the hit even on parallel lines, where 0x881896F8 copies the body
+  line's origin.
+
+Run `python3 tools/check_movement_space.py` with the local Swing image and
+Unicorn 2. It executes the scalar code of both tests, the position helper
+and the range evaluator on 3,780 synthetic combinations. The harness models
+the X-lane vector transfers and supplies the probe result. The line
+intersection and parallel fallback have separate host tests. This does
+not validate VMX128 rounding or measure a live match.
+
 ### A.5 Target positions
 * **Contact target:** sample `bb+0xbc8` of the plan buffer (positions at buffer `+4`, 16 B stride; type hash at `+0x24`; reach
   speed at `+0x10`), committed by fn_886A2E48 (gp3 5.4). Move command: fn_886884E8 sets `bb+0x9d0 = -atan2(dz,dx)` of the

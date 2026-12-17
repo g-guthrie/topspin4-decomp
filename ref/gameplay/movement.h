@@ -10,13 +10,14 @@
  * Compile (portable C11):
  *   cc -std=c11 -Wall -Wextra -Werror -o /tmp/test_movement \
  *      ref/gameplay/test_movement.c ref/gameplay/movement.c \
- *      ref/gameplay/ai_driver.c -lm
+ *      ref/gameplay/ai_driver.c ref/gameplay/player.c -lm
  */
 #ifndef MOVEMENT_H
 #define MOVEMENT_H
 
 #include <stddef.h>
 #include <stdint.h>
+#include "player.h"
 
 /* The 23 planner states (switch index of fn_886B8468 / fn_886AA280).
  * Numbers [verified]; names [inferred] except the three speed regimes. */
@@ -47,8 +48,7 @@ enum mv_state {
     MV_STATE_COUNT = 23
 };
 
-/* Movement miss query, fn_88698BA8. Caller supplies the two spatial
- * helper results and the selected sample distance after vector evaluation. */
+/* Movement miss query, fn_88698BA8. mv_miss_space fills both reach predicates. */
 struct mv_miss_input {
     int state, rally_active;
     int sample_index;             /* state+0xBC8, -1 means absent */
@@ -66,6 +66,19 @@ struct mv_miss_input {
     int elapsed, elapsed_limit;   /* planner+0x20, tuning+0x434 */
     float distance, allowance, speed_limit; /* cm, tuning+0x1A0, tuning+0x438 */
 };
+
+struct mv_v2 { float x, z; };
+
+/* 0x886925A8: probe from the world-space player position along positive Z. */
+float mv_probe_depth(struct mv_v2 player, struct mv_v2 point, struct mv_v2 direction,
+                     uint32_t team_side);
+
+/* Compute both spatial predicates from a single snapshot. The local X
+ * coordinate and the world ball X are in cm. depth_offset is the signed
+ * probe result of 0x886925A8. Supply the nonempty reach ramp at tuning+0x428. */
+void mv_miss_space(struct mv_miss_input *in, float player_x, float ball_x,
+                   uint32_t state_side, uint32_t team_side, float value_c5c,
+                   float depth_offset, const PlCurve16 *ramp);
 
 /* low_input_frames is planner+0x298, retained between queries. */
 int mv_swing_miss(const struct mv_miss_input *in, int *low_input_frames);
@@ -246,7 +259,6 @@ int mv_alt_swing_ok(int human, float stick_angle, float stick_power, int frames_
 /* ---- GE2: planner geometry and repositioning (read from code; docs/gameplay/movement-and-ai.md
  * A.4c and docs/gameplay/repositioning.md).  Vectors are x-z (y ignored), cm, world or local
  * frame as stated.  Values in comments are the disc values (data/gameplay/repositioning.yaml). */
-struct mv_v2 { float x, z; };
 
 /* fn_881896F8: intersect line p1 + t1 d1 with p2 + t2 d2 in x-z.  Returns 0 when parallel
  * (cross(d1, d2) == 0; the game then copies p1 to the output point). */

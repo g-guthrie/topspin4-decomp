@@ -18,6 +18,34 @@ static float score(const struct ai_candidate *c, int human, void *u)
     return 1.0f / (1.0f + c->reach_speed) + (human ? c->input_notation : 0.0f);
 }
 
+static void test_miss_space(void)
+{
+    const uint32_t mirror = 0xa2eda1e7u;
+    const PlKey16 keys[] = {{0, 10, 20, 40}, {10, 30, 40, 50}};
+    const PlCurve16 ramp = {keys, 2};
+    struct mv_miss_input x = {.state = MV_SWING, .sample_index = 0,
+                              .frames_left = -1, .rally_active = 1};
+    int counter = 0;
+    struct mv_v2 player = {90, 15}, origin = {80, 5}, slope = {1, 2};
+    float depth = mv_probe_depth(player, origin, slope, 0);
+    CHECK(depth == 10 && mv_probe_depth(player, origin, slope, mirror) == -10);
+    CHECK(mv_probe_depth(player, origin, (struct mv_v2){0, 1}, 0) == -10);
+    mv_miss_space(&x, 90, 50, 0, 0, 199, depth, &ramp);
+    CHECK(x.near_mirrored_x && x.reach_within_range && mv_swing_miss(&x, &counter));
+    mv_miss_space(&x, 90, -50, 0, mirror, 199, -depth, &ramp);
+    CHECK(!x.near_mirrored_x && x.reach_within_range);
+    mv_miss_space(&x, 90, -50, mirror, 0, 199, depth, &ramp);
+    CHECK(x.near_mirrored_x && !x.reach_within_range && !mv_swing_miss(&x, &counter));
+    mv_miss_space(&x, 150, 50, 0, 0, 199, depth, &ramp);
+    CHECK(!x.near_mirrored_x); /* 100 cm is outside */
+    mv_miss_space(&x, 90, 50, 0, 0, 200, 11, &ramp);
+    CHECK(!x.near_mirrored_x && !x.reach_within_range);
+    mv_miss_space(&x, 40, 0, 0, 0, 199, depth, &ramp);
+    CHECK(x.reach_within_range); /* zero counts as same side */
+    mv_miss_space(&x, -150, 50, 0, 0, 199, depth, &ramp);
+    CHECK(x.near_mirrored_x); /* signed, not absolute, separation */
+}
+
 static void test_miss(void)
 {
     int count = 0;
@@ -81,6 +109,7 @@ int main(void)
     struct ai_candidate c[4];
     int flags;
 
+    test_miss_space();
     test_miss();
     memset(&cfg, 0, sizeof cfg);
     cfg.reaction_frames = 12.0f;

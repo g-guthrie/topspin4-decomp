@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / "ref" / "gameplay"
 MODELS = {
     "rules": ["rules.c", "test_rules.c"],
-    "movement": ["movement.c", "ai_driver.c", "test_movement.c"],
+    "movement": ["movement.c", "ai_driver.c", "player.c", "test_movement.c"],
     "swing": ["stats.c", "swing_window.c", "clip_fit.c", "test_swing.c"],
     "player": ["player.c", "test_player.c"],
     "ball": ["ball.c", "test_ball.c"],
