@@ -224,6 +224,19 @@ float ts4_serve_power(int release_frame, int toss_start_frame, int toss_len, int
  * CURVE (last key with x0 <= x, first key below the range). */
 float ts4_serve_timing(const float (*keys)[4], int n, float frames_release_to_contact, int released);
 
+/* Human serve hit, fn_886B2638. The keys are the selected animation's
+ * curve, falling back to Default. Pass n=0 if neither record exists. */
+typedef struct Ts4ServeHit {
+    float manual_timing;    /* S+0x544 and GameplayInterface+0x17C */
+    float curve_timing;     /* S+0x66C, also PlayerInfo+0xC0 for classic */
+    float press_and_hold;   /* S+0x670, input to fn_886723A8 */
+    uint32_t grade;         /* PlayerInfo+0xBC, zero means leave unchanged */
+} Ts4ServeHit;
+
+Ts4ServeHit ts4_serve_hit(const float (*keys)[4], int n, int clock_frame,
+                          int contact_lead, int toss_start, int toss_len,
+                          int release_frame, int released, int advanced);
+
 /* --- wood -------------------------------------------------------------------- */
 
 /* State shared by the late swing adjustment and the shot planner. These

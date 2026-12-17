@@ -188,6 +188,31 @@ int main(int argc, char **argv)
     }
 
     /* wood */
+    /* fn_886B2638 samples the curve even when the hit forces a release. */
+    {
+        static const float keys[][4] = {{10, 12, 1, 0.5f}, {12, 15, 0.5f, 0.2f},
+            {15, 20, 0.2f, 0}, {20, 25, 0, -0.2f}, {25, 30, -0.2f, -0.4f},
+            {30, 40, -0.4f, -1}};
+        Ts4ServeHit h = ts4_serve_hit(keys, 6, 140, 12, 100, 40, 0, 0, 0);
+        CHECK(h.manual_timing == 1 && h.curve_timing == 0.5f);
+        CHECK(h.press_and_hold == 1 && h.grade == ts4_crc32("Good"));
+        h = ts4_serve_hit(keys, 6, 140, 12, 100, 40, 132, 1, 0);
+        CHECK(h.manual_timing == 0 && h.curve_timing == 0);
+        CHECK(h.press_and_hold == 0.8f && h.grade == ts4_crc32("Excellent"));
+        h = ts4_serve_hit(keys, 6, 140, 12, 100, 40, 132, 1, 1);
+        CHECK(h.grade == 0 && h.curve_timing == 0);
+        h = ts4_serve_hit(NULL, 0, 140, 12, 100, 40, 132, 1, 0);
+        CHECK(h.curve_timing == 1 && h.grade == ts4_crc32("TooLate"));
+        for (int sign = -1; sign <= 1; sign += 2) {
+            const float edge[][4] = {{0, 1, sign * 0.2f, sign * 0.2f},
+                                     {1, 2, sign * 0.6f, sign * 0.6f}};
+            h = ts4_serve_hit(edge, 2, 10, 0, 0, 10, 10, 1, 0);
+            CHECK(h.grade == ts4_crc32("Good"));
+            h = ts4_serve_hit(edge, 2, 10, 1, 0, 10, 10, 1, 0);
+            CHECK(h.grade == ts4_crc32(sign < 0 ? "TooSoon" : "TooLate"));
+        }
+    }
+
     /* Late animation adjustment -> planner -> request. */
     {
         Ts4WoodState w = {{20.0f, 113.0f, 40.0f}, 0, 0};
@@ -285,6 +310,21 @@ int main(int argc, char **argv)
             return 1;
         }
         CHECK(real.frequency > 0 && real.has_risk_curve);
+        Ts4ServeInput serve = {0};
+        serve.classic_throw = serve.throw_topspin = 1;
+        Ts4ServeHit hit = ts4_serve_hit(NULL, 0, 140, 12, 100, 40, 132, 1, 0);
+        serve.press_and_hold = hit.press_and_hold;
+        rq = ts4_serve_request(&serve);
+        CHECK(ts4_shot_select(&real, &rq, &base, &c) == 0 && c.row == 20);
+        hit = ts4_serve_hit(NULL, 0, 140, 12, 100, 40, 133, 1, 0);
+        serve.press_and_hold = hit.press_and_hold;
+        rq = ts4_serve_request(&serve);
+        CHECK(ts4_shot_select(&real, &rq, &base, &c) == 0 && c.row == 21);
+        serve.classic_throw = 0;
+        serve.advanced_throw = 1;
+        rq = ts4_serve_request(&serve);
+        CHECK(ts4_shot_select(&real, &rq, &base, &c) == 0 && c.row == 29);
+
         /* Same baseline input, with only the animation/planner outcome changed. */
         Ts4RequestInput stroke = {0};
         stroke.stroke_id = TS4_ID_TOPSPIN;

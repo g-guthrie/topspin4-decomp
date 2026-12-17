@@ -496,11 +496,16 @@ AI serves through `fn_886825A0`, which writes the same InputState fields from it
 ### 9.3 Serve hit (`fn_886B2638`) and the serve Request (`fn_886723A8`)
 
 ```
-frames = clock + *(this+0x20) - release            // frames between release and contact
-t      = released ? curve(PT+0x60C table, serve animation)(frames) : 1.0
-S+0x544 ManualShotTiming = t;  S+0x66C (serve Timing) = t
-S+0x670 (serve PressAndHold) = released ? clamp((release - toss_start) / this+0x28, 0, 1) : 1.0
-GameplayInterface +0x17C = t;  PlayerInfo[slot]+0xBC = grade(|t| < 0.2, < 0.6 ...)
+released = *(this+0x38)->byte_38 != 0     // sampled before fn_8865AD50
+stamp = released ? release_frame : clock
+frames = clock + *(this+0x20) - stamp
+t = curve(PT+0x60C table, serve animation)(frames)  // Default fallback, then 1 if absent
+S+0x66C = t
+S+0x544 = GameplayInterface+0x17C = released ? t : 1.0
+S+0x670 = clamp((stamp - toss_start) / this+0x28, 0, 1)
+if this+0x41 == 0:
+    PlayerInfo[slot]+0xC0 = t
+    PlayerInfo[slot]+0xBC = grade(t)
 -> fn_886B0490 (planner)
 fn_886723A8:  IsFlat/IsSlice/IsTopSpin = Classic.ThrowFlat/ThrowSlice/ThrowTopSpin
               p = S+0x670;  IsPowerful = p > 0.8;  IsMedium = !(p < 0.1) && !IsPowerful
@@ -508,7 +513,13 @@ fn_886723A8:  IsFlat/IsSlice/IsTopSpin = Classic.ThrowFlat/ThrowSlice/ThrowTopSp
 ```
 So the classic serve tier comes from **when in the toss the button is released**: before 10 % of the
 toss = Finesse, 10..80 % = Medium, after 80 % = Powerful; holding to the end gives Powerful with
-timing 1.0. The timing table (`cfg+0x78C`, 15 curves keyed by serve animation; values in
+manual timing 1.0. The classic grade uses the separate curve sample. At
+`0x886B2838` the held and released paths merge after selecting manual timing
+in f31. The store to +0x66C still uses f1. For a 12-frame lead and the default
+curve a held serve therefore has manual timing 1.0 but curve timing 0.5
+(Good). Magnitudes below 0.2 are Excellent, below 0.6 are Good, and the
+remaining negative/positive values are TooSoon/TooLate. Advanced serves skip
+both slot writes. See `ts4_serve_hit` for this human hit path. The timing table (`cfg+0x78C`, 15 curves keyed by serve animation; values in
 `input_map.yaml`) for the default animation `2ce33943` is:
 `[10-12: 1 -> 0.5] [12-15: 0.5 -> 0.2] [15-20: 0.2 -> 0] [20-25: 0 -> -0.2] [25-30: -0.2 -> -0.4] [30-40: -0.4 -> -1]`.
 The ideal release is 20 frames before contact. Ported as `ts4_serve_request`, `ts4_serve_power`,

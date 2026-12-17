@@ -280,19 +280,50 @@ float ts4_serve_power(int release, int toss_start, int toss_len, int released)
 {
     if (!released || toss_len <= 0)
         return 1.0f;
-    float v = (float)(release - toss_start) / (float)toss_len;
+    float v = (float)((int64_t)release - toss_start) / (float)toss_len;
     return v < 0.0f ? 0.0f : (v > 1.0f ? 1.0f : v);
 }
 
-float ts4_serve_timing(const float (*keys)[4], int n, float frames, int released)
+static float serve_curve(const float (*keys)[4], int n, float frames)
 {
-    if (!released || n <= 0)
+    if (n <= 0)
         return 1.0f;
     int k = 0;
     for (int i = 0; i < n; ++i)
         if (keys[i][0] <= frames)
             k = i;
     return ts4_curve16(keys[k], frames);
+}
+
+float ts4_serve_timing(const float (*keys)[4], int n, float frames, int released)
+{
+    return released ? serve_curve(keys, n, frames) : 1.0f;
+}
+
+Ts4ServeHit ts4_serve_hit(const float (*keys)[4], int n, int clock_frame,
+                          int contact_lead, int toss_start, int toss_len,
+                          int release_frame, int released, int advanced)
+{
+    /* fn_8865AD50 stamps the current frame when no release was recorded.
+     * fn_886B2638 saved the old latch before that call. */
+    int stamp = released ? release_frame : clock_frame;
+    float frames = (float)((int64_t)clock_frame + contact_lead - stamp);
+    Ts4ServeHit hit;
+    hit.curve_timing = serve_curve(keys, n, frames);
+    hit.manual_timing = released ? hit.curve_timing : 1.0f;
+    hit.press_and_hold = ts4_serve_power(stamp, toss_start, toss_len, 1);
+
+    /* The advanced path jumps over both PlayerInfo stores at 0x886B2920. */
+    float magnitude = fabsf(hit.curve_timing);
+    if (advanced)
+        hit.grade = 0;
+    else if (magnitude < 0.2f)
+        hit.grade = 0x20e63862u; /* Excellent */
+    else if (magnitude < 0.6f)
+        hit.grade = 0xccb6e1acu; /* Good */
+    else
+        hit.grade = signbit(hit.curve_timing) ? 0x7a6a58afu : 0x466a207eu;
+    return hit;
 }
 
 /* ------------------------------------------------------------------ wood */
