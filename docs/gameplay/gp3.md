@@ -224,10 +224,30 @@ to `ts4_swing_miss_check` remain external inputs.
 
 #### Plan chain
 
-`fn_886BF260(ctrl)` (H): `if (ctrl+0x28 [planning enabled])`: `r = fn_886A8170(ctrl)` (may a new plan start?), `b = fn_8866BAE0(ctrl, r)`;
-if neither: loop up to **8** iterations `n = fn_886B3CF8(ctrl+0x2C.obj, cur); if n == cur break; fn_88678468; cur = n; fn_886A84C0`
-(a chain of plan nodes in the history ring at `ctrl+0x2C`, index `+0x0C`); otherwise `fn_886B3AE8(ctrl)` and clear `+0x28`.
-Then, if `match+0x7C == team->+0x28` (it is this team's turn in the active group) call `fn_886BD690(ctrl->planner(+0x24))`.
+The controller step at `0x886BF260` matches all 252 bytes in
+`src/xbox360/swing_request_step.c`. A clear controller +0x28 skips the
+whole step. Otherwise it evaluates both 0x886A8170 and 0x8866BAE0.
+The first result survives the second call in r5. The second helper does
+not read it. If either low byte is set, 0x886B3AE8 receives the second
+result and the controller clears +0x28.
+
+Otherwise the plan at +0x2C follows up to eight transitions. Each change
+calls 0x88678468 with the old state and 0x886A84C0 with the new state,
+then resets the age. A stable state ends the loop. The final state is
+published to both locations and the age increments once, so the age
+after any change is one. Both paths still dispatch 0x886BD690 when
+the flow's +0x7C matches the team's +0x28.
+
+The receiver setup's write of 40 to player +0x3BC prevents the negative
+test at 0x886BF508 from passing while the value remains nonnegative.
+This suppresses the partner flag write described above. No direct
+byte load from +0xFC0 or +0xFC1 was found in Swing's text section.
+Indexed or indirect consumers remain possible.
+
+Run `python3 -m unittest discover -s tests -p test_gameplay_ref.py`
+to exercise the dispatcher with call probes. The link context for
+0x8866BAE0 does not count as a second match.
+
 `fn_886BD690(planner)` (H): sets the two candidate-set dirty bytes (`sets+0x20, sets+0x80 = 1`), sets `state+0x47E` (a "reaction
 allowed" bool = `(cmd_record(+0)...` of `state+0x40 > 0` and `state+0x60 == 1` etc.), if `state+0xBC8 == -1 && planner+0x10 != 0xF`
 runs `fn_886A39A8` (rebuild both candidate sets via GP2: `fn_8868B4E8` x2, `fn_8868BD80`, `fn_8869B0A8`, clear dirty), then iterates the

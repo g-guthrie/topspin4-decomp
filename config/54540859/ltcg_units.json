@@ -20097,5 +20097,22 @@
   "symbols": {
    "fn_886C7DD8": 160
   }
+ },
+ {
+  "source": "src/xbox360/swing_request_step.c",
+  "object": "swing_request_step.obj",
+  "context": [
+   "flags(/Ob1):src/xbox360/swing_request_gate_ctx.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [
+   "fn_8866BAE0"
+  ],
+  "symbols": {
+   "fn_886BF260": 252
+  }
  }
 ]
