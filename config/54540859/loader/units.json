@@ -16467,6 +16467,15 @@
         "fn_83172938": 152,
         "fn_831A14B0": 104
       }
+    },
+    {
+      "source": "src/loader/recovered_71_o1.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_830CD688": 188
+      }
     }
   ]
 }
