@@ -10101,3 +10101,23 @@ src/loader/recovered_63.c:
 src/loader/recovered_63_o1.c:
 	.pdata      start:0x83090328 end:0x83090330
 	.text       start:0x83183BE0 end:0x83183C70
+
+src/loader/recovered_67.c:
+	.pdata      start:0x83090960 end:0x83090968
+	.text       start:0x831969B8 end:0x83196A80
+	.text       start:0x831DBC00 end:0x831DBC88
+	.text       start:0x83293880 end:0x832938D0
+
+src/loader/recovered_67_o1.c:
+	.pdata      start:0x830902D0 end:0x830902D8
+	.pdata      start:0x830903C8 end:0x830903D0
+	.pdata      start:0x83090EA0 end:0x83090EA8
+	.pdata      start:0x83091160 end:0x83091168
+	.text       start:0x830FE6D8 end:0x830FE720
+	.text       start:0x8315FD40 end:0x8315FD78
+	.text       start:0x83183288 end:0x83183338
+	.text       start:0x83184FE8 end:0x83185030
+	.text       start:0x831A3220 end:0x831A3268
+	.text       start:0x831B2268 end:0x831B22D8
+	.text       start:0x8343C2E8 end:0x8343C408
+	.text       start:0x83483608 end:0x83483720

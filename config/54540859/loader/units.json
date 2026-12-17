@@ -16432,6 +16432,31 @@
       "symbols": {
         "fn_83183BE0": 144
       }
+    },
+    {
+      "source": "src/loader/recovered_67.c",
+      "flags": [],
+      "symbols": {
+        "fn_831969B8": 196,
+        "fn_831DBC00": 132,
+        "fn_83293880": 80
+      }
+    },
+    {
+      "source": "src/loader/recovered_67_o1.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_830FE6D8": 72,
+        "fn_8315FD40": 52,
+        "fn_83183288": 172,
+        "fn_83184FE8": 72,
+        "fn_831A3220": 72,
+        "fn_831B2268": 108,
+        "fn_8343C2E8": 284,
+        "fn_83483608": 280
+      }
     }
   ]
 }
