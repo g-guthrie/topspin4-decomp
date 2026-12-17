@@ -665,6 +665,13 @@ def t_group_locals(body):
     return '    struct { ' + fields + ' } frame;\n' + rest.lstrip('\n')
 
 
+def t_vector_base(body):
+    """Try the pointer as the base of an indexed unaligned vector load."""
+    pattern = r'__(lvlx|lvrx)\(\(void \*\)\((\d+)\), ([atp]\d+)\)'
+    result, count = re.subn(pattern, r'__\1((void *)(\3), \2)', body)
+    return result if count else None
+
+
 def t_zero_cleanup(body):
     """Return zero in the cleanup arm instead of merging a saved status."""
     end = re.search(r'        (p\d+) = \(ts4_word\)0;\n    }\n    return \1;\n?$', body)
@@ -706,7 +713,7 @@ def t_element_count(body):
 def deterministic(b, sites=()):
     """Single-shot rewrites worth trying first on every near miss (one candidate each)."""
     out = []
-    for f in (t_zero_cleanup, t_element_count, t_signed_status, t_group_locals, t_strlen, t_strl_cse, t_compound, t_earlyinv, t_cse, t_nz):
+    for f in (t_vector_base, t_zero_cleanup, t_element_count, t_signed_status, t_group_locals, t_strlen, t_strl_cse, t_compound, t_earlyinv, t_cse, t_nz):
         x = f(b)
         if x:
             out.append(x)

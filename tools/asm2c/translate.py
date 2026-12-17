@@ -261,7 +261,7 @@ FBR = {'beq': ('==', False), 'bne': ('==', True), 'blt': ('<', False), 'bge': ('
 # instructions allowed inside a folded (short-circuit) condition block: no stores, calls or stack traffic
 PURE = {'lwz', 'lbz', 'lhz', 'lha', 'lwzx', 'lbzx', 'lhzx', 'li', 'lis', 'mr', 'addi', 'subi', 'add', 'subf',
         'ori', 'slwi', 'srwi', 'clrlwi', 'clrrwi', 'extsb', 'extsh', 'srawi', 'mullw', 'mulli', 'cmpwi', 'cmplwi',
-        'cmpw', 'cmplw', 'rlwinm', 'extrwi', 'neg', 'and', 'or', 'xor', 'xori', 'oris', 'addis', 'rotlwi',
+        'cmpw', 'cmplw', 'rlwinm', 'extrwi', 'neg', 'and', 'or', 'xor', 'xori', 'oris', 'addis', 'rotlwi', 'rotrwi',
         'sraw', 'srw', 'slw', 'cntlzw', 'subfic', 'divw', 'divwu', 'andi.', 'mr.'}
 NO_DST = set(STORES) | set(IDX_ST) | {'cmpwi', 'cmplwi', 'cmpw', 'cmplw', 'cmpld', 'cmpd', 'cmpldi', 'cmpdi', 'mtctr', 'mtlr', 'fcmpu', 'fcmpo'}
 
@@ -489,6 +489,29 @@ class Gen:
                     self.sfp[int(m.group(1), 0)] = o // 8
                     for x in range(4):
                         self.home_off[int(m.group(1), 0) + x] = (f'f{o // 8}', x)
+        # Word arguments beyond r10 occupy the low four bytes of each
+        # eight-byte incoming argument slot. Exclude slots that may be locals,
+        # overwritten, or part of another parameter representation.
+        self.stack_words = {}
+        if not self.va and not self.sfp and not self.home:
+            start = Fr + 0x54
+            touched = set()
+            incoming = {}
+            for ins in self.insns:
+                if ins.mn == 'addi' and ins.ops[1] == 'r1' and ins.rk is None:
+                    touched.add((int(ins.ops[2], 0) - start + 4) // 8)
+                    continue
+                if len(ins.ops) != 2 or not ins.ops[1].endswith('(r1)'):
+                    continue
+                off = int(ins.ops[1][:-4], 0)
+                slot, part = divmod(off - start + 4, 8)
+                if not 0 <= slot < 24:
+                    continue
+                if ins.mn == 'lwz' and part == 4:
+                    incoming[off] = slot
+                else:
+                    touched.add(slot)
+            self.stack_words = {off: 8 + slot for off, slot in incoming.items() if slot not in touched}
         if self.va:   # the va_list and the variable arguments are not locals
             n, L, F = self.va
             for o in range(L, L + 4):
@@ -1270,6 +1293,11 @@ class Gen:
                     st['slots'][('fd', off)] = self.fval(st, ops[0], 'double'); return
                 if mn == 'ld' and ('fd', off) in st['slots']:
                     setr(ops[0], ('vdbl', st['slots'][('fd', off)])); return
+                if mn == 'lwz' and off in self.stack_words:
+                    arg = self.stack_words[off]
+                    self.readp.add(arg + 3)
+                    setr(ops[0], f'a{arg}')
+                    return
                 if off in self.sfp:
                     if mn != 'lfs':
                         raise Skip('stack float param')
@@ -1638,8 +1666,10 @@ class Gen:
         if mn == 'clrlslwi':
             a = rd(ops[1]); nohi(a); b, n = num(ops[2]), num(ops[3])
             setr(ops[0], f'(({a} & {hex((1 << (32 - b)) - 1)}) << {n})'); return
-        if mn == 'rotlwi':
+        if mn in ('rotlwi', 'rotrwi'):
             a = rd(ops[1]); nohi(a); n = num(ops[2])
+            if mn == 'rotrwi':
+                n = (-n) % 32
             setr(ops[0], rotate_word(a, n, regs.get(ops[1]))); return
         if mn == 'rlwinm' and isinstance(regs.get(ops[1]), tuple) and regs[ops[1]][0] == 'clz' \
                 and ops[3] == ops[4] and (26 - num(ops[2])) % 32 == num(ops[3]):

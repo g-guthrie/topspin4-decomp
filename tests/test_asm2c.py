@@ -45,6 +45,28 @@ class TranslateTests(unittest.TestCase):
                 self.assertIn('ts4_word locm10[4];', r['body'])
 
 
+    def test_stack_word_arguments_account_for_frame(self):
+        leaf = gen(['lwz r3,0x54(r1)', 'blr'])
+        self.assertIn('ts4_word a8)', leaf['sig'])
+        self.assertIn('return a8;', leaf['body'])
+        framed = gen(['stwu r1,-0x70(r1)', 'lwz r3,0xdc(r1)', 'addi r1,r1,0x70', 'blr'])
+        self.assertIn('ts4_word a11)', framed['sig'])
+        self.assertIn('return a11;', framed['body'])
+        local = gen(['stwu r1,-0x70(r1)', 'stw r3,0x54(r1)', 'lwz r3,0x54(r1)',
+                     'addi r1,r1,0x70', 'blr'])
+        self.assertNotIn('a8', local['sig'])
+
+        for first in ['stw r3,0x54(r1)', 'addi r3,r1,0x50']:
+            with self.subTest(first=first):
+                r = gen([first, 'lwz r3,0x54(r1)', 'blr'])
+                self.assertNotIn('a8', r['sig'])
+
+    def test_right_rotate_uses_complementary_left_rotation(self):
+        for shift in (0, 1, 7, 16, 31):
+            right = gen([f'rotrwi r3,r3,{shift}', 'blr'])
+            left = gen([f'rotlwi r3,r3,{(-shift) % 32}', 'blr'])
+            self.assertEqual(right['body'], left['body'])
+
     def test_getter(self):
         r = translate.gen([line(0x88000000, "80630008", "lwz     r3,8(r3)"),
                            line(0x88000004, "4e800020", "blr")], ENV)
@@ -1710,6 +1732,13 @@ class K6Tests(unittest.TestCase):
             emit._CUR = old
         self.assertEqual(r2["body"], "    t1 = ts4_handle_forward_88150770((ts4_word)a0);\n")
         self.assertEqual(r2["protos"], {"ts4_handle_forward_88150770": 1})
+
+    def test_vector_load_constant_displacement(self):
+        import xforms
+        b = '    vv4 = __lvrx((void *)(12), a0);'
+        result = '    vv4 = __lvrx((void *)(a0), 12);'
+        self.assertIn(result, xforms.deterministic(b))
+        self.assertIsNone(xforms.t_vector_base(result))
 
     def test_zero_cleanup_keeps_other_status_paths(self):
         import xforms
