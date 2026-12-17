@@ -186,11 +186,12 @@ float ts4_curve16(const float key[4], float x);
  * tree->frequency. */
 float ts4_power(const Ts4ShotTree *tree, int frames_held, int divisor);
 
-/* Charge counter of fn_886B3CF8 (states AFAF1093 / F6EB6636 / 658B2E11): one frame per
+/* Simplified charge helper for fn_886B3CF8 (states AFAF1093 / F6EB6636 / 658B2E11): one frame per
  * update while the swing is not committed (PC+0x58C) and the request is latched
  * (PC+0x58D, human) or the player is AI.  Commit happens on the shot-button release, or
  * at the auto trigger (contact frame - now <= PlayerTuning+0x740, 12 frames shipped) if
- * the button is still held.  Returns the new commit flag. */
+ * the button is still held. Returns the new commit flag. Use ts4_running_swing_step
+ * instead for exact running-state counter order and clip loss. */
 typedef struct Ts4Charge { int frames; int latched; int committed; } Ts4Charge;
 void ts4_charge_start(Ts4Charge *c);  /* fn_88698538: frames = 0, latched = 1 */
 int ts4_charge_update(Ts4Charge *c, int released, int frames_to_contact, int lead_frames);
@@ -198,6 +199,33 @@ int ts4_charge_update(Ts4Charge *c, int released, int frames_to_contact, int lea
 /* Human trigger vtbl +0x34 (fn_88662458): the planner fn_886B0490 runs when the contact
  * frame (S+0x98 PlayerEvents.BallShot.AtFrame) is valid and contact - now <= lead. */
 int ts4_swing_now(int contact_frame_valid, int frames_to_contact, int lead_frames);
+
+/* Human running-clip branch of fn_886B3CF8. Frame counters here are
+ * controller fields, separate from the earlier per-frame power read. */
+#define TS4_SWING_RUNNING UINT32_C(0x658b2e11)
+#define TS4_SWING_DONE    UINT32_C(0xa1903341)
+typedef struct Ts4RunningSwing {
+    uint32_t state;
+    Ts4Charge charge;
+    int risk_frames;
+    float manual_timing;
+    uint32_t grade;
+} Ts4RunningSwing;
+
+typedef struct Ts4SwingFrame {
+    int clip_playing, contact_frame, clock_frame, lead_frames;
+    int released, risk_held;
+    float timing;           /* S+0xD08 at the automatic trigger */
+    float release_timing;   /* S+0xD08 after fn_8866B738 on early release */
+} Ts4SwingFrame;
+
+typedef struct Ts4SwingActions {
+    int sample_release;     /* fn_8866B738 */
+    int refresh;            /* fn_886872A0 */
+    int copy_state;         /* fn_886783B0 */
+    int plan;               /* fn_886B0490, after copy_state */
+} Ts4SwingActions;
+Ts4SwingActions ts4_running_swing_step(Ts4RunningSwing *s, const Ts4SwingFrame *frame);
 
 /* --- serve ----------------------------------------------------------------- */
 

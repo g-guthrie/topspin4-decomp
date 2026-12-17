@@ -259,6 +259,42 @@ int ts4_swing_now(int valid, int frames_to_contact, int lead_frames)
     return valid && frames_to_contact <= lead_frames;
 }
 
+Ts4SwingActions ts4_running_swing_step(Ts4RunningSwing *s, const Ts4SwingFrame *f)
+{
+    Ts4SwingActions actions = {0};
+    if (s->state != TS4_SWING_RUNNING)
+        return actions;
+
+    /* 0x886B4520..0x886B45E8. A disappearing clip exits without planning.
+     * The contact window wins over a simultaneous button release. */
+    int valid = f->contact_frame >= 0 && f->contact_frame != INT32_MAX;
+    int due = valid && (int64_t)f->contact_frame - f->clock_frame <= f->lead_frames;
+    if (!f->clip_playing || due)
+        s->state = TS4_SWING_DONE;
+    if (f->clip_playing && due) {
+        actions.copy_state = 1;
+        actions.plan = 1;
+    }
+    if (!s->charge.committed && f->clip_playing && (due || f->released)) {
+        actions.sample_release = !due;
+        s->manual_timing = due ? f->timing : f->release_timing;
+        s->grade = 0xccb6e1acu; /* Good, PlayerInfo[slot]+0xB4 */
+        s->charge.committed = 1;
+    }
+
+    /* 0x886B4684..0x886B46EC tests the new commit flag before incrementing
+     * either counter. Risk has its own gate, independent of the latch. */
+    if (!s->charge.committed) {
+        if (s->charge.latched)
+            ++s->charge.frames;
+        if (f->risk_held)
+            ++s->risk_frames;
+        actions.refresh = 1;
+        actions.copy_state = 1;
+    }
+    return actions;
+}
+
 /* ------------------------------------------------------------------ serve */
 
 Ts4Request ts4_serve_request(const Ts4ServeInput *in)

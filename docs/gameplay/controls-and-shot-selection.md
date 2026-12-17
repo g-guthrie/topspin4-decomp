@@ -913,8 +913,33 @@ G8 section (`sc_request_autoswing_call`, `sc_eval_*`, `sc_fast_ball`, `sc_autosw
 | `0xAFAF1093` | waiting | on entry: AI or held-and-not-latched -> request `fn_8868F178`, press stamp, latched = 1; S+0xA04 = 5, PC+0x3C/0x3D = 0, IsPrepared = 1, S+0xA00 = 0; anim queries +0x424 (auto) and +0x420. Each frame: sticky bits `fn_88687528`, re-press check, charge, S+0xA00 += CurrentSpeed, miss checks (`fn_88698BA8` -> `0x35649982`, `fn_886A80F0` -> S+0xFB8 = 1). On **release** (vtbl +0x2C): commit (human S+0x544 = TimingValue S+0xD08, PlayerInfo +0xB4 = Good; AI S+0x3F4 = Good, S+0x3FC = 1), `fn_8890E988(ctrl+0x438)`, -> F6EB. Otherwise **human only**: if `fn_8866B5B8` and `fn_886B0380` (autoswing walk started a clip) -> 658B. The AI waits here for its release |
 | `0xF6EB6636` | committed early | re-press check; charge if not committed; when no clip plays ((pctx+0x84)+0x14 == 0): `fn_886872A0`, then `fn_886B0250(ctrl, 0)` (**Normal** walk); a started clip -> 658B |
 | `0x658B2E11` | swing clip running | no clip -> A190. At the 12-frame trigger (vtbl +0x34: contact frame S+0x98 - clock <= PT+0x740 = 12) a human who has not released is committed with the current TimingValue; then `fn_886783B0`, the planner `fn_886B0490`, -> A190. Before that, a human release commits. Charge counts until the commit |
-| `0xA1903341` | planner done | |
+| `0xA1903341` | running swing finished | also reached without planning if the clip disappears |
 | `0x35649982` | miss / abort | |
+
+**Human running clip, decision order.** The state change alone cannot prove
+that a shot was planned. The branch at `0x886B4524` checks the clip before
+testing the contact frame. In the table, "early release" means the release
+trigger fired before the contact window and the shot was still uncommitted.
+
+| First condition met | Timing write | Calls and state |
+|---|---|---|
+| Clip absent | None | Finish without the planner. Run the uncommitted tail if eligible. |
+| Contact due, even if released this frame | If uncommitted, copy current TimingValue to +0x544 and set Good | Copy shot state at `0x886B45D4`, invoke planner at `0x886B45DC`, finish |
+| Early release | Call `0x8866B738` first, then copy the updated TimingValue and set Good | Remain running. The later contact trigger preserves the committed value. |
+| Otherwise | None | Remain running and run the uncommitted tail if eligible. |
+
+The tail at `0x886B4684` tests the commit flag **after** those decisions.
+For an uncommitted human, the latch gates the +0x3BC counter and the Risk
+level independently gates +0x3C4. The tail calls `0x886872A0` then copies
+shot state. These counter writes are separate from the power read earlier
+in the update. Use `ts4_running_swing_step` for this branch instead of
+also advancing `ts4_charge_update` on the same frame. The caller supplies
+the timing values. The action flags report calls, without executing the
+planner or the release sampler.
+
+`test_running_swing.c` compares the trigger with the matched
+`0x88662458` code for 25 lead settings and 143 frame values per setting,
+then tests early release, simultaneous release, clip loss and repeat calls.
 
 ### 18.2 Which mode a swing uses (C)
 
