@@ -62006,3 +62006,18 @@ src/xbox360/recovered_62_key.c:
 
 src/xbox360/recovered_62_o1.c:
 	.text       start:0x883FEA58 end:0x883FEAAC
+
+src/xbox360/recovered_63.c:
+	.pdata      start:0x88117048 end:0x88117050
+	.pdata      start:0x8811B150 end:0x8811B158
+	.pdata      start:0x88128288 end:0x88128290
+	.pdata      start:0x88128310 end:0x88128318
+	.text       start:0x88431880 end:0x8843190C
+	.text       start:0x884DD910 end:0x884DD9F0
+	.text       start:0x8878F140 end:0x8878F1F0
+	.text       start:0x887908B0 end:0x88790924
+
+src/xbox360/recovered_63_o1.c:
+	.pdata      start:0x8811D790 end:0x8811D798
+	.text       start:0x882DD1B8 end:0x882DD2FC
+	.text       start:0x88581AF0 end:0x88581B6C
