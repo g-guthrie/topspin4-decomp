@@ -224,6 +224,16 @@ float ts4_serve_power(int release_frame, int toss_start_frame, int toss_len, int
  * CURVE (last key with x0 <= x, first key below the range). */
 float ts4_serve_timing(const float (*keys)[4], int n, float frames_release_to_contact, int released);
 
+/* Portable view of the animation timing records at PlayerTuning+0x60C. */
+typedef struct Ts4ServeCurve {
+    uint32_t animation;
+    const float (*keys)[4];
+    int count;
+} Ts4ServeCurve;
+
+/* First exact match, then the first Default entry, or NULL when both miss. */
+const Ts4ServeCurve *ts4_serve_curve_for(const Ts4ServeCurve *table, int count, uint32_t animation);
+
 /* Human serve hit, fn_886B2638. The keys are the selected animation's
  * curve, falling back to Default. Pass n=0 if neither record exists. */
 typedef struct Ts4ServeHit {

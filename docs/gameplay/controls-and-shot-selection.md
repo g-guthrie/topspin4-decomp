@@ -522,8 +522,35 @@ remaining negative/positive values are TooSoon/TooLate. Advanced serves skip
 both slot writes. See `ts4_serve_hit` for this human hit path. The timing table (`cfg+0x78C`, 15 curves keyed by serve animation; values in
 `input_map.yaml`) for the default animation `2ce33943` is:
 `[10-12: 1 -> 0.5] [12-15: 0.5 -> 0.2] [15-20: 0.2 -> 0] [20-25: 0 -> -0.2] [25-30: -0.2 -> -0.4] [30-40: -0.4 -> -1]`.
-The ideal release is 20 frames before contact. Ported as `ts4_serve_request`, `ts4_serve_power`,
-`ts4_serve_timing`.
+The default curve reaches zero timing error 20 frames before contact. The
+other 14 animation keys have different centers. The following values are in
+game frames, measured backwards from contact.
+
+| Zero-error frame | Animation IDs |
+|---:|---|
+| 19 | 299064bd, e66c131a, 8f9a54a3, e9533090, 62d37f3f, e807a8af |
+| 20 | 2ce33943 (Default) |
+| 21 | 3109f82e, fef58f89, 9703c830, be8bace6 |
+| 23 | 625a398b |
+| 30 | 313594c3 |
+| 31 | deb70653 |
+| 32 | 5d54c860 |
+
+At `0x886B2638` the controller passes the key at animation state +0x478 to
+`0x8826C388`. The lookup scans 16-byte records in order and compares the word
+at +12. If it misses, it retries with the CRC of Default. The portable
+`ts4_serve_curve_for` preserves first-match order for both lookups. Pass
+the resulting keys to `ts4_serve_hit`, or NULL and zero on a double miss.
+
+The six curves centered on 19 have two keys starting at 12. The recovered
+`0x881899D8` stops at the first start greater than the input, so frame 12
+uses the second key (0.5). Earlier inputs use the zero-width first key
+and produce NaN in the host reference. This is a lookup edge case. It has
+not been observed in a live serve.
+
+Run `python3 -m unittest discover -s tests -p test_gameplay_ref.py` to
+compare frames 0 through 60 for every extracted animation against the
+matched lookup and run the shot tree tests.
 
 ### 9.4 Serve leaves and the Advanced block
 

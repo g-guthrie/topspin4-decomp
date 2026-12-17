@@ -284,14 +284,30 @@ float ts4_serve_power(int release, int toss_start, int toss_len, int released)
     return v < 0.0f ? 0.0f : (v > 1.0f ? 1.0f : v);
 }
 
+const Ts4ServeCurve *ts4_serve_curve_for(const Ts4ServeCurve *table, int count, uint32_t animation)
+{
+    /* 0x886B2638 calls 0x8826C388 twice on a miss. Remember the first
+     * fallback during the exact search to avoid a second walk. */
+    const Ts4ServeCurve *fallback = NULL;
+    for (int i = 0; i < count; ++i) {
+        if (table[i].animation == animation)
+            return &table[i];
+        if (!fallback && table[i].animation == 0x2ce33943u)
+            fallback = &table[i];
+    }
+    return fallback;
+}
+
 static float serve_curve(const float (*keys)[4], int n, float frames)
 {
     if (n <= 0)
         return 1.0f;
     int k = 0;
-    for (int i = 0; i < n; ++i)
-        if (keys[i][0] <= frames)
-            k = i;
+    for (int i = 0; i < n; ++i) {
+        if (keys[i][0] > frames)
+            break;
+        k = i;
+    }
     return ts4_curve16(keys[k], frames);
 }
 
