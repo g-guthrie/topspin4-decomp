@@ -953,7 +953,7 @@ class FnCheckEvaluator:
     def _compare(self, obj: Path) -> Result:
         fc = self.fn_check
         saved_cc, saved_argv = fc.compile_candidate, sys.argv
-        fc.compile_candidate = lambda _source, _flags: obj
+        fc.compile_candidate = lambda _source, _flags, timeout=None: obj
         sys.argv = ["fn_check.py", str(self.source), *self.mappings]
         buf = io.StringIO()
         rc = 1
