@@ -1,5 +1,6 @@
 /* Swing-category rule lists (fn_886AFDF8 and friends).  See swing_category.h. */
 #include "swing_category.h"
+#include "ball.h"
 
 #include <math.h>
 
@@ -105,6 +106,41 @@ int sc_query_levels(ScQuery q, void *user, uint32_t category, const uint32_t *le
             best = r;
     }
     return best;
+}
+
+int sc_rally_active(uint32_t mode, int32_t deadline, int32_t now, int receiver_kind)
+{
+    if (mode == BALL_MODE_LET_IN || mode == BALL_MODE_LET_OUT) {
+        /* subf then srwi: test the sign bit after 32-bit subtraction. */
+        uint32_t remaining = (uint32_t)deadline - (uint32_t)now;
+        if ((remaining >> 31) == 0)
+            return 0;
+    }
+    return receiver_kind != 17 && receiver_kind != 18;
+}
+
+ScResult sc_walk_step(ScWalkFrame *frame, const ScRow *rows, int nrows,
+                      const ScInputs *in, const ScTuning *t, int autoswing_call,
+                      int latched, int window, int limit, ScQuery q, void *user,
+                      const uint32_t *levels, int nlevels)
+{
+    ScResult result = {0, 0, 0, 0, -1};
+    int reacted = in->is_human || (frame->frames_since_launch > 1 &&
+                  frame->reaction_time < (float)frame->frames_since_launch);
+    if (reacted && frame->rally_active) {
+        result = sc_walk(rows, nrows, in, t, autoswing_call, latched,
+                         frame->autoswung, window, limit, q, user, levels, nlevels);
+    } else {
+        frame->no_clip_frames = 0;
+    }
+    if (result.autoswing_due)
+        frame->autoswung = 1;
+    /* A rejected walk also reaches this tail after the initial reset. */
+    if (result.found)
+        frame->no_clip_frames = 0;
+    else if (frame->timing_base_frame < 30)
+        ++frame->no_clip_frames;
+    return result;
 }
 
 ScResult sc_walk(const ScRow *rows, int nrows, const ScInputs *in, const ScTuning *t,

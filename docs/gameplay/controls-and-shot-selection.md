@@ -993,9 +993,15 @@ power > 0.15, **the Fatality row of FlatFinesse is dead** in every mode.
 
 ### 18.3 The walk, the evaluations and the 12-frame commit (C + D)
 
-`fn_886AFDF8` first applies a reaction gate: AI frames since the opponent's launch must exceed the AI
-record +0x1C0 `SwingReactionTime` (difficulty graph g54) and be > 1; human: `fn_8866D930` (rally
-active). Failing it sets ctrl+0x40 = 0 and returns. Then for each row whose condition holds it writes
+`fn_886AFDF8` tests AI reaction before starting the clip search. Frames
+since the opponent's launch must be **strictly greater** than both one
+and the AI record's +0x1C0 SwingReactionTime. A human skips only that
+test. Both players then need `fn_8866D930` to pass. LetIn and LetOut
+block the search through the deadline frame. Receiver movement states
+17 and 18 block it regardless of the let timer. Failure skips the row
+loop and resets ctrl+0x40 before the common tail below.
+
+Then for each row whose condition holds it writes
 S+0x360 = Value, S+0x368/0x36C (ProStyle/Surface) = None, and queries:
 
 * **immediate** `fn_886AC7E0(pctx, 0, 3)` when already autoswung (ctrl+0x59C), or latched (ctrl+0x58D)
@@ -1006,7 +1012,17 @@ S+0x360 = Value, S+0x368/0x36C (ProStyle/Surface) = None, and queries:
 
 A -1 with an AltValue tries the alt. The walk stops at the first started clip. After the loop: deferred
 result below the limit -> ctrl+0x59C = 1 (so the next frame queries immediately); any result >= 0 ->
-ctrl+0x40 = 0; else, when TimingBaseFrame S+0xD04 >= 30, ctrl+0x40++.
+ctrl+0x40 = 0. Otherwise the signed test at 0x886B015C..0x886B0184
+increments ctrl+0x40 when TimingBaseFrame S+0xD04 is **below 30**.
+At 30 or above an unsuccessful search preserves the count. A blocked
+walk reaches the same tail after resetting the counter, so it finishes
+at one below 30 and zero otherwise.
+
+Use `sc_walk_step` for consecutive calls and `sc_walk` for the row loop
+alone. `python3 tools/check_swing_walk.py` checks 6,912 combinations against
+the original reaction check, Receiver registry search, let timer and tail
+using Unicorn 2 and the local Swing image. The harness supplies clip
+availability between the entry and tail. It does not replay clip fitting.
 
 Every shipped Fatality row is row 0 with EasyAutoSwing = 1, so a held button always queries Fatality
 immediately.

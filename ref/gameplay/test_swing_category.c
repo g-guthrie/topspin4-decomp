@@ -129,6 +129,44 @@ static void test_walk(void)
     CHECK(r.started && !r.autoswing_due);
 }
 
+static void test_walk_frames(void)
+{
+    ScTuning t;
+    sc_default_tuning(&t);
+    ScInputs in = base_inputs();
+    ScRow row = {CAT_A, 0, SC_COND_NONE, 0, 0};
+    uint32_t level = 8;
+    Fake f = {{CAT_A}, 1, 0, 6, 0};
+    ScWalkFrame frame = {.reaction_time = 2, .frames_since_launch = 2,
+                         .timing_base_frame = 29, .no_clip_frames = 7};
+    CHECK(!sc_rally_active(0x8f903dfbu, 100, 100, 16));
+    CHECK(!sc_rally_active(0x02315629u, 100, 99, 16));
+    CHECK(sc_rally_active(0x8f903dfbu, INT32_MAX, INT32_MIN, 16));
+    CHECK(!sc_rally_active(0, 0, 100, 17));
+    CHECK(!sc_rally_active(0x8f903dfbu, 100, 101, 18));
+
+    ScResult r = sc_walk_step(&frame, &row, 1, &in, &t, 1, 0, 5, 8, fake_query, &f, &level, 1);
+    CHECK(!f.calls && r.row == -1 && frame.no_clip_frames == 1);
+    in.is_human = 0;
+    frame.rally_active = sc_rally_active(0x02315629u, 100, 101, 16);
+    frame.timing_base_frame = 30;
+    r = sc_walk_step(&frame, &row, 1, &in, &t, 1, 0, 5, 8, fake_query, &f, &level, 1);
+    CHECK(!f.calls && r.row == -1 && frame.no_clip_frames == 0);
+    frame.frames_since_launch++;
+    r = sc_walk_step(&frame, &row, 1, &in, &t, 1, 0, 5, 8, fake_query, &f, &level, 1);
+    CHECK(f.calls == 1 && r.found && !r.started && frame.autoswung);
+    r = sc_walk_step(&frame, &row, 1, &in, &t, 1, 0, 5, 8, fake_query, &f, &level, 1);
+    CHECK(f.calls == 2 && r.started && frame.autoswung);
+    f.n = 0;
+    frame.timing_base_frame = 29;
+    frame.no_clip_frames = 5;
+    r = sc_walk_step(&frame, &row, 1, &in, &t, 1, 0, 5, 8, fake_query, &f, &level, 1);
+    CHECK(!r.found && frame.no_clip_frames == 6);
+    frame.timing_base_frame = 30;
+    r = sc_walk_step(&frame, &row, 1, &in, &t, 1, 0, 5, 8, fake_query, &f, &level, 1);
+    CHECK(!r.found && frame.no_clip_frames == 6);
+}
+
 static void test_g8(void)
 {
     /* request modes */
@@ -192,6 +230,7 @@ int main(void)
     test_g8();
     test_mode_class();
     test_walk();
+    test_walk_frames();
     if (fails)
         return 1;
     printf("swing_category ok\n");

@@ -93,7 +93,9 @@ fn_886A26E0 (V): reach/lunge test using the ball sample at `bb+0xbc8`, handednes
 `cfg+0xa0/+0xac`, distance-squared against `cfg+0x3f4`, window `cfg+0x3bc/0x3c0`; on success writes the reach animation request to `ctx+0x78+0x3d0..0x3d8` from
 `cfg+0x3c4..0x3e0`. fn_88687AC0/fn_88678708 (V): "zone" tests; a zone record is {a,b,radius} at cfg+0x2ac, 0x2b8, 0x2f4, 0x300;
 true when the squared distance (fn_8866BC48) is below radius^2 (88687AC0 adds a heading-crossing test). fn_8865DB50 (V):
-`0 <= now - P+0x2a0 <= bb+0xdf4`. fn_8866D930 (V): rally active = not in LetIn/LetOut, or the let deadline passed.
+`0 <= now - P+0x2a0 <= bb+0xdf4`. fn_8866D930 (V) rejects Receiver states 17 and 18.
+For LetIn/LetOut it also requires the clock to have passed the deadline
+strictly. See `sc_rally_active` and controls-and-shot-selection.md §18.3.
 fn_8866C150 (V): `bb+0x9d4 > const && !P+0x294`. fn_8866BFE8 (V): frames to the sample minus predicted run time.
 
 ### A.4b Window predicates of states 1/2, 12 and 19 (GE1, C unless marked)

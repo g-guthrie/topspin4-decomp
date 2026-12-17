@@ -111,7 +111,27 @@ typedef struct {
     int row;                     /* index of the last row tried, -1 if none */
 } ScResult;
 
-/* fn_886AFDF8.  latched = PC+0x58D, autoswung = PC+0x59C on entry.  window/limit: the AutoSwing
+/* fn_8866D930. receiver_kind is the movement state of the registered
+ * Receiver component. Both the swing and movement decisions use this gate. */
+int sc_rally_active(uint32_t mode, int32_t deadline, int32_t now, int receiver_kind);
+
+typedef struct {
+    int rally_active;
+    int frames_since_launch;
+    float reaction_time;
+    int timing_base_frame;  /* S+0xD04 */
+    uint32_t no_clip_frames; /* controller +0x40 */
+    int autoswung;           /* controller +0x59C */
+} ScWalkFrame;
+
+/* fn_886AFDF8 including entry gates and controller writes. Keep the last
+ * two fields between calls. The caller supplies the other four each tick. */
+ScResult sc_walk_step(ScWalkFrame *frame, const ScRow *rows, int nrows,
+                      const ScInputs *in, const ScTuning *t, int autoswing_call,
+                      int latched, int window, int limit, ScQuery q, void *user,
+                      const uint32_t *levels, int nlevels);
+
+/* Row loop only.  latched = PC+0x58D, autoswung = PC+0x59C on entry.  window/limit: the AutoSwing
  * frame pair chosen by IsInsideOut / S+0xBD2 (PT+0x6D0..0x6E4: 5/8, 10/20, 15/20). */
 ScResult sc_walk(const ScRow *rows, int nrows, const ScInputs *in, const ScTuning *t,
                  int autoswing_call, int latched, int autoswung, int window, int limit,
