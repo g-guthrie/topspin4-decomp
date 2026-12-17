@@ -312,6 +312,24 @@ Reward edge detection (`fn_88697118`, the tag tracker):
 
 ### 4.1 Selection procedures (swinganimation.bin root+0x7C, 36 procedures)
 
+* **Qualifier index construction (V).** At each level, `0x886D9AB8` gathers
+  the selected column for the current IDs (`0x886C4058`), permutes those IDs
+  by unsigned qualifier value (`0x886D7DB8`), then appends one range per
+  distinct value (`0x886C9808`). Siblings are appended together. Recursion
+  replaces each internal node's half-open ID interval with its child run
+  interval. Leaves retain positions into the final ID array.
+* **Equal qualifiers (V).** `0x88265FD0` uses insertion sort for up to 16
+  records. Above that, `0x882678F8` partitions around a median of three
+  and can exchange equal values. With one column of identical values,
+  16 IDs stay ordered and 17 reverse. A stable sort would give a different
+  result. This alone does not establish the winning shot in a live rally.
+* Run `python3 tools/check_clip_index.py` with the local Swing image and
+  Unicorn. It compares `as_build_index` against the recursive routine,
+  including the original gather, sort, run creation and nested writes.
+  Synthetic rows start at ID zero. The harness preallocates the output
+  vectors and supplies allocation, free and byte copy. It checks the root,
+  each range and value, and the complete permutation. A skewed sequence
+  exercises the heap fallback at `0x882690E0`.
 * Each procedure is a filter tree. Node kinds, by crc:
 
   | crc | Node |

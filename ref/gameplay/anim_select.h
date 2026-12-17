@@ -46,6 +46,18 @@ typedef struct {
     int max_occurrence;                  /* Properties +0x40 */
 } AsClip;
 
+/* A run addresses child runs, or positions in order[] at the final level. */
+typedef struct {
+    uint32_t value;
+    uint16_t first, end;
+} AsRun;
+
+/* Build the qualifier index for clips[0..count). Supply count slots in
+ * order and up to count*levels runs. Returns run count or -1 on invalid
+ * dimensions or insufficient space. Discard partial output on failure. */
+int as_build_index(const AsClip *clips, int count, const int *columns, int levels,
+                   uint16_t *order, AsRun *runs, int capacity, int *root_end);
+
 /* ------------------------------------------------------------ filters */
 
 typedef enum {

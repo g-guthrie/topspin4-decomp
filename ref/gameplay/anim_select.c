@@ -196,3 +196,131 @@ int as_reach_allowed(const AsReachCfg *c, float contact_height, float target_dis
 {
     return contact_height >= c->h_min && contact_height <= c->h_max && target_distance >= c->min_dist;
 }
+
+/* 886D7DB8 sorts (unsigned qualifier, original position) by qualifier
+ * alone. Move the indices directly, retaining the Xbox tie ordering. */
+typedef struct {
+    const AsClip *clips;
+    int column;
+} AsColumn;
+
+static uint32_t qualifier(AsColumn col, uint16_t id)
+{
+    return col.clips[id].q[col.column];
+}
+
+static void adjust_heap(AsColumn col, uint16_t *ids, int top, int n, uint16_t value)
+{
+    int hole = top;
+    while (2 * hole + 1 < n) {
+        int child = 2 * hole + 1;
+        if (child + 1 < n && qualifier(col, ids[child+1]) >= qualifier(col, ids[child]))
+            ++child;
+        ids[hole] = ids[child];
+        hole = child;
+    }
+    while (hole > top && qualifier(col, ids[(hole-1)/2]) < qualifier(col, value)) {
+        ids[hole] = ids[(hole-1)/2];
+        hole = (hole-1)/2;
+    }
+    ids[hole] = value;
+}
+
+/* 882678F8. Median of first, middle and last. Equal keys still swap. */
+static void partition_runs(AsColumn col, uint16_t *ids, int n, int depth)
+{
+    while (n > 16) {
+        if (depth == 0) {
+            for (int i = n/2; i > 0; --i)
+                adjust_heap(col, ids, i-1, n, ids[i-1]);
+            while (--n > 0) {
+                uint16_t value = ids[n];
+                ids[n] = ids[0];
+                adjust_heap(col, ids, 0, n, value);
+            }
+            return;
+        }
+        --depth;
+        uint32_t a = qualifier(col, ids[0]), b = qualifier(col, ids[n/2]);
+        uint32_t c = qualifier(col, ids[n-1]);
+        uint32_t low = a < b ? a : b, high = a < b ? b : a;
+        uint32_t pivot = c < low ? low : (c > high ? high : c);
+        int i = 0, j = n;
+        for (;;) {
+            while (qualifier(col, ids[i]) < pivot)
+                ++i;
+            do { --j; } while (qualifier(col, ids[j]) > pivot);
+            if (i >= j)
+                break;
+            uint16_t tmp = ids[i];
+            ids[i++] = ids[j];
+            ids[j] = tmp;
+        }
+        partition_runs(col, ids+i, n-i, depth);
+        n = i;
+    }
+}
+
+static void sort_ids(AsColumn col, uint16_t *ids, int n)
+{
+    int depth = 0;
+    for (int size = n; size > 1; size >>= 1)
+        depth += 2;
+    partition_runs(col, ids, n, depth);
+    for (int i = 1; i < n; ++i) {
+        uint16_t id = ids[i];
+        int j = i;
+        while (j && qualifier(col, id) < qualifier(col, ids[j-1])) {
+            ids[j] = ids[j-1];
+            --j;
+        }
+        ids[j] = id;
+    }
+}
+
+/* 886D9AB8 and 886C9808. Append all siblings before descending.
+ * Each child replaces its parent's clip interval with a run interval. */
+static int build_level(const AsClip *clips, const int *columns, int levels,
+                       uint16_t *order, AsRun *runs, int capacity, int used, AsRun *parent)
+{
+    AsColumn col = {clips, *columns};
+    int first = parent->first, end = parent->end;
+    sort_ids(col, order+first, end-first);
+    parent->first = (uint16_t)used;
+    while (first < end) {
+        if (used >= capacity || used >= UINT16_MAX)
+            return -1;
+        uint32_t value = qualifier(col, order[first]);
+        int next = first + 1;
+        while (next < end && qualifier(col, order[next]) == value)
+            ++next;
+        runs[used++] = (AsRun){value, (uint16_t)first, (uint16_t)next};
+        first = next;
+    }
+    parent->end = (uint16_t)used;
+    if (levels > 1) {
+        for (int i = parent->first; i < parent->end; ++i) {
+            used = build_level(clips, columns+1, levels-1, order, runs, capacity, used, &runs[i]);
+            if (used < 0)
+                return -1;
+        }
+    }
+    return used;
+}
+
+int as_build_index(const AsClip *clips, int count, const int *columns, int levels,
+                   uint16_t *order, AsRun *runs, int capacity, int *root_end)
+{
+    if (count < 0 || count > UINT16_MAX || levels < 1 || levels > AS_QUALIFIER_TYPES || capacity < 0)
+        return -1;
+    for (int i = 0; i < levels; ++i)
+        if (columns[i] < 0 || columns[i] >= AS_QUALIFIER_TYPES)
+            return -1;
+    for (int i = 0; i < count; ++i)
+        order[i] = (uint16_t)i;
+    AsRun root = {0, 0, (uint16_t)count};
+    int used = build_level(clips, columns, levels, order, runs, capacity, 0, &root);
+    if (used >= 0)
+        *root_end = root.end;
+    return used;
+}

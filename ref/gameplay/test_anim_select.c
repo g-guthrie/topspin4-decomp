@@ -158,8 +158,37 @@ static void test_specials(void)
     (void)Q_PROPERTIES;
 }
 
+static void test_index(void)
+{
+    AsClip clips[17] = {0};
+    AsRun runs[5];
+    uint16_t ids[17];
+    int columns[] = {0, 1}, end;
+    CHECK(as_build_index(clips, 16, columns, 1, ids, runs, 5, &end) == 1);
+    for (int i = 0; i < 16; ++i)
+        CHECK(ids[i] == i);
+    CHECK(as_build_index(clips, 17, columns, 1, ids, runs, 5, &end) == 1);
+    for (int i = 0; i < 17; ++i)
+        CHECK(ids[i] == 16-i);
+
+    clips[0].q[0] = clips[2].q[0] = 0x80000000u;
+    clips[0].q[1] = 2;
+    clips[2].q[1] = 1;
+    clips[1].q[1] = clips[3].q[1] = 4;
+    CHECK(as_build_index(clips, 4, columns, 2, ids, runs, 5, &end) == 5);
+    CHECK(end == 2 && runs[0].first == 2 && runs[0].end == 3);
+    CHECK(runs[1].value == 0x80000000u && runs[1].first == 3 && runs[1].end == 5);
+    CHECK(runs[2].value == 4 && runs[2].first == 0 && runs[2].end == 2);
+    CHECK(ids[0] == 1 && ids[1] == 3 && ids[2] == 2 && ids[3] == 0);
+    CHECK(as_build_index(clips, 4, columns, 2, ids, runs, 4, &end) == -1);
+    CHECK(as_build_index(clips, 0, columns, 2, ids, runs, 0, &end) == 0 && end == 0);
+    columns[1] = AS_QUALIFIER_TYPES;
+    CHECK(as_build_index(clips, 4, columns, 2, ids, runs, 5, &end) == -1);
+}
+
 int main(void)
 {
+    test_index();
     test_filters();
     test_fit();
     test_specials();
