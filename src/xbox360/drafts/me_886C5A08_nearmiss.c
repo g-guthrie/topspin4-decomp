@@ -1,16 +1,13 @@
-/* 0x886C5A08 near miss (66 off, /Oc plain C). Checks whether a shot target allows the actor's side: grid lookup of
- * a cell (actor pose x entry), link must carry hash 0x575896F4, then kind 5/6/7 rules against side and q->sub.
- * Keys: rel() inline for relative tables, single exit, kind_allows inline. Residue: target keeps each bool as
- * li 1 / li 0 branches (we get cntlzw), a dead li r9,0 for ok, and an early r9/r7 register swap. */
+/* 0x886C5A08 near miss (43 differing instructions, /Oc plain C, 0x204 vs 0x21C).
+ * Transition matrix gate. Split event 0 takes both the row and count from
+ * the linked pose. Event 1 uses the next actor and an alternate index.
+ * First difference at +0xD8: reversed multiply operands. */
 typedef unsigned int u32; typedef unsigned char u8; typedef unsigned short u16;
-typedef struct Pose { char _0[0x22]; short cell; } Pose;
+typedef struct Pose { char _0[0x22]; short cell; char _24[0x50]; int n; } Pose;
 typedef struct PoseH { char _0[8]; Pose *pose; } PoseH;
 typedef struct PoseHH { char _0[4]; PoseH *h; } PoseHH;
-typedef struct Count { char _0[0x74]; int n; } Count;
-typedef struct CountH { char _0[8]; Count *c; } CountH;
-typedef struct CountHH { char _0[4]; CountH *h; } CountHH;
 typedef struct Mode { char _0[0x2A]; u16 alt_side; u8 split; } Mode;
-typedef struct Actor { char _0[4]; PoseH *pose; char _8[0x2C]; CountHH *count; char _38[0x34]; Mode *mode; } Actor;
+typedef struct Actor { char _0[4]; PoseH *pose; char _8[0x2C]; PoseHH *count; char _38[0x34]; Mode *mode; } Actor;
 typedef struct Rel { int offset; } Rel;
 typedef struct Grid { char _0[0x10]; int stride; } Grid;
 typedef struct Link { int offset; u32 hash; } Link;
@@ -26,21 +23,18 @@ typedef struct Entry { char _0[0x22]; short cell; char _24[0x68]; } Entry;
 static __inline u8 kind_allows(u8 kind, int side, Query *q)
 {
     if (kind == 5) {
-        if (side == 0) return q->sub == 0;
-        if (side == 1) return q->sub == 1;
-        return 0;
+        if ((side == 0 && q->sub == 0) || (side == 1 && q->sub == 1)) return 1;
     }
-    if (kind == 6) {
-        if (side == 0 || side == 1) return q->sub == 0;
-        return 0;
+    else if (kind == 6) {
+        if ((side == 0 || side == 1) && q->sub == 0) return 1;
     }
-    if (kind == 7) {
-        if (side == 2 || side == 3) return q->sub == 0;
+    else if (kind == 7) {
+        if ((side == 2 || side == 3) && q->sub == 0) return 1;
     }
     return 0;
 }
 static __inline void *rel(Rel *r) { return (char *)r + r->offset; }
-u8 ts4_target_allows_8865C5A08(Ref *ref, Who *who, Query *q)
+u8 ts4_target_allows_886C5A08(Ref *ref, Who *who, Query *q)
 {
     Sys *sys = ref->sys;
     int side = who->side;
@@ -57,7 +51,9 @@ u8 ts4_target_allows_8865C5A08(Ref *ref, Who *who, Query *q)
     if (m->split) {
         if (side == 0) {
             if (a->count) {
-                int n = a->count->h->c->n - 1;
+                int n;
+                p = a->count->h->pose;
+                n = p->n - 1;
                 if (n <= 1) side = 1; else side = n;
             }
         } else if (side == 1) {
@@ -67,7 +63,7 @@ u8 ts4_target_allows_8865C5A08(Ref *ref, Who *who, Query *q)
     }
     {
         Grid *g = (Grid *)rel(&db->grid);
-        cell = ((short *)rel(&db->cells))[p->cell * g->stride + e->cell];
+        cell = ((short *)rel(&db->cells))[g->stride * p->cell + e->cell];
     }
     ret = 0;
     if (cell != -1) {

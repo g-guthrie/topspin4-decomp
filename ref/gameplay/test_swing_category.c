@@ -461,8 +461,29 @@ static void test_candidate(void)
     CHECK(fit.accepted && !fit.trimmed);
 }
 
+static void test_transition_gate(void)
+{
+    ScEventSource from = {0, 1, 4, 2, 1, 1, 0};
+    int16_t matrix[] = {-1, 0, 1};
+    ScEventRule rules[] = {{0x575896F4u, 7, 2}, {0x575896F4u, 5, 2}};
+    CHECK(sc_transition_allowed(&from, 0, 0, matrix, 3, 1, rules, 2));
+    from.linked_count = 2;
+    CHECK(!sc_transition_allowed(&from, 0, 0, matrix, 3, 1, rules, 2));
+    from.event = 1;
+    CHECK(sc_transition_allowed(&from, 0, 1, matrix, 3, 1, rules, 2));
+    CHECK(!sc_transition_allowed(&from, 0, 0, matrix, 3, 1, rules, 2));
+    from.split = 0;
+    CHECK(!sc_transition_allowed(&from, 0, 1, matrix, 3, 1, rules, 2));
+    from.event = 7;
+    from.row = 1;
+    CHECK(sc_transition_allowed(&from, 0, 2, matrix, 3, 1, rules, 2));
+    rules[0].tag = 0;
+    CHECK(!sc_transition_allowed(&from, 0, 2, matrix, 3, 1, rules, 2));
+}
+
 int main(void)
 {
+    test_transition_gate();
     test_candidate();
     test_untrimmed_fit();
     test_sweep();

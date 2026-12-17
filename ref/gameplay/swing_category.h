@@ -120,6 +120,24 @@ typedef struct {
 /* fn_886CE700. Supply the selected slot's row of qualifier words. */
 void sc_resolve_clip_flags(ScClipFlags *flags, const uint32_t *row);
 
+/* Resolved animation rows for the transition filter (Swing 886C5A08).
+ * Rows and columns index the dense matrix, whose cells index rules or -1.
+ * A negative linked_row denotes an absent +0x34 link. */
+typedef struct {
+    int row, linked_row, linked_count, next_row;
+    uint16_t next_event;
+    uint8_t split, event;
+} ScEventSource;
+
+typedef struct {
+    uint32_t tag;
+    uint8_t source, destination;
+} ScEventRule;
+
+int sc_transition_allowed(const ScEventSource *from, int column, uint16_t event,
+                          const int16_t *matrix, int rows, int stride,
+                          const ScEventRule *rules, int rule_count);
+
 /* Results of the geometric tests in the two candidate evaluators.
  * segment[0] is the key blend and segment[1] the second parameter.
  * Each interval is {low, high} after trimming to the overlap. */

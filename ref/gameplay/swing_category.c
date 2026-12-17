@@ -3,6 +3,7 @@
 #include "ball.h"
 
 #include <float.h>
+#include <stddef.h>
 #include <math.h>
 
 void sc_default_tuning(ScTuning *t)
@@ -675,4 +676,35 @@ void sc_fit_candidate(unsigned mode, const ScSweep *source,
         sc_sweep_fit(mode, &sweep, fit);
     else
         sc_untrimmed_fit(mode, &sweep, fit);
+}
+
+/* Swing 886C5A08, between the grid query and candidate insertion. */
+int sc_transition_allowed(const ScEventSource *from, int column, uint16_t event,
+                          const int16_t *matrix, int rows, int stride,
+                          const ScEventRule *rules, int rule_count)
+{
+    int row = from->row, source = from->event;
+    if (from->split && source == 0 && from->linked_row >= 0) {
+        row = from->linked_row;
+        source = from->linked_count > 2 ? from->linked_count - 1 : 1;
+    } else if (from->split && source == 1) {
+        row = from->next_row;
+        source = from->next_event;
+    }
+    if (row < 0 || row >= rows || column < 0 || column >= stride)
+        return 0;
+    int index = matrix[(size_t)row * stride + column];
+    if (index < 0 || index >= rule_count)
+        return 0;
+    const ScEventRule *rule = &rules[index];
+    if (rule->tag != 0x575896F4u)
+        return 0;
+    if (source == rule->source && event == rule->destination)
+        return 1;
+    switch (rule->source) {
+    case 5: return source <= 1 && event == source;
+    case 6: return source <= 1 && event == 0;
+    case 7: return (source == 2 || source == 3) && event == 0;
+    default: return 0;
+    }
 }

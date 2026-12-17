@@ -1041,6 +1041,28 @@ across 1,024 flag combinations. The test checks the complete query sequence
 and final flags. It supplies the result of `0x886DAA48` and does not test
 the row condition evaluator or physical clip fit.
 
+**Transition gate before contact scoring.** Swing 0x886C9228 calls
+0x886C5A08 for each spatial hit before appending the key and slot pair.
+The entry bytes +0x14 and +0x15 select the actor and source event. With
+actor→+0x6C byte +0x2C set, two source indices have special behavior.
+
+* Event 0 with a +0x34 link takes both the matrix row (+0x22) and event
+  count (+0x74) from the linked animation. The event becomes the larger
+  of 1 and count minus one. Without the link it keeps the original pair.
+* Event 1 uses the next actor's animation row and the halfword at mode
+  +0x2A. Other events keep the original row and index.
+
+A missing cell (−1) or a tag other than Allow (0x575896F4) rejects the
+pair. Exact source and destination matches always qualify under Allow.
+Rule source 5 additionally accepts 0→0 and 1→1, source 6 accepts 0→0
+and 1→0, and source 7 accepts 2→0 and 3→0. These extra cases ignore
+the rule destination byte. The requested destination is a full halfword.
+
+Run `python3 tools/check_clip_transition.py` with the local Swing image.
+It replays the entire gate with three distinct animation rows, only one
+populated at a time, and checks the resolved C predicate. It does not
+test which grid boxes intersect.
+
 **Choosing the contact search.** In Swing 0x88267A48 and 0x88267F00 the
 key and slot each reference a range table. A missing offset (-1) on
 either side selects the untrimmed search. Otherwise the key byte at
