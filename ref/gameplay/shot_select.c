@@ -171,20 +171,72 @@ int ts4_button_level(int slot, uint8_t value, int invert)
     return invert ? !down : down;
 }
 
+static const uint32_t button_shots[4] = {TS4_ID_FLAT, TS4_ID_TOPSPIN, TS4_ID_SLICE, TS4_ID_LOB};
+
+void ts4_stamp_edges(Ts4ShotStamps *stamps, int32_t clock_frame,
+                     const uint8_t pressed[4], const uint8_t released[4])
+{
+    for (int i = 0; i < 4; ++i) {
+        if (pressed[i])
+            stamps->press[i] = clock_frame;
+        if (released[i])
+            stamps->release[i] = clock_frame;
+    }
+}
+
+static float launch_delta(int32_t frame, int32_t launch)
+{
+    /* subf followed by extsw: subtract modulo 2^32, then sign extend. */
+    uint32_t delta = (uint32_t)frame - (uint32_t)launch;
+    return (float)(delta <= INT32_MAX ? (int64_t)delta : (int64_t)delta - INT64_C(4294967296));
+}
+
+void ts4_capture_press(Ts4ShotOffsets *offsets, const Ts4ShotStamps *stamps,
+                       const uint8_t held[4], int32_t last_launch, int human)
+{
+    if (!human) {
+        offsets->press = 0;
+    } else {
+        for (int i = 0; i < 4; ++i) {
+            if (held[i]) {
+                offsets->press = launch_delta(stamps->press[i], last_launch);
+                break;
+            }
+        }
+    }
+    offsets->press_pending = 0;
+}
+
+void ts4_capture_release(Ts4ShotOffsets *offsets, const Ts4ShotStamps *stamps,
+                         uint32_t latched, int32_t last_launch, int human)
+{
+    if (!human) {
+        /* The non-human branch at 0x8866B8A0 writes the PRESS field. */
+        offsets->press = 0;
+    } else {
+        for (int i = 0; i < 4; ++i) {
+            if (latched == button_shots[i]) {
+                offsets->release = launch_delta(stamps->release[i], last_launch);
+                break;
+            }
+        }
+    }
+    offsets->release_pending = 0;
+}
+
 uint32_t ts4_latch_update(uint32_t *latched, const uint8_t abxy[4], int *released)
 {
-    static const uint32_t ids[4] = {TS4_ID_FLAT, TS4_ID_TOPSPIN, TS4_ID_SLICE, TS4_ID_LOB};
     *released = 0;
     if (*latched == 0) {
         for (int i = 0; i < 4; ++i)
             if (abxy[i]) {
-                *latched = ids[i];
+                *latched = button_shots[i];
                 break;
             }
     }
     if (*latched) {
         for (int i = 0; i < 4; ++i)
-            if (ids[i] == *latched && !abxy[i])
+            if (button_shots[i] == *latched && !abxy[i])
                 *released = 1; /* InputState +0xCE ("Raise"); the latch is cleared by the reset */
     }
     return *latched;
@@ -277,7 +329,9 @@ Ts4SwingActions ts4_running_swing_step(Ts4RunningSwing *s, const Ts4SwingFrame *
     }
     if (!s->charge.committed && f->clip_playing && (due || f->released)) {
         actions.sample_release = !due;
-        s->manual_timing = due ? f->timing : f->release_timing;
+        if (!due)
+            ts4_capture_release(&s->offsets, &f->stamps, f->latched_shot, f->last_launch, 1);
+        s->manual_timing = f->timing;
         s->grade = 0xccb6e1acu; /* Good, PlayerInfo[slot]+0xB4 */
         s->charge.committed = 1;
     }

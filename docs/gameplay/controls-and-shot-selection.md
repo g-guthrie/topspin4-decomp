@@ -925,7 +925,7 @@ trigger fired before the contact window and the shot was still uncommitted.
 |---|---|---|
 | Clip absent | None | Finish without the planner. Run the uncommitted tail if eligible. |
 | Contact due, even if released this frame | If uncommitted, copy current TimingValue to +0x544 and set Good | Copy shot state at `0x886B45D4`, invoke planner at `0x886B45DC`, finish |
-| Early release | Call `0x8866B738` first, then copy the updated TimingValue and set Good | Remain running. The later contact trigger preserves the committed value. |
+| Early release | Call `0x8866B738` first, then copy the existing TimingValue and set Good | Remain running. The later contact trigger preserves the committed value. |
 | Otherwise | None | Remain running and run the uncommitted tail if eligible. |
 
 The tail at `0x886B4684` tests the commit flag **after** those decisions.
@@ -934,8 +934,24 @@ level independently gates +0x3C4. The tail calls `0x886872A0` then copies
 shot state. These counter writes are separate from the power read earlier
 in the update. Use `ts4_running_swing_step` for this branch instead of
 also advancing `ts4_charge_update` on the same frame. The caller supplies
-the timing values. The action flags report calls, without executing the
-planner or the release sampler.
+the current TimingValue and button stamps. The reference updates the
+release offset directly and reports when to call the external planner.
+
+**Button stamps.** `0x88679C78` records the match clock on press and release
+edges, retaining each previous stamp when there is no edge. Both sets use
+A, B, X, Y order. `0x8866B8C0` uses the first *held* button to select the
+press stamp at latch +0x1C..+0x28. `0x8866B738` uses the *latched shot ID*
+at +0x18 to select the release stamp at +0x2C..+0x38. For each, subtract
+the last launch frame at team+0x24 → +0x68 as a signed 32-bit difference.
+The results go to S+0xCF8 and S+0xCFC respectively, clearing +0x6F0 or
++0x6F1. An unknown human shot leaves the release offset unchanged. The
+non-human release branch at `0x8866B8A0` zeroes +0xCF8 and clears +0x6F1.
+
+The waiting branch stores timing before calling the release helper
+(`0x886B3F28`, `0x886B3F58`). The running branch calls the helper
+first (`0x886B462C`, `0x886B4654`). Neither call writes TimingValue
+(+0xD08), so early release locks the current sample without calculating
+a new grade from the release frame.
 
 `test_running_swing.c` compares the trigger with the matched
 `0x88662458` code for 25 lead settings and 143 frame values per setting,

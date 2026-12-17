@@ -200,6 +200,23 @@ int ts4_charge_update(Ts4Charge *c, int released, int frames_to_contact, int lea
  * frame (S+0x98 PlayerEvents.BallShot.AtFrame) is valid and contact - now <= lead. */
 int ts4_swing_now(int contact_frame_valid, int frames_to_contact, int lead_frames);
 
+/* Four button stamps in A/B/X/Y order, stored by fn_88679C78. */
+typedef struct Ts4ShotStamps {
+    int32_t press[4], release[4];  /* latch +0x1C and +0x2C */
+} Ts4ShotStamps;
+
+typedef struct Ts4ShotOffsets {
+    float press, release;          /* S+0xCF8 and S+0xCFC */
+    uint8_t press_pending, release_pending; /* S+0x6F0 and S+0x6F1 */
+} Ts4ShotOffsets;
+
+void ts4_stamp_edges(Ts4ShotStamps *stamps, int32_t clock_frame,
+                     const uint8_t pressed[4], const uint8_t released[4]);
+void ts4_capture_press(Ts4ShotOffsets *offsets, const Ts4ShotStamps *stamps,
+                       const uint8_t held[4], int32_t last_launch, int human);
+void ts4_capture_release(Ts4ShotOffsets *offsets, const Ts4ShotStamps *stamps,
+                         uint32_t latched, int32_t last_launch, int human);
+
 /* Human running-clip branch of fn_886B3CF8. Frame counters here are
  * controller fields, separate from the earlier per-frame power read. */
 #define TS4_SWING_RUNNING UINT32_C(0x658b2e11)
@@ -209,14 +226,17 @@ typedef struct Ts4RunningSwing {
     Ts4Charge charge;
     int risk_frames;
     float manual_timing;
+    Ts4ShotOffsets offsets;
     uint32_t grade;
 } Ts4RunningSwing;
 
 typedef struct Ts4SwingFrame {
     int clip_playing, contact_frame, clock_frame, lead_frames;
     int released, risk_held;
-    float timing;           /* S+0xD08 at the automatic trigger */
-    float release_timing;   /* S+0xD08 after fn_8866B738 on early release */
+    float timing;           /* current S+0xD08 at either commit site */
+    uint32_t latched_shot;
+    int32_t last_launch;
+    Ts4ShotStamps stamps;
 } Ts4SwingFrame;
 
 typedef struct Ts4SwingActions {

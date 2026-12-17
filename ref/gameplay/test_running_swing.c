@@ -26,24 +26,69 @@ static void compare_trigger(void)
     }
 }
 
+static void check_button_stamps(void)
+{
+    const uint32_t shots[] = {TS4_ID_FLAT, TS4_ID_TOPSPIN, TS4_ID_SLICE, TS4_ID_LOB};
+    const uint8_t none[4] = {0};
+    Ts4ShotStamps stamps = {0};
+    for (int i = 0; i < 4; ++i) {
+        uint8_t edge[4] = {0};
+        edge[i] = 1;
+        ts4_stamp_edges(&stamps, 91 + i, edge, none);
+        ts4_stamp_edges(&stamps, 110 + i, none, edge);
+    }
+    ts4_stamp_edges(&stamps, 200, none, none);
+    for (int i = 0; i < 4; ++i) {
+        Ts4ShotOffsets o = {0, 0, 1, 1};
+        uint8_t held[4] = {0};
+        held[i] = held[3] = 1;
+        ts4_capture_press(&o, &stamps, held, 100, 1);
+        assert(o.press == i - 9 && !o.press_pending && o.release_pending);
+        ts4_capture_release(&o, &stamps, shots[i], 100, 1);
+        assert(o.release == 10 + i && !o.release_pending && o.press == i - 9);
+    }
+    Ts4ShotOffsets o = {3, 4, 1, 1};
+    ts4_capture_press(&o, &stamps, none, 100, 1);
+    ts4_capture_release(&o, &stamps, TS4_ID_SMASH, 100, 1);
+    assert(o.press == 3 && o.release == 4 && !o.press_pending && !o.release_pending);
+    o.release_pending = 1;
+    ts4_capture_release(&o, &stamps, TS4_ID_FLAT, 100, 0);
+    assert(o.press == 0 && o.release == 4 && !o.release_pending);
+    stamps.release[0] = INT32_MIN;
+    ts4_capture_release(&o, &stamps, TS4_ID_FLAT, INT32_MAX, 1);
+    assert(o.release == 1);
+}
+
 int main(void)
 {
     compare_trigger();
+    check_button_stamps();
     Ts4RunningSwing s = {.state = TS4_SWING_RUNNING};
     ts4_charge_start(&s.charge);
     Ts4SwingFrame f = {.clip_playing = 1, .contact_frame = 120, .clock_frame = 100,
-                       .lead_frames = 12, .risk_held = 1, .timing = 0.5f, .release_timing = -0.3f};
+                       .lead_frames = 12, .risk_held = 1, .timing = 0.5f, .last_launch = 90};
+    const uint8_t press[4] = {0, 1, 0, 0}, none[4] = {0};
+    ts4_stamp_edges(&f.stamps, 100, press, none);
+    ts4_latch_update(&f.latched_shot, press, &f.released);
+    s.offsets.release_pending = 1;
     Ts4SwingActions a = ts4_running_swing_step(&s, &f);
     assert(a.refresh && a.copy_state && !a.plan && !a.sample_release);
     assert(s.charge.frames == 1 && s.risk_frames == 1);
 
     f.clock_frame = 101;
-    f.released = 1;
+    f.timing = -0.3f;
+    /* A goes down when B comes up. Use the B release, not the new A level. */
+    const uint8_t flat[4] = {1, 0, 0, 0};
+    ts4_stamp_edges(&f.stamps, 101, flat, press);
+    ts4_latch_update(&f.latched_shot, flat, &f.released);
+    assert(f.released && f.latched_shot == TS4_ID_TOPSPIN);
     a = ts4_running_swing_step(&s, &f);
     assert(a.sample_release && !a.refresh && !a.copy_state && !a.plan);
     assert(s.manual_timing == -0.3f && s.grade == ts4_crc32("Good"));
     assert(s.charge.frames == 1 && s.risk_frames == 1);
+    assert(!s.offsets.release_pending && s.offsets.release == 11);
     f.clock_frame = 108;
+    f.timing = 0.5f;
     a = ts4_running_swing_step(&s, &f);
     assert(a.copy_state && a.plan && !a.sample_release && !a.refresh);
     assert(s.manual_timing == -0.3f && s.state == TS4_SWING_DONE);
@@ -53,6 +98,7 @@ int main(void)
     /* A release on the trigger frame takes the automatic path. */
     s = (Ts4RunningSwing){.state = TS4_SWING_RUNNING};
     a = ts4_running_swing_step(&s, &f);
+    assert(s.offsets.release == 0);
     assert(a.plan && !a.sample_release && s.manual_timing == 0.5f);
     assert(s.charge.committed && !s.risk_frames);
 
