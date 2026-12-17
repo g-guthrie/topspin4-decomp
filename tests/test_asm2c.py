@@ -1188,6 +1188,16 @@ int main(void) {
         self.assertIn("*(ts4_q8 *)(t1) = *(ts4_q8 *)(a1);", r["body"])
         self.assertEqual(r["qstructs"], [8])
 
+    def test_frameless_float_helper_shared_epilogue(self):
+        t = ['mflr r12', 'stw r12,-0x8(r1)', 'subi r12,r1,0x8',
+             'bl 0x0 -> 0x88001000   ; REL24 __savefpr', 'cmpwi cr6,r3,0',
+             f'beq cr6,0x0 -> {tgt(7)}', 'li r3,1', 'subi r12,r1,0x8',
+             'bl 0x0 -> 0x88002000   ; REL24 __restfpr', 'lwz r12,-0x8(r1)', 'mtlr r12', 'blr']
+        body = gen(t)['body']
+        self.assertIn('if ((int)a0 != 0)', body)
+        self.assertIn('return p1;', body)
+        self.assertNotIn('__restfpr', body)
+
     def test_call_test_loop_evaluates_once_and_preserves_return_value(self):
         t = ['mr r30,r3', f'b 0x0 -> {tgt(5)}', 'cmplwi cr6,r3,0',
              f'beq cr6,0x0 -> {tgt(5)}', 'bl 0x0 -> 0x88001000   ; REL24 fn_88001000',

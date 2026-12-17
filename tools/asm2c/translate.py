@@ -582,11 +582,26 @@ class Gen:
     @staticmethod
     def fuse_register_saves(insns):
         """Drop paired r12 setup and compiler FPR/VMX register-save or restore calls."""
+        # A frameless function may still spill LR around a helper call.
+        # Only discard the exact prologue and matching reloads before mtlr.
+        if (len(insns) > 2 and insns[0].mn == 'mflr' and insns[0].ops == ['r12']
+                and not any(i.mn == 'stwu' and i.ops[0] == 'r1' for i in insns)
+                and insns[1].mn == 'stw' and insns[1].ops in (['r12', '-0x8(r1)'], ['r12', '-8(r1)'])):
+            slot = insns[1].ops
+            for k, i in enumerate(insns[:-1]):
+                if k == 1 or (i.mn == 'lwz' and i.ops == slot
+                              and insns[k + 1].mn == 'mtlr' and insns[k + 1].ops == ['r12']):
+                    insns[k] = cfg.Insn(i.addr, 'nop', [], None, None, None, i.ln)
+        targets = {i.tgt for i in insns if i.tgt is not None}
         out = []
         for i in insns:
-            if i.mn == 'bl' and re.fullmatch(r'__(?:save|rest)(?:fpr|vmx)_\d+', i.sym or '') and out \
-                    and out[-1].mn == 'subi' and out[-1].ops[:2] == ['r12', 'r1']:
-                out.pop(); continue
+            if (i.mn == 'bl' and re.fullmatch(r'__(?:save|rest)(?:fpr|vmx)(?:_\d+)?', i.sym or '')
+                    and out and out[-1].mn == 'subi' and out[-1].ops[:2] == ['r12', 'r1']):
+                setup = out.pop()
+                # A shared epilogue can be entered directly at the setup.
+                if setup.addr in targets:
+                    out.append(cfg.Insn(setup.addr, 'nop', [], None, None, None, setup.ln))
+                continue
             out.append(i)
         return out
 
