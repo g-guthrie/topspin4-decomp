@@ -211,6 +211,36 @@ static int query_candidate(void *user, uint32_t category, uint32_t level, int au
     return sc_clip_decide(&fixture->clip, automatic, window, 0, &fixture->playback);
 }
 
+static void test_clip_flags(void)
+{
+    const uint32_t keys[32] = {[0] = 17, [2] = 23, [31] = 42};
+    uint32_t output = 99;
+    ScClipBinding binding = {1, keys, &output};
+    ScClipFlags flags = {.bindings = &binding, .count = 1, .mode_column = 0,
+                         .masks = {3, 4, 8}, .a = 7, .b = 8, .c = 9};
+    uint32_t row[] = {0, 0};
+    ScClipCandidate clip = {.enabled = 1, .valid = 1, .qualifiers = row};
+    ScClipPlayback playback = {.flags = &flags};
+    CHECK(sc_clip_decide(&clip, 0, 3, 1, &playback) == -1 && output == 99);
+    CHECK(sc_clip_decide(&clip, 0, 3, 0, &playback) == 0 && output == 0);
+    CHECK(!flags.any && flags.a == 7 && flags.b == 8 && flags.c == 9);
+    row[0] = 15;
+    row[1] = 0x80000004u;
+    sc_resolve_clip_flags(&flags, row);
+    CHECK(output == 23 && flags.any && flags.a && !flags.b && !flags.c);
+    row[0] = 12;
+    row[1] = 0x80000000u;
+    sc_resolve_clip_flags(&flags, row);
+    CHECK(output == 42 && flags.any && !flags.a && !flags.b && flags.c);
+    row[0] = 8;
+    row[1] = 1;
+    sc_resolve_clip_flags(&flags, row);
+    CHECK(output == 17 && flags.any && !flags.a && flags.b && !flags.c);
+    row[0] = 1;
+    sc_resolve_clip_flags(&flags, row);
+    CHECK(!flags.any && !flags.a && flags.b && !flags.c);
+}
+
 static void test_clip_decision(void)
 {
     ClipFixture fixture = {
@@ -319,6 +349,7 @@ int main(void)
     test_walk_frames();
     test_clip_query_flags();
     test_clip_decision();
+    test_clip_flags();
     if (fails)
         return 1;
     printf("swing_category ok\n");

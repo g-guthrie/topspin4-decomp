@@ -95,6 +95,34 @@ int sc_class(int is_volley, int is_smash, uint32_t shot_id, int require_finesse)
     return require_finesse ? 1 : 0;
 }
 
+void sc_resolve_clip_flags(ScClipFlags *flags, const uint32_t *row)
+{
+    for (uint32_t i = 0; i < flags->count; ++i) {
+        const ScClipBinding *binding = &flags->bindings[i];
+        uint32_t bits = row[binding->column];
+        unsigned bit = 0;
+        while (bits && !(bits & 1u)) {
+            ++bit;
+            bits >>= 1;
+        }
+        *binding->output = bits ? binding->values[bit] : 0;
+    }
+
+    /* Empty and unmatched modes clear only the validity byte. The
+     * second and third masks select +0x443 and +0x442 respectively. */
+    uint32_t mode = row[flags->mode_column];
+    flags->any = 0;
+    for (unsigned i = 0; mode && i < 3; ++i) {
+        if ((flags->masks[i] & mode) == flags->masks[i]) {
+            flags->a = i == 0;
+            flags->c = i == 1;
+            flags->b = i == 2;
+            flags->any = 1;
+            return;
+        }
+    }
+}
+
 int sc_clip_decide(const ScClipCandidate *clip, int automatic, int window,
                    int suppress_start, ScClipPlayback *playback)
 {
@@ -120,6 +148,8 @@ int sc_clip_decide(const ScClipCandidate *clip, int automatic, int window,
     playback->dirty = 1;
     playback->published_frame = frame;
     playback->selected_slot = clip->slot_id;
+    if (playback->flags && clip->qualifiers)
+        sc_resolve_clip_flags(playback->flags, clip->qualifiers);
     if (clip->slot_id >= 0) {
         playback->angle_left = clip->angle_left;
         playback->angle_right = clip->angle_right;

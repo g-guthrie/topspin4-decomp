@@ -1062,13 +1062,32 @@ the +0x0E slot index through 12-byte records, writes state +0x448 and calls
 the flag resolver. On return a nonnegative slot selects the +0x48/+0x4C
 angle limits of a 140-byte clip record for state +0x44C/+0x450.
 
-`sc_clip_decide` models the post-search decisions and writes. The caller
-supplies the resolved slot and angle limits. Run
-`python3 tools/check_clip_decision.py` with Unicorn 2 and the local image
-to compare 4,608 cases against the original dispatch and publisher. The
-checker supplies synthetic search records and intercepts the flag resolver.
-It checks both call sites, but does not verify candidate ranking, flag
-resolution or the physical fit of an animation.
+`sc_clip_decide` models these decisions and writes. Supply the selected
+slot's qualifier row and the animation state's bindings to reproduce
+`0x886CE700` before the angle writes. A binding's column picks a 32-bit
+word. The least significant set bit indexes that column's key array.
+A zero word writes zero. Skipping playback leaves the bindings untouched.
+
+The resolver clears the validity byte at +0x440 before testing the mode
+word. For a nonzero word, each mask must match in full. The first match
+wins and sets validity. The mapping is not in sequential byte order.
+
+| Mask in resolver owner | Set | Clear |
+|---|---|---|
+| +0x98 | +0x441 | +0x442, +0x443 |
+| +0x9C | +0x443 | +0x441, +0x442 |
+| +0xA0 | +0x442 | +0x441, +0x443 |
+
+With a zero word or no matching mask, +0x441..+0x443 keep their previous
+values. Read +0x440 before interpreting them.
+
+Run `python3 tools/check_clip_decision.py` with Unicorn 2 and the local image.
+It compares 4,608 dispatch cases plus 1,536 forced starts against the
+original dispatch, publisher and flag resolver. The latter sweep crosses
+three binding counts, 16 mode words and all 32 bit positions. Synthetic
+bindings and rows stand in for data loaded at runtime. The checker
+intercepts candidate search at 0x886D9958. It does not establish ranking,
+physical fit or which gameplay field each shipped binding targets.
 
 Every shipped Fatality row is row 0 with EasyAutoSwing = 1, so a held button always queries Fatality
 immediately.

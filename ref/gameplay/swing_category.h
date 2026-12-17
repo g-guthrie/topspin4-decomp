@@ -101,6 +101,25 @@ typedef struct {
     uint8_t easy_autoswing;
 } ScRow;
 
+/* A binding resolves one qualifier column to a gameplay output word.
+ * values must cover every bit used by that column in the clip bank. */
+typedef struct {
+    uint32_t column;
+    const uint32_t *values;
+    uint32_t *output;
+} ScClipBinding;
+
+typedef struct {
+    const ScClipBinding *bindings;
+    uint32_t count;
+    uint32_t mode_column;
+    uint32_t masks[3]; /* +0x98, +0x9C, +0xA0 in priority order */
+    uint8_t any, a, b, c; /* state +0x440..+0x443 */
+} ScClipFlags;
+
+/* fn_886CE700. Supply the selected slot's row of qualifier words. */
+void sc_resolve_clip_flags(ScClipFlags *flags, const uint32_t *row);
+
 /* Post-search input from fn_886D9958, resolved for the requested channel.
  * key_lo/hi and blend determine the event delay. playback is a separate
  * frame. slot_id is the first word of the selected 12-byte slot record. */
@@ -109,17 +128,19 @@ typedef struct {
     float key_lo, key_hi, blend, base, playback;
     int slot_id;
     float angle_left, angle_right;
+    const uint32_t *qualifiers; /* selected row, e.g. AsClip.q */
 } ScClipCandidate;
 
 typedef struct {
     int previous_frame, last_frame; /* animation state +0x404 and +0x400 */
     int channel, published_frame, dirty, selected_slot;
     float angle_left, angle_right;
+    ScClipFlags *flags; /* optional output bindings and mode state */
 } ScClipPlayback;
 
 /* fn_886DAA48 and fn_886CEA10, for finite in-range animation frames.
  * Return the query result. With suppress_start set, even a zero result
- * does not publish a frame. The caller handles flag-row resolution. */
+ * does not publish a frame. Provide both flags and qualifiers to resolve outputs. */
 int sc_clip_decide(const ScClipCandidate *clip, int automatic, int window,
                    int suppress_start, ScClipPlayback *playback);
 
