@@ -1716,7 +1716,18 @@ class Gen:
                 setr(ops[0], f'((ts4_u64){a} >> {mb})'); return
             if sh == 0:                                          # clrldi
                 setr(ops[0], f'((ts4_u64){a} & {hex((1 << (64 - mb)) - 1)})'); return
-            raise Skip('rldicl')
+            if sh + mb > 64:
+                # The retained field lies entirely in the wrapped high bits.
+                mask = (1 << (64 - mb)) - 1
+                setr(ops[0], f'((ts4_u64)(((ts4_u64){a} >> {64 - sh}) & {mask:#x}ULL))')
+                return
+            # Both halves survive. Materialize the input once, and never
+            # shift by 64 (the zero-rotation case returned above).
+            value = self.newv(out, 'ts4_u64', f'(ts4_u64){a}')
+            value.used = True
+            mask = (1 << (64 - mb)) - 1
+            setr(ops[0], f'((ts4_u64)((({value.n} << {sh}) | ({value.n} >> {64 - sh})) & {mask:#x}ULL))')
+            return
         if mn in ('sld', 'srd', 'srad'):
             a = rd(ops[1]); b = rd(ops[2]); nohi(a, b)
             setr(ops[0], {'sld': f'((ts4_u64){a} << {b})', 'srd': f'((ts4_u64){a} >> {b})',

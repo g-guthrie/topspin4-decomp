@@ -995,6 +995,26 @@ int main(void) {
         self.assertTrue(r["sig"].startswith("ts4_u64 NAME"))
         self.assertIn("((ts4_s64)((ts4_u64)1 << 63) >>", r["body"])
 
+    @unittest.skipUnless(shutil.which('cc'), 'requires a host C compiler')
+    def test_rotate_clear_left_keeps_full_width(self):
+        source = ['#include <stdint.h>', 'typedef uintptr_t ts4_word;', 'typedef uint64_t ts4_u64;']
+        checks = []
+        for shift, start in [(12, 20), (12, 53), (1, 0), (63, 2)]:
+            r = gen(['ld r11,0(r3)', f'rldicl r3,r11,{shift},{start}', 'blr'])
+            self.assertTrue(r['sig'].startswith('ts4_u64 '))
+            name = f'rotate_{shift}_{start}'
+            source.append(r['sig'].replace('NAME', name) + ' {' + r['body'] + '}')
+            for word in [0, 1, 1 << 63, 0x0123456789abcdef, (1 << 64) - 1]:
+                bits = f'{word:064b}'
+                expected = int((bits[shift:] + bits[:shift])[start:], 2)
+                checks.append(f'x = {word:#x}ULL; if ({name}((uintptr_t)&x) != {expected:#x}ULL) return 1;')
+        source += ['int main(void) { uint64_t x;', *checks, 'return 0; }']
+        with tempfile.TemporaryDirectory() as tmp:
+            exe = Path(tmp) / 'check'
+            subprocess.run(['cc', '-std=c11', '-x', 'c', '-', '-o', str(exe)],
+                           input='\n'.join(source), text=True, check=True)
+            subprocess.run([str(exe)], check=True)
+
     def test_rldicr_indexed_word_wrap_boundary(self):
         r = gen(['lwzx r10,r3,r4', 'rldicr r3,r10,32,63', 'blr'])
         self.assertTrue(r['sig'].startswith('ts4_u64 '))
