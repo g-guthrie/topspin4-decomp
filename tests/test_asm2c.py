@@ -358,6 +358,19 @@ class OpcodeTests(unittest.TestCase):
         self.assertEqual(r["sig"], "float NAME(ts4_word a0, float f2)")
         self.assertIn("t1 + f2", r["body"])
 
+    def test_read_after_direct_leaf_requires_preservation_proof(self):
+        caller = prog(['lwz r6,4(r3)', 'bl 0x0 -> 0x88001000   ; REL24 fn_88001000',
+                       'addi r3,r6,1', 'blr'])
+        leaf = prog(['li r3,0', 'blr'])
+        result = translate.gen(caller, translate.Env(lambda _: leaf), mode=1)
+        self.assertIn('return (t1 + 1)', result['body'])
+        self.assertLess(result['body'].index('t1 ='), result['body'].index('fn_88001000()'))
+        for code in [None, prog(['li r6,0', 'blr']), prog(['bl 0x0 -> 0x88002000', 'blr']),
+                     prog(['b 0x0 -> 0x88002000']), prog(['lmw r4,0(r3)', 'blr']),
+                     prog(['li r3,0'])]:
+            with self.subTest(code=code), self.assertRaisesRegex(translate.Skip, 'read r6'):
+                translate.gen(caller, translate.Env(lambda _: code), mode=1)
+
     def test_status_constant_is_not_an_unrelocated_pointer(self):
         r = gen(['lis r3,0x8876', 'ori r3,r3,0x86c', 'blr'])
         self.assertIn(str(0x88760000), r['body'])

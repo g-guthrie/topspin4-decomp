@@ -188,6 +188,31 @@ class Env:
     """Callee knowledge needed by gen(): arity(sym) -> int | None.
     `lookup(sym)` must return the disassembly lines of a named function or None."""
     def __init__(s,lookup,sym_at=lambda a:None): s.lookup=lookup; s.sym_at=sym_at; s._cache={}
+    def untouched_by_leaf(s, sym, reg):
+        """Prove a direct callee leaves a register alone, including every exit."""
+        lines = s.lookup(sym)
+        if not lines:
+            return False
+        code = cfg.decode(lines, parse)
+        if code[-1].mn not in ('blr', 'b'):
+            return False
+        for offset, ins in enumerate(code):
+            if ins.addr != code[0].addr + 4 * offset:
+                return False
+            if ins.mn in ('b', *cfg.COND_BR):
+                if ins.tgt is None or not code[0].addr <= ins.tgt <= code[-1].addr or ins.tgt % 4:
+                    return False
+            elif ins.mn == 'blr' or (ins.mn.endswith('lr') and ins.mn[:-2] in cfg.COND_BR):
+                continue
+            elif ins.mn not in ('add', 'addi', 'subi', 'subf', 'li', 'lis', 'lwz', 'lwzx',
+                                'mr', 'slwi', 'srwi', 'clrrwi', 'srawi', 'sraw', 'slw',
+                                'subfic', 'mtctr', 'cmpw', 'cmpwi', 'cmplw', 'cmplwi',
+                                'fcmpu', 'lfs', 'stfs', 'std', 'stw'):
+                return False
+            if any(re.search(r'\b' + reg + r'\b', op) for op in ins.ops):
+                return False
+        return True
+
     def farity(s, sym):
         if ('f', sym) not in s._cache:
             s._cache[('f', sym)] = farity(s.lookup(sym), s.lookup)
@@ -375,6 +400,7 @@ class Gen:
     executing, then render C.  See `gen()`."""
 
     cjoin = False     # variant letter J: arms that return early still join at their shared tail
+    retry_reg = None
     ljoin = False     # retry after 'irregular exit': inside loops, arms whose other paths return join at their shared block
     rbrk = False      # variant letter R: a break to a loop exit that only returns is written as the return
     vret = False      # variant letter w: returns and tail calls are void
@@ -2106,11 +2132,15 @@ class Gen:
                 st['fregs'][f] = (self.newv(out, ft, fe, pure=False), ft)
         v = self.newv(out, 'ts4_word', call, pure=False)
         v.callsym = sym if mn == 'bl' else '__vcall'
+        keep = self.retry_reg
+        if not (keep and mn == 'bl' and sym and self.env.untouched_by_leaf(sym, keep)):
+            keep = None
         for r in list(regs):
-            if r[0] == 'r' and not r.startswith('__') and 3 <= int(r[1:]) <= 12:
+            if r != keep and r[0] == 'r' and not r.startswith('__') and 3 <= int(r[1:]) <= 12:
                 del regs[r]
         for j in range(4, 13):
-            clobbered.add(f'r{j}')
+            if f'r{j}' != keep:
+                clobbered.add(f'r{j}')
         for j in range(3, 13):
             written.discard(f'r{j}')
         regs['r3'] = v; written.add('r3'); clobbered.discard('r3'); st['ctr'] = None
@@ -3255,8 +3285,15 @@ def gen(lines_all, env, mode=0, orient=0, infer_signed=True, vol=0, rbrk=False, 
     Gen.products = products
     Gen.ljoin = ljoin
     try:
-        res = _gen(lines_all, env, mode, orient, infer_signed, vol)
+        try:
+            res = _gen(lines_all, env, mode, orient, infer_signed, vol)
+        except Skip as e:
+            if not re.fullmatch(r'read r(?:[4-9]|1[0-2])', str(e)):
+                raise
+            Gen.retry_reg = str(e).split()[1]
+            res = _gen(lines_all, env, mode, orient, infer_signed, vol)
     finally:
+        Gen.retry_reg = None
         Gen.rbrk = False; Gen.cjoin = False; Gen.vret = False; Gen.xjoin = True
         Gen.ljoin = False
         Gen.products = False
