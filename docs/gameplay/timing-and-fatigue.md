@@ -34,6 +34,37 @@ the portable model for synthetic consecutive samples. The interpreter
 models reciprocal square root using division. This does not verify
 hardware rounding for arbitrary flight speeds.
 
+## Receiver position and direction before timing
+
+The receiver setup uses **two different prediction samples**. At
+0x8869D8D0 the nearest X sample supplies the tick difference at +0xC70.
+Equal distances keep the earliest sample. An empty prediction leaves
+the old word intact. The later timing update uses the crossing rule
+above. For X positions 0, 2, 4 and a player at 1, the nearest search picks
+the first tick and the crossing search picks the second.
+
+The line setup at 0x8869FCF0 and 0x88692670 projects the current and
+last prediction points onto the court and normalizes their difference.
+An empty prediction uses the two stored fallback points. Coincident
+endpoints yield a zero direction. The receiver update then writes:
+
+* +0xC5C and +0xC60 hold distance and squared distance to the extended
+  line. +0xC64 and +0xC68 repeat this after shifting player X by the
+  tuning value at +0x75C, subtracting for tag 0x317C51B7 and adding otherwise.
+* +0xC6C is the lateral offset from a positive-Z probe at the player's
+  X, with its sign reversed for the mirrored side. This is the value
+  compared with ±200 by the Idle direction gate.
+* +0xC74 is the horizontal distance from the current ball to the
+  perpendicular intersection on the line. A negative dot product of
+  the displacement with the line direction negates this distance.
+
+The geometry cases in `tools/check_receiver_idle.py` supply shot lines
+directly, then a separate set runs the original endpoint setup as well.
+Both compare the receiver draft to the original caller and check
+`mv_receiver_update` against the seven state fields. Geometry uses
+2e-6 relative or 2e-5 absolute tolerance for floating-point results.
+Ticks and flags must match exactly. Inputs are synthetic.
+
 ## 1. TimingValue: frames to the ball (C, D)
 
 `fn_8867DF68` runs every frame from the per-player update (`fn_886BF360 +0xC0`, call at

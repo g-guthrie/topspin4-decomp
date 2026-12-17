@@ -100,8 +100,34 @@ static void test_miss(void)
     CHECK(mv_swing_miss(&x, &count));
 }
 
+static void test_receiver_space(void)
+{
+    struct mv_receiver_space out = {.nearest_frames = 777};
+    const struct mv_v2 local = {1, 3}, point = {0, 4}, ball = {5, 0};
+    const struct mv_v2 along = {1, 0}, across = {0, 1};
+    const ball_sample samples[] = {{.tick = 10, .pos_cm = {0, 0, 0}},
+                                   {.tick = 11, .pos_cm = {2, 0, 0}}};
+    mv_receiver_update(&out, local, 0x317C51B7u, point, across, 20, ball, NULL, 0, 12);
+    CHECK(out.nearest_frames == 777 && out.distance == 1 && out.shifted == 19);
+    CHECK(out.lateral == 1 && out.shifted_sq == 361);
+    mv_receiver_update(&out, local, 0, point, across, 20, ball, samples, 2, 12);
+    CHECK(out.nearest_frames == -2 && out.shifted == 21);
+    mv_receiver_update(&out, local, 0xA2EDA1E7u, point, along, 20, ball, samples, 2, 10);
+    CHECK(out.distance_sq == 49 && out.lateral == -7);
+    CHECK(out.signed_distance < -7 && out.signed_distance > -8);
+    struct mv_v2 start, dir;
+    CHECK(mv_receiver_line(samples, 2, 0, point, ball, &start, &dir));
+    CHECK(start.x == 0 && dir.x == 1 && dir.z == 0);
+    CHECK(mv_receiver_line(samples, 2, 1, point, ball, &start, &dir));
+    CHECK(start.x == 2 && dir.x == 0 && dir.z == 0);
+    CHECK(!mv_receiver_line(samples, 2, 2, point, ball, &start, &dir));
+    CHECK(mv_receiver_line(NULL, 0, 0, point, local, &start, &dir));
+    CHECK(start.z == 4 && dir.z < 0 && dir.x > 0);
+}
+
 int main(void)
 {
+    test_receiver_space();
     struct mv_cfg cfg;
     struct mv_planner p;
     struct mv_world w;

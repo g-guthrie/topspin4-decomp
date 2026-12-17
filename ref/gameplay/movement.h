@@ -18,6 +18,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "player.h"
+#include "ball.h"
 
 /* The 23 planner states (switch index of fn_886B8468 / fn_886AA280).
  * Numbers [verified]; names [inferred] except the three speed regimes. */
@@ -68,6 +69,24 @@ struct mv_miss_input {
 };
 
 struct mv_v2 { float x, z; };
+
+/* Swing 8869D8D0, state +0xC5C through +0xC74. The nearest-frame
+ * field retains its old value when the prediction is empty. */
+struct mv_receiver_space {
+    float distance, distance_sq, shifted, shifted_sq, lateral;
+    int32_t nearest_frames;
+    float signed_distance;
+};
+
+/* Supply the horizontal shot line in world cm with a unit direction. */
+void mv_receiver_update(struct mv_receiver_space *out, struct mv_v2 local, uint32_t side,
+                        struct mv_v2 point, struct mv_v2 direction, float shift,
+                        struct mv_v2 ball, const ball_sample *samples, int count, int32_t clock);
+
+/* 8869FCF0 / 88692670. Use fallback endpoints only for an empty prediction. */
+int mv_receiver_line(const ball_sample *samples, int count, int current,
+                     struct mv_v2 fallback_start, struct mv_v2 fallback_end,
+                     struct mv_v2 *point, struct mv_v2 *direction);
 
 /* 0x886925A8: probe from the world-space player position along positive Z. */
 float mv_probe_depth(struct mv_v2 player, struct mv_v2 point, struct mv_v2 direction,

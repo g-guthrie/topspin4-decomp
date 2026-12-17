@@ -28,6 +28,67 @@ float mv_probe_depth(struct mv_v2 player, struct mv_v2 point, struct mv_v2 direc
     return team_side == mirrored_side ? -dz : dz;
 }
 
+int mv_receiver_line(const ball_sample *samples, int count, int current,
+                     struct mv_v2 fallback_start, struct mv_v2 fallback_end,
+                     struct mv_v2 *point, struct mv_v2 *direction)
+{
+    if (count < 0 || (count && (current < 0 || current >= count)))
+        return 0;
+    if (count) {
+        const float *a = samples[current].pos_cm, *b = samples[count-1].pos_cm;
+        fallback_start = (struct mv_v2){a[0], a[2]};
+        fallback_end = (struct mv_v2){b[0], b[2]};
+    }
+    *point = fallback_start;
+    float x = fallback_end.x - point->x, z = fallback_end.z - point->z;
+    float length = sqrtf(x*x + z*z);
+    *direction = length == 0 ? (struct mv_v2){0, 0} : (struct mv_v2){x/length, z/length};
+    return 1;
+}
+
+/* 88692720 projects onto an unbounded line, not a finite trajectory. */
+static float line_distance_sq(struct mv_v2 pos, struct mv_v2 point, struct mv_v2 dir)
+{
+    float t = (pos.x - point.x)*dir.x + (pos.z - point.z)*dir.z;
+    float x = fmaf(t, dir.x, point.x) - pos.x;
+    float z = fmaf(t, dir.z, point.z) - pos.z;
+    return x*x + z*z;
+}
+
+void mv_receiver_update(struct mv_receiver_space *out, struct mv_v2 local, uint32_t side,
+                        struct mv_v2 point, struct mv_v2 direction, float shift,
+                        struct mv_v2 ball, const ball_sample *samples, int count, int32_t clock)
+{
+    struct mv_v2 pos = local;
+    if (side == mirrored_side) {
+        pos.x = -pos.x;
+        pos.z = -pos.z;
+    }
+    out->distance_sq = line_distance_sq(pos, point, direction);
+    out->distance = sqrtf(out->distance_sq);
+    struct mv_v2 shifted = pos;
+    shifted.x += side == 0x317C51B7u ? -shift : shift;
+    out->shifted_sq = line_distance_sq(shifted, point, direction);
+    out->shifted = sqrtf(out->shifted_sq);
+    out->lateral = mv_probe_depth(pos, point, direction, side);
+
+    float best = INFINITY;
+    for (int i = 0; i < count; ++i) {
+        float gap = fabsf(pos.x - samples[i].pos_cm[0]);
+        if (gap < best) {
+            best = gap;
+            out->nearest_frames = (int32_t)((uint32_t)samples[i].tick - (uint32_t)clock);
+        }
+    }
+
+    struct mv_v2 normal = {-direction.z, direction.x}, hit;
+    float t, u;
+    mv_line_intersect(point, direction, pos, normal, &hit, &t, &u);
+    float x = hit.x - ball.x, z = hit.z - ball.z;
+    float length = sqrtf(x*x + z*z);
+    out->signed_distance = x*direction.x + z*direction.z < 0 ? -length : length;
+}
+
 void mv_miss_space(struct mv_miss_input *in, float player_x, float ball_x,
                    uint32_t state_side, uint32_t team_side, float value_c5c,
                    float depth_offset, const PlCurve16 *ramp)
