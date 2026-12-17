@@ -211,6 +211,35 @@ static int query_candidate(void *user, uint32_t category, uint32_t level, int au
     return sc_clip_decide(&fixture->clip, automatic, window, 0, &fixture->playback);
 }
 
+static void test_clip_ranking(void)
+{
+    ScFit fits[] = {
+        {.key = 1, .accepted = 1, .score = {1, 1, 1, 1}},
+        {.key = 2, .accepted = 1, .score = {0, 0, 0, 2}},
+        {.key = 3, .slot = 4, .accepted = 1, .score = {1, 1, 1, 1},
+         .trimmed = 1, .segment = {0.5f, 1.5f}, .interval = {{0.25f, 0.75f}, {2, 4}},
+         .frame_base = 7, .frame_delta = 2.75f}
+    };
+    ScRankedClip w = {0};
+    CHECK(sc_rank_clips(0, fits, 2, &w) == 0); /* three better lanes cannot offset one worse */
+    CHECK(sc_rank_clips(1, fits, 2, &w) == 0);
+    CHECK(sc_rank_clips(0, fits, 3, &w) == 2 && w.valid && w.key == 3);
+    CHECK(w.blend == 0.5f && w.second == 4 && w.playback == 9.75f);
+    ScClipCandidate c = {.enabled = 1, .valid = w.valid, .slot_id = w.slot,
+                         .key_lo = 1, .key_hi = 21, .base = 6,
+                         .blend = w.blend, .playback = w.playback};
+    ScClipPlayback playback = {0};
+    CHECK(sc_clip_decide(&c, 1, 5, 0, &playback) == 0);
+    CHECK(playback.selected_slot == 4 && playback.published_frame == 9);
+    fits[1].score[3] = 0;
+    CHECK(sc_rank_clips(0, fits, 3, &w) == 1);
+    CHECK(sc_rank_clips(1, fits, 3, &w) == 2);
+    fits[2].accepted = 0;
+    CHECK(sc_rank_clips(1, fits, 3, &w) == 0);
+    CHECK(sc_rank_clips(2, fits, 3, &w) == -1 && !w.valid && w.key == 1);
+    CHECK(sc_rank_clips(0, NULL, 0, &w) == -1 && !w.valid);
+}
+
 static void test_clip_flags(void)
 {
     const uint32_t keys[32] = {[0] = 17, [2] = 23, [31] = 42};
@@ -350,6 +379,7 @@ int main(void)
     test_clip_query_flags();
     test_clip_decision();
     test_clip_flags();
+    test_clip_ranking();
     if (fails)
         return 1;
     printf("swing_category ok\n");

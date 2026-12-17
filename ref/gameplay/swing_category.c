@@ -2,6 +2,7 @@
 #include "swing_category.h"
 #include "ball.h"
 
+#include <float.h>
 #include <math.h>
 
 void sc_default_tuning(ScTuning *t)
@@ -93,6 +94,52 @@ int sc_class(int is_volley, int is_smash, uint32_t shot_id, int require_finesse)
     if (shot_id == SC_SHOT_SLICE || shot_id == SC_SHOT_DROP_SHOT)
         return 2;
     return require_finesse ? 1 : 0;
+}
+
+static float clip_parameter(const ScFit *fit, int i)
+{
+    float t = fit->segment[i];
+    if (!fit->trimmed)
+        return t;
+    const float *range = fit->interval[i];
+    return fmaf(fminf(1.0f, fmaxf(0.0f, t)), range[1] - range[0], range[0]);
+}
+
+int sc_rank_clips(unsigned mode, const ScFit *fits, int count, ScRankedClip *winner)
+{
+    int selected = -1;
+    winner->valid = 0;
+    if (mode > 1)
+        return selected;
+    float initial = mode ? -FLT_MAX : FLT_MAX;
+    float best[4] = {initial, initial, initial, initial};
+    for (int i = 0; i < count; ++i) {
+        const ScFit *fit = &fits[i];
+        if (!fit->accepted)
+            continue;
+        /* 0x88267DE0 / 0x88268298: CR6 requires all four lanes.
+         * Equal scores overwrite the previous selection. */
+        int lane = 0;
+        for (; lane < 4; ++lane) {
+            if (!(mode ? fit->score[lane] >= best[lane] : fit->score[lane] <= best[lane]))
+                break;
+        }
+        if (lane != 4)
+            continue;
+        for (lane = 0; lane < 4; ++lane)
+            best[lane] = fit->score[lane];
+        selected = i;
+    }
+    if (selected >= 0) {
+        const ScFit *fit = &fits[selected];
+        winner->key = fit->key;
+        winner->slot = fit->slot;
+        winner->blend = clip_parameter(fit, 0);
+        winner->second = clip_parameter(fit, 1);
+        winner->playback = fit->frame_base + fit->frame_delta;
+        winner->valid = 1;
+    }
+    return selected;
 }
 
 void sc_resolve_clip_flags(ScClipFlags *flags, const uint32_t *row)

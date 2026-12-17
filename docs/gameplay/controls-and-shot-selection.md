@@ -1041,6 +1041,36 @@ across 1,024 flag combinations. The test checks the complete query sequence
 and final flags. It supplies the result of `0x886DAA48` and does not test
 the row condition evaluator or physical clip fit.
 
+**Ranking after geometric evaluation.** At `0x886D9958` the search clears the
+channel's valid byte and collects candidate pairs. Channel +0x20 selects the
+comparator. Do not infer it from the immediate or automatic channel number.
+
+| Mode | Initial four lanes | Replacement test |
+|---|---|---|
+| 0 | FLT_MAX | Every new lane is at most the saved lane (0x88267DE0) |
+| 1 | -FLT_MAX | Every new lane is at least the saved lane (0x88268298) |
+| Other | No evaluation | No winner |
+
+Only accepted candidates compete. The tests use the all-true bit of CR6
+after a vector compare. Ties replace the previous pair. If the lanes
+disagree, the earlier pair survives even if the sum of the new scores
+is better. The scalar positional cost in `as_fit_best` alone therefore
+cannot reproduce this decision.
+
+The winning record receives two 16-bit indices, two parameters, a playback
+frame and a valid byte. When the two segment ranges were trimmed, each
+parameter is clamped to [0,1] and interpolated within its own retained
+interval. Otherwise the parameters pass through. The playback frame is
+the sum of the W lanes of the key vector and the returned offset vector.
+
+`python3 tools/check_clip_ranking.py` compares `sc_rank_clips` with the
+final decision blocks of both evaluators. The harness uses Unicorn for
+scalar instructions and the repository's VMX128 interpreter for vector
+instructions. It covers all 81 combinations of lower, equal and higher
+values in four lanes, both modes, acceptance of neither, either or both
+candidates, and raw or trimmed parameters. It supplies the geometric
+results and does not verify how those scores or intervals were computed.
+
 **Event time versus playback frame.** The dispatch in `0x886DAA48`
 first checks animation state +0x3B5. Only when enabled does it call
 `0x886D9958`. It selects channel 0 for immediate play or 1 for autoswing

@@ -120,6 +120,26 @@ typedef struct {
 /* fn_886CE700. Supply the selected slot's row of qualifier words. */
 void sc_resolve_clip_flags(ScClipFlags *flags, const uint32_t *row);
 
+/* Results of the geometric tests in the two candidate evaluators.
+ * segment[0] is the key blend and segment[1] the second parameter.
+ * Each interval is {low, high} after trimming to the overlap. */
+typedef struct {
+    uint16_t key, slot;
+    int accepted, trimmed;
+    float score[4], segment[2], interval[2][2];
+    float frame_base, frame_delta;
+} ScFit;
+
+typedef struct {
+    uint16_t key, slot;
+    float blend, second, playback;
+    uint8_t valid;
+} ScRankedClip;
+
+/* fn_886D9958 after collection. Mode 0 minimizes and mode 1 maximizes.
+ * Return the winning input index, or -1. Only valid is cleared on a miss. */
+int sc_rank_clips(unsigned mode, const ScFit *fits, int count, ScRankedClip *winner);
+
 /* Post-search input from fn_886D9958, resolved for the requested channel.
  * key_lo/hi and blend determine the event delay. playback is a separate
  * frame. slot_id is the first word of the selected 12-byte slot record. */
