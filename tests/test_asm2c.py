@@ -358,6 +358,18 @@ class OpcodeTests(unittest.TestCase):
         self.assertEqual(r["sig"], "float NAME(ts4_word a0, float f2)")
         self.assertIn("t1 + f2", r["body"])
 
+    def test_fixed_frame_alias_ignores_noop_register_moves(self):
+        t = ['subi r31,r1,0x80', 'stwu r1,-0x80(r1)', 'stw r3,0x50(r31)',
+             'nop', 'mr r12,r12', 'lwz r3,0x50(r31)', 'addi r1,r31,0x80', 'blr']
+        body = gen(t)['body']
+        self.assertIn('loc50[0] = (ts4_word)a0', body)
+        self.assertIn('t1 = loc50[0]', body)
+        for index, replacement in [(0, 'subi r31,r1,0x90'), (3, 'li r31,0'),
+                                   (3, 'stwu r1,-0x40(r1)'), (6, 'addi r1,r31,0x70')]:
+            with self.subTest(replacement=replacement):
+                lines = prog(t[:index] + [replacement] + t[index + 1:])
+                self.assertEqual(translate.fixed_frame_base(lines), lines)
+
     def test_read_after_direct_leaf_requires_preservation_proof(self):
         caller = prog(['lwz r6,4(r3)', 'bl 0x0 -> 0x88001000   ; REL24 fn_88001000',
                        'addi r3,r6,1', 'blr'])

@@ -395,6 +395,39 @@ def dst_regs(insns):
     return out
 
 
+def fixed_frame_base(lines):
+    """Fold subi r31,r1,N / stwu r1,-N(r1) only for a fixed stack frame."""
+    if not any(re.search(r'\bsubi\s+r31,\s*r1,', l) for l in lines[:10]):
+        return lines
+    code = cfg.decode(lines, parse)
+    for k, ins in enumerate(code[:10]):
+        if ins.mn == 'subi' and ins.ops[:2] == ['r31', 'r1']:
+            break
+    else:
+        return lines
+    size = int(ins.ops[2], 0)
+    if size <= 0 or k + 3 >= len(code):
+        return lines
+    save = code[k + 1]
+    if (save.mn != 'stwu' or save.ops[0] != 'r1' or not save.ops[1].endswith('(r1)')
+            or int(save.ops[1][:-4], 0) != -size):
+        return lines
+    if any(i.mn.startswith('b') and i.mn != 'bl' for i in code[:k]):
+        return lines
+    if any(i.tgt in (ins.addr, save.addr) for i in code):
+        return lines
+    restore = code[-2]
+    if (restore.mn != 'addi' or restore.ops[:2] != ['r1', 'r31']
+            or int(restore.ops[2], 0) != size or code[-1].mn not in ('b', 'blr')):
+        return lines
+    for i in code[k + 2:-2]:
+        if dst_regs([i]) & {'r1', 'r31'} or i.mn in UPD or i.mn.endswith('ux') or i.mn == 'lmw':
+            return lines
+        if 'r31' in i.ops and not (i.mn == 'addi' and i.ops[1] == 'r31'):
+            return lines
+    return lines[:k] + [re.sub(r'\br31\b', 'r1', l) for l in lines[k + 1:]]
+
+
 class Gen:
     """One translation: decode, build the CFG, structurize while symbolically
     executing, then render C.  See `gen()`."""
@@ -415,7 +448,7 @@ class Gen:
         self.vol = vol
         if unrelocated(lines):
             raise Skip('unrelocated original')
-        self.lines = annotate(lines, env)
+        self.lines = fixed_frame_base(annotate(lines, env))
         self.insns = self.fuse_vr_saves(self.fuse_register_saves(self.fuse_varargs(self.fuse_switches(self.fuse_copies(self.fuse_atomics(cfg.decode(self.lines, parse)))))))
         self.order, self.blocks = cfg.build_blocks(self.insns)
         self.preds = cfg.preds_of(self.blocks)
@@ -1057,6 +1090,8 @@ class Gen:
     def step(self, ins, st, out):
         """Execute one non-terminator instruction symbolically."""
         mn, ops, rk, sym = ins.mn, ins.ops, ins.rk, ins.sym
+        if mn == 'nop' or (mn == 'mr' and ops[0] == ops[1]):
+            return
         regs = st['regs']; written = st['written']; clobbered = st['clobbered']
         rd = lambda r: self.rd(st, r)
 
