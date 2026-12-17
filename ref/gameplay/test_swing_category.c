@@ -369,8 +369,35 @@ static void test_g8(void)
     CHECK(sc_class(0, 0, 0, sc_charge_power(11) < 0.15f) == 1);
 }
 
+static void test_sweep(void)
+{
+    ScSweep in = {0};
+    ScFit fit = {0};
+    for (int i = 0; i < 4; ++i) {
+        in.max_x[i] = in.max_z[i] = 2;
+        in.min_x[i] = in.min_z[i] = -2;
+    }
+    in.a[1][3] = in.offsets[1][3] = 16;
+    sc_sweep_fit(0, &in, &fit);
+    CHECK(fit.accepted && fit.trimmed && fit.frame_delta == 15);
+    CHECK(fit.segment[0] == 15.0f/16 && fit.segment[1] == fit.segment[0]);
+    in.offsets[1][1] = 16;
+    sc_sweep_fit(0, &in, &fit);
+    CHECK(fit.accepted && fit.score[0] == 0 && fit.frame_delta == 0);
+    sc_sweep_fit(1, &in, &fit);
+    CHECK(fit.accepted && fit.score[3] == 15 && fit.frame_delta == 15);
+    in.min_z[2] = 0;
+    sc_sweep_fit(1, &in, &fit);
+    CHECK(!fit.accepted && fit.score[3] == 15);
+    in.min_z[2] = -2;
+    in.b[1][3] = 16;
+    sc_sweep_fit(0, &in, &fit);
+    CHECK(!fit.accepted);
+}
+
 int main(void)
 {
+    test_sweep();
     test_conditions();
     test_g8();
     test_mode_class();

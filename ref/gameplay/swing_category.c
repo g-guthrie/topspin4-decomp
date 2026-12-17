@@ -441,3 +441,59 @@ int sc_power_tier(float power)
         return 0;
     return power < 0.7f ? 1 : 2;
 }
+
+/* Swing 886C5610 (least error) and 886C54C8 (latest time). */
+void sc_sweep_fit(unsigned mode, const ScSweep *in, ScFit *fit)
+{
+    float offset[4], step[4], da[4];
+    float best = mode ? 0.0f : FLT_MAX, blend = 0, delta = 0;
+    fit->trimmed = 1;
+    fit->accepted = 0;
+    for (int i = 0; i < 4; ++i) {
+        da[i] = in->a[1][i] - in->a[0][i];
+        offset[i] = in->offsets[0][i];
+        step[i] = (in->offsets[1][i] - offset[i]) / 16;
+    }
+    for (int sample = 0; sample < 16; ++sample) {
+        float b[4], db[4], d[3];
+        for (int i = 0; i < 4; ++i) {
+            if (sample)
+                offset[i] += step[i];
+            b[i] = in->b[0][i] + offset[i];
+            db[i] = (in->b[1][i] + offset[i]) - b[i];
+        }
+        float den = da[3] - db[3];
+        if (den == 0)
+            continue;
+        float r = 1.0f / den;
+        r = fmaf(r, fmaf(-den, r, 1.0f), r);
+        float s = (b[3] - in->a[0][3]) * r;
+        if (!(s >= 0 && s <= 1))
+            continue;
+
+        for (int i = 0; i < 3; ++i)
+            d[i] = fmaf(s, db[i], b[i]) - fmaf(s, da[i], in->a[0][i]);
+        int outside = 0;
+        for (int i = 0; i < 4; ++i)
+            outside |= d[0] >= in->max_x[i] || d[0] <= in->min_x[i] ||
+                       d[2] >= in->max_z[i] || d[2] <= in->min_z[i];
+        if (outside)
+            continue;
+
+        fit->accepted = 1;
+        float score = mode ? fmaf(s, da[3], in->a[0][3])
+                           : d[0]*d[0] + d[1]*d[1] + d[2]*d[2];
+        if (mode ? score >= best : score <= best) {
+            best = score;
+            blend = s;
+            delta = offset[3];
+        }
+    }
+    if (fit->accepted || !mode)
+        for (int i = 0; i < 4; ++i)
+            fit->score[i] = best;
+    if (fit->accepted) {
+        fit->segment[0] = fit->segment[1] = blend;
+        fit->frame_delta = delta;
+    }
+}

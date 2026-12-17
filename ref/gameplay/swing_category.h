@@ -130,6 +130,15 @@ typedef struct {
     float frame_base, frame_delta;
 } ScFit;
 
+/* Trimmed segments, XYZ plus time. Limits are per comparison lane. */
+typedef struct {
+    float a[2][4], b[2][4], offsets[2][4];
+    float max_x[4], min_x[4], max_z[4], min_z[4];
+} ScSweep;
+
+/* Preserve caller's key, slot, intervals and frame_base. */
+void sc_sweep_fit(unsigned mode, const ScSweep *in, ScFit *fit);
+
 typedef struct {
     uint16_t key, slot;
     float blend, second, playback;

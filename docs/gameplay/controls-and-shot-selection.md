@@ -1041,6 +1041,27 @@ across 1,024 flag combinations. The test checks the complete query sequence
 and final flags. It supplies the result of `0x886DAA48` and does not test
 the row condition evaluator or physical clip fit.
 
+**Contact search on trimmed segments.** Swing 0x88267A48 calls 0x886C5610
+to minimize squared XYZ separation. Its counterpart 0x88267F00 calls
+0x886C54C8 to maximize time on segment A. Both sample offsets from the
+first offset through 15/16 of the range by repeated addition. At each
+offset they solve for a shared segment fraction where A and shifted B
+agree in W (time). Fractions 0 and 1 qualify. X and Z separation must
+fall strictly inside every lane's limits. Y affects distance only.
+
+Ties keep the later sample. The latest-time search starts at zero, so
+negative times alone produce a hit with zero score, fraction and offset.
+On a miss only the minimum-error search writes its score (FLT_MAX).
+The caller uses the same fraction for both intervals and the W offset
+for playback. The untrimmed path uses separate routines.
+
+Run `python3 tools/check_clip_sweep.py` with Unicorn 2 and the local Swing
+image. It compares the hit flag, scores, segment fraction and W offset
+for 256 synthetic cases per mode. The interpreter supplies ones for the
+zero-source unpack and models reciprocal estimates with division. Inputs
+use power-of-two time differences. This checks behavior, not hardware
+rounding or compiled byte identity.
+
 **Ranking after geometric evaluation.** At `0x886D9958` the search clears the
 channel's valid byte and collects candidate pairs. Channel +0x20 selects the
 comparator. Do not infer it from the immediate or automatic channel number.
