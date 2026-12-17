@@ -54638,6 +54638,17 @@ MATCHING_UNITS = (
         "extra_flags": ["/O1"],
         "symbols": {"fn_884F11D8": 168},
     },
+    {
+        "source": "src/xbox360/recovered_57.c",
+        "object": "recovered_57.obj",
+        "symbols": {"fn_887A48C8": 192},
+    },
+    {
+        "source": "src/xbox360/recovered_57_o1.c",
+        "object": "recovered_57_o1.obj",
+        "extra_flags": ["/O1"],
+        "symbols": {"fn_883FAB60": 160},
+    },
 )
 
 
