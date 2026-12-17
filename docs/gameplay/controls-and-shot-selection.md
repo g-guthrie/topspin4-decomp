@@ -1192,6 +1192,21 @@ starting. This sets the default due latch (5 < 8), making the next eligible
 walk immediate. A separate suppression argument prevents selection even in
 the window. The preference loop passes zero for that argument.
 
+The standalone sampler at `0x886C5998` uses the same calculation for
+either channel. It reads the key and first blend directly, without
+checking the valid flag or clamping the fraction. It ignores the slot,
+second blend, and playback frame. `sc_clip_event_delay` takes the resolved
+key values. For example a key spanning 1 to 21 at blend 1.25 and base 6
+gives a delay of 20, even though the key ends at 21.
+
+Run `python3 tools/check_clip_delay.py` with the local Swing image and Xbox
+compiler. The checker compares the raw single-precision result from the
+original sampler, the separately compiled Xbox draft and the portable
+function. On channel 1 it also executes the inline calculation through
+the subtraction, stopping before integer conversion at 0x886DAB0C.
+The Xbox draft still differs in six instructions. This check does not
+grant matching credit.
+
 On selection, `0x886CEA10` truncates entry +0x18 to a playback frame.
 It subtracts one on equality with state +0x404, then tests the resulting
 frame against +0x400 and subtracts one again on equality. This is ordered,

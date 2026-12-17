@@ -279,6 +279,13 @@ static void test_clip_decision(void)
     };
     ScClipPlayback *p = &fixture.playback;
     ScClipCandidate *c = &fixture.clip;
+    ScClipCandidate sample = *c;
+    sample.blend = 1.25f;
+    CHECK(sc_clip_event_delay(&sample) == 20);
+    sample.blend = -0.25f;
+    CHECK(sc_clip_event_delay(&sample) == -10);
+    sample.key_hi = sample.key_lo;
+    CHECK(sc_clip_event_delay(&sample) == -5);
     /* The unrounded 5.2 is outside the window, even though the returned delay is 5. */
     CHECK(sc_clip_decide(c, 1, 5, 0, p) == 5 && !p->dirty);
     ScInputs in = base_inputs();

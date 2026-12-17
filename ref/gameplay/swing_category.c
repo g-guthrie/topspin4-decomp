@@ -171,6 +171,12 @@ void sc_resolve_clip_flags(ScClipFlags *flags, const uint32_t *row)
     }
 }
 
+float sc_clip_event_delay(const ScClipCandidate *clip)
+{
+    float event = fmaf(clip->key_hi - clip->key_lo, clip->blend, clip->key_lo);
+    return event - clip->base;
+}
+
 int sc_clip_decide(const ScClipCandidate *clip, int automatic, int window,
                    int suppress_start, ScClipPlayback *playback)
 {
@@ -178,8 +184,7 @@ int sc_clip_decide(const ScClipCandidate *clip, int automatic, int window,
         return -1;
     int result = -1;
     if (automatic) {
-        float event = fmaf(clip->key_hi - clip->key_lo, clip->blend, clip->key_lo);
-        float delay = event - clip->base;
+        float delay = sc_clip_event_delay(clip);
         result = (int)delay;
         if (delay > (float)window)
             return result;

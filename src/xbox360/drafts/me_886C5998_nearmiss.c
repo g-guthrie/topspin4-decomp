@@ -9,9 +9,9 @@ typedef struct Key { char p[0xc]; Range range; char p2[0x18 - 0x14]; } Key;
 typedef struct KeyTable { char p[8]; Key *keys; } KeyTable;
 typedef struct Channel { char p[0xc]; unsigned short key; char p2[0x10 - 0xe]; float t; } Channel;
 typedef struct Clip { char p[0x48]; float base; } Clip;
-typedef struct Sampler { Clip *clip; char p[4]; KeyTable *table; char p2[0x30 - 0xc]; Channel *channels[1]; } Sampler;
+typedef struct Sampler { Clip *clip; char p[4]; KeyTable *table; char p2[0x30 - 0xc]; Channel *channels[2]; } Sampler;
 static __inline float lerp_range(Range *r, float t) { return (r->hi - r->lo) * t + r->lo; }
-void f(Sampler *s, int i, float *out)
+void ts4_clip_event_delay_886C5998(Sampler *s, int i, float *out)
 {
     float base = s->clip->base;
     Channel *c = s->channels[i];

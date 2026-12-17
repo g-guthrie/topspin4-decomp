@@ -221,6 +221,9 @@ typedef struct {
     ScClipFlags *flags; /* optional output bindings and mode state */
 } ScClipPlayback;
 
+/* Swing 886C5998 samples the resolved key even outside the unit interval. */
+float sc_clip_event_delay(const ScClipCandidate *clip);
+
 /* fn_886DAA48 and fn_886CEA10, for finite in-range animation frames.
  * Return the query result. With suppress_start set, even a zero result
  * does not publish a frame. Provide both flags and qualifiers to resolve outputs. */
