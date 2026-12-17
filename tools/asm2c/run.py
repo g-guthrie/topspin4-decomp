@@ -21,7 +21,7 @@ Prints per-category failure counts.  Results are cached in --work/state.pkl so
 the run can be resumed or re-run after generator improvements (--fresh to
 discard).  Does not touch git, matching.py or any other repo file.
 """
-import argparse, collections, hashlib, json, os, pickle, re, sys, tempfile
+import argparse, collections, hashlib, json, os, pickle, re, struct, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -119,6 +119,28 @@ def frame_select(res, dis, a2name, work, tag, flags, jobs, chunk=200, stats=None
     if stats is not None:
         stats.update(st)
     return keep
+
+
+_FLOAT_READ = re.compile(
+    r'\*\(float \*\)(?:lbl_([0-9A-F]{8})\b|\(\(char \*\)\(ts4_word\)\(\(ts4_word\)lbl_([0-9A-F]{8})\) \+ (\d+)\))'
+    r'(?!\s*(?:=(?!=)|[+*/-]=))')
+
+
+def float_literals(body, image):
+    """Try exact binary32 literals for nonvolatile reads of aligned .rdata."""
+    def replace(match):
+        addr = int(match[1] or match[2], 16) + int(match[3] or 0)
+        if addr % 4 or not any(name == '.rdata' and base <= addr <= base + min(vs, rs) - 4
+                               for name, base, vs, rs, _ in image.secs):
+            return match[0]
+        bits, = image.words(addr, 4)
+        # Skip nonfinite values, subnormals and negative zero.
+        exponent = (bits >> 23) & 255
+        if exponent == 255 or (exponent == 0 and bits):
+            return match[0]
+        value, = struct.unpack('>f', struct.pack('>I', bits))
+        return f'({value!r}f)'
+    return _FLOAT_READ.sub(replace, body)
 
 
 def digest(r):
@@ -220,7 +242,13 @@ def main():
                     help='check only translations that differ from the pre-T1 translator (variant letter x, no F)')
     ap.add_argument('--no-final', action='store_true', help='only the verification passes')
     ap.add_argument('--final-only', action='store_true', help='skip the verification passes, only write files for the cached matches')
+    ap.add_argument('--float-image', type=Path,
+                    help='Try read-only float literals from the matching module PE, then check compiled bytes as usual')
     a = ap.parse_args()
+    image = None
+    if a.float_image:
+        from decomp_survey import Image
+        image = Image(a.float_image)
     if a.compile_timeout < 0:
         ap.error("--compile-timeout must be nonnegative")
     spec_dir = a.spec_dir or ROOT / 'work' / 'specs' / a.family
@@ -261,6 +289,8 @@ def main():
             fresh = {}
             for ad, r in res.items():
                 lastfail[ad] = ('nomatch', 'generated but != original')
+                if image is not None and 'body' in r:
+                    r = dict(r, body=float_literals(r['body'], image))
                 key = (fs, digest(r))
                 if key not in state['tried'].setdefault(ad, set()):
                     state['tried'][ad].add(key); fresh[ad] = r

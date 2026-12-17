@@ -487,6 +487,24 @@ class RunTests(unittest.TestCase):
         self.assertEqual(files, [[1, 3], [2]])
         self.assertEqual(run.split_files([1, 2, 3], matched, names, 1), [[1], [2], [3]])
 
+    def test_literal_candidates_only_read_aligned_constant_data(self):
+        class Image:
+            secs = [('.rdata', 0x88000000, 32, 28, 0), ('.data', 0x88000020, 4, 4, 0)]
+
+            def words(self, addr, size):
+                return [(0x3f800000, 0x3ecccccd, 0x80000000, 0x7f800000, 1, 0x7fc00000, 0)[addr % 32 // 4]]
+
+        image = Image()
+        get = '*(float *)lbl_88000000'
+        offset = '*(float *)((char *)(ts4_word)((ts4_word)lbl_88000000) + 4)'
+        self.assertEqual(run.float_literals(get, image), '(1.0f)')
+        self.assertEqual(run.float_literals(offset, image), '(0.4000000059604645f)')
+        for suffix in ('01', '08', '0C', '10', '14', '1C', '20'):
+            expr = get[:-2] + suffix
+            self.assertEqual(run.float_literals(expr, image), expr)
+        for expr in [get + ' = value;', offset + ' += value;', '*(volatile float *)lbl_88000000']:
+            self.assertEqual(run.float_literals(expr, image), expr)
+
     def test_categorize_strips_addresses(self):
         self.assertEqual(run.categorize("read r11"), "read r")
         self.assertEqual(run.categorize("call fn_88123456"), "call fn_")

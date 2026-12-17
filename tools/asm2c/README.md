@@ -46,6 +46,13 @@ tried before for that flag set. A variant is `<mode><orient>[letters]`:
 - `v` / `V` / `L`: make stores / loads+stores / loads `volatile`, which freezes
   the original access order (the scheduler otherwise reorders independent
   accesses; this alone matched ~500 constructor-style functions).
+
+Use `--float-image orig/54540859/Swing_DLL.dll` for an additional pass over
+the same candidates after the normal run. Supply the corresponding module PE.
+This tries aligned, finite, normal single-precision constants and positive zero
+from read-only data in place of nonvolatile loads. The ordinary compiler and
+relocation checks still decide which candidates match.
+
 Matches are written to `src/xbox360/<prefix>[_cpp][_o1]_NNN.c[pp]` with specs in
 `work/specs/<family>/` (MATCH functions plus RENAME lines, "flags" lists the
 compiler flags). Functions that call each other are never placed in the same
