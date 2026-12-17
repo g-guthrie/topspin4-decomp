@@ -1188,6 +1188,18 @@ int main(void) {
         self.assertIn("*(ts4_q8 *)(t1) = *(ts4_q8 *)(a1);", r["body"])
         self.assertEqual(r["qstructs"], [8])
 
+    def test_call_test_loop_evaluates_once_and_preserves_return_value(self):
+        t = ['mr r30,r3', f'b 0x0 -> {tgt(5)}', 'cmplwi cr6,r3,0',
+             f'beq cr6,0x0 -> {tgt(5)}', 'bl 0x0 -> 0x88001000   ; REL24 fn_88001000',
+             'mr r3,r30', 'bl 0x0 -> 0x88002000   ; REL24 fn_88002000',
+             'cmplwi cr6,r3,0', f'bne cr6,0x0 -> {tgt(2)}', 'li r3,0', 'blr']
+        body = gen(t, mode=2)['body']
+        self.assertEqual(body.count('fn_88002000('), 1)
+        self.assertIn('while (1) {', body)
+        self.assertIn('t1 = fn_88002000((ts4_word)a0)', body)
+        self.assertIn('if ((ts4_word)t1 == 0)', body)
+        self.assertLess(body.index('break;'), body.index('fn_88001000((ts4_word)t1)'))
+
     def test_bdzf_ladder_without_adjacent_range_check(self):
         t = ['mtctr r3', 'cmpwi cr6,r3,0x0', f'bdzf cr6eq, 0x0 -> {tgt(7)}',
              f'bdzf cr6eq, 0x0 -> {tgt(9)}', f'bne cr6, 0x0 -> {tgt(11)}',

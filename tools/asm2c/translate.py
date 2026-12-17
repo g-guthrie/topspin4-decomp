@@ -2981,7 +2981,12 @@ class Gen:
         vcar = self.loop_carried(L, h, vw, vector_defs_uses) if vw else set()
         # classify: while-form when the header tests and exactly one successor leaves the loop
         inside = [s for s in cfg.succs(hb) if s in L]
-        whileform = hb.term[0] == 'cond' and len(inside) == 1 and inside[0] != h and all(i.mn in PURE for i in hb.insns)
+        # A pop-and-drain loop tests the call result and then uses it in the
+        # body. Inlining the call into the condition would evaluate it twice.
+        call_test = ([i.mn for i in hb.insns] in (['mr', 'bl', 'cmplwi'], ['mr', 'bl', 'cmpwi'])
+                     and hb.insns[0].ops[0] == 'r3' and hb.insns[2].ops[-2] == 'r3')
+        whileform = (hb.term[0] == 'cond' and len(inside) == 1 and inside[0] != h
+                     and (call_test or all(i.mn in PURE for i in hb.insns)))
         car = self.carried(L, st, h)
         sw = self.cp(st); sw['cmps'] = {}
         lv = {}
@@ -3184,11 +3189,13 @@ class Gen:
         def commit(nid):
             scratch[0] = self.pending[nid]
         (e, A, B), absorbed = cfg.fold(e0, get_next, commit)
-        e = self._inline(e, so)
+        call_test = any(i.mn == 'bl' for i in hb.insns)
+        if not call_test:
+            e = self._inline(e, so)
         stay, exitb, stay_c = (A, B, e) if A in L else (B, A, cfg.neg(e))
         if exitb in L or stay not in L:
             raise Skip('loop shape')
-        body = [v for v in so if isinstance(v, V)]
+        body = so + [('if', cfg.cstr(cfg.neg(stay_c)), ['break;'])] if call_test else [v for v in so if isinstance(v, V)]
         sb = self.cp(sh)
         for nid in absorbed:
             for r in dst_regs(self.blocks[nid].insns):
@@ -3198,6 +3205,16 @@ class Gen:
             # the body ends with a conditional back edge: `while (c) { ...; if (!cont) break; }`
             econt, lexit = self.latch; self.latch = None
             bare = lambda b: self.blocks[b].term == ('ret',) and not self.blocks[b].insns
+            if (call_test and lexit in L and lexit != h and not absorbed
+                    and self.blocks[lexit].term in (('jmp', h), ('fall', h))):
+                tail = []
+                other = self.cp(sb)
+                self.exec_insns(self.blocks[lexit].insns, other, tail)
+                self.merge_phi(sb, [(other, tail)], body)
+                body.append(('if', cfg.cstr(cfg.neg(econt)), tail))
+                self._backedge(sb, lv, body)
+                out.append(('while', '1', body))
+                return exitb, self._exit_state(sh, lv)
             if lexit != exitb and not (bare(lexit) and bare(exitb)):
                 raise Skip('loop body exit')
             subs = self._backedge(sb, lv, body)
@@ -3207,9 +3224,9 @@ class Gen:
             raise Skip('loop body exit')
         else:
             self._backedge(sb, lv, body)
-        out.append(('while', cfg.cstr(stay_c), body))
+        out.append(('while', '1' if call_test else cfg.cstr(stay_c), body))
         se = self.cp(sh)
-        for v in so:
+        for v in ([] if call_test else so):
             for rr in [x for x, y in se['regs'].items() if y is v]:
                 del se['regs'][rr]; se['written'].discard(rr); se['clobbered'].add(rr)
         for nid in absorbed:
