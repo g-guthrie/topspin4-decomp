@@ -16518,6 +16518,27 @@
         "fn_831454C0": 196,
         "fn_83147270": 200
       }
+    },
+    {
+      "source": "src/loader/recovered_90.c",
+      "flags": [],
+      "symbols": {
+        "fn_830A5E50": 88,
+        "fn_83366ED8": 176
+      }
+    },
+    {
+      "source": "src/loader/recovered_90_o1.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_83123C68": 132,
+        "fn_8315EB00": 88,
+        "fn_831E1140": 16,
+        "fn_833C4650": 444,
+        "fn_833C4810": 444
+      }
     }
   ]
 }
