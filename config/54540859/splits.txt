@@ -62082,3 +62082,10 @@ src/xbox360/recovered_80_o1.c:
 	.text       start:0x883E1358 end:0x883E13B8
 	.text       start:0x883E2AC8 end:0x883E2B2C
 	.text       start:0x883E2FB0 end:0x883E3018
+
+src/xbox360/recovered_84.c:
+	.pdata      start:0x881183E8 end:0x881183F0
+	.text       start:0x8845EF10 end:0x8845EFC8
+
+src/xbox360/recovered_84_o1.c:
+	.text       start:0x8828C930 end:0x8828C978
