@@ -1076,10 +1076,12 @@ downstream action or the units of +0xC6C.
 
 Run `python3 tools/check_receiver_idle.py` with the Xbox compiler and
 local Swing image to compare the linked receiver draft with the original.
-The replay supplies the three setup services, changes the contact delay
+The first replay supplies the three setup services, changes the contact delay
 during the timing call, and executes the original Idle and layer routines
 on both sides. It checks service arguments, call order, flags at each
-call, Idle query arguments, and final actor and player state. The draft
+call, Idle query arguments, and final actor and player state. A second replay
+executes the timing update on synthetic ball predictions (see
+[timing and fatigue](timing-and-fatigue.md)). The draft
 still differs at four instructions starting at +0x150. Reproduce with
 `python3 tools/fn_check_ltcg.py src/xbox360/drafts/receiver_idle_886A4978.c fn_886A4978=0x886A4978 --flags /Oc --context src/xbox360/pp1_pool_primer.c`.
 

@@ -11,8 +11,34 @@ static int fails;
 #define CHECK(c) do { if (!(c)) { printf("FAIL %s:%d %s\n", __FILE__, __LINE__, #c); fails++; } } while (0)
 static int near(float a, float b) { return fabsf(a - b) < 1e-4f; }
 
+static void test_receiver(void)
+{
+    ball_sample samples[] = {
+        {.tick = 10, .pos_cm = {-2, 0, 5}},
+        {.tick = 11, .pos_cm = {0, 0, 1}},
+        {.tick = 12, .pos_cm = {2, 0, -3}, .vel = {2, -3, 6}},
+        {.tick = 13, .pos_cm = {4, 0, -5}}
+    };
+    Ts4ReceiverTiming t = {.ability = 1, .autoswing_good = 1};
+    CHECK(ts4_receiver_timing(&t, samples, 4, 0, 7, 0, 9) == 2);
+    CHECK(t.frames_left == 3 && t.lateral_gap_cm == 10 && near(t.speed_kmh, 25.2f));
+    CHECK(!t.autoswing_good && t.ability == 0 && t.lower == -1000 && t.upper == 1000);
+    CHECK(ts4_receiver_timing(&t, samples, 4, 1, 7, 0xA2EDA1E7u, 12) == 1);
+    CHECK(t.frames_left == -1 && t.lateral_gap_cm == 8 && t.speed_kmh == 0);
+    CHECK(ts4_receiver_timing(&t, samples, 4, 8, 0, 0, 9) == 3);
+    for (int i = 0; i < 4; ++i)
+        samples[i].pos_cm[0] = -samples[i].pos_cm[0];
+    /* Mirroring +0 produces -0. The Xbox sign-bit test treats -0 as past X. */
+    CHECK(ts4_receiver_timing(&t, samples, 4, 0, 0, 0, 10) == 1);
+    samples[1].pos_cm[0] = 0.0f;
+    CHECK(ts4_receiver_timing(&t, samples, 4, 0, 0, 0, 10) == 2);
+    CHECK(ts4_receiver_timing(&t, NULL, 0, 0, 0, 0, 10) == -1);
+    CHECK(t.frames_left == 0 && t.lateral_gap_cm == 0 && t.speed_kmh == 0);
+}
+
 int main(void)
 {
+    test_receiver();
     const Ts4Range *b = ts4_timing_baseline, *v = ts4_timing_volley;
     Ts4Fatigue f;
     /* timing curve: perfect at 20 frames, clamps outside 10..40 */

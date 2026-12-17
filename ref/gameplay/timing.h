@@ -3,6 +3,22 @@
 #ifndef TS4_TIMING_H
 #define TS4_TIMING_H
 
+#include "ball.h"
+
+/* Swing 88661B60, state +0xCE0 through +0xD10. */
+typedef struct {
+    float basis[4];
+    float frames_left, lateral_gap_cm, lower, upper, speed_kmh;
+    int32_t base_frame;
+    float value, ability;
+    uint8_t autoswing_good;
+} Ts4ReceiverTiming;
+
+/* Consecutive samples from ball_predict. Returns the selected sample
+ * index or -1 for an empty prediction. */
+int ts4_receiver_timing(Ts4ReceiverTiming *out, const ball_sample *samples, int count,
+                        float local_x, float local_z, uint32_t court_side, int32_t clock);
+
 typedef struct { float in_start, in_stop, out_start, out_stop; } Ts4Range;
 
 /* fn_881899D8: last range with in_start <= x (else the first), clamped ramp. */

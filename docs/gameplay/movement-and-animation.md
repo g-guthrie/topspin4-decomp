@@ -508,7 +508,7 @@ row. The query then needs a Fatality clip at some preference level. C: `ref/game
 ### 6.3 TimingState (V meaning, names unknown)
 
 `fn_88661B60` fills them at the opponent's launch: `S+0xCF0` = sample tick - clock (frames to contact), `S+0xCF4` =
-|depth difference|, `S+0xD00` = |ball velocity| x 3.6 (km/h; `g_ts4_script_constants+0x2A4` = 3.6), `S+0xD10`
+absolute lateral Z difference in cm, `S+0xD00` = |ball velocity| x 3.6 (km/h; `g_ts4_script_constants+0x2A4` = 3.6), `S+0xD10`
 (0eaa0333) the autoswing-good bool (controls s17.1). So the Dive gate reads "ball faster than 60 km/h and contact
 in fewer than 45 frames".
 

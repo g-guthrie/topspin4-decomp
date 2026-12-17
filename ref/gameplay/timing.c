@@ -1,5 +1,40 @@
 #include "timing.h"
 
+#include <math.h>
+
+/* 8865EC70 mirrors both horizontal coordinates. 886600E0 returns a
+ * tick difference used as an index, equivalent to i for ball_predict. */
+int ts4_receiver_timing(Ts4ReceiverTiming *out, const ball_sample *samples, int count,
+                        float local_x, float local_z, uint32_t court_side, int32_t clock)
+{
+    *out = (Ts4ReceiverTiming){.lower = -1000.0f, .upper = 1000.0f};
+    if (count <= 0)
+        return -1;
+    if (court_side == 0xA2EDA1E7u) {
+        local_x = -local_x;
+        local_z = -local_z;
+    }
+    int last = count - 1;
+    int descending = signbit(samples[last].pos_cm[0] - samples[0].pos_cm[0]);
+    int i = 0;
+    for (; i < last; ++i) {
+        float x = samples[i].pos_cm[0];
+        if (signbit(descending ? x - local_x : local_x - x))
+            break;
+    }
+    const ball_sample *hit = &samples[i];
+    out->frames_left = (float)(int32_t)((uint32_t)hit->tick - (uint32_t)clock);
+    out->lateral_gap_cm = fabsf(hit->pos_cm[2] - local_z);
+    const float *v = hit->vel;
+    float length2 = v[0]*v[0] + v[1]*v[1] + v[2]*v[2];
+    if (length2 > 0) {
+        float r = 1.0f / sqrtf(length2);
+        r = fmaf(r, fmaf(-0.5f * length2, r*r, 0.5f), r);
+        out->speed_kmh = (length2 * r) * 3.6f;
+    }
+    return i;
+}
+
 const Ts4Range ts4_timing_baseline[6] = {
     {10, 12, 1.0f, 0.5f}, {12, 15, 0.5f, 0.25f}, {15, 20, 0.25f, 0.0f},
     {20, 25, 0.0f, -0.25f}, {25, 30, -0.25f, -0.5f}, {30, 40, -0.5f, -1.0f},

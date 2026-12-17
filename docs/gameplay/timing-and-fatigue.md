@@ -5,6 +5,35 @@ Closes two items of [OPEN.md](OPEN.md): how the shot timing value `TimingState.T
 Grades: **C** = read from code (`Swing_DLL.dll`, `tools/fn_asm.py`), **D** = read from
 `Settings.bin` (sha256 `55cb175d...a0167`), **I** = inferred.
 
+## Receiver timing at launch
+
+Swing 0x88661B60 resets the timing block through +0xD10, including the
+autoswing-good flag. The bounds at +0xCF8 and +0xCFC start at −1000 and
+1000. With no prediction the remaining fields stay zero. Otherwise
+0x8865EC70 negates player X and Z for court side 0xA2EDA1E7.
+
+The sample search (0x886600E0) uses the sign of last X minus first X
+to choose direction. Before the final record it tests the sign bit of
+sample X minus player X for descending paths, or the reverse for ascending
+paths. A positive-zero difference continues the search. Negative zero
+counts as a crossing. If no earlier sample passes, the caller takes the
+last one. This can select a different tick from a nearest-distance search.
+The game indexes by tick difference, so `ts4_receiver_timing` requires
+consecutive samples as produced by `ball_predict`.
+
+The selected tick minus the match clock gives frames left (+0xCF0),
+which can be negative. The absolute Z gap goes to +0xCF4 and the XYZ
+velocity magnitude times 3.6 goes to +0xD00 in km/h. The receiver's
+Idle test reads the new delay during the same call.
+
+Run `python3 tools/check_receiver_idle.py` with the local Swing image
+and Xbox compiler. The prediction cases execute the original position,
+sample search and timing routines in both receiver paths, supplying the
+two earlier setup services. They compare all 49 timing bytes against
+the portable model for synthetic consecutive samples. The interpreter
+models reciprocal square root using division. This does not verify
+hardware rounding for arbitrary flight speeds.
+
 ## 1. TimingValue: frames to the ball (C, D)
 
 `fn_8867DF68` runs every frame from the per-player update (`fn_886BF360 +0xC0`, call at

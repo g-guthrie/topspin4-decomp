@@ -1,8 +1,7 @@
-/* nearmiss: ~78 off (size 0x17c vs 0x180); concrete blockers: (1) the target reloads pred->samples_end after the
- * 886600E0 call while keeping begin in r29 and pred in r4 - with the matched callee context (cl1_clrrwi_reload.c +
- * q5_prediction_ticks_until_x.c) our link treats the callee as memory-pure and CSEs end into r28; without that context
- * the r4-preservation is lost; (2) the literal 0.0f pools at __pool@_0+0xa54, not at 0x8814B440 (g_ts4_event_value);
- * (3) VMX numbering v62..v59 vs ours v63..v60 in the length block, and the zero-store schedule (cf8,d04,cfc,d10).
+/* Near miss: 76 differing instructions (0x17c vs 0x180). The compiler
+ * retains samples_end across 886600E0, whereas Swing reloads it. The
+ * reset now uses the original zero symbol and store order. Register
+ * allocation still differs in the VMX length calculation.
  * Check: fn_check_ltcg.py <this> ts4_shot_timing_reset_88661B60=0x88661b60 --flags /Oc --context src/xbox360/fk5_001.c
  *   --context src/xbox360/cl1_clrrwi_reload.c --context src/xbox360/q5_prediction_ticks_until_x.c --context src/xbox360/pp1_pool_primer.c */
 /*
@@ -10,9 +9,14 @@
  * from the ball prediction.
  */
 #include "include/ts4/ts4.h"
+#ifdef _MSC_VER
+extern double fabs(double);
+#else
 #include <math.h>
+#endif
 
-extern float g_ts4_script_constants[];
+extern const float g_ts4_script_constants[];
+extern const float g_ts4_event_value;
 extern const __vector4 lbl_880FC650;
 
 /* Player state +0xCE0 .. +0xD10 (swing timing). */
@@ -61,17 +65,18 @@ void ts4_shot_timing_reset_88661B60(Q5sR7TimingOwner *self)
     Ts4BallPrediction *pred;
     Ts4BallSample *s;
     float x;
+    float zero = g_ts4_event_value;
     float window = g_ts4_script_constants[0x314 / 4];
 
+    t->f_18 = zero;
     t->base_frame = 0;
-    t->f_18 = 0.0f;
+    t->f_1c = zero;
     t->autoswing_good = 0;
-    t->f_1c = 0.0f;
-    t->frames_left = 0.0f;
-    t->depth_gap = 0.0f;
-    t->speed = 0.0f;
-    t->value = 0.0f;
-    t->ability = 0.0f;
+    t->frames_left = zero;
+    t->depth_gap = zero;
+    t->speed = zero;
+    t->value = zero;
+    t->ability = zero;
     t->basis.v = lbl_880FC650;
     {
         Q5sR7Timing *u = q5s_r7_timing(self->player);
@@ -83,7 +88,7 @@ void ts4_shot_timing_reset_88661B60(Q5sR7TimingOwner *self)
         x = ts4_if_get_u32_off4c_8865EC70(&here, self->player)->v[0];
     }
     pred = self->player->ball_link->prediction;
-    t->speed = 0.0f;
+    t->speed = zero;
     if (pred->samples_begin != pred->samples_end) {
         int i = ts4_prediction_ticks_until_x_886600E0(pred, x);
         if (i != -1)
