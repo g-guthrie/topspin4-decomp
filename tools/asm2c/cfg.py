@@ -201,6 +201,55 @@ def ipdom(pdom, b):
     return EXIT
 
 
+def split_second_entry(order, blocks):
+    """Give a two-entry cycle one header by peeling its alternate entry."""
+    preds = preds_of(blocks)
+    dom = dominators(order, blocks)
+
+    def reach(start, edges):
+        seen, todo = set(), [start]
+        while todo:
+            node = todo.pop()
+            if node not in seen:
+                seen.add(node)
+                todo.extend(edges(node))
+        return seen
+
+    for tail in order:
+        for head in succs(blocks[tail]):
+            if head < 0 or head >= tail or head in dom[tail]:
+                continue
+            cycle = reach(head, lambda b: succs(blocks[b])) & reach(head, preds.get)
+            if tail not in cycle or order[0] in cycle:
+                continue
+            entries = sorted(b for b in cycle if any(p not in cycle for p in preds[b]))
+            if len(entries) != 2:
+                continue
+            header, other = entries
+            peel = reach(other, lambda b: [x for x in succs(blocks[b]) if x in cycle and x != header])
+            if len(peel) > 16 or any(blocks[b].term[0] == 'switch' for b in peel | set(preds[other])):
+                continue
+            base = max(blocks) + 4
+            clones = {b: base + 4 * j for j, b in enumerate(sorted(peel))}
+
+            def redirect(block, new_id, mapping):
+                term = block.term
+                if term[0] in ('jmp','fall'):
+                    term = (term[0], mapping.get(term[1], term[1]))
+                elif term[0] == 'cond':
+                    term = term[:3] + tuple(mapping.get(x, x) for x in term[3:])
+                return Block(new_id, block.insns, term)
+
+            result = blocks.copy()
+            for b, new_id in clones.items():
+                result[new_id] = redirect(blocks[b], new_id, clones)
+            for b in preds[other]:
+                if b not in cycle:
+                    result[b] = redirect(blocks[b], b, {other: clones[other]})
+            return list(order) + list(clones.values()), result
+    return order, blocks
+
+
 def natural_loops(order, blocks):
     """{header: set(blocks in loop)} for every back edge u->h with h dom u."""
     dom = dominators(order, blocks)

@@ -435,6 +435,7 @@ class Gen:
     executing, then render C.  See `gen()`."""
 
     cjoin = False     # variant letter J: arms that return early still join at their shared tail
+    split_entry = False
     retry_reg = None
     ljoin = False     # retry after 'irregular exit': inside loops, arms whose other paths return join at their shared block
     rbrk = False      # variant letter R: a break to a loop exit that only returns is written as the return
@@ -453,6 +454,11 @@ class Gen:
         self.lines = fixed_frame_base(annotate(lines, env))
         self.insns = self.fuse_vr_saves(self.fuse_register_saves(self.fuse_varargs(self.fuse_switches(self.fuse_copies(self.fuse_atomics(cfg.decode(self.lines, parse)))))))
         self.order, self.blocks = cfg.build_blocks(self.insns)
+        if self.split_entry:
+            order, blocks = cfg.split_second_entry(self.order, self.blocks)
+            if blocks is self.blocks:
+                raise Skip('too big')
+            self.order, self.blocks = order, blocks
         self.preds = cfg.preds_of(self.blocks)
         self.has_ctr_loop = any(i.mn in ('bdnz', 'bdz') for i in self.insns)
         # an mtctr is a loop count when the next CTR user in address order is a bdnz/bdz
@@ -3454,6 +3460,12 @@ def _gen(lines_all, env, mode=0, orient=0, infer_signed=True, vol=0):
     try:
         return u64_params(_gen1(lines_all, env, mode, orient, infer_signed, vol))
     except Skip as e:
+        if str(e) == 'too big':
+            Gen.split_entry = True
+            try:
+                return u64_params(_gen1(lines_all, env, mode, orient, infer_signed, vol))
+            finally:
+                Gen.split_entry = False
         if Gen.ljoin or str(e) != 'irregular exit':
             raise
     Gen.ljoin = True

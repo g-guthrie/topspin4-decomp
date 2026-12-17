@@ -427,6 +427,37 @@ class OpcodeTests(unittest.TestCase):
 
 
 class CfgTests(unittest.TestCase):
+    def test_peel_alternate_entry_preserves_branch_paths(self):
+        blocks = {
+            0: cfg.Block(0, ['entry'], ('cond', 'beq', 'cr6', 4, 8)),
+            4: cfg.Block(4, ['test'], ('cond', 'beq', 'cr6', 8, 16)),
+            8: cfg.Block(8, ['step'], ('fall', 12)),
+            12: cfg.Block(12, ['update'], ('jmp', 4)),
+            16: cfg.Block(16, ['end'], ('ret',)),
+        }
+        order = list(blocks)
+        self.assertFalse(cfg.natural_loops(order, blocks))
+        new_order, new_blocks = cfg.split_second_entry(order, blocks)
+        self.assertEqual(cfg.natural_loops(new_order, new_blocks), {4: {4, 8, 12}})
+        self.assertEqual(cfg.succs(blocks[0]), [4, 8])
+
+        def walk(graph, alternate, trips):
+            choices = iter([alternate] + [0] * trips + [1])
+            path = []
+            node = 0
+            while len(path) < 32:
+                path.extend(graph[node].insns)
+                dest = cfg.succs(graph[node])
+                if not dest:
+                    return path
+                node = dest[next(choices) if len(dest) == 2 else 0]
+            self.fail('loop did not terminate')
+
+        for alternate in (0, 1):
+            for trips in range(5):
+                self.assertEqual(walk(blocks, alternate, trips), walk(new_blocks, alternate, trips))
+        self.assertIs(cfg.split_second_entry(new_order, new_blocks)[1], new_blocks)
+
     leaf = staticmethod(lambda x, op, y: ("c", x, op, y, False))
 
     def test_negation_uses_de_morgan(self):
