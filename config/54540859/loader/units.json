@@ -16539,6 +16539,15 @@
         "fn_833C4650": 444,
         "fn_833C4810": 444
       }
+    },
+    {
+      "source": "src/loader/recovered_92_o1.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_831265C8": 288
+      }
     }
   ]
 }

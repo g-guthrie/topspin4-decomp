@@ -10606,3 +10606,4 @@ fn_8315EB00 = .text:0x8315EB00; // type:function size:0x58
 fn_831E1140 = .text:0x831E1140; // type:function size:0x10
 fn_833C4650 = .text:0x833C4650; // type:function size:0x1BC
 fn_833C4810 = .text:0x833C4810; // type:function size:0x1BC
+fn_831265C8 = .text:0x831265C8; // type:function size:0x120
