@@ -16508,6 +16508,16 @@
       "symbols": {
         "fn_832D9408": 236
       }
+    },
+    {
+      "source": "src/loader/recovered_88_o1.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_831454C0": 196,
+        "fn_83147270": 200
+      }
     }
   ]
 }
