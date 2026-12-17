@@ -209,7 +209,9 @@ class Env:
                                 'subfic', 'mtctr', 'cmpw', 'cmpwi', 'cmplw', 'cmplwi',
                                 'fcmpu', 'lfs', 'stfs', 'std', 'stw'):
                 return False
-            if any(re.search(r'\b' + reg + r'\b', op) for op in ins.ops):
+            # The whitelist excludes implicit GPR writes and addressing
+            # modes that update their base. Reading the register is safe.
+            if reg in dst_regs([ins]):
                 return False
         return True
 
@@ -1037,6 +1039,9 @@ class Gen:
             if all(s['fregs'].get(f) is st['fregs'].get(f) for s, o in arms):
                 continue
             tys = {(s['fregs'].get(f) or st['fregs'].get(f) or (None, 'float'))[1] for s, o in arms}
+            if pre_out is not None and f in st['fregs']:
+                # The untaken path also contributes a value to this join.
+                tys.add(st['fregs'][f][1])
             if tys & {'ctiw', 'i64', 'fret'}:   # a pending conversion / call result: dead after the join
                 st['fregs'].pop(f, None); st['fwritten'].discard(f); st['clobbered'].add(f)
                 continue
@@ -1436,7 +1441,14 @@ class Gen:
                 setr(ops[0], f'({num(ops[1]) << 16})')
             return
         if mn == 'mr':
-            setr(ops[0], rd(ops[1])); return
+            # A register copy of a stack-loaded aggregate can still be
+            # followed by a partial word in the next argument register.
+            source = regs.get(ops[1])
+            if isinstance(source, tuple) and source[0] == 'sloc':
+                setr(ops[0], source)
+            else:
+                setr(ops[0], rd(ops[1]))
+            return
         if mn in ('addi', 'subi'):
             if ops[1] == 'r1' and rk is None and num(ops[2]) in self.home_off and mn == 'addi':
                 name, b = self.home_off[num(ops[2])]

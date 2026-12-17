@@ -385,6 +385,20 @@ class OpcodeTests(unittest.TestCase):
                 lines = prog(t[:index] + [replacement] + t[index + 1:])
                 self.assertEqual(translate.fixed_frame_base(lines), lines)
 
+    def test_direct_leaf_may_read_register_without_clobbering_it(self):
+        caller = prog(['lwz r6,4(r3)', 'bl 0x0 -> 0x88001000   ; REL24 fn_88001000',
+                       'addi r3,r6,1', 'blr'])
+        leaf = prog(['cmpwi cr6,r6,0', 'mr r3,r6', 'blr'])
+        r = translate.gen(caller, translate.Env(lambda _: leaf), mode=1)
+        self.assertIn('return (t1 + 1)', r['body'])
+
+    def test_pending_integer_call_result_is_not_a_float_phi(self):
+        t = ['bl 0x0 -> 0x88001000   ; REL24 fn_88001000', 'cmpwi cr6,r3,0',
+             f'beq cr6,0x0 -> {tgt(4)}', 'lfs f1,0(r3)', 'li r3,1', 'blr']
+        body = gen(t, mode=2)['body']
+        self.assertIn('int t1;', body)
+        self.assertIn('return 1;', body)
+
     def test_read_after_direct_leaf_requires_preservation_proof(self):
         caller = prog(['lwz r6,4(r3)', 'bl 0x0 -> 0x88001000   ; REL24 fn_88001000',
                        'addi r3,r6,1', 'blr'])
@@ -584,6 +598,12 @@ class K5Tests(unittest.TestCase):
         r = gen(t, mode=2)
         self.assertIn("ts4_args3 sp2", r["sig"])
         self.assertIn("fn_88001000((ts4_word)a0, (ts4_word)a1, sp2, (ts4_word)7)", r["body"])
+
+    def test_struct_argument_copied_from_nonvolatile_register(self):
+        t = ['stwu r1,-0x70(r1)', 'li r11,0', 'stw r11,0x50(r1)', 'stw r3,0x54(r1)',
+             'ld r14,0x50(r1)', 'mr r5,r14', 'rldicr r6,r11,32,31',
+             'bl 0x0 -> 0x88001000   ; REL24 fn_88001000', 'addi r1,r1,0x70', 'blr']
+        self.assertIn('*(ts4_args3 *)&loc50[0]', gen(t, mode=2)['body'])
 
     def test_struct_argument_built_on_stack(self):
         t = ["mflr r12", "stw r12,-0x8(r1)", "stwu r1,-0x70(r1)", "li r11,0", "stw r11,0x50(r1)",
