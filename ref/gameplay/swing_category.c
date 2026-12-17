@@ -497,3 +497,121 @@ void sc_sweep_fit(unsigned mode, const ScSweep *in, ScFit *fit)
         fit->frame_delta = delta;
     }
 }
+
+static float sc_fraction(float n, float d)
+{
+    return fminf(1, fmaxf(0, n * (d == 0 ? 1 : 1.0f / d)));
+}
+
+/* Find the portion of the relative motion inside one axis's limits. */
+static int sc_axis_window(float x, float y, float low, float high,
+                          float *enter, float *leave)
+{
+    float a = fminf(x, y), b = fmaxf(x, y);
+    if (a >= high || b <= low)
+        return 0;
+    float l = sc_fraction(low - a, b - a);
+    float h = sc_fraction(high - a, b - a);
+    *enter = fmaxf(*enter, y >= x ? l : 1 - h);
+    *leave = fminf(*leave, y >= x ? h : 1 - l);
+    return 1;
+}
+
+static void sc_retime(float v[2][4], float start, float end)
+{
+    float duration = v[1][3] - v[0][3];
+    if (duration < 0.1f)
+        return;
+    float r = 1.0f / duration;
+    r = fmaf(r, fmaf(-duration, r, 1), r);
+    float t0 = start - v[0][3], t1 = end - v[0][3];
+    for (int i = 0; i < 4; ++i) {
+        float slope = (v[1][i] - v[0][i]) * r;
+        v[1][i] = fmaf(slope, t1, v[0][i]);
+        v[0][i] = fmaf(slope, t0, v[0][i]);
+    }
+}
+
+/* Separate VMX multiply and add instructions round between operations. */
+static float sc_rounded_product(float a, float b)
+{
+    volatile float product = a * b;
+    return product;
+}
+
+/* Swing 886C8C68 minimizes horizontal separation, 886C8878 maximizes time.
+ * Clipping uses per-lane bounds. Playback and the two blends use W. */
+void sc_untrimmed_fit(unsigned mode, const ScSweep *in, ScFit *fit)
+{
+    float best = mode ? 0 : FLT_MAX, step[4], offset[4], time = 0, delta = 0;
+    fit->trimmed = fit->accepted = 0;
+    for (int i = 0; i < 4; ++i) {
+        offset[i] = in->offsets[0][i];
+        step[i] = (in->offsets[1][i] - offset[i]) / 16;
+    }
+    for (int sample = 0; sample < 16; ++sample) {
+        float a[2][4], b[2][4], lo[4], hi[4];
+        for (int i = 0; i < 4; ++i) {
+            if (sample)
+                offset[i] += step[i];
+            for (int j = 0; j < 2; ++j) {
+                a[j][i] = in->a[j][i];
+                b[j][i] = in->b[j][i] + offset[i];
+            }
+        }
+        float start = fmaxf(a[0][3], b[0][3]);
+        float end = fmaxf(start, fminf(a[1][3], b[1][3]));
+        sc_retime(a, start, end);
+        sc_retime(b, start, end);
+        int valid = 1;
+        for (int i = 0; i < 4; ++i) {
+            lo[i] = 0;
+            hi[i] = 1;
+            valid &= sc_axis_window(b[0][0]-a[0][0], b[1][0]-a[1][0],
+                                    in->min_x[i], in->max_x[i], &lo[i], &hi[i]);
+            valid &= sc_axis_window(b[0][2]-a[0][2], b[1][2]-a[1][2],
+                                    in->min_z[i], in->max_z[i], &lo[i], &hi[i]);
+        }
+        if (!valid)
+            continue;
+        fit->accepted = 1;
+        float left[4], right[4], distance = 0, speed = 0, dot = 0;
+        for (int i = 0; i < 4; ++i) {
+            float da = a[1][i] - a[0][i];
+            left[i] = fmaf(lo[i], da, a[0][i]);
+            right[i] = fmaf(hi[i], da, a[0][i]);
+            if (!mode && (i == 0 || i == 2)) {
+                float db = b[1][i] - b[0][i];
+                float p = fmaf(lo[i], db, b[0][i]);
+                float q = fmaf(hi[i], db, b[0][i]);
+                float d = p - left[i], v = (q - p) - (right[i] - left[i]);
+                distance += sc_rounded_product(d, d);
+                speed += sc_rounded_product(v, v);
+                dot += sc_rounded_product(d, v);
+            }
+        }
+        float score = right[3], t = hi[3];
+        if (!mode) {
+            float edge = speed + (dot + dot);
+            t = speed == 0 ? 0 : sc_fraction(-dot, speed);
+            float change = t * fmaf(speed, t, dot + dot);
+            if (change >= fminf(0, edge))
+                t = edge <= 0 ? 1 : 0;
+            score = fmaxf(0, distance + fminf(change, fminf(0, edge)));
+        }
+        if (mode ? score > best : score <= best) {
+            best = score;
+            time = fmaf(t, right[3] - left[3], left[3]);
+            delta = offset[3];
+        }
+    }
+    if (mode)
+        fit->accepted = best > 0;
+    if (!fit->accepted)
+        return;
+    for (int i = 0; i < 4; ++i)
+        fit->score[i] = best;
+    fit->frame_delta = delta;
+    fit->segment[0] = sc_fraction(time - in->a[0][3], in->a[1][3] - in->a[0][3]);
+    fit->segment[1] = sc_fraction((time - delta) - in->b[0][3], in->b[1][3] - in->b[0][3]);
+}

@@ -395,8 +395,44 @@ static void test_sweep(void)
     CHECK(!fit.accepted);
 }
 
+static void test_untrimmed_fit(void)
+{
+    ScSweep in = {0};
+    ScFit fit = {0};
+    for (int i = 0; i < 4; ++i) {
+        in.max_x[i] = in.max_z[i] = 2;
+        in.min_x[i] = in.min_z[i] = -2;
+    }
+    in.a[1][3] = 16;
+    in.b[1][3] = 8;
+    in.b[0][1] = in.b[1][1] = 100;
+    in.b[0][0] = -1;
+    in.b[1][0] = 3;
+    sc_untrimmed_fit(0, &in, &fit);
+    CHECK(fit.accepted && !fit.trimmed && fit.score[0] == 0);
+    CHECK(fit.segment[0] == 0.125f && fit.segment[1] == 0.25f);
+
+    /* The X window closes at time 6. The saved time interpolates again. */
+    sc_untrimmed_fit(1, &in, &fit);
+    CHECK(fit.accepted && fit.score[0] == 6);
+    CHECK(fit.segment[0] == 4.5f/16 && fit.segment[1] == 4.5f/8);
+
+    /* All offsets tie. Latest-time keeps the first, distance the last. */
+    in.b[0][0] = in.b[1][0] = 0;
+    in.b[1][3] = 16;
+    in.offsets[1][3] = 16;
+    sc_untrimmed_fit(1, &in, &fit);
+    CHECK(fit.accepted && fit.frame_delta == 0);
+    sc_untrimmed_fit(0, &in, &fit);
+    CHECK(fit.accepted && fit.frame_delta == 15);
+    in.b[0][2] = in.b[1][2] = 2;
+    sc_untrimmed_fit(0, &in, &fit);
+    CHECK(!fit.accepted && fit.frame_delta == 15);
+}
+
 int main(void)
 {
+    test_untrimmed_fit();
     test_sweep();
     test_conditions();
     test_g8();

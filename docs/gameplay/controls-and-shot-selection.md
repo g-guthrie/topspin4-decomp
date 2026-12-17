@@ -1062,6 +1062,30 @@ zero-source unpack and models reciprocal estimates with division. Inputs
 use power-of-two time differences. This checks behavior, not hardware
 rounding or compiled byte identity.
 
+**Untrimmed contact search.** Swing 0x886C8C68 (minimum error) and
+0x886C8878 (latest time) also try 16 offsets. They align both segments
+to the later start and earlier end, raising the end to the start if
+necessary. A duration below 0.1 leaves that segment unchanged. Both
+endpoints outside the same X or Z boundary reject the sample. Otherwise
+the routines compute entry and exit fractions separately for each lane.
+There is no additional rejection when entry exceeds exit.
+
+* Minimum error uses the closest horizontal approach between the clipped
+  endpoints. Y has no weight. Equal scores keep the last sample.
+* Latest time requires a positive exit time and keeps the first tie.
+  The score is the clipped exit time, but the saved contact point applies
+  the exit fraction again between the clipped endpoints. For example,
+  a time span of 0 to 8 clipped to 0 to 6 scores 6 and saves 4.5.
+* The two blend fractions independently normalize the saved time against
+  A and the offset-adjusted B. A zero duration uses a divisor of one.
+  Misses leave all three returned quantities untouched.
+
+The same sweep checker compares 512 additional untrimmed cases, including
+the 4.5 example and offset ties. It skips the register save/restore helpers
+and compares all score lanes and the W components consumed by each caller.
+The C reference preserves separate multiply and add rounding for the
+horizontal dot products even with compiler contraction enabled.
+
 **Ranking after geometric evaluation.** At `0x886D9958` the search clears the
 channel's valid byte and collects candidate pairs. Channel +0x20 selects the
 comparator. Do not infer it from the immediate or automatic channel number.
