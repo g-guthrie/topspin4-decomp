@@ -753,3 +753,84 @@ int sc_collect_slots(const ScClipGrid *grid, const ScGridRange *ranges, int coun
     }
     return accepted;
 }
+
+/* 88179B48 / 88179C68. The first and last heights must overlap the
+ * band strictly. Interpolate all four components on each crossing. */
+static int clip_height(const ScStrip *strip, int descending, float low, float high,
+                       float ends[2][4])
+{
+    if (strip->count < 2)
+        return 0;
+    const float (*p)[4] = strip->points;
+    int last = strip->count - 1;
+    if (descending ? (p[0][1] <= low || p[last][1] >= high)
+                   : (p[0][1] >= high || p[last][1] <= low))
+        return 0;
+    int j = 1;
+    for (int e = 0; e < 2; ++e) {
+        float y = e == descending ? low : high;
+        while (j <= last && (descending ? p[j][1] > y : p[j][1] < y))
+            ++j;
+        if (j > last) {
+            for (int k = 0; k < 4; ++k)
+                ends[e][k] = p[last][k];
+            continue;
+        }
+        float dy = p[j][1] - p[j-1][1];
+        float t = dy == 0 ? 0 : sc_fraction(y - p[j-1][1], dy);
+        for (int k = 0; k < 4; ++k)
+            ends[e][k] = fmaf(p[j][k] - p[j-1][k], t, p[j-1][k]);
+    }
+    return 1;
+}
+
+/* 886C9AC0, 8890D868 and 886C42D0. Keep strip, event, sample order. */
+int sc_contact_slots(const ScContactInput *in, const ScStrip *strips, int strip_count,
+                     const ScContactEvent *events, int event_count,
+                     ScContactSlot *out, int capacity, int used, ScGridRange *range)
+{
+    if (used < 0 || used > capacity || used > INT16_MAX)
+        return -1;
+    if (range->begin >= 0)
+        return used;
+    if (!in) {
+        *range = (ScGridRange){(int16_t)used, (int16_t)used};
+        return used;
+    }
+    float contact[4] = {0};
+    for (int k = 0; k < 3; ++k)
+        contact[k] = in->contact[k] * in->contact_scale[k];
+    int n = used;
+    for (int i = 0; i < strip_count; ++i) {
+        float ends[2][4];
+        if (!clip_height(&strips[i], (in->first_strip ^ i) & 1,
+                         contact[1] - in->down, contact[1] + in->up, ends))
+            continue;
+        for (int e = 0; e < event_count; ++e) {
+            if (!events[e].enabled)
+                continue;
+            for (int j = 0; j < events[e].count; ++j) {
+                if (n >= capacity || n >= INT16_MAX)
+                    return -1;
+                ScContactSlot *slot = &out[n++];
+                slot->event = e;
+                slot->sample = j;
+                for (int k = 0; k < 4; ++k) {
+                    float sign = in->mirror && (k == 0 || k == 2) ? -1 : 1;
+                    for (int t = 0; t < 2; ++t) {
+                        slot->offsets[t][k] = k == 1 ? 0 : sign * ends[t][k];
+                        float base = k == 1 ? 0 : slot->offsets[0][k] - contact[k];
+                        slot->segment[t][k] = base - sc_rounded_product(
+                            events[e].motion[j][t][k], in->motion_scale[k]);
+                    }
+                    float delta = slot->offsets[1][k] - slot->offsets[0][k];
+                    float a = slot->segment[0][k], b = slot->segment[1][k];
+                    slot->box.low[k] = fminf(fminf(a, b), fminf(a+delta, b+delta));
+                    slot->box.high[k] = fmaxf(fmaxf(a, b), fmaxf(a+delta, b+delta));
+                }
+            }
+        }
+    }
+    *range = (ScGridRange){(int16_t)used, (int16_t)n};
+    return n;
+}

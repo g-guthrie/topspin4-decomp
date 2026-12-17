@@ -488,6 +488,30 @@ static void test_transition_gate(void)
     CHECK(!sc_transition_allowed(&from, 0, 2, matrix, 3, 1, rules, 2));
 }
 
+static void test_contact_slots(void)
+{
+    const float points[][4] = {{0,0,4,0}, {4,4,0,8}};
+    const float motion[][2][4] = {{{1,2,0,1}, {2,3,0,2}}};
+    ScContactInput in = {{1,2,1,7}, {1,1,1,1}, {1,1,1,1}, 1,1,1,0};
+    ScStrip strip = {points, 2};
+    ScContactEvent event = {1, 1, motion};
+    ScGridRange range = {-1,-1};
+    ScContactSlot slots[2] = {0};
+    CHECK(sc_contact_slots(&in, &strip, 1, &event, 1, slots, 1, 1, &range) == -1);
+    CHECK(range.begin == -1);
+    CHECK(sc_contact_slots(&in, &strip, 1, &event, 1, slots, 2, 1, &range) == 2);
+    CHECK(range.begin == 1 && range.end == 2);
+    CHECK(slots[1].offsets[0][0] == -1 && slots[1].offsets[1][2] == -1);
+    CHECK(slots[1].offsets[0][1] == 0 && slots[1].offsets[1][3] == 6);
+    CHECK(slots[1].segment[0][0] == -3 && slots[1].segment[1][1] == -3);
+    CHECK(slots[1].box.low[0] == -6 && slots[1].box.high[0] == -3);
+    CHECK(slots[1].box.low[3] == 0 && slots[1].box.high[3] == 5);
+    CHECK(sc_contact_slots(&in, &strip, 1, &event, 1, slots, 2, 2, &range) == 2);
+    range.begin = -1;
+    CHECK(sc_contact_slots(NULL, &strip, 1, &event, 1, slots, 2, 2, &range) == 2);
+    CHECK(range.begin == 2 && range.end == 2);
+}
+
 static void test_grid_collection(void)
 {
     ScBox key = {{0,0,0,11}, {1,1,1,50}};
@@ -519,6 +543,7 @@ static void test_grid_collection(void)
 
 int main(void)
 {
+    test_contact_slots();
     test_grid_collection();
     test_transition_gate();
     test_candidate();

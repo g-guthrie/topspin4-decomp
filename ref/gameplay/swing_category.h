@@ -139,7 +139,36 @@ int sc_transition_allowed(const ScEventSource *from, int column, uint16_t event,
                           const ScEventRule *rules, int rule_count);
 
 typedef struct { float low[4], high[4]; } ScBox;
+typedef struct {
+    const float (*points)[4]; /* XYZW, W is time */
+    int count;
+} ScStrip;
+
+typedef struct {
+    int enabled, count; /* absent list = 1 default sample, empty list = 0 */
+    const float (*motion)[2][4];
+} ScContactEvent;
+
+typedef struct {
+    float contact[4], contact_scale[4], motion_scale[4];
+    float down, up;
+    int mirror, first_strip;
+} ScContactInput;
+
+typedef struct {
+    int event, sample;
+    float segment[2][4], offsets[2][4];
+    ScBox box;
+} ScContactSlot;
+
 typedef struct { int16_t begin, end; } ScGridRange;
+
+/* A negative begin denotes an uncached clip. NULL input denotes a missing
+ * contact. Return updated slot count or -1 if space runs out. */
+int sc_contact_slots(const ScContactInput *in, const ScStrip *strips, int strip_count,
+                     const ScContactEvent *events, int event_count,
+                     ScContactSlot *out, int capacity, int used, ScGridRange *range);
+
 typedef struct { int column; uint16_t event; } ScGridTarget;
 
 typedef struct {

@@ -349,7 +349,28 @@ Reward edge detection (`fn_88697118`, the tag tracker):
   lists using the original lookup on the original builder's output.
   The harness supplies vector storage and copies. The portable lookup
   visits subtrees in order and writes a fresh list as in the refresh path.
-  These checks stop before the follow-up pass at `0x886C9AC0`.
+  The contact builder below consumes the resulting IDs.
+* **Contact slots (V).** For each ID, `0x886C9AC0` skips ranges with a
+  nonnegative signed start. An absent contact (record +0x0C = −1) stores
+  an empty range, so repeated IDs do not retry it. Otherwise the scaled
+  contact height defines the band [Y − Down, Y + Up]. `0x8890D868`
+  treats even strips as ascending and odd strips as descending relative
+  to the original array base. `0x88179B48` and `0x88179C68` reject mere
+  endpoint touches and interpolate XYZ and time at the two crossings.
+* The builder mirrors X and Z when the state flag at +0x88 is set.
+  It clears Y on the trajectory endpoints and emits slots in strip,
+  event, sample order. Disabled events (+0x24 clear) contribute nothing.
+  A missing outer sample list contributes one sample. An existing list
+  with zero samples contributes none. Each slot stores the clip, event,
+  and sample identity. `0x886C42D0` bounds both motion endpoints and
+  their translations by the trajectory delta, including time.
+* Run `python3 tools/check_contact_slots.py` with the local Swing image.
+  It checks duplicate IDs, empty ranges, two height bands, mirroring,
+  segment and offset coordinates, and all four box axes. It supplies
+  scale vectors, preallocates storage, and uses the existing VMX model.
+  The portable function accepts resolved sample counts and motion pairs
+  for one clip. Tests use strictly rising and falling synthetic strips.
+  They do not establish hardware reciprocal rounding on arbitrary data.
 * Each procedure is a filter tree. Node kinds, by crc:
 
   | crc | Node |
