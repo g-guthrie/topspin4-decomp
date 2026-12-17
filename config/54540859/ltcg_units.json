@@ -20031,5 +20031,31 @@
   "symbols": {
    "fn_883996F0": 20
   }
+ },
+ {
+  "source": "src/xbox360/recovered_73_88399690.c",
+  "object": "recovered_73_88399690.obj",
+  "context": [],
+  "flags": [
+   "/O1"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "fn_88399690": 20
+  }
+ },
+ {
+  "source": "src/xbox360/recovered_73_883996C0.c",
+  "object": "recovered_73_883996C0.obj",
+  "context": [],
+  "flags": [
+   "/O1"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "fn_883996C0": 20
+  }
  }
 ]
