@@ -19981,5 +19981,42 @@
   "symbols": {
    "ts4_flagged_object_ctor_b_88997F20": 112
   }
+ },
+ {
+  "source": "src/xbox360/recovered_62.c",
+  "object": "recovered_62.obj",
+  "context": [],
+  "flags": [],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "fn_88425670": 96
+  }
+ },
+ {
+  "source": "src/xbox360/recovered_62_key.c",
+  "object": "recovered_62_key.obj",
+  "context": [],
+  "flags": [
+   "/Os"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "fn_882D2220": 144
+  }
+ },
+ {
+  "source": "src/xbox360/recovered_62_o1.c",
+  "object": "recovered_62_o1.obj",
+  "context": [],
+  "flags": [
+   "/O1"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "fn_883FEA58": 84
+  }
  }
 ]
