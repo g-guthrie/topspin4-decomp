@@ -330,6 +330,26 @@ Reward edge detection (`fn_88697118`, the tag tracker):
   vectors and supplies allocation, free and byte copy. It checks the root,
   each range and value, and the complete permutation. A skewed sequence
   exercises the heap fallback at `0x882690E0`.
+* **Indexed lookup (V).** Swing `0x886C98E8` queries each level's values
+  in order for two flags. Nonzero answers set bits in the inclusion and
+  exclusion words respectively. After each list, even an empty one, a
+  separate key from the global record at +0x27C contributes to bit 31
+  by OR. This shares a bit with the 32nd ordinary value. `0x886CF518`
+  compares the inclusion words followed by the exclusion words with the
+  resized cache. A change in either half triggers a refresh. The caller
+  `0x886D3A00` can also force one.
+* At `0x886CF1E0`, a zero run value or a zero inclusion mask passes the
+  inclusion test. Otherwise **any** shared bit suffices. A shared exclusion
+  bit always rejects the run. Accepted ranges retain their order. At the
+  final level each surviving interval contributes its IDs in stored order.
+  These rules differ from the per-clip filter tree below.
+* `python3 tools/check_clip_masks.py` checks callback order, packed words
+  and the change result with scripted answers and a fixed-width cache.
+  `python3 tools/check_clip_index.py` additionally compares ordered ID
+  lists using the original lookup on the original builder's output.
+  The harness supplies vector storage and copies. The portable lookup
+  visits subtrees in order and writes a fresh list as in the refresh path.
+  These checks stop before the follow-up pass at `0x886C9AC0`.
 * Each procedure is a filter tree. Node kinds, by crc:
 
   | crc | Node |

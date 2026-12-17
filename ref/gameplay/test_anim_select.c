@@ -158,6 +158,26 @@ static void test_specials(void)
     (void)Q_PROPERTIES;
 }
 
+static void test_index_masks(void)
+{
+    AsMaskBits bits[] = {{1,0}, {2,1}};
+    AsMaskLevel masks[] = {{bits, 2, {0,0}}, {NULL, 0, {0,1}}};
+    uint32_t cache[4] = {0};
+    CHECK(as_update_masks(masks, 2, cache) == 1);
+    CHECK(cache[0] == 3 && cache[1] == 0 && cache[2] == 2 && cache[3] == 0x80000000u);
+    CHECK(as_update_masks(masks, 2, cache) == 0);
+    AsRun runs[] = {{0,2,4}, {1,4,5}, {1,0,1}, {0x80000000u,1,2}, {2,2,3}};
+    uint16_t order[] = {7,9,4}, hits[3];
+    CHECK(as_query_index(runs, 5, 2, order, 3, cache, cache+2, 2, hits) == 2);
+    CHECK(hits[0] == 7 && hits[1] == 4);
+    masks[1].special.exclude = 0;
+    CHECK(as_update_masks(masks, 2, cache) == 1);
+    CHECK(as_query_index(runs, 5, 2, order, 3, cache, cache+2, 2, hits) == 3);
+    CHECK(hits[1] == 9);
+    runs[1].end = 6;
+    CHECK(as_query_index(runs, 5, 2, order, 3, cache, cache+2, 2, hits) == -1);
+}
+
 static void test_index(void)
 {
     AsClip clips[17] = {0};
@@ -188,6 +208,7 @@ static void test_index(void)
 
 int main(void)
 {
+    test_index_masks();
     test_index();
     test_filters();
     test_fit();

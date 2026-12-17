@@ -58,6 +58,25 @@ typedef struct {
 int as_build_index(const AsClip *clips, int count, const int *columns, int levels,
                    uint16_t *order, AsRun *runs, int capacity, int *root_end);
 
+/* Resolved callback results for one level, including the final special key. */
+typedef struct { uint8_t include, exclude; } AsMaskBits;
+typedef struct {
+    const AsMaskBits *values;
+    int count;
+    AsMaskBits special;
+} AsMaskLevel;
+
+/* Fixed-width cache of 2*levels words: includes followed by exclusions.
+ * Returns 1 on change, 0 if unchanged, -1 on invalid dimensions. */
+int as_update_masks(const AsMaskLevel *input, int levels, uint32_t *cache);
+
+/* Query a completed index. Masks follow level order, not column numbers.
+ * Supply count output slots distinct from order. Returns ID count or -1
+ * for an invalid interval. */
+int as_query_index(const AsRun *runs, int run_count, int root_end,
+                   const uint16_t *order, int count, const uint32_t *include,
+                   const uint32_t *exclude, int levels, uint16_t *out);
+
 /* ------------------------------------------------------------ filters */
 
 typedef enum {

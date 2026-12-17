@@ -324,3 +324,71 @@ int as_build_index(const AsClip *clips, int count, const int *columns, int level
         *root_end = root.end;
     return used;
 }
+
+/* Swing 886CF1E0 keeps passing ranges in order at every level. Visiting
+ * each subtree in that order emits the same leaves without scratch lists. */
+static int query_level(const AsRun *runs, int run_count, int first, int end,
+                       const uint16_t *order, int count, const uint32_t *include,
+                       const uint32_t *exclude, int levels, uint16_t *out, int used)
+{
+    if (first > end || end > run_count)
+        return -1;
+    for (int i = first; i < end; ++i) {
+        const AsRun *r = &runs[i];
+        if (r->value && *include && !(r->value & *include))
+            continue;
+        if (r->value & *exclude)
+            continue;
+        if (levels > 1) {
+            if (r->first <= i)
+                return -1;
+            used = query_level(runs, run_count, r->first, r->end, order, count,
+                               include+1, exclude+1, levels-1, out, used);
+            if (used < 0)
+                return -1;
+        } else {
+            if (r->first > r->end || r->end > count || r->end - r->first > count - used)
+                return -1;
+            for (int j = r->first; j < r->end; ++j)
+                out[used++] = order[j];
+        }
+    }
+    return used;
+}
+
+int as_query_index(const AsRun *runs, int run_count, int root_end,
+                   const uint16_t *order, int count, const uint32_t *include,
+                   const uint32_t *exclude, int levels, uint16_t *out)
+{
+    if (levels < 1 || levels > AS_QUALIFIER_TYPES || count < 0 || count > UINT16_MAX ||
+        root_end < 0 || run_count > UINT16_MAX)
+        return -1;
+    return query_level(runs, run_count, 0, root_end, order, count, include, exclude, levels, out, 0);
+}
+
+/* 886C98E8 / 886CF518. A separate callback for the global key at
+ * +0x27C contributes to bit 31 even when the value list is empty. */
+int as_update_masks(const AsMaskLevel *input, int levels, uint32_t *cache)
+{
+    if (levels < 0 || levels > AS_QUALIFIER_TYPES)
+        return -1;
+    for (int i = 0; i < levels; ++i)
+        if (input[i].count < 0 || (input[i].count && !input[i].values))
+            return -1;
+    int changed = 0;
+    for (int i = 0; i < levels; ++i) {
+        uint32_t yes = input[i].special.include ? 0x80000000u : 0;
+        uint32_t no = input[i].special.exclude ? 0x80000000u : 0;
+        for (int j = 0; j < input[i].count && j < 32; ++j) {
+            if (input[i].values[j].include)
+                yes |= 1u << j;
+            if (input[i].values[j].exclude)
+                no |= 1u << j;
+        }
+        if (cache[i] != yes || cache[i+levels] != no)
+            changed = 1;
+        cache[i] = yes;
+        cache[i+levels] = no;
+    }
+    return changed;
+}
