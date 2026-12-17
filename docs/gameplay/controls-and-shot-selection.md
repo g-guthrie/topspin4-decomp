@@ -1059,6 +1059,12 @@ The 160-byte Idle test matches in `src/xbox360/swing_idle_window.c`.
 Writing the threshold as 20.0f preserves operand order in the Xbox
 compiler. The time-window helper remains link context only.
 
+**Receiver setup (0x886A4978).** The point setup routine at 0x886A4AE0
+calls this for each receiving role. State +0xFA5 takes the input byte
+unchanged, and +0xFBA takes its logical inverse. Both writes precede the
+range callback (0x8869FCF0), player update (0x8869D8D0) and timing update
+(0x88661B60). All three run even with a nonzero input byte.
+
 After the timing update at 0x886A49C0, the caller requires a zero input
 byte, local X (state +0x8E0) above −800 and a value at +0xC6C strictly
 outside [−200, 200]. The Idle test takes the frame delay at +0xCF0.
@@ -1067,6 +1073,15 @@ and clears +0xFC1. A negative crossing reverses the pair. Other side
 values reverse this mapping. The actor word +0x3BC becomes 40.
 Failed gates leave these three fields alone. This does not identify the
 downstream action or the units of +0xC6C.
+
+Run `python3 tools/check_receiver_idle.py` with the Xbox compiler and
+local Swing image to compare the linked receiver draft with the original.
+The replay supplies the three setup services, changes the contact delay
+during the timing call, and executes the original Idle and layer routines
+on both sides. It checks service arguments, call order, flags at each
+call, Idle query arguments, and final actor and player state. The draft
+still differs at four instructions starting at +0x150. Reproduce with
+`python3 tools/fn_check_ltcg.py src/xbox360/drafts/receiver_idle_886A4978.c fn_886A4978=0x886A4978 --flags /Oc --context src/xbox360/pp1_pool_primer.c`.
 
 Run `python3 tools/check_layer_selection.py` with the local Swing image.
 It checks the selected index, weight, Idle test, cleared vectors and
