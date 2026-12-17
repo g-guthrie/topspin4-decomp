@@ -28,32 +28,41 @@ class Sweep(ct.Structure):
                 ('max_x', Vec), ('min_x', Vec), ('max_z', Vec), ('min_z', Vec)]
 
 
-def machine():
+def sweep_cpu(extra=()):
     cpu, word = setup()
     image = Image(ROOT / 'orig/54540859/Swing_DLL.dll')
     if hashlib.sha256(image.b).hexdigest() != SHA256:
         raise SystemExit('Unexpected Swing image')
-    cpu.mem_map(0x886C5000, 4096)
-    cpu.mem_map(0x886C8000, 8192)
+    blocks = BLOCKS + UNTRIMMED + list(extra)
+    for page in sorted({page for a, b in blocks for page in range(a & ~4095, b, 4096)}):
+        cpu.mem_map(page, 4096)
     vectors = Vectors(cpu)
 
-    def unpack_zero(cpu, address, size, dest):
+    def unpack_zero(cpu, address, size, regs):
         # Only this specific vupkd3d128 form, with a zero source.
-        if vectors.vr[63] != bytes(16):
+        dest, source = regs
+        if vectors.vr[source] != bytes(16):
             raise ValueError('Unexpected unpack input')
         vectors.vr[dest] = struct.pack('>4f', 1, 1, 1, 1)
         cpu.reg_write(ppc.UC_PPC_REG_PC, address + 4)
 
-    for start, end in BLOCKS + UNTRIMMED:
+    for start, end in blocks:
         for addr in range(start, end, 4):
             opcode, = image.words(addr, 4)
             insn = vec_decode(opcode)
-            if opcode & ~0x03E00004 == 0x1800FFF1:
+            if opcode & ~0x03E01804 == 0x1800E7F1:
                 dest = ((opcode >> 21) & 31) | ((opcode & 4) << 3)
-                cpu.hook_add(uc.UC_HOOK_CODE, unpack_zero, dest, addr, addr)
+                source = 32 + ((opcode >> 11) & 31)
+                cpu.hook_add(uc.UC_HOOK_CODE, unpack_zero, (dest, source), addr, addr)
             elif insn:
                 cpu.hook_add(uc.UC_HOOK_CODE, vectors.execute, insn, addr, addr)
             word(addr, opcode)
+
+    return cpu, vectors, word
+
+
+def machine():
+    cpu, vectors, _ = sweep_cpu()
 
     def replay(mode, sweep, full):
         start = (UNTRIMMED if full else BLOCKS)[mode][0]

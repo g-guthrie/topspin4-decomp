@@ -615,3 +615,64 @@ void sc_untrimmed_fit(unsigned mode, const ScSweep *in, ScFit *fit)
     fit->segment[0] = sc_fraction(time - in->a[0][3], in->a[1][3] - in->a[0][3]);
     fit->segment[1] = sc_fraction((time - delta) - in->b[0][3], in->b[1][3] - in->b[0][3]);
 }
+
+static float sc_range_inverse(float width)
+{
+    float d = width == 0 ? 1 : width;
+    float r = 1.0f / d;
+    return (fmaf(-r, d, 1) + 1) * r;
+}
+
+static void sc_crop(float segment[2][4], float interval[2],
+                    float low, float high, float first, float last)
+{
+    float r = sc_range_inverse(high - low);
+    interval[0] = (first - low) * r;
+    interval[1] = (last - low) * r;
+    for (int i = 0; i < 4; ++i) {
+        float a = segment[0][i], d = segment[1][i] - a;
+        segment[0][i] = fmaf(interval[0], d, a);
+        segment[1][i] = fmaf(interval[1], d, a);
+    }
+}
+
+/* Swing 88267A48 / 88267F00, after resolving the key and slot tables. */
+void sc_fit_candidate(unsigned mode, const ScSweep *source,
+                      const ScClipRanges *ranges, ScFit *fit)
+{
+    ScSweep sweep = *source;
+    const float *k = ranges->key_row, *s = ranges->slot_row;
+    fit->accepted = 0;
+    fit->trimmed = k && s;
+    if (mode > 1)
+        return;
+    if (fit->trimmed) {
+        float scale = sc_range_inverse(k[1] - k[0]) * (k[3] - k[2]);
+        float low = fmaf(ranges->key_range[0] - k[0], scale, k[2]);
+        float high = fmaf(ranges->key_range[1] - k[0], scale, k[2]);
+        float first = fmaxf(low, s[2]), last = fminf(high, s[3]);
+        if (first > last || s[0] > ranges->key_range[1])
+            return;
+        sc_crop(sweep.a, fit->interval[0], low, high, first, last);
+        sc_crop(sweep.b, fit->interval[1], s[2], s[3], first, last);
+    }
+
+    fit->frame_base = source->offsets[0][3];
+    for (int i = 0; i < 4; ++i) {
+        sweep.offsets[1][i] -= sweep.offsets[0][i];
+        sweep.offsets[0][i] = 0;
+        if (ranges->mirror_z) {
+            sweep.max_z[i] = -source->min_z[i];
+            sweep.min_z[i] = -source->max_z[i];
+        }
+    }
+    float start = fmaxf(0, sweep.a[0][3] - sweep.b[1][3]);
+    float end = fminf(sweep.offsets[1][3], sweep.a[1][3] - sweep.b[0][3]);
+    if (end < start)
+        return;
+    sc_retime(sweep.offsets, start, end);
+    if (fit->trimmed)
+        sc_sweep_fit(mode, &sweep, fit);
+    else
+        sc_untrimmed_fit(mode, &sweep, fit);
+}

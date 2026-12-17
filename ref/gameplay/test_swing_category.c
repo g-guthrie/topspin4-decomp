@@ -430,8 +430,40 @@ static void test_untrimmed_fit(void)
     CHECK(!fit.accepted && fit.frame_delta == 15);
 }
 
+static void test_candidate(void)
+{
+    ScSweep in = {0};
+    ScFit fit = {0};
+    float key[] = {0, 8, 0, 16}, slot[] = {0, 8, 4, 12};
+    ScClipRanges r = {{2, 6}, key, slot, 0};
+    for (int i = 0; i < 4; ++i) {
+        in.max_x[i] = in.max_z[i] = 2;
+        in.min_x[i] = in.min_z[i] = -1;
+    }
+    in.a[1][3] = 16;
+    in.b[1][3] = 8;
+    in.b[0][2] = in.b[1][2] = 1;
+    in.offsets[0][3] = 7;
+    in.offsets[1][3] = 23;
+    sc_fit_candidate(1, &in, &r, &fit);
+    CHECK(fit.accepted && fit.trimmed && fit.frame_base == 7);
+    CHECK(fit.interval[0][0] == 0 && fit.interval[0][1] == 1);
+    CHECK(fit.frame_delta == 8 && fit.score[0] == 16);
+    r.mirror_z = 1;
+    sc_fit_candidate(1, &in, &r, &fit);
+    CHECK(!fit.accepted && in.min_z[0] == -1);
+    r.mirror_z = 0;
+    slot[0] = 7;
+    sc_fit_candidate(1, &in, &r, &fit);
+    CHECK(!fit.accepted);
+    r.key_row = NULL;
+    sc_fit_candidate(1, &in, &r, &fit);
+    CHECK(fit.accepted && !fit.trimmed);
+}
+
 int main(void)
 {
+    test_candidate();
     test_untrimmed_fit();
     test_sweep();
     test_conditions();

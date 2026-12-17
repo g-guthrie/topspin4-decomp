@@ -1041,6 +1041,29 @@ across 1,024 flag combinations. The test checks the complete query sequence
 and final flags. It supplies the result of `0x886DAA48` and does not test
 the row condition evaluator or physical clip fit.
 
+**Choosing the contact search.** In Swing 0x88267A48 and 0x88267F00 the
+key and slot each reference a range table. A missing offset (-1) on
+either side selects the untrimmed search. Otherwise the key byte at
++0x16 and slot halfword at +0x0A select 16-byte rows. The key's range
+at +4 is mapped from its row's first pair into its second pair. The
+mapped range and the slot's second pair must overlap (touching counts).
+The slot's first value must also be at most the original key range end.
+Failure rejects the candidate without falling back. Each segment is
+cropped to its own normalized overlap before the timing test.
+
+The W offset window starts at max(0, A.start − B.end) and ends at
+min(offset duration, A.end − B.start). An inverted window rejects the
+candidate. Durations below 0.1 skip offset interpolation. A nonzero byte
+at owner+0x554 swaps and negates the Z limits only. The playback base
+comes from the original offset start, before subtracting it from the end.
+
+Run `python3 tools/check_clip_candidate.py` with the local Swing image.
+It replays both callers including the range helpers, contact searches
+and winner writes on synthetic tables. It compares the result record and
+winning score lanes against `sc_fit_candidate` followed by `sc_rank_clips`.
+The C entry point takes already resolved rows. The checker exercises the
+original pointer lookups and uses the sweep interpreter described below.
+
 **Contact search on trimmed segments.** Swing 0x88267A48 calls 0x886C5610
 to minimize squared XYZ separation. Its counterpart 0x88267F00 calls
 0x886C54C8 to maximize time on segment A. Both sample offsets from the

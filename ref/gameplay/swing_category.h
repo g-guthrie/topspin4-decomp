@@ -140,6 +140,19 @@ typedef struct {
 void sc_sweep_fit(unsigned mode, const ScSweep *in, ScFit *fit);
 void sc_untrimmed_fit(unsigned mode, const ScSweep *in, ScFit *fit);
 
+/* Resolved range rows: key and slot each hold two pairs of endpoints.
+ * A null row corresponds to the missing (-1) table offset. */
+typedef struct {
+    float key_range[2];
+    const float *key_row, *slot_row;
+    int mirror_z;
+} ScClipRanges;
+
+/* Evaluate one resolved candidate. Input offsets are absolute endpoints. */
+void sc_fit_candidate(unsigned mode, const ScSweep *source,
+                      const ScClipRanges *ranges, ScFit *fit);
+
+
 typedef struct {
     uint16_t key, slot;
     float blend, second, playback;
