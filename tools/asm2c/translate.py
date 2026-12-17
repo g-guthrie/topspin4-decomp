@@ -1402,9 +1402,15 @@ class Gen:
             a = rd(ops[1]); b = rd(ops[2]); nohi(a, b)
             for p_, q_ in ((a, b), (b, a)):
                 m1 = re.fullmatch(r'\((.*) \^ 2147483648\)', q_)
-                m2 = re.fullmatch(r'\((-?\d+) - (.*)\)', p_) if m1 else None
-                if m2 and m2.group(2) == m1.group(1):
-                    x, K = m1.group(1), int(m2.group(1))
+                if not m1:
+                    continue
+                x = m1.group(1)
+                suffix = f' - {x})'
+                if p_.startswith('(') and p_.endswith(suffix):
+                    bound = p_[1:-len(suffix)]
+                    # The wrapped sum is the sign-biased bound. Carry means
+                    # the biased input exceeds it, even for a computed bound.
+                    K = int(bound) if re.fullmatch(r'-?\d+', bound) else f'(int)({bound})'
                     setr(ops[0], f'({a} + {b})')
                     regs['__ca'] = ('ca', f'((int){x} > {K})', x, ops[0], None, None, f'((int){x} <= {K})'); return
             raise Skip('addc')

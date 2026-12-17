@@ -949,6 +949,14 @@ int main(void) {
         r = gen(t)
         self.assertIn("(((int)(t1 + 1) <= 6) ? (t1 + 1) : 0)", r["body"])
 
+    def test_addc_signed_compare_with_variable_bound(self):
+        t = ['subf r7,r3,r4', 'xoris r8,r3,0x8000', 'addc r6,r8,r7',
+             'subfe r5,r6,r6', 'and r3,r5,r3', 'blr']
+        self.assertIn('((int)a0 <= (int)(a1)) ? a0 : 0', gen(t)['body'])
+        t[1] = 'xoris r8,r4,0x8000'
+        with self.assertRaisesRegex(translate.Skip, 'addc'):
+            gen(t)
+
     def test_struct_argument_copied_from_memory(self):
         # vcall(obj, *(struct {w0,w1,w2} *)(a0 + 0x30)): ld for r4, lwz + rldicr 32,63 for r5
         t = ["mr r11,r3", "lwz r3,0x2c(r3)", "lwz r10,0x0(r3)", "lwz r9,0x38(r11)", "ld r4,0x30(r11)",
