@@ -961,6 +961,16 @@ void ball_wood_target(float out[3], const float from[3], const ball_config *cfg,
     out[1] = 0.0f;
 }
 
+bool ball_plan_wood(uint32_t mode, bool is_wood, float target[3], const float from[3],
+                    const ball_config *cfg, ball_rng *rng)
+{
+    if (mode != BALL_MODE_WOOD)
+        return false;
+    if (is_wood)
+        ball_wood_target(target, from, cfg, rng);
+    return true;
+}
+
 static float cross_y(const float d[3], float wx, float wz) { return d[2] * wx - d[0] * wz; }
 static bool inside_rect(float x, float z, const ball_bounds *bb)
 {

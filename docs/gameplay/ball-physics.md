@@ -147,7 +147,9 @@ slip).
   (`0xCA68AAEC`, `+0xEC8`) has no random term at all (section 7). The image values are therefore plausible as shipped.
   When Wood comes from the IsWoodDown test instead (aim on the hitter's side within `sqrt(pool+0x7EC)` = 8 m of a
   reference point; `r22`, `+0x6BC..+0x760`), the target is left as aimed. `ref/gameplay/ball.c`:
-  `ball_wood_target`.
+  `ball_plan_wood` checks the mode and flag before calling `ball_wood_target`.
+  Its return value represents the write to +0x369 on this branch. The conditional
+  branch at `0x886AEF9C` skips both random draws when the request flag is clear.
 * **Other overrides.** No literal store reaches `ball+0x4C0..0x4DC` outside the constructors and copies listed
   above. `+0x4E0` and `+0x4E1` have byte stores only in non-ball objects (`0x88682794`, `0x8890BA4C`, the
   bit-stream reader `0x8891C9C0`). `+0x4E0` is not "frozen": `fn_889C2818` (`0x889C2844..0x889C2884`) launches the

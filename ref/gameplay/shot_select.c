@@ -308,6 +308,10 @@ int ts4_arm_wood(Ts4WoodState *state, int enabled, float reference_y,
     if (!signbit(13.0f - gap) || (!bypass_clip && !wood_up_compliant))
         return 0;
 
+    /* The caller seeds the output with contact. A -1 bone or unknown
+     * track type returns without replacing it, leaving zero separation. */
+    if (!comparison)
+        comparison = state->contact;
     /* The vector insert clears Y before the three-lane dot product. */
     float dx = comparison[0] - state->contact[0];
     float dz = comparison[2] - state->contact[2];

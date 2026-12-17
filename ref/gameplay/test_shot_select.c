@@ -214,6 +214,9 @@ int main(int argc, char **argv)
         CHECK(!ts4_arm_wood(&w, 1, 250, 1, 0, point));
         CHECK(ts4_arm_wood(&w, 1, nextafterf(250.0f, 0.0f), 1, 0, point));
         CHECK(ts4_consume_wood(&w, 0.1f));
+        w = (Ts4WoodState){{100, 130, -200}, 0, 0};
+        CHECK(ts4_arm_wood(&w, 1, 100, 0, 1, NULL));
+        CHECK(w.armed && w.contact[1] == 117);
     }
     CHECK(ts4_wood_check(1, 0.1f) && ts4_wood_check(1, -0.25f));
     CHECK(!ts4_wood_check(1, 0.05f) && !ts4_wood_check(0, 0.9f));

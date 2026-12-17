@@ -307,6 +307,20 @@ static void test_targets_and_reach(void)
     p[0] = 1000.0f; p[2] = 0.0f;
     ball_in_shortfall(p, from, 150.0f);
     NEAR(p[0], 850.0f, 1e-3f); NEAR(p[2], 0.0f, 1e-3f);
+    /* The planner marks both Wood cases planned. Only IsWood draws X and Z. */
+    {
+        ball_rng actual = r, expected = r;
+        float target[3] = {80, 0, -10};
+        CHECK(!ball_plan_wood(BALL_MODE_IN, true, target, from, &cfg, &actual));
+        CHECK(ball_plan_wood(BALL_MODE_WOOD, false, target, from, &cfg, &actual));
+        CHECK(target[0] == 80 && target[1] == 0 && target[2] == -10);
+        CHECK(actual.s1 == expected.s1 && actual.s2 == expected.s2);
+        float dx = ball_rng_range(&expected, cfg.disp_dx[0], cfg.disp_dx[1]);
+        float dz = ball_rng_range(&expected, cfg.disp_dz[0], cfg.disp_dz[1]);
+        CHECK(ball_plan_wood(BALL_MODE_WOOD, true, target, from, &cfg, &actual));
+        CHECK(actual.s1 == expected.s1 && actual.s2 == expected.s2);
+        CHECK(target[0] == from[0] + dx && target[1] == 0 && target[2] == from[2] + dz);
+    }
     /* Wood: 4..8 m behind the hitter, +-4 m across */
     for (i = 0; i < 200; i++) {
         ball_wood_target(w, from, &cfg, &r);

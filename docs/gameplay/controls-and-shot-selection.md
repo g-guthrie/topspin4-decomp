@@ -1137,6 +1137,12 @@ reference takes the comparison point produced by `fn_886D6BD8` as an input.
   with that byte still in r10. Otherwise the clip bit lookup at `0x886D72BC`
   supplies the boolean. The bypass does not skip the height or distance tests.
   The meaning of the configuration byte is still unknown.
+* The caller seeds the sample at stack +0x60 with the contact vector.
+  `0x886D6BD8` returns without writing for bone -1 or an unknown track type.
+  The caller ignores its scalar return, so those paths test zero separation.
+  Track `0xA0B2A282` loads a pose from the clip array at +0x90, indexed by
+  the frame base (+0x28C) plus the signed bone index. Track `0x2DB2D90F`
+  delegates to `0x886D5140`. The reference uses NULL for the unchanged case.
 * The vector insert before the dot product clears the Y difference. The
   squared XZ separation must be strictly below 225 cm². Success writes 1
   at animation state +0x431, subtracts 13 cm from contact Y and calls

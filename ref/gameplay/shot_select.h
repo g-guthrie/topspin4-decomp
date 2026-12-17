@@ -236,7 +236,8 @@ typedef struct Ts4WoodState {
 
 /* fn_886D6EB0, final gate. reference_y is the selected +0x4A8 object's
  * +0x28 field, or 500 if +0x4C1 is clear. comparison is the vector after
- * fn_886D6BD8. Return 1 when the caller should update the contact transform. */
+ * fn_886D6BD8. NULL denotes an unchanged sample (missing bone or unknown track).
+ * Return 1 when the caller should update the contact transform. */
 int ts4_arm_wood(Ts4WoodState *state, int enabled, float reference_y,
                  int bypass_clip, int wood_up_compliant, const float comparison[3]);
 

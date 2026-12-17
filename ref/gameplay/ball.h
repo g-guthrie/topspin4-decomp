@@ -322,6 +322,11 @@ void ball_in_shortfall(float target_cm[3], const float from_cm[3], float shortfa
  * Two RNG draws (x first). y is taken from the hitter's ground point (0). */
 void ball_wood_target(float out_cm[3], const float from_cm[3], const ball_config *cfg, ball_rng *rng);
 
+/* fn_886AE528 +0xA60: return true when Wood sets the planned-shot flag
+ * (+0x369). Only the IsWood request also replaces aim and consumes RNG. */
+bool ball_plan_wood(uint32_t mode, bool is_wood, float target_cm[3], const float from_cm[3],
+                    const ball_config *cfg, ball_rng *rng);
+
 /* fn_88671B10: the reach / angle flags b50, b51 of the outcome roll (H, transcribed). Inputs in the
  * receiver-normalised frame (fn_8865E730): hitter position p (x, z used), rally bounds (serve = 0),
  * len_a = S+0x7E0, len_b = S+0x7DC (cm), angles a1 = ctrl+0x44C, a2 = ctrl+0x450 (degrees, measured
