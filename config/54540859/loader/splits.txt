@@ -10049,3 +10049,14 @@ src/loader/recovered_53_o1.c:
 	.text       start:0x831430C8 end:0x83143130
 	.text       start:0x8314C6F0 end:0x8314C780
 	.text       start:0x834774E0 end:0x83477528
+
+src/loader/recovered_55.c:
+	.pdata      start:0x83093020 end:0x83093028
+	.text       start:0x83235C40 end:0x83235D68
+
+src/loader/recovered_55_o1.c:
+	.pdata      start:0x8308EE70 end:0x8308EE78
+	.text       start:0x83122E60 end:0x83122E80
+	.text       start:0x83155798 end:0x83155820
+	.text       start:0x83430288 end:0x834302D0
+	.text       start:0x83473C70 end:0x83473CA8

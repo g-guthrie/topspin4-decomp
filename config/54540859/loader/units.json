@@ -16349,6 +16349,25 @@
         "fn_8314C6F0": 144,
         "fn_834774E0": 68
       }
+    },
+    {
+      "source": "src/loader/recovered_55.c",
+      "flags": [],
+      "symbols": {
+        "fn_83235C40": 296
+      }
+    },
+    {
+      "source": "src/loader/recovered_55_o1.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_83122E60": 28,
+        "fn_83155798": 136,
+        "fn_83430288": 68,
+        "fn_83473C70": 52
+      }
     }
   ]
 }
