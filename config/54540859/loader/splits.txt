@@ -10093,3 +10093,11 @@ src/loader/recovered_62_o1.c:
 	.text       start:0x831B2148 end:0x831B2268
 	.text       start:0x8321C650 end:0x8321C6C0
 	.text       start:0x8321EB08 end:0x8321EBD8
+
+src/loader/recovered_63.c:
+	.pdata      start:0x830943C0 end:0x830943C8
+	.text       start:0x832A18E0 end:0x832A19A8
+
+src/loader/recovered_63_o1.c:
+	.pdata      start:0x83090328 end:0x83090330
+	.text       start:0x83183BE0 end:0x83183C70

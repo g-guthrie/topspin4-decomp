@@ -16416,6 +16416,22 @@
         "fn_8321C650": 108,
         "fn_8321EB08": 204
       }
+    },
+    {
+      "source": "src/loader/recovered_63.c",
+      "flags": [],
+      "symbols": {
+        "fn_832A18E0": 196
+      }
+    },
+    {
+      "source": "src/loader/recovered_63_o1.c",
+      "flags": [
+        "/O1"
+      ],
+      "symbols": {
+        "fn_83183BE0": 144
+      }
     }
   ]
 }
