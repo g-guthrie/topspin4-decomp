@@ -10065,3 +10065,31 @@ src/loader/recovered_57_o1.c:
 	.pdata      start:0x8308DA88 end:0x8308DA90
 	.text       start:0x83127C10 end:0x83127CB0
 	.text       start:0x8343F160 end:0x8343F2A8
+
+src/loader/recovered_62.c:
+	.text       start:0x8318BB68 end:0x8318BBA8
+	.text       start:0x83195AC0 end:0x83195B00
+	.text       start:0x831BB418 end:0x831BB458
+	.text       start:0x831C6B58 end:0x831C6B98
+	.text       start:0x831CF6F8 end:0x831CF738
+	.text       start:0x831D56B0 end:0x831D56F0
+	.text       start:0x831DEF48 end:0x831DEF88
+	.text       start:0x831EB750 end:0x831EB790
+	.text       start:0x83203208 end:0x83203248
+	.text       start:0x8320C3B8 end:0x8320C3F8
+	.text       start:0x8323A620 end:0x8323A660
+	.text       start:0x83252448 end:0x83252488
+	.text       start:0x83261668 end:0x832616A8
+
+src/loader/recovered_62_o1.c:
+	.pdata      start:0x8308C6E0 end:0x8308C6E8
+	.pdata      start:0x8308E180 end:0x8308E188
+	.pdata      start:0x83091158 end:0x83091160
+	.pdata      start:0x83092518 end:0x83092520
+	.pdata      start:0x830925F0 end:0x830925F8
+	.text       start:0x8310B8C8 end:0x8310B948
+	.text       start:0x8313F860 end:0x8313F8D0
+	.text       start:0x831448E8 end:0x83144918
+	.text       start:0x831B2148 end:0x831B2268
+	.text       start:0x8321C650 end:0x8321C6C0
+	.text       start:0x8321EB08 end:0x8321EBD8
