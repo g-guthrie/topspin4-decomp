@@ -358,6 +358,14 @@ class OpcodeTests(unittest.TestCase):
         self.assertEqual(r["sig"], "float NAME(ts4_word a0, float f2)")
         self.assertIn("t1 + f2", r["body"])
 
+    def test_status_constant_is_not_an_unrelocated_pointer(self):
+        r = gen(['lis r3,0x8876', 'ori r3,r3,0x86c', 'blr'])
+        self.assertIn(str(0x88760000), r['body'])
+        self.assertIn(str(0x86c), r['body'])
+        for other in ['ori r3,r4,0x86c', 'ori r3,r3,0x86d', 'addi r3,r3,0x86c']:
+            with self.subTest(other=other), self.assertRaisesRegex(translate.Skip, 'unrelocated'):
+                gen(['lis r3,0x8876', other, 'blr'])
+
     def test_unrelocated_original_is_rejected(self):
         with self.assertRaises(translate.Skip):
             gen(["lis r10,0x88b9", "addi r3,r10,0x2320", "blr"])

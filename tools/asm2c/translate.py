@@ -240,13 +240,20 @@ NO_DST = set(STORES) | set(IDX_ST) | {'cmpwi', 'cmplwi', 'cmpw', 'cmplw', 'cmpld
 
 
 def unrelocated(lines):
-    """True when the original builds an image address from a bare `lis 0x88xx`
-    (no REFHI relocation): the split object has no relocations for such code
-    (e.g. the 0x88A00000 unit), and tools/fn_check.py compares relocation
-    layouts, so no candidate can match it."""
-    for l in lines:
-        m = re.search(r'\blis\s+r\d+,\s*0x(88[0-9a-f]{2})\s*(;|$)', l[20:])
+    """Reject unresolved image references, preserving literal status words."""
+    for index, l in enumerate(lines):
+        m = re.search(r'\blis\s+(r\d+),\s*0x(88[0-9a-f]{2})\s*(;|$)', l[20:])
         if m and 'REFHI' not in l:
+            # Non-relocated lis/ori pairs also materialize graphics and audio
+            # error codes. Require both halves and the same destination register.
+            reg, hi = m.group(1, 2)
+            if index + 1 < len(lines):
+                mn, ops, rk, _ = parse(lines[index + 1])
+                if mn == 'ori' and not rk and ops[:2] == [reg, reg] and len(ops) == 3:
+                    word = (int(hi, 16) << 16) | int(ops[2], 0)
+                    if word in (0x8876086A, 0x8876086C, 0x88760B59, 0x88780078,
+                                0x88960001, 0x88960003, 0x88960004, 0x88970001):
+                        continue
             return True
     return False
 
