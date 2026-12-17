@@ -44,8 +44,37 @@ static void tick(Controller *c, const char *expected)
     assert(strcmp(trace, expected) == 0);
 }
 
+static void check_miss_signal(void)
+{
+    const uint32_t states[] = {0xafaf1093u, 0xf6eb6636u};
+    for (int i = 0; i < 2; ++i) {
+        for (int mask = 0; mask < 4; ++mask) {
+            Ts4SwingSignal signal = {0};
+            uint8_t fb8 = 0;
+            uint32_t next = ts4_swing_miss_check(states[i], mask & 1, mask & 2, &signal, &fb8);
+            assert(next == (mask ? TS4_SWING_ABORT : states[i]));
+            assert(signal.pulse == !!mask && signal.miss == !!mask);
+            assert(fb8 == !!(mask & 2));
+            ts4_swing_signal_tick(&signal);
+            assert(!signal.pulse && signal.miss == !!mask);
+            ts4_swing_signal_tick(&signal);
+            assert(!signal.pulse && !signal.miss);
+        }
+    }
+    Ts4SwingSignal signal = {1, 0};
+    uint8_t fb8 = 1;
+    ts4_swing_miss_check(states[0], 0, 0, &signal, &fb8);
+    assert(signal.pulse && !signal.miss && fb8);
+    ts4_swing_signal_tick(&signal);
+    assert(!signal.pulse && !signal.miss);
+    signal = (Ts4SwingSignal){1, 7};
+    ts4_swing_signal_tick(&signal);
+    assert(!signal.pulse && signal.miss == 7);
+}
+
 int main(void)
 {
+    check_miss_signal();
     struct Fixture { Info info; Byte skip[2]; Byte slots[2][0x140]; } f = {0};
     f.info.skip_rel = offsetof(struct Fixture, skip) - offsetof(Info, skip_rel);
     f.info.slots_rel = offsetof(struct Fixture, slots) - offsetof(Info, slots_rel);
@@ -77,7 +106,11 @@ int main(void)
     state.volley = 1;
     tick(&c, "absph");
     assert(instance.signal && c.signalled && !f.slots[1][0xd0]);
-    instance.signal = 0;
+    Ts4SwingSignal signal = {instance.signal, instance.miss};
+    ts4_swing_signal_tick(&signal);
+    assert(!signal.pulse && !signal.miss);
+    instance.signal = signal.pulse;
+    instance.miss = signal.miss;
     state.volley = 0;
     f.skip[1] = 1;
     tick(&c, "abphA");

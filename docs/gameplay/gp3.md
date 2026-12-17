@@ -196,7 +196,31 @@ The draft in `src/xbox360/drafts/gp3_player_update_886BF360.c` runs under
 `ref/gameplay/test_player_update.c` with call probes. Reproduce with
 `python3 -m unittest discover -s tests -p test_gameplay_ref.py`.
 The tests cover the control flow and writes, not the implementations of the
-called routines. The meaning of the downstream +0xD2 signal remains open.
+called routines.
+
+#### Release and miss pulse lifetime
+
+The object here is reached via **player +0x80**. Do not confuse it with
+the input block at state +0x40C or with the block at match info +0x90,
+which also has fields at similar offsets.
+
+* The player update writes +0xD2 alone at 0x886BF3D0. The miss paths in
+  0x886B3CF8 write both +0xD2 and +0xD3 and select state 0x35649982.
+  See the paired stores at 0x886B3E94/0x886B3EA0 and 0x886B44AC/0x886B44B8.
+  A positive stroke query reaches 0x886B44DC and additionally sets state
+  +0xFB8. A movement miss alone does not write that byte.
+* The head of 0x886C0568 reads the old bytes. It always clears +0xD2,
+  preserving +0xD3 only when both were nonzero. Thus a miss with no
+  intervening writer goes from (1,1) to (0,1) to (0,0) on successive
+  calls. A standalone release goes from (1,0) to (0,0) immediately.
+  This establishes the lifetime in calls, not the order of rendering
+  or a specific on-screen effect.
+
+Run `python3 tools/check_swing_signal.py` with the local Swing DLL and
+Unicorn 2. The checker executes [0x886C0578, 0x886C05B4) in PPC64 mode
+and compares both bytes to `ts4_swing_signal_tick` for all 65,536 pairs.
+It checks this branch only. The movement and stroke query results passed
+to `ts4_swing_miss_check` remain external inputs.
 
 #### Plan chain
 

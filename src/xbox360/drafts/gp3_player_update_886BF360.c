@@ -25,7 +25,7 @@ typedef struct {
     Info *info;
 } MatchCtx;
 typedef struct { Byte pad[0x10]; PlayerCtx **players; Byte pad2[0x2c - 0x14]; int mode; } Team;
-typedef struct { Byte pad[0xd2]; Byte signal; } Instance;
+typedef struct { Byte pad[0xd2]; Byte signal, miss; } Instance;
 typedef struct { Byte pad[0x14]; Byte playing; } ClipStatus;
 struct PlayerCtx {
     Byte pad[0x10];

@@ -311,6 +311,30 @@ int ts4_swing_now(int valid, int frames_to_contact, int lead_frames)
     return valid && frames_to_contact <= lead_frames;
 }
 
+uint32_t ts4_swing_miss_check(uint32_t state, int movement_miss, int stroke_abort,
+                              Ts4SwingSignal *signal, uint8_t *state_fb8)
+{
+    /* 0x886B3E70 and 0x886B4488 call the movement test. The stroke
+     * query runs even on a movement miss, and only its hit sets +0xFB8. */
+    if (movement_miss || stroke_abort) {
+        signal->pulse = 1;
+        signal->miss = 1;
+        if (stroke_abort)
+            *state_fb8 = 1;
+        return TS4_SWING_ABORT;
+    }
+    return state;
+}
+
+void ts4_swing_signal_tick(Ts4SwingSignal *signal)
+{
+    /* 0x886C0578..0x886C05B0: test both original bytes before clearing
+     * the pulse. A paired miss survives for the next update. */
+    if (!signal->pulse)
+        signal->miss = 0;
+    signal->pulse = 0;
+}
+
 Ts4SwingActions ts4_running_swing_step(Ts4RunningSwing *s, const Ts4SwingFrame *f)
 {
     Ts4SwingActions actions = {0};

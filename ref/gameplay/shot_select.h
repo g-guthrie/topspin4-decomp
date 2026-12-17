@@ -217,6 +217,21 @@ void ts4_capture_press(Ts4ShotOffsets *offsets, const Ts4ShotStamps *stamps,
 void ts4_capture_release(Ts4ShotOffsets *offsets, const Ts4ShotStamps *stamps,
                          uint32_t latched, int32_t last_launch, int human);
 
+/* Bytes on the object at player+0x80. The same signal is used for
+ * release and miss. Only a miss sets the second byte here. */
+typedef struct Ts4SwingSignal {
+    uint8_t pulse;      /* +0xD2 */
+    uint8_t miss;       /* +0xD3 */
+} Ts4SwingSignal;
+
+#define TS4_SWING_ABORT UINT32_C(0x35649982)
+
+/* Shared tail of the waiting and committed-early miss checks. The two
+ * inputs are the actual query results, not independent random outcomes. */
+uint32_t ts4_swing_miss_check(uint32_t state, int movement_miss, int stroke_abort,
+                              Ts4SwingSignal *signal, uint8_t *state_fb8);
+void ts4_swing_signal_tick(Ts4SwingSignal *signal);
+
 /* Human running-clip branch of fn_886B3CF8. Frame counters here are
  * controller fields, separate from the earlier per-frame power read. */
 #define TS4_SWING_RUNNING UINT32_C(0x658b2e11)
