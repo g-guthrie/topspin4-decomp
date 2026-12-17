@@ -62089,3 +62089,11 @@ src/xbox360/recovered_84.c:
 
 src/xbox360/recovered_84_o1.c:
 	.text       start:0x8828C930 end:0x8828C978
+
+src/xbox360/recovered_85.c:
+	.pdata      start:0x8811ACC0 end:0x8811ACC8
+	.pdata      start:0x8812E8B0 end:0x8812E8B8
+	.pdata      start:0x8812F498 end:0x8812F4A0
+	.text       start:0x884D1C60 end:0x884D1D48
+	.text       start:0x888B9C48 end:0x888B9D4C
+	.text       start:0x888DC320 end:0x888DC3D4
