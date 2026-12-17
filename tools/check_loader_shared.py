@@ -8,7 +8,7 @@ from pathlib import Path
 import ppc_exact_coff as P
 from decomp_survey import Image
 from loader_matching import MODULES, ROOT, load_units
-from verify_exact_objects import text_piece
+from verify_exact_objects import bind_float_literals, text_piece
 
 LAUNCHER_SHA256 = "efa8eff475d78da0a1202fd545ff16bb41301da6546e3355fba7e1bbda12e90f"
 DLL_SHA256 = "e49a53cdca2c1686e46a2514ca77f0736ff90433b477f5f171b0084c10cf5cfa"
@@ -29,33 +29,6 @@ def split_piece(obj, name, size, address, image):
         if any(off >= size for off, _, _ in relocs):
             raise ValueError("relocation in alignment word")
         return (code[:size], offset, relocs), True
-
-
-def bind_float_literals(rebuilt, refs, original, names, image):
-    """Resolve MSVC single-precision pool symbols at corresponding REFHI sites."""
-    sites = {e["offset"]: e for e in original if e["kind"] == "REFHI"}
-    for offset, index, kind in refs:
-        if kind != 16:
-            continue
-        sym = rebuilt["symbols"][index]
-        name = sym["name"]
-        if not name.startswith("__real@"):
-            continue
-        site = sites.get(offset)
-        if not site or not site["addends"] or any(site["addends"]):
-            raise ValueError(f"{name}: expected a direct reference to a literal")
-        address = site["symbol_va"]
-        if not 0 < sym["section"] <= len(rebuilt["sections"]):
-            raise ValueError(f"{name}: missing constant definition")
-        sec = rebuilt["sections"][sym["section"] - 1]
-        data = sec["data"]
-        # Only accept a standalone read-only word with no internal relocations.
-        if (sec["name"] != ".rdata" or sym["value"] or sec["rel"] or len(data) != 4
-                or name != "__real@" + data.hex()
-                or image.words(address, 4) != struct.unpack(">I", data)):
-            raise ValueError(f"{name}: literal differs from original at {address:08X}")
-        if names.setdefault(name, address) != address:
-            raise ValueError(f"{name}: conflicting literal addresses")
 
 
 def main():

@@ -133,6 +133,33 @@ def seed_registry(seed_text, names):
     return out
 
 
+def bind_float_literals(rebuilt, refs, original, names, image):
+    """Resolve MSVC single-precision pool symbols at corresponding REFHI sites."""
+    sites = {e["offset"]: e for e in original if e["kind"] == "REFHI"}
+    for offset, index, kind in refs:
+        if kind != 16:
+            continue
+        sym = rebuilt["symbols"][index]
+        name = sym["name"]
+        if not name.startswith("__real@"):
+            continue
+        site = sites.get(offset)
+        if not site or not site["addends"] or any(site["addends"]):
+            raise ValueError(f"{name}: expected a direct reference to a literal")
+        address = site["symbol_va"]
+        if not 0 < sym["section"] <= len(rebuilt["sections"]):
+            raise ValueError(f"{name}: missing constant definition")
+        sec = rebuilt["sections"][sym["section"] - 1]
+        data = sec["data"]
+        # Only accept a standalone read-only word with no internal relocations.
+        if (sec["name"] != ".rdata" or sym["value"] or sec["rel"] or len(data) != 4
+                or name != "__real@" + data.hex()
+                or image.words(address, 4) != struct.unpack(">I", data)):
+            raise ValueError(f"{name}: literal differs from original at {address:08X}")
+        if names.setdefault(name, address) != address:
+            raise ValueError(f"{name}: conflicting literal addresses")
+
+
 def symmetric_aliases(trel, brel, tsyms, bsyms, known):
     tnames = dict(known); bnames = dict(known); aliases = []
     t = {(o, k): tsyms[i]["name"] for o, i, k in trel if k != 18}
@@ -279,6 +306,16 @@ def check_function(ctx, unit, tc, bc, symbol, size):
     tcode, toff, trel = text_piece(tc, symbol, size)
     bcode, boff, brel = text_piece(bc, symbol, size)
     ck(tcode == P.pe_read(flat, addr, size), "target/flat retail full extent")
+    # MSVC names pooled floats by bits, whereas the split names them by
+    # address. Prove each literal at its original site before resolving names.
+    if unit.get("route") == "plain" and any(
+            kind == 16 and bc["symbols"][idx]["name"].startswith("__real@")
+            for _, idx, kind in brel):
+        sites, _, _ = P.normalize(tcode, toff, trel, tc["symbols"], names, addr, True)
+        if "literal_names" not in ctx:
+            ctx["literal_names"] = names.copy()
+        names = ctx["literal_names"]
+        bind_float_literals(bc, brel, sites, names, ctx["image"])
     tnames, bnames, aliases = symmetric_aliases(trel, brel, tc["symbols"], bc["symbols"], names)
     te, tm, tp = P.normalize(tcode, toff, trel, tc["symbols"], tnames, addr, True)
     be, bm, bp = P.normalize(bcode, boff, brel, bc["symbols"], bnames, addr, False)
@@ -335,6 +372,7 @@ def check_unit(ctx, unit, coffs):
         tt = [s["data"] for s in tc["sections"] if s["name"] == ".text"]
         bt = [s["data"] for s in bc["sections"] if s["name"] == ".text"]
         result["ltcg_text_identical_to_target"] = tt == bt
+    ctx = ctx.copy()
     for symbol, size in unit["symbols"].items():
         try:
             result["exact"].append(check_function(ctx, unit, tc, bc, symbol, size))
@@ -393,7 +431,8 @@ def main() -> int:
         for fn in unit.get("functions", []):
             objdiff_pct.setdefault(fn["name"], []).append(fn.get("fuzzy_match_percent"))
 
-    ctx = {"names": names, "flat": flat, "pdata": pdata, "spans": spans, "build": build,
+    from decomp_survey import Image
+    ctx = {"image": Image(a.pe, flat=True), "names": names, "flat": flat, "pdata": pdata, "spans": spans, "build": build,
            "project": by_source, "splits": parse_splits(splits_path.read_text(encoding="utf-8")),
            "objects_status": objects_status(objects_text)}
     coffs = Coffs()

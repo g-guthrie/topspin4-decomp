@@ -162,12 +162,22 @@ def compile_candidate(source: Path, flags: list[str], timeout=None) -> Path:
     return obj
 
 
+def target_data_size(name, symbols):
+    """Merge an unsized seed with its split definition only at the same location."""
+    entries = [e for e in symbols if e[0] == name]
+    locations = {(section, address) for _, section, address, _ in entries}
+    sizes = {size for _, _, _, size in entries if size is not None}
+    if len(locations) != 1 or len(sizes) != 1:
+        return None
+    return sizes.pop()
+
+
 def target_data(name: str) -> bytes | None:
     """Bytes of a data symbol (e.g. a compact `jumptable_*` in .rdata) from the split objects."""
     from fn_asm import SPLIT, coff
 
-    entry = next((e for e in load_symbols() if e[0] == name), None)
-    if entry is None or not entry[3]:
+    size = target_data_size(name, load_symbols())
+    if not size:
         return None
     for path in sorted(SPLIT.rglob("*.obj")):
         try:
@@ -177,7 +187,7 @@ def target_data(name: str) -> bytes | None:
         for symbol in unit.symbols:
             if symbol.name == name and symbol.section > 0:
                 data = unit.sections[symbol.section - 1].data
-                return data[symbol.value : symbol.value + entry[3]]
+                return data[symbol.value : symbol.value + size]
     return None
 
 
