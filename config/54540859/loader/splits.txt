@@ -10121,3 +10121,9 @@ src/loader/recovered_67_o1.c:
 	.text       start:0x831B2268 end:0x831B22D8
 	.text       start:0x8343C2E8 end:0x8343C408
 	.text       start:0x83483608 end:0x83483720
+
+src/loader/recovered_69_o1.c:
+	.pdata      start:0x8308FAA8 end:0x8308FAB0
+	.pdata      start:0x83090D48 end:0x83090D50
+	.text       start:0x83172938 end:0x831729D0
+	.text       start:0x831A14B0 end:0x831A1518
