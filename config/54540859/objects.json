@@ -20948,6 +20948,10 @@
       "src/xbox360/recovered_88.c": {
         "status": "Matching",
         "source": "xbox360/recovered_88.c"
+      },
+      "src/xbox360/recovered_89.c": {
+        "status": "Matching",
+        "source": "xbox360/recovered_89.c"
       }
     }
   }

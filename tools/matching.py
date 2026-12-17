@@ -54768,6 +54768,11 @@ MATCHING_UNITS = (
             "fn_881A84E8": 384,
         },
     },
+    {
+        "source": "src/xbox360/recovered_89.c",
+        "object": "recovered_89.obj",
+        "symbols": {"fn_8864EAB8": 164},
+    },
 )
 
 
