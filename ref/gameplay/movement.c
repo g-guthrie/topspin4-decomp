@@ -15,6 +15,58 @@ const char *mv_state_name(int s)
     return (s >= 0 && s < MV_STATE_COUNT) ? n[s] : "?";
 }
 
+int mv_swing_miss(const struct mv_miss_input *in, int *low_input_frames)
+{
+    int special = in->mode == 2 && in->last_hitter_tag == 0x2c59faeau;
+    int late = in->since_launch > 20;
+    int lost = special && late && !in->near_mirrored_x;
+    int sampled = in->sample_index != -1;
+    int miss = 0;
+    switch (in->state) {
+    case MV_WAIT: case MV_ANTICIPATE_A: case MV_SWING_READY:
+    case MV_APPROACH: case MV_ALT_A: case MV_ALT_B: case MV_CHOOSE:
+        miss = (sampled && in->frames_left < 0) || lost;
+        break;
+    case MV_ANTICIPATE_B:
+        miss = (special || (!in->flag30 && !in->flag64)) && late && !in->near_mirrored_x;
+        break;
+    case MV_SWING: case MV_APPROACH_NEAR: case MV_REPLAN: case MV_BALL_WINDOW:
+    case MV_VOLLEY: case MV_READY_A: case MV_READY_B: case MV_REACH:
+        miss = (sampled && in->frames_left < 0 && in->reach_within_range) || lost;
+        if (in->state == MV_BALL_WINDOW && in->receiver_present && in->receiver_count > 10)
+            miss = 1;
+        break;
+    case MV_ALT_SWING:
+        miss = (sampled && in->frames_left < -20) || lost;
+        break;
+    case MV_HOLD:
+        miss = 1;
+        break;
+    case MV_RUSH: case MV_JOGJOG: case MV_JOG:
+        if (in->human) {
+            if (in->stick_value < 0.25f)
+                *low_input_frames = *low_input_frames == INT32_MAX ? INT32_MIN : *low_input_frames + 1;
+            else
+                *low_input_frames = 0;
+            miss = *low_input_frames >= in->low_input_limit;
+        }
+        if (!miss && in->elapsed > in->elapsed_limit) {
+            float required = 100.0f;
+            if (in->frames_left > 0) {
+                float excess = fmaxf(0.0f, in->distance - in->allowance);
+                required = (excess / (float)in->frames_left) * 0.6f;
+            }
+            miss = in->speed_limit < required;
+        }
+        miss = miss || (sampled && in->frames_left < -20) || (special && late);
+        break;
+    default: /* Turn, Stop and out-of-range states */
+        break;
+    }
+    /* The counter is updated even if the rally gate suppresses the miss. */
+    return in->rally_active && miss;
+}
+
 /* fn_88688948: usable iff farther than the mode minimum and the margin
  * table value for (distance, slack) reaches the threshold. */
 int mv_mode_valid(const struct mv_cfg *cfg, const struct mv_mode_cfg *mode,

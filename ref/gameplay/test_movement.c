@@ -18,6 +18,60 @@ static float score(const struct ai_candidate *c, int human, void *u)
     return 1.0f / (1.0f + c->reach_speed) + (human ? c->input_notation : 0.0f);
 }
 
+static void test_miss(void)
+{
+    int count = 0;
+    struct mv_miss_input x = {.state = MV_WAIT, .rally_active = 1, .sample_index = 0};
+    CHECK(!mv_swing_miss(&x, &count));
+    x.frames_left = -1;
+    CHECK(mv_swing_miss(&x, &count));
+    x.state = MV_SWING;
+    CHECK(!mv_swing_miss(&x, &count));
+    x.reach_within_range = 1;
+    CHECK(mv_swing_miss(&x, &count));
+    x.state = MV_ALT_SWING;
+    x.frames_left = -20;
+    CHECK(!mv_swing_miss(&x, &count));
+    x.frames_left = -21;
+    CHECK(mv_swing_miss(&x, &count));
+    x.sample_index = -1;
+    CHECK(!mv_swing_miss(&x, &count));
+    x.state = MV_BALL_WINDOW;
+    x.receiver_present = 1;
+    x.receiver_count = 10;
+    CHECK(!mv_swing_miss(&x, &count));
+    x.receiver_count = 11;
+    CHECK(mv_swing_miss(&x, &count));
+
+    x = (struct mv_miss_input){.state = MV_RUSH, .human = 1, .low_input_limit = 2};
+    CHECK(!mv_swing_miss(&x, &count) && count == 1);
+    CHECK(!mv_swing_miss(&x, &count) && count == 2); /* rally gate is last */
+    x.rally_active = 1;
+    CHECK(mv_swing_miss(&x, &count) && count == 3);
+    x.stick_value = 0.25f;
+    CHECK(!mv_swing_miss(&x, &count) && count == 0);
+    x.distance = 80;
+    x.allowance = 20;
+    x.frames_left = 6;
+    x.elapsed = 1;
+    x.speed_limit = 6;
+    CHECK(!mv_swing_miss(&x, &count)); /* exact speed tie */
+    x.speed_limit = 5;
+    CHECK(mv_swing_miss(&x, &count));
+    x.elapsed = 0;
+    x.mode = 2;
+    x.last_hitter_tag = 0x2c59faeau;
+    x.near_mirrored_x = 1;
+    x.since_launch = 20;
+    CHECK(!mv_swing_miss(&x, &count));
+    x.since_launch = 21;
+    CHECK(mv_swing_miss(&x, &count)); /* rush ignores proximity */
+    x.state = MV_WAIT;
+    CHECK(!mv_swing_miss(&x, &count));
+    x.near_mirrored_x = 0;
+    CHECK(mv_swing_miss(&x, &count));
+}
+
 int main(void)
 {
     struct mv_cfg cfg;
@@ -27,6 +81,7 @@ int main(void)
     struct ai_candidate c[4];
     int flags;
 
+    test_miss();
     memset(&cfg, 0, sizeof cfg);
     cfg.reaction_frames = 12.0f;
     cfg.validity_threshold = 0.5f;

@@ -201,6 +201,42 @@ Models in `ref/gameplay/movement.c` (`mv_replan_check`, `mv_line_intersect`, `mv
   planner reset `fn_886BA768`). For handedness "Left" (ctx+0x28 -> +0xC = 0xDA554856) right and
   left swap. The state-17 rule uses the sign of sample z - player z; 18 uses IsLeftLine `S+0xBD1`.
 
+### A.4d Movement miss decision (0x88698BA8)
+
+The waiting and committed-early checks in 0x886B3CF8 use this result as
+the movement input to `ts4_swing_miss_check`. The stroke query can still
+abort independently. The jump table at 0x88698BE0 dispatches on planner+0x10.
+The common exit at 0x886992C4 suppresses a miss if 0x8866D930 returns false.
+The low-input counter has already been updated at that point.
+
+Here, *expired* requires a sample index other than -1 and a negative
+sample tick minus clock. *Late* means **more than** 20 frames since
+the last launch. *Special* requires mode 2 and tag 0x2C59FAEA on the
+last hitter. *Far* means the mirrored-X test 0x8866BEE0 returned false.
+
+| State indices | Miss before the rally gate |
+|---|---|
+| 0, 1, 3, 5, 10, 11, 15 | Expired, or special and late and far |
+| 2 | Late and far, and either special or both flags at *(planner+0x118)+0x30/+0x64 clear |
+| 4, 6, 9, 14, 16–19 | Expired with a true 0x886986C8 result, or special and late and far. State 14 also accepts Receiver+0x40 > 10 |
+| 7, 8, out of range | Never |
+| 12 | Sample more than 20 frames overdue, or special and late and far |
+| 13 | Always |
+| 20–22 | Low input or excessive required speed (below), sample more than 20 frames overdue, or special and late regardless of proximity |
+
+For 20–22 a human's state+0x9D4 below 0.25 increments planner+0x298.
+An equal or higher value resets it. Reaching tuning+0x6CC trips the test.
+AI skips the counter. When planner+0x20 exceeds tuning+0x434, the limit
+at tuning+0x438 must be at least `max(distance - allowance, 0) / frames_left * 0.6`
+or 100 if no positive time remains. The allowance is tuning+0x1A0.
+
+Run `python3 tools/check_movement_miss.py` with Unicorn 2 and the local
+Swing image. This compares both the result and counter for 256 seeded
+inputs per state plus -1 and 23. The three helper results and the distance
+after the VMX128 calculation are supplied to both implementations. The
+comparison covers the dispatch and scalar decision logic, not the spatial
+calculations or downstream animation.
+
 ### A.5 Target positions
 * **Contact target:** sample `bb+0xbc8` of the plan buffer (positions at buffer `+4`, 16 B stride; type hash at `+0x24`; reach
   speed at `+0x10`), committed by fn_886A2E48 (gp3 5.4). Move command: fn_886884E8 sets `bb+0x9d0 = -atan2(dz,dx)` of the

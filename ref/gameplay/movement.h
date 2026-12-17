@@ -47,6 +47,29 @@ enum mv_state {
     MV_STATE_COUNT = 23
 };
 
+/* Movement miss query, fn_88698BA8. Caller supplies the two spatial
+ * helper results and the selected sample distance after vector evaluation. */
+struct mv_miss_input {
+    int state, rally_active;
+    int sample_index;             /* state+0xBC8, -1 means absent */
+    int frames_left;              /* sample+0x24 minus clock */
+    int since_launch;
+    int mode;                     /* *(match+0x78) */
+    unsigned int last_hitter_tag; /* last hitter -> +0x88 -> +0x84 */
+    int near_mirrored_x;          /* fn_8866BEE0 */
+    int reach_within_range;       /* fn_886986C8, tuning+0x428 */
+    int flag30, flag64;           /* planner+0x118 -> +0x30/+0x64 */
+    int receiver_present, receiver_count;
+    int human;
+    float stick_value;            /* state+0x9D4 */
+    int low_input_limit;          /* tuning+0x6CC */
+    int elapsed, elapsed_limit;   /* planner+0x20, tuning+0x434 */
+    float distance, allowance, speed_limit; /* cm, tuning+0x1A0, tuning+0x438 */
+};
+
+/* low_input_frames is planner+0x298, retained between queries. */
+int mv_swing_miss(const struct mv_miss_input *in, int *low_input_frames);
+
 /* Per-mode record in the movement config (cfg+0x270 Rush, +0x284 JogJog,
  * +0x298 Jog).  Only the minimum distance is a plain float; the margin table
  * is data and is evaluated by the caller-supplied table function. */
