@@ -1041,6 +1041,25 @@ across 1,024 flag combinations. The test checks the complete query sequence
 and final flags. It supplies the result of `0x886DAA48` and does not test
 the row condition evaluator or physical clip fit.
 
+**Spatial candidate collection.** Swing 0x886D9958 selects a 10-frame
+horizon for mode 0x2994504E and 40 otherwise. At 0x886C9228 the clock is
+signed. A key starting after the cutoff is skipped before applying any
+margin. The remaining key boxes expand in X, Y, Z and time, with the
+upper time bound capped at the cutoff. The grid at 0x886C4190 requires
+overlap on all four axes, including touching boundaries.
+
+The first 256 spatial hits per key consume the entire budget, even if
+the transition gate rejects every one. Repeated IDs can consume multiple
+positions. The output order is key, then channel ID list order, then
+ascending slot within each half-open range. This matters because the
+ranking step replaces equal scores with the later pair.
+
+Run `python3 tools/check_clip_grid.py` with the local Swing image. It
+compares ordered key/slot pairs from the horizon branch through the
+original grid search, transition predicate and preallocated vector writes.
+The portable routine takes ranges resolved from IDs and processes one key
+at a time. The replay supplies the mode result and skips allocation growth.
+
 **Transition gate before contact scoring.** Swing 0x886C9228 calls
 0x886C5A08 for each spatial hit before appending the key and slot pair.
 The entry bytes +0x14 and +0x15 select the actor and source event. With

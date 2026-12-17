@@ -138,6 +138,28 @@ int sc_transition_allowed(const ScEventSource *from, int column, uint16_t event,
                           const int16_t *matrix, int rows, int stride,
                           const ScEventRule *rules, int rule_count);
 
+typedef struct { float low[4], high[4]; } ScBox;
+typedef struct { int16_t begin, end; } ScGridRange;
+typedef struct { int column; uint16_t event; } ScGridTarget;
+
+typedef struct {
+    const ScBox *boxes;
+    const ScGridTarget *targets;
+    int count;
+    const int16_t *matrix;
+    int rows, stride;
+    const ScEventRule *rules;
+    int rule_count;
+} ScClipGrid;
+
+enum { SC_GRID_LIMIT = 256 };
+
+/* One key at a time. Ranges are half-open, in channel ID order.
+ * Output slots retain duplicates and index the grid's target table. */
+int sc_collect_slots(const ScClipGrid *grid, const ScGridRange *ranges, int count,
+                     const ScEventSource *from, const ScBox *key, const float margin[4],
+                     int32_t now, uint32_t mode, uint16_t out[SC_GRID_LIMIT]);
+
 /* Results of the geometric tests in the two candidate evaluators.
  * segment[0] is the key blend and segment[1] the second parameter.
  * Each interval is {low, high} after trimming to the overlap. */

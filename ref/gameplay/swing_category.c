@@ -708,3 +708,43 @@ int sc_transition_allowed(const ScEventSource *from, int column, uint16_t event,
     default: return 0;
     }
 }
+
+/* Swing 886D9958, 886C9228 and 886C4190. The grid stops at 256 spatial
+ * hits per key even when none of those slots can start a transition. */
+int sc_collect_slots(const ScClipGrid *grid, const ScGridRange *ranges, int count,
+                     const ScEventSource *from, const ScBox *key, const float margin[4],
+                     int32_t now, uint32_t mode, uint16_t out[SC_GRID_LIMIT])
+{
+    float cutoff = (float)now + (mode == 0x2994504Eu ? 10 : 40);
+    if (!(cutoff >= key->low[3]))
+        return 0;
+    ScBox query;
+    for (int i = 0; i < 4; ++i) {
+        query.low[i] = key->low[i] - margin[i];
+        query.high[i] = key->high[i] + margin[i];
+    }
+    query.high[3] = fminf(cutoff, query.high[3]);
+
+    int hits = 0, accepted = 0;
+    for (int r = 0; r < count; ++r) {
+        if (ranges[r].begin < 0 || ranges[r].end > grid->count)
+            continue;
+        for (int j = ranges[r].begin; j < ranges[r].end; ++j) {
+            const ScBox *box = &grid->boxes[j];
+            int axis = 0;
+            for (; axis < 4; ++axis)
+                if (!(query.high[axis] >= box->low[axis] && box->high[axis] >= query.low[axis]))
+                    break;
+            if (axis != 4)
+                continue;
+            const ScGridTarget *target = &grid->targets[j];
+            if (sc_transition_allowed(from, target->column, target->event,
+                                      grid->matrix, grid->rows, grid->stride,
+                                      grid->rules, grid->rule_count))
+                out[accepted++] = (uint16_t)j;
+            if (++hits == SC_GRID_LIMIT)
+                return accepted;
+        }
+    }
+    return accepted;
+}

@@ -481,8 +481,38 @@ static void test_transition_gate(void)
     CHECK(!sc_transition_allowed(&from, 0, 2, matrix, 3, 1, rules, 2));
 }
 
+static void test_grid_collection(void)
+{
+    ScBox key = {{0,0,0,11}, {1,1,1,50}};
+    ScBox boxes[] = {{{0,0,0,11}, {1,1,1,11}}, {{1,1,1,40}, {2,2,2,41}}};
+    ScGridTarget targets[] = {{0,1}, {0,0}};
+    int16_t matrix[] = {0};
+    ScEventRule rule = {0x575896F4u, 5, 0};
+    ScClipGrid grid = {boxes, targets, 2, matrix, 1, 1, &rule, 1};
+    ScEventSource source = {0};
+    float margin[4] = {0,0,0,1};
+    ScGridRange ranges[257];
+    uint16_t out[SC_GRID_LIMIT];
+    for (int i = 0; i < 256; ++i)
+        ranges[i] = (ScGridRange){0,1};
+    ranges[256] = (ScGridRange){1,2};
+    CHECK(sc_collect_slots(&grid, ranges, 257, &source, &key, margin, 0, 0, out) == 0);
+    CHECK(sc_collect_slots(&grid, ranges+1, 256, &source, &key, margin, 0, 0, out) == 1);
+    CHECK(out[0] == 1);
+
+    /* A time margin cannot admit a key that starts beyond the horizon. */
+    targets[0].event = 0;
+    CHECK(sc_collect_slots(&grid, ranges, 1, &source, &key, margin, 0, 0x2994504E, out) == 0);
+    ranges[0].end = 2;
+    CHECK(sc_collect_slots(&grid, ranges, 2, &source, &key, margin, 1, 0x2994504E, out) == 2);
+    CHECK(out[0] == 0 && out[1] == 0);
+    CHECK(sc_collect_slots(&grid, ranges, 2, &source, &key, margin, 0, 0, out) == 3);
+    CHECK(out[0] == 0 && out[1] == 1 && out[2] == 0);
+}
+
 int main(void)
 {
+    test_grid_collection();
     test_transition_gate();
     test_candidate();
     test_untrimmed_fit();
