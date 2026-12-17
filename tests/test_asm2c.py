@@ -358,6 +358,12 @@ class OpcodeTests(unittest.TestCase):
         self.assertEqual(r["sig"], "float NAME(ts4_word a0, float f2)")
         self.assertIn("t1 + f2", r["body"])
 
+    def test_discarded_stack_address_has_no_declaration(self):
+        result = gen(['stwu r1,-0x80(r1)', 'addi r12,r1,0x70', 'li r3,1',
+                      'addi r1,r1,0x80', 'blr'])
+        self.assertNotIn('loc70', result['body'])
+        self.assertIn('return 1;', result['body'])
+
     def test_fixed_frame_alias_ignores_noop_register_moves(self):
         t = ['subi r31,r1,0x80', 'stwu r1,-0x80(r1)', 'stw r3,0x50(r31)',
              'nop', 'mr r12,r12', 'lwz r3,0x50(r31)', 'addi r1,r31,0x80', 'blr']

@@ -3470,6 +3470,10 @@ def _gen1(lines_all, env, mode=0, orient=0, infer_signed=True, vol=0, strict=Fal
                 o.append(' ' * ind + x)
         return decls, o
     decls, body_l = render(top, 4)
+    # Dead address calculations can reserve a stack slot without emitting a use.
+    if g.localnames:
+        referenced = set(re.findall(r'\blocm?[0-9a-f]+\b', '\n'.join(body_l)))
+        g.localnames = [n for n in g.localnames if n in referenced]
     # a stack local whose slot is reused for an int -> float conversion (std/lfd) lived in an
     # inner block that ends before the conversion: `{ ts4_word loc[..]; ...last use... }`
     conv = {int(m.group(1), 0) for i in g.insns if i.mn == 'lfd' for m in [re.match(r'(-?\w+)\(r1\)', i.ops[1])] if m}
