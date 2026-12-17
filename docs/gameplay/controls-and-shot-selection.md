@@ -850,7 +850,7 @@ preference level. The four unnamed conditions are named in `shot_tree.py` by the
 | S+0x424..0x427 (e4e2402d) | GoToVolley 707fdc19, GoToBaseline a56afcd0, FreeMove1 fe4df5f2, FreeMove2 6744a448 (crc32 checked); 888ddb39 "SwitchToNext" doubtful |
 | other names | AutoSwingEvaluation 533fe6b7 (S+0x7B0), SlowDown dd446c94 (S+0x7CC), PerfectShotEvaluation a0f3af10 (S+0x7D4), MoveToBaseline bde7e956 (S+0x3C0), IsInsideOut (S+0x5DB) |
 | S+0x4E0 human writer | none: one writer, the AI `fn_886825A0` at 0x88682794 (= S+0x4DF, command float > f30); no InputMapper binding, so a pad player keeps 0 |
-| wood radius `r28+0x4EC` | `r28 = g_ts4_script_constants`; +0x4EC = 225 (15 cm squared). `fn_886D6EB0` also requires the clip property WoodUpCompliant (`fn_886C87B8`) and uses heights 250 / 13 (+0x35C / +0x714) |
+| wood radius `r28+0x4EC` | `r28 = g_ts4_script_constants`; +0x4EC = 225 (15 cm squared). `fn_886D6EB0` checks WoodUpCompliant unless the configuration byte at +0x1F bypasses the lookup. See the late contact gate below |
 | cfg+0xC6C..0xC74 | Objective8AllAround fields; see s5.3 |
 | 08950daa | `MatchAnalyser.Flammable` (+0xF94): `fn_886BDCC0` 0x886BE0B8..D4 stores 1.0 when team counter +0x30 >= 4; accepted in `names.yaml` |
 
@@ -1120,3 +1120,38 @@ not affect the Fatality condition. FlatGoodReach / FlatBadReach come from the li
 filter clips. They are outputs: when a clip starts, `fn_886CE700` writes its qualifier values back through the
 pointers bound at init by `fn_886DC0A8`, so Power/Control are not a gate. I: if a Fatality clip starts before the
 aim build, the shot then uses the VeryGood ShotSpecific rows and the factor 1.0.
+
+## Late contact gate and frame-shot consumption
+
+Swing_DLL, Xbox 360. Static trace and synthetic tests. The entry to this
+slice is after the animation code has adjusted the contact position. The
+reference takes the comparison point produced by `fn_886D6BD8` as an input.
+
+* At `0x886D71D4` the code loads a default reference height of 500 cm
+  (script constants +0x424). When the object at `r31+4` has byte +0x4C1 set,
+  the float at `*(object+0x4A8)+0x28` replaces that default.
+* At `0x886D722C` the animation state's +0x3B4 byte must be set. For finite
+  inputs the reference must be below 250 cm and contact Y must exceed it by
+  **more than** 13 cm. The executable tests the sign bits of the subtractions.
+* A nonzero byte at `*(*(object+0x10)+0x48)+0x1F` branches to `0x886D733C`
+  with that byte still in r10. Otherwise the clip bit lookup at `0x886D72BC`
+  supplies the boolean. The bypass does not skip the height or distance tests.
+  The meaning of the configuration byte is still unknown.
+* The vector insert before the dot product clears the Y difference. The
+  squared XZ separation must be strictly below 225 cm². Success writes 1
+  at animation state +0x431, subtracts 13 cm from contact Y and calls
+  `fn_886D05D8`. A failed gate does not clear an earlier arm in this slice.
+* At `0x886B0490` the planner consumes the arm only for manual timing at
+  or beyond ±0.1. It clears +0x431, sets shot state +0x40A, and calls
+  `ts4_shot_eval_refresh_flags_88662B60`. The reference returns whether
+  the caller should refresh. It does not simulate the omitted calls.
+
+Run from the repository root with the existing shot tree. The test holds
+baseline powerful topspin fixed and checks rows 8 and 35. It also injects
+both flags to verify that row 36 wins the tree's first decision. The hashes
+are template row IDs, distinct from the optional shot-name override.
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror -O2 ref/gameplay/test_shot_select.c ref/gameplay/shot_select.c -lm -o work/test_shot94
+work/test_shot94 data/gameplay/shot_tree.tree
+```

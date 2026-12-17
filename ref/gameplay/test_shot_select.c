@@ -188,6 +188,33 @@ int main(int argc, char **argv)
     }
 
     /* wood */
+    /* Late animation adjustment -> planner -> request. */
+    {
+        Ts4WoodState w = {{20.0f, 113.0f, 40.0f}, 0, 0};
+        float point[3] = {29.0f, -900.0f, 52.0f};
+        CHECK(!ts4_arm_wood(&w, 1, 100, 0, 1, point)); /* gap exactly 13 */
+        w.contact[1] = 114;
+        CHECK(!ts4_arm_wood(&w, 1, 100, 0, 1, point)); /* 9^2 + 12^2 == 225 */
+        point[2] = 51;
+        CHECK(!ts4_arm_wood(&w, 0, 100, 1, 1, point));
+        CHECK(!ts4_arm_wood(&w, 1, 100, 0, 0, point));
+        CHECK(!w.armed && w.contact[1] == 114);
+        CHECK(ts4_arm_wood(&w, 1, 100, 0, 1, point));
+        CHECK(w.armed && !w.is_wood && w.contact[1] == 101);
+        CHECK(w.contact[0] == 20 && w.contact[2] == 40);
+        CHECK(!ts4_arm_wood(&w, 1, 100, 0, 1, point));
+        CHECK(!ts4_consume_wood(&w, nextafterf(0.1f, 0.0f)));
+        CHECK(w.armed && !w.is_wood && w.contact[1] == 101);
+        CHECK(ts4_consume_wood(&w, -0.1f));
+        CHECK(!w.armed && w.is_wood);
+        CHECK(!ts4_consume_wood(&w, 0.2f) && w.is_wood);
+
+        w = (Ts4WoodState){{20, 600, 40}, 0, 0};
+        CHECK(!ts4_arm_wood(&w, 1, 500, 1, 0, point));
+        CHECK(!ts4_arm_wood(&w, 1, 250, 1, 0, point));
+        CHECK(ts4_arm_wood(&w, 1, nextafterf(250.0f, 0.0f), 1, 0, point));
+        CHECK(ts4_consume_wood(&w, 0.1f));
+    }
     CHECK(ts4_wood_check(1, 0.1f) && ts4_wood_check(1, -0.25f));
     CHECK(!ts4_wood_check(1, 0.05f) && !ts4_wood_check(0, 0.9f));
     {
@@ -255,6 +282,24 @@ int main(int argc, char **argv)
             return 1;
         }
         CHECK(real.frequency > 0 && real.has_risk_curve);
+        /* Same baseline input, with only the animation/planner outcome changed. */
+        Ts4RequestInput stroke = {0};
+        stroke.stroke_id = TS4_ID_TOPSPIN;
+        stroke.tier_powerful = 1;
+        Ts4WoodState contact = {{0, 115, 0}, 0, 0};
+        float comparison[3] = {0, 100, 0};
+        CHECK(ts4_arm_wood(&contact, 1, 100, 0, 1, comparison));
+        CHECK(!ts4_consume_wood(&contact, 0.05f));
+        stroke.wood = contact.is_wood;
+        rq = ts4_build_request(&stroke, NULL);
+        CHECK(ts4_shot_select(&real, &rq, &base, &c) == 0 && c.row == 8);
+        CHECK(ts4_consume_wood(&contact, -0.1f));
+        stroke.wood = contact.is_wood;
+        rq = ts4_build_request(&stroke, NULL);
+        CHECK(ts4_shot_select(&real, &rq, &base, &c) == 0 && c.row == 35 && c.row_id == 0x9cafb633u);
+        stroke.wood_down = 1;
+        rq = ts4_build_request(&stroke, NULL);
+        CHECK(ts4_shot_select(&real, &rq, &base, &c) == 0 && c.row == 36 && c.row_id == 0x4fa695a1u);
         int hits[64] = {0};
         for (unsigned m = 0; m < (1u << 13); ++m) {
             Ts4Request r;

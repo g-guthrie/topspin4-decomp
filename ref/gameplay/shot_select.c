@@ -297,6 +297,37 @@ float ts4_serve_timing(const float (*keys)[4], int n, float frames, int released
 
 /* ------------------------------------------------------------------ wood */
 
+int ts4_arm_wood(Ts4WoodState *state, int enabled, float reference_y,
+                 int bypass_clip, int wood_up_compliant, const float comparison[3])
+{
+    /* 0x886D722C..0x886D733C. Both height tests inspect the sign bit
+     * of a single-precision subtraction. Keep the operation order. */
+    if (!enabled || !signbit(reference_y - 250.0f))
+        return 0;
+    float gap = state->contact[1] - reference_y;
+    if (!signbit(13.0f - gap) || (!bypass_clip && !wood_up_compliant))
+        return 0;
+
+    /* The vector insert clears Y before the three-lane dot product. */
+    float dx = comparison[0] - state->contact[0];
+    float dz = comparison[2] - state->contact[2];
+    if (!(dx * dx + dz * dz < 225.0f))
+        return 0;
+
+    state->armed = 1;
+    state->contact[1] -= 13.0f;
+    return 1;
+}
+
+int ts4_consume_wood(Ts4WoodState *state, float manual_shot_timing)
+{
+    if (!ts4_wood_check(state->armed, manual_shot_timing))
+        return 0;
+    state->armed = 0;
+    state->is_wood = 1;
+    return 1;
+}
+
 int ts4_wood_check(int armed, float t)
 {
     return armed && (t >= 0.1f || t <= -0.1f);

@@ -226,6 +226,23 @@ float ts4_serve_timing(const float (*keys)[4], int n, float frames_release_to_co
 
 /* --- wood -------------------------------------------------------------------- */
 
+/* State shared by the late swing adjustment and the shot planner. These
+ * fields live in separate objects in the executable. Positions are in cm. */
+typedef struct Ts4WoodState {
+    float contact[3];        /* animation state +0x250, after Z scaling */
+    uint8_t armed;           /* animation state +0x431 */
+    uint8_t is_wood;         /* shot state +0x40A */
+} Ts4WoodState;
+
+/* fn_886D6EB0, final gate. reference_y is the selected +0x4A8 object's
+ * +0x28 field, or 500 if +0x4C1 is clear. comparison is the vector after
+ * fn_886D6BD8. Return 1 when the caller should update the contact transform. */
+int ts4_arm_wood(Ts4WoodState *state, int enabled, float reference_y,
+                 int bypass_clip, int wood_up_compliant, const float comparison[3]);
+
+/* Return 1 only when the planner consumes the arm and refreshes shot flags. */
+int ts4_consume_wood(Ts4WoodState *state, float manual_shot_timing);
+
 /* fn_886B0490 entry: IsWood when the anim controller armed the check (*(PC+0x78)+0x431,
  * set by fn_886D6EB0 when the racket is within a radius of the ball) and
  * |ManualShotTiming (S+0x544)| >= 0.1 (g_ts4_script_constants+0x2AC/+0x474). */
