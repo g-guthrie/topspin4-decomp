@@ -655,6 +655,24 @@ class Gen:
         out, k = [], 0
         while k < len(insns):
             i = insns[k]
+            # A range check may be absent or separated from the ladder by
+            # scheduled instructions. Leave any earlier guard in the CFG.
+            # Zero falls through, each bdzf selects the next positive value,
+            # and the final bne takes all remaining nonzero values.
+            if i.mn == 'mtctr' and k + 4 < len(insns):
+                cmp = insns[k + 1]
+                if cmp.mn == 'cmpwi' and len(cmp.ops) == 3 and cmp.ops[1:] == [i.ops[0], '0x0']:
+                    cr = cmp.ops[0]
+                    j = k + 2
+                    while j < len(insns) and insns[j].mn == 'bdzf' and insns[j].ops[0] == cr + 'eq' and insns[j].tgt:
+                        j += 1
+                    if (j > k + 2 and j + 1 < len(insns) and insns[j].mn == 'bne'
+                            and insns[j].ops[0] == cr and insns[j].tgt):
+                        cases = [insns[j + 1].addr] + [x.tgt for x in insns[k + 2:j]]
+                        args = [i.ops[0], str(insns[j].tgt)] + list(map(str, cases))
+                        out.append(type(i)(i.addr, 'ts4switch', args, None, None, None, i.ln))
+                        k = j + 1
+                        continue
             if i.mn == 'cmplwi' and k + 4 < len(insns):
                 ops = i.ops if len(i.ops) == 3 else ['cr0'] + i.ops
                 ca, rx, n = ops[0], ops[1], int(ops[2], 0)

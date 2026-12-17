@@ -1188,6 +1188,17 @@ int main(void) {
         self.assertIn("*(ts4_q8 *)(t1) = *(ts4_q8 *)(a1);", r["body"])
         self.assertEqual(r["qstructs"], [8])
 
+    def test_bdzf_ladder_without_adjacent_range_check(self):
+        t = ['mtctr r3', 'cmpwi cr6,r3,0x0', f'bdzf cr6eq, 0x0 -> {tgt(7)}',
+             f'bdzf cr6eq, 0x0 -> {tgt(9)}', f'bne cr6, 0x0 -> {tgt(11)}',
+             'li r3,10', 'blr', 'li r3,11', 'blr', 'li r3,12', 'blr', 'li r3,13', 'blr']
+        body = gen(t)['body']
+        for label, value in [('case 0', 10), ('case 1', 11), ('case 2', 12), ('default', 13)]:
+            self.assertIn(f'{label}:\n        return {value};', body)
+        t[3] = t[3].replace('cr6eq', 'cr5eq')
+        with self.assertRaises(translate.Skip):
+            gen(t)
+
     def test_bdzf_ladder_is_a_switch(self):
         t = ["subi r11,r3,0x160", "cmplwi cr6,r11,0x3", f"bgt cr6, 0x0 -> {tgt(14)}", "mtctr r11",
              "cmpwi cr6,r11,0x0", f"bdzf cr6eq, 0x0 -> {tgt(10)}", f"bdzf cr6eq, 0x0 -> {tgt(12)}",
