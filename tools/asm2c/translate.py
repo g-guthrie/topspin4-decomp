@@ -861,6 +861,8 @@ class Gen:
         not covered by such an array (spills, converted values, scalars) get an
         array of their own, grouped by adjacency."""
         L = self.lines
+        self.float_reload_slots = {int(i.ops[1][:-4], 0) for i in self.insns
+                                   if i.mn == 'lfd' and i.ops[1].endswith('(r1)')}
         self.has_frame = any(re.search(r'\bstwu\s+r1,', l) for l in L[:12])
         bases = sorted({int(m.group(2), 0) * (-1 if m.group(1) == 'subi' else 1) for l in L
                         for m in [re.search(r'\b(addi|subi)\s+r(?!1\b)\d+,\s*r1,\s*(-?\w+)', l)] if m})
@@ -1244,8 +1246,13 @@ class Gen:
         if mn in LD or mn in ST or mn in FLD or mn in FST or mn in ('ld',):
             mo = re.match(r'(-?\w+)\((r\d+)\)', ops[1]); off = num(mo.group(1)); base = mo.group(2)
             if base == 'r1':
-                if off < 0 and (self.has_frame or (mn in ('std', 'ld') and int(ops[0][1:]) >= 14)):
-                    return      # register save area (also callee-saved registers of frameless leaves)
+                # A frameless leaf may spill a nonvolatile integer register
+                # for fcfid. An lfd from that slot needs the stored value.
+                if off < 0 and self.has_frame:
+                    return
+                if off < 0 and mn in ('std', 'ld') and int(ops[0][1:]) >= 14:
+                    if mn == 'ld' or off not in self.float_reload_slots:
+                        return
                 if mn == 'stfd' and any(i_.mn == 'ld' and i_.ops[1] == ops[1] for i_ in self.insns) \
                         and not any(i_.mn == 'lfd' and i_.ops[1] == ops[1] for i_ in self.insns):
                     # a double moved to a GPR through the stack: a variable argument of a `...` callee
@@ -1269,7 +1276,7 @@ class Gen:
                     setr(ops[0], sl[off]); return
                 if mn == 'std' and isinstance(regs.get(ops[0]), str) and regs[ops[0]].startswith('((ts4_s64)'):
                     sl[off] = regs[ops[0]]; return
-                lfd_ = off in {int(m_.group(1), 0) for i_ in self.insns if i_.mn == 'lfd' for m_ in [re.match(r'(-?\w+)\(r1\)', i_.ops[1])] if m_}
+                lfd_ = off in self.float_reload_slots
                 if mn == 'std' and isinstance(regs.get(ops[0]), V) and (regs[ops[0]].t in ('unsigned short', 'unsigned char') or (lfd_ and regs[ops[0]].t == 'ts4_word')):
                     # a zero-extended small value spilled for an integer -> float conversion (std/lfd/fcfid)
                     v = regs[ops[0]]; v.used = True; sl[off] = f'((ts4_s64){v.n})'; return

@@ -207,6 +207,15 @@ class StructurizerTests(unittest.TestCase):
         self.assertIn("(float)((double)((ts4_s64)(int)", r["body"])
         self.assertTrue(r["sig"].startswith("float "))
 
+    def test_frameless_nonvolatile_spill_for_float_conversion(self):
+        # r29 is both saved for the caller and used to stage the conversion.
+        t = ['std r29,-0x18(r1)', 'lwz r11,0x24(r3)', 'extsw r29,r11',
+             'std r29,-0x20(r1)', 'lfd f10,-32(r1)', 'fcfid f9,f10',
+             'frsp f1,f9', 'ld r29,-0x18(r1)', 'blr']
+        result = gen(t)
+        self.assertIn('(float)((double)((ts4_s64)(int)', result['body'])
+        self.assertNotIn('locm18', result['body'])
+
     def test_float_to_int_conversion_through_stack_slot(self):
         t = ["lfs f0,0(r3)", "fctiwz f13,f0", "stfd f13,-0x10(r1)", "lwz r11,-0xc(r1)", "stw r11,4(r4)", "blr"]
         r = gen(t)
