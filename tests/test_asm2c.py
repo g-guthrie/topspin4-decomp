@@ -1711,6 +1711,29 @@ class K6Tests(unittest.TestCase):
         self.assertEqual(r2["body"], "    t1 = ts4_handle_forward_88150770((ts4_word)a0);\n")
         self.assertEqual(r2["protos"], {"ts4_handle_forward_88150770": 1})
 
+    def test_zero_cleanup_keeps_other_status_paths(self):
+        import xforms
+        b = ('    ts4_word p2;\n    p2 = (ts4_word)t1;\n'
+             '    if ((int)t1 == 0) {\n        cleanup();\n'
+             '        p2 = (ts4_word)0;\n    }\n    return p2;\n')
+        result = xforms.t_zero_cleanup(b)
+        self.assertIn('cleanup();\n        return 0;', result)
+        self.assertTrue(result.endswith('    return t1;\n'))
+        self.assertNotIn('p2', result)
+        self.assertIsNone(xforms.t_zero_cleanup(b.replace('cleanup();', 't1 = other();')))
+
+    def test_reused_unsigned_element_count(self):
+        import xforms
+        expr = '((int)(t7 - t5) / (int)24)'
+        b = (f'    if ((ts4_word){expr} > capacity) {{\n'
+             f'        if (0 != (ts4_word){expr}) {{\n'
+             f'            resize((ts4_word){expr});\n        }}\n    }}\n')
+        result = xforms.t_element_count(b)
+        self.assertEqual(result.count(expr), 1)
+        self.assertIn('if (count > 0u)', result)
+        self.assertIn('resize((ts4_word)count)', result)
+        self.assertIsNone(xforms.t_element_count(b.replace('resize(', 't7 = resize(')))
+
     def test_xforms_pointer_temporary(self):
         import xforms
         b = ("    ts4_word t1;\n\n    t1 = *(ts4_word *)((char *)(ts4_word)((a0 + 20)) + 4);\n"

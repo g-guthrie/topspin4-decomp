@@ -665,10 +665,48 @@ def t_group_locals(body):
     return '    struct { ' + fields + ' } frame;\n' + rest.lstrip('\n')
 
 
+def t_zero_cleanup(body):
+    """Return zero in the cleanup arm instead of merging a saved status."""
+    end = re.search(r'        (p\d+) = \(ts4_word\)0;\n    }\n    return \1;\n?$', body)
+    if not end:
+        return None
+    status = end[1]
+    saved = re.search(rf'(?m)^    {status} = \(ts4_word\)(t\d+);$', body)
+    decl = re.search(rf'(?m)^    (?:ts4_word|int) {status};\n', body)
+    if not saved or not decl or len(re.findall(rf'\b{status}\b', body)) != 4:
+        return None
+    value = saved[1]
+    tail = body[saved.end():end.start()]
+    if (f'    if ((int){value} == 0) {{' not in tail or '\n    }' in tail
+            or re.search(rf'\b{value}\s*=(?!=)|&{value}\b', tail)):
+        return None
+    prefix = body[:saved.start()].replace(decl[0], '')
+    return prefix + tail.lstrip('\n') + f'        return 0;\n    }}\n    return {value};\n'
+
+
+def t_element_count(body):
+    """Name the common unsigned count used in capacity and nonzero tests."""
+    first = re.search(r'(?m)^( +)if \(\(ts4_word\)(\(\(int\)\((t\d+) - (t\d+)\) / \(int\)[1-9]\d*\)) > ', body)
+    if not first or re.search(r'\bcount\b', body):
+        return None
+    indent, expr, high, low = first.groups()
+    tail = body[first.start():]
+    if tail.count(expr) < 3:
+        return None
+    for arg in (high, low):
+        if re.search(rf'\b{arg}\s*=(?!=)|&{arg}\b', tail):
+            return None
+    test = r'if \((?:0 != \(ts4_word\)count|\(ts4_word\)count != 0)\)'
+    result, n = re.subn(test, 'if (count > 0u)', tail.replace(expr, 'count'))
+    if n:
+        return f'    unsigned int count;\n{body[:first.start()]}{indent}count = {expr};\n{result}'
+    return None
+
+
 def deterministic(b, sites=()):
     """Single-shot rewrites worth trying first on every near miss (one candidate each)."""
     out = []
-    for f in (t_signed_status, t_group_locals, t_strlen, t_strl_cse, t_compound, t_earlyinv, t_cse, t_nz):
+    for f in (t_zero_cleanup, t_element_count, t_signed_status, t_group_locals, t_strlen, t_strl_cse, t_compound, t_earlyinv, t_cse, t_nz):
         x = f(b)
         if x:
             out.append(x)
