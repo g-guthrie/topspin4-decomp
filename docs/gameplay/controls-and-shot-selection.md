@@ -1041,6 +1041,32 @@ across 1,024 flag combinations. The test checks the complete query sequence
 and final flags. It supplies the result of `0x886DAA48` and does not test
 the row condition evaluator or physical clip fit.
 
+**Player motion before the grid query.** Swing 0x886D7D08 compares the
+current frame (owner → +0x14 → +0x3FC) with the cached frame at +0x3C.
+On a change it records the frame, gathers layer keys (0x886D5028),
+samples motion (0x886CECE0) and builds endpoint bounds (0x886C9688).
+The clip contact cache is separate.
+
+The sampling step caps the layer index at the last available layer.
+0x886CB970 intersects the key time range with the layer's sample times.
+A single shared instant qualifies. Empty tracks or disjoint ranges
+cause the last key to replace the rejected key, and the replacement is
+tested at the same position. This can change the order of tied candidates.
+
+For nonnegative sorted times, 0x886C6920 finds the first sample at or
+after each endpoint and interpolates from its predecessor. XYZ uses point
+indices offset by eight, capped at 62 and 63 respectively. W uses the
+fractional sample index without that offset or cap. The caller adds the
+player position to XYZ and the current frame to W. It maps the clipped
+times back into the original key range before computing the grid bounds.
+
+Run `python3 tools/check_motion_keys.py` with the local Swing image.
+The harness supplies gathered keys and preallocated storage. It checks
+unchanged-frame skips in the original code and compares the C function
+`sc_motion_keys` on changed frames against the key records, both world
+endpoints and all box coordinates. It covers layers with zero samples
+but requires at least one layer. It does not test the layer gatherer.
+
 **Spatial candidate collection.** Swing 0x886D9958 selects a 10-frame
 horizon for mode 0x2994504E and 40 otherwise. At 0x886C9228 the clock is
 signed. A key starting after the cutoff is skipped before applying any

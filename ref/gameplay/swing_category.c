@@ -834,3 +834,58 @@ int sc_contact_slots(const ScContactInput *in, const ScStrip *strips, int strip_
     *range = (ScGridRange){(int16_t)used, (int16_t)n};
     return n;
 }
+
+/* 886C6920. Point storage has eight leading samples. The time lane
+ * follows the fractional key index even beyond the final spatial sample. */
+static int sample_motion(const ScMotionLayer *layer, float time, int lower, float out[4])
+{
+    int hi = lower;
+    while (hi < layer->count - 1 && layer->times[hi] < time)
+        ++hi;
+    int lo = hi > 0 ? hi - 1 : 0;
+    float t = (time - layer->times[lo]) * sc_range_inverse(layer->times[hi] - layer->times[lo]);
+    const float *a = layer->points[lo < 54 ? lo + 8 : 62];
+    const float *b = layer->points[hi < 55 ? hi + 8 : 63];
+    for (int k = 0; k < 3; ++k)
+        out[k] = fmaf(t, b[k] - a[k], a[k]);
+    out[3] = fmaf(t, (float)hi - (float)lo, (float)lo);
+    return lo;
+}
+
+/* 886CECE0, 886CB970 and 886C9688. The removal order affects later ties. */
+int sc_motion_keys(ScMotionKey *keys, int count, const ScMotionLayer *layers,
+                   int layer_count, const float origin[3], int32_t frame,
+                   float (*segments)[2][4], ScBox *boxes)
+{
+    if (layer_count <= 0 || count < 0)
+        return -1;
+    int i = 0;
+    while (i < count) {
+        ScMotionKey *key = &keys[i];
+        const ScMotionLayer *layer = &layers[key->layer < layer_count ? key->layer : layer_count-1];
+        float start = key->time[0], end = key->time[1];
+        if (layer->count > 0) {
+            key->time[0] = fmaxf(start, layer->times[0]);
+            key->time[1] = fminf(end, layer->times[layer->count-1]);
+        }
+        if (layer->count <= 0 || key->time[0] > key->time[1]) {
+            keys[i] = keys[--count];
+            continue;
+        }
+        int lo = sample_motion(layer, key->time[0], 0, segments[i][0]);
+        sample_motion(layer, key->time[1], lo, segments[i][1]);
+        float base = key->range[0];
+        float slope = sc_range_inverse(end - start) * (key->range[1] - base);
+        for (int j = 0; j < 2; ++j)
+            key->range[j] = fmaf(key->time[j] - start, slope, base);
+        for (int k = 0; k < 4; ++k) {
+            float offset = k == 3 ? (float)frame : origin[k];
+            float a = segments[i][0][k] += offset;
+            float b = segments[i][1][k] += offset;
+            boxes[i].low[k] = fminf(a, b);
+            boxes[i].high[k] = fmaxf(a, b);
+        }
+        ++i;
+    }
+    return count;
+}

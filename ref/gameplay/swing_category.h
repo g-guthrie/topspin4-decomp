@@ -139,6 +139,27 @@ int sc_transition_allowed(const ScEventSource *from, int column, uint16_t event,
                           const ScEventRule *rules, int rule_count);
 
 typedef struct { float low[4], high[4]; } ScBox;
+
+/* Resolved 48-byte layer records, with 64 XYZW samples per track.
+ * Times are finite, nonnegative and sorted. */
+typedef struct {
+    const float *times;
+    int count;
+    const float (*points)[4];
+} ScMotionLayer;
+
+typedef struct {
+    uint32_t id;
+    float range[2], time[2];
+    uint8_t layer, event, row, flags;
+} ScMotionKey;
+
+/* Clip and compact keys in place, producing world-space segments and grid
+ * boxes in matching order. Supply at least one layer and count outputs. */
+int sc_motion_keys(ScMotionKey *keys, int count, const ScMotionLayer *layers,
+                   int layer_count, const float origin[3], int32_t frame,
+                   float (*segments)[2][4], ScBox *boxes);
+
 typedef struct {
     const float (*points)[4]; /* XYZW, W is time */
     int count;

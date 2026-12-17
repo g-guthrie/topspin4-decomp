@@ -488,6 +488,32 @@ static void test_transition_gate(void)
     CHECK(!sc_transition_allowed(&from, 0, 2, matrix, 3, 1, rules, 2));
 }
 
+static void test_motion_keys(void)
+{
+    float times[64], points[64][4] = {0};
+    for (int i = 0; i < 64; ++i) {
+        times[i] = 2.0f*i;
+        points[i][0] = (float)i;
+        points[i][1] = -(float)i;
+    }
+    ScMotionLayer layer = {times, 64, points};
+    ScMotionKey keys[] = {
+        {.id = 1, .time = {130, 140}},
+        {.id = 2, .range = {0, 10}, .time = {-2, 8}},
+        {.id = 3, .time = {119, 120}, .layer = 255}
+    };
+    float origin[] = {1, 2, 3}, segments[3][2][4];
+    ScBox boxes[3];
+    CHECK(sc_motion_keys(keys, 3, &layer, 1, origin, 10, segments, boxes) == 2);
+    CHECK(keys[0].id == 3 && keys[1].id == 2);
+    CHECK(segments[0][0][0] == 63.5f && segments[0][0][3] == 69.5f);
+    CHECK(segments[0][1][0] == 64 && segments[0][1][3] == 70);
+    CHECK(keys[1].time[0] == 0 && keys[1].range[0] == 2 && keys[1].range[1] == 10);
+    CHECK(boxes[1].low[1] == -10 && boxes[1].high[1] == -6);
+    layer.count = 0;
+    CHECK(sc_motion_keys(keys, 2, &layer, 1, origin, 10, segments, boxes) == 0);
+}
+
 static void test_contact_slots(void)
 {
     const float points[][4] = {{0,0,4,0}, {4,4,0,8}};
@@ -543,6 +569,7 @@ static void test_grid_collection(void)
 
 int main(void)
 {
+    test_motion_keys();
     test_contact_slots();
     test_grid_collection();
     test_transition_gate();
