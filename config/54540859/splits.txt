@@ -62021,3 +62021,13 @@ src/xbox360/recovered_63_o1.c:
 	.pdata      start:0x8811D790 end:0x8811D798
 	.text       start:0x882DD1B8 end:0x882DD2FC
 	.text       start:0x88581AF0 end:0x88581B6C
+
+src/xbox360/recovered_67.c:
+	.pdata      start:0x88118980 end:0x88118988
+	.text       start:0x8846A5A8 end:0x8846A704
+
+src/xbox360/recovered_67_o1.c:
+	.pdata      start:0x88115DC0 end:0x88115DC8
+	.pdata      start:0x8811EC28 end:0x8811EC30
+	.text       start:0x883FF718 end:0x883FF774
+	.text       start:0x885B79D8 end:0x885B7ABC
