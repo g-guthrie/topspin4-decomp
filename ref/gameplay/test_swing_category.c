@@ -488,6 +488,26 @@ static void test_transition_gate(void)
     CHECK(!sc_transition_allowed(&from, 0, 2, matrix, 3, 1, rules, 2));
 }
 
+static void test_layer_selection(void)
+{
+    ScLayer a = {1, 0, 5, -0.0f, 0, UINT16_MAX};
+    ScLayer b = {-1, 5, 30, 0.75f, 0x7C161A2Bu, UINT16_MAX};
+    ScLayer c = {0, 0, 90, -1, 0, 0};
+    const ScLayer *stack[] = {&a, &b, &c, &a};
+    int indices[4];
+    CHECK(sc_layer_index(stack, 3, 5, 1) == 1);
+    CHECK(sc_layer_index(stack, 3, 5, 0) == 2);
+    CHECK(sc_layer_index(stack, 3, 31, 1) == -1);
+    CHECK(sc_layer_index(stack, 3, 30, 1) == 1);
+    CHECK(sc_layer_walk(stack, 4, 0, indices) == 1 && indices[0] == 3);
+    CHECK(sc_layer_walk(stack, 4, 1, indices) == 3 && indices[2] == 1);
+    CHECK(sc_layer_weight(&a, 0.5f) == 0.5f);
+    CHECK(sc_layer_weight(&b, 0.5f) == 0.75f);
+    CHECK(sc_idle_before(&b, 5, 4.5f));
+    CHECK(!sc_idle_before(&b, 5, 5));
+    CHECK(!sc_idle_before(&c, 5, 0));
+}
+
 static void test_motion_keys(void)
 {
     float times[64], points[64][4] = {0};
@@ -569,6 +589,7 @@ static void test_grid_collection(void)
 
 int main(void)
 {
+    test_layer_selection();
     test_motion_keys();
     test_contact_slots();
     test_grid_collection();

@@ -140,6 +140,20 @@ int sc_transition_allowed(const ScEventSource *from, int column, uint16_t event,
 
 typedef struct { float low[4], high[4]; } ScBox;
 
+typedef struct {
+    float weight, start, end, curve_weight;
+    uint32_t tag;
+    uint16_t contact;
+} ScLayer;
+
+/* Stack entries may alias. Return the selected index or -1. */
+int sc_layer_index(const ScLayer *const *stack, int count, float now, int window_only);
+/* Emit indices newest first through the first occurrence of the selected
+ * pointer. Supply count slots. No selection returns zero. */
+int sc_layer_walk(const ScLayer *const *stack, int count, int selected, int *indices);
+float sc_layer_weight(const ScLayer *layer, float fallback);
+int sc_idle_before(const ScLayer *layer, float now, float delay);
+
 /* Resolved 48-byte layer records, with 64 XYZW samples per track.
  * Times are finite, nonnegative and sorted. */
 typedef struct {

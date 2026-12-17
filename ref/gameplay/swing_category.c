@@ -889,3 +889,41 @@ int sc_motion_keys(ScMotionKey *keys, int count, const ScMotionLayer *layers,
     }
     return count;
 }
+
+/* 886C48C8 and 886C4638 are independent searches. 886C66C0 takes
+ * the newer result unless the +0x55 flag disables the contact override. */
+int sc_layer_index(const ScLayer *const *stack, int count, float now, int window_only)
+{
+    for (int i = count; i > 0; --i) {
+        const ScLayer *layer = stack[i-1];
+        if ((!window_only && layer->contact != UINT16_MAX) ||
+            (layer->weight != 0 && now >= layer->start && now <= layer->end))
+            return i-1;
+    }
+    return -1;
+}
+
+/* 886D5028 compares the layer pointer after visiting it. */
+int sc_layer_walk(const ScLayer *const *stack, int count, int selected, int *indices)
+{
+    if (selected < 0 || selected >= count)
+        return 0;
+    int n = 0;
+    for (int i = count; i > 0; --i) {
+        indices[n++] = i-1;
+        if (stack[i-1] == stack[selected])
+            break;
+    }
+    return n;
+}
+
+float sc_layer_weight(const ScLayer *layer, float fallback)
+{
+    return !layer || signbit(layer->curve_weight) ? fallback : layer->curve_weight;
+}
+
+int sc_idle_before(const ScLayer *layer, float now, float delay)
+{
+    return layer && layer->tag == 0x7C161A2Bu &&
+           signbit((delay + 20.0f) - (layer->end - now));
+}

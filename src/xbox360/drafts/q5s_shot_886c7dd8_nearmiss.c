@@ -1,7 +1,5 @@
-/* nearmiss: 36 off (size 0x9c vs 0xa0, --auto-context /Oc); concrete blocker: transitive callee fn_886C48C8
- * (inlined into ts4_anim_layer_index_886C66C0) is unmatched (drafts/q5s_swan_886c48c8_nearmiss.c), so the
- * callee body LTCG sees differs and the target keeps t in volatile f7 across the call and returns 0 via r30,
- * while ours spills t to f31. Same blocker as drafts/q5s_swan_886c7c28_nearmiss.c.
+/* With swing_layer_weight.c's link context t stays in f7, but the
+ * compiler still duplicates the epilogue (0xA4 versus 0xA0).
  * 0x886C7DD8: 1 when the current anim layer entry is the idle clip (name hash 0x7C161A2B) and
  * t + k(0x130) < start - layer time (sign bit of the difference). */
 typedef struct Q5AnimHashRef { unsigned int hash; } Q5AnimHashRef;

@@ -1041,6 +1041,27 @@ across 1,024 flag combinations. The test checks the complete query sequence
 and final flags. It supplies the result of `0x886DAA48` and does not test
 the row condition evaluator or physical clip fit.
 
+**Animation layer selection.** Swing 0x886C48C8 searches newest first
+for a nonzero weight and an inclusive time window. At 0x886C66C0 a
+clear owner flag +0x55 lets the newest layer with contact ID other than
+0xFFFF override an older result, even outside its time window. The
+gatherer at 0x886D5028 clears the key, segment and box vectors and
+visits layers newest first through the selected pointer, inclusive.
+
+The selected curve's weight at +0x50 overrides the default unless its
+sign bit is set (including negative zero). No selection also uses the
+default. The Xbox compiler matches all 120 bytes of 0x886C7C28 using
+`swing_layer_weight.c`. The separate time-window helper in
+`swing_layer_window_ctx.c` supplies compiler context only.
+For Idle (0x7C161A2B), 0x886C7DD8 tests the sign of
+`(delay + 20) - (end - now)`. Equality does not trigger it.
+
+Run `python3 tools/check_layer_selection.py` with the local Swing image.
+It checks the selected index, weight, Idle test, cleared vectors and
+order of calls to 0x886D4978. The harness records each visit without
+executing the event generator. It skips the walk when no layer is
+selected, since the original walk assumes a valid index.
+
 **Player motion before the grid query.** Swing 0x886D7D08 compares the
 current frame (owner → +0x14 → +0x3FC) with the cached frame at +0x3C.
 On a change it records the frame, gathers layer keys (0x886D5028),

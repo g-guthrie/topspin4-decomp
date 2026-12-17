@@ -1,8 +1,4 @@
-/* nearmiss: 27 off (only cause: default weight kept in f31 + stfd/lfd instead of volatile f7 across the call).
- * Concrete blocker: unmatched transitive callee 0x886C48C8 (called by ts4_anim_layer_index_886C66C0); LTCG
- * keeps f7 live only when the whole callee tree is known. Check with --auto-context once 0x886C48C8 matches.
- * Sign test: `lhz; clrrwi 15` = high halfword & 0x8000. */
-typedef unsigned int u32;
+/* A negative sign bit (including -0) selects the default weight. */
 typedef struct Q5LayerCurve { char pad[0x50]; float weight; } Q5LayerCurve;
 typedef struct Q5LayerDef { char pad[8]; Q5LayerCurve *curve; } Q5LayerDef;
 typedef struct Q5Layer { char pad[4]; Q5LayerDef *def; } Q5Layer;
@@ -15,8 +11,7 @@ extern int ts4_anim_layer_index_886C66C0(Q5AnimStack *stack);
 typedef union Q5FBits { float f; unsigned short h[2]; } Q5FBits;
 
 /* Swing_DLL.xex 0x886C7C28 */
-/* byte-gap: 27 off; LTCG keeps the default weight in volatile f7 across the layer lookup */
-float ts4_layer_weight_886C7C28(Q5AnimUser *u)
+float fn_886C7C28(Q5AnimUser *u)
 {
     float def = u->owner->holder->cfg->default_weight;
     Q5AnimStack *st = u->stack;
