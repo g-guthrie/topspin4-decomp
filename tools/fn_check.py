@@ -38,6 +38,7 @@ Requires a completed tools/matching.py run and work/matching-tools.
 from __future__ import annotations
 
 import argparse
+from functools import lru_cache
 from concurrent.futures import ThreadPoolExecutor
 import atexit
 import os
@@ -172,23 +173,31 @@ def target_data_size(name, symbols):
     return sizes.pop()
 
 
-def target_data(name: str) -> bytes | None:
-    """Bytes of a data symbol (e.g. a compact `jumptable_*` in .rdata) from the split objects."""
+def data_lookup(symbols):
+    """Share the split file inventory and symbol bytes within one compiler check."""
     from fn_asm import SPLIT, coff
 
-    size = target_data_size(name, load_symbols())
-    if not size:
+    @lru_cache(maxsize=1)
+    def paths():
+        return sorted(SPLIT.rglob("*.obj"))
+
+    @lru_cache(maxsize=None)
+    def lookup(name: str) -> bytes | None:
+        size = target_data_size(name, symbols)
+        if not size:
+            return None
+        for path in paths():
+            try:
+                unit = coff(path)
+            except Exception:
+                continue
+            for symbol in unit.symbols:
+                if symbol.name == name and symbol.section > 0:
+                    data = unit.sections[symbol.section - 1].data
+                    return data[symbol.value : symbol.value + size]
         return None
-    for path in sorted(SPLIT.rglob("*.obj")):
-        try:
-            unit = coff(path)
-        except Exception:
-            continue
-        for symbol in unit.symbols:
-            if symbol.name == name and symbol.section > 0:
-                data = unit.sections[symbol.section - 1].data
-                return data[symbol.value : symbol.value + size]
-    return None
+
+    return lookup
 
 
 def candidate_data(obj, name: str, size: int) -> bytes | None:
@@ -327,6 +336,7 @@ def main() -> int:
         split_units()
         symbols = load_symbols()
         find_function = function_lookup(symbols)
+        target_data = data_lookup(symbols)
         by_addr = {entry[2]: entry[0] for entry in symbols if entry[1] == ".text"}
         known_names = {entry[0] for entry in symbols}
         text_address = {entry[0]: entry[2] for entry in symbols if entry[1] == ".text"}
