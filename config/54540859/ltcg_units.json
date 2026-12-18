@@ -20114,5 +20114,22 @@
   "symbols": {
    "fn_886BF260": 252
   }
+ },
+ {
+  "source": "src/xbox360/analyser_extrema.c",
+  "object": "analyser_extrema.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc",
+   "/fp:fast"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "fn_88179140": 416,
+   "fn_881792E0": 416
+  }
  }
 ]

@@ -54791,6 +54791,15 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"fn_8890E8B0": 212},
     },
+    {
+        "source": "src/xbox360/analyser_reduce.c",
+        "object": "analyser_reduce.obj",
+        "extra_flags": ["/Oc", "/fp:precise"],
+        "symbols": {
+            "fn_88178F60": 240,
+            "fn_88179050": 240,
+        },
+    },
 )
 
 

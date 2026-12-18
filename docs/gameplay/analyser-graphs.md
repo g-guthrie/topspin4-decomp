@@ -141,6 +141,20 @@ table at `+0x68 = {+1.0, -1.0}` indexed by "value is negative or unordered" (thi
 | `7E683220` | LERP | `fn_881795F0` | `a + clamp01(t) * (b - a)`, fused multiply-add; NaN `t` becomes 0 |
 | `A68E1DC3` | INVLERP | `fn_88179698` | `clamp01((x - a) / (b - a))`; NaN becomes 0 |
 
+**Matched reductions.** SUM and PRODUCT in `src/xbox360/analyser_reduce.c`
+require `/Oc /fp:precise` to preserve accumulation order. MIN and MAX in
+`src/xbox360/analyser_extrema.c` match via LTCG with `/Oc /fp:fast` and
+`pp1_pool_primer.c`. The named zero and explicit select preserve the
+comparison of the difference. For equal values MIN takes the new input
+and MAX keeps the previous one. Signed zeros make that observable.
+
+Run `python3 tools/check_analyser_reductions.py` with the local Swing image
+and Unicorn. It compares all 16 registers bit-for-bit after each call,
+including repeated indices, a destination also used as an input, both
+signs of zero, cancellation and the loop's four-at-a-time path. The
+synthetic lists contain 1–64 inputs. The original routines read the
+first input unconditionally, so the caller must supply a nonempty list.
+
 Curve evaluator `fn_8817A688(x, curve)` (V): scan the keys in order, remember the last one with `x0 <= x` (the first
 key if none; an unordered compare does not stop the scan), `d = min(max(x - x0, 0), x1 - x0)`, result
 `y0 + slope * d` as a fused multiply-add. Beyond the last key the segment stays clamped at its own `x1`, so a curve

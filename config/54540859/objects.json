@@ -20976,6 +20976,14 @@
       "src/xbox360/analyser_dispatch.c": {
         "status": "Matching",
         "source": "xbox360/analyser_dispatch.c"
+      },
+      "src/xbox360/analyser_reduce.c": {
+        "status": "Matching",
+        "source": "xbox360/analyser_reduce.c"
+      },
+      "src/xbox360/analyser_extrema.c": {
+        "status": "Matching",
+        "source": "xbox360/analyser_extrema.c"
       }
     }
   }

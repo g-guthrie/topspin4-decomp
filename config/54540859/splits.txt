@@ -62128,3 +62128,13 @@ src/xbox360/scoring_next_game.c:
 src/xbox360/analyser_dispatch.c:
 	.pdata      start:0x88130238 end:0x88130240
 	.text       start:0x8890E8B0 end:0x8890E984
+
+src/xbox360/analyser_reduce.c:
+	.pdata      start:0x88108800 end:0x88108808
+	.pdata      start:0x88108808 end:0x88108810
+	.text       start:0x88178F60 end:0x88179140
+
+src/xbox360/analyser_extrema.c:
+	.pdata      start:0x88108810 end:0x88108818
+	.pdata      start:0x88108818 end:0x88108820
+	.text       start:0x88179140 end:0x88179480
