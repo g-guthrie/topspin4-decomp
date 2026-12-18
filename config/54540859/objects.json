@@ -20984,6 +20984,10 @@
       "src/xbox360/analyser_extrema.c": {
         "status": "Matching",
         "source": "xbox360/analyser_extrema.c"
+      },
+      "src/xbox360/analyser_interpolate.c": {
+        "status": "Matching",
+        "source": "xbox360/analyser_interpolate.c"
       }
     }
   }

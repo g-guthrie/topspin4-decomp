@@ -148,12 +148,21 @@ require `/Oc /fp:precise` to preserve accumulation order. MIN and MAX in
 comparison of the difference. For equal values MIN takes the new input
 and MAX keeps the previous one. Signed zeros make that observable.
 
+**Matched interpolation.** Both routines in `src/xbox360/analyser_interpolate.c`
+match via LTCG with `/Oc` and `pp1_pool_primer.c`. LERP blends the two
+curve results in ShotDifficulty before the next curve lookup. INVLERP
+has no known shipped callers in the graph data. Equal endpoints still
+execute the division, so the result depends on whether the numerator
+is positive, negative or zero.
+
 Run `python3 tools/check_analyser_reductions.py` with the local Swing image
 and Unicorn. It compares all 16 registers bit-for-bit after each call,
 including repeated indices, a destination also used as an input, both
 signs of zero, cancellation and the loop's four-at-a-time path. The
 synthetic lists contain 1–64 inputs. The original routines read the
 first input unconditionally, so the caller must supply a nonempty list.
+The interpolation tests cover descending and equal endpoints, NaN,
+clamping and overwriting each input in turn.
 
 Curve evaluator `fn_8817A688(x, curve)` (V): scan the keys in order, remember the last one with `x0 <= x` (the first
 key if none; an unordered compare does not stop the scan), `d = min(max(x - x0, 0), x1 - x0)`, result

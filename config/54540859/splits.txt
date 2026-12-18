@@ -62138,3 +62138,7 @@ src/xbox360/analyser_extrema.c:
 	.pdata      start:0x88108810 end:0x88108818
 	.pdata      start:0x88108818 end:0x88108820
 	.text       start:0x88179140 end:0x88179480
+
+src/xbox360/analyser_interpolate.c:
+	.text       start:0x881795F0 end:0x88179694
+	.text       start:0x88179698 end:0x88179740

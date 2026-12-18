@@ -20131,5 +20131,21 @@
    "fn_88179140": 416,
    "fn_881792E0": 416
   }
+ },
+ {
+  "source": "src/xbox360/analyser_interpolate.c",
+  "object": "analyser_interpolate.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "fn_881795F0": 164,
+   "fn_88179698": 168
+  }
  }
 ]
