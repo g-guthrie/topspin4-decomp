@@ -335,6 +335,38 @@ void ts4_swing_signal_tick(Ts4SwingSignal *signal)
     signal->pulse = 0;
 }
 
+static void commit_timing(Ts4RunningSwing *s, float timing)
+{
+    s->manual_timing = timing;
+    s->grade = 0xccb6e1acu; /* Good, PlayerInfo[slot]+0xB4 */
+    s->charge.committed = 1;
+}
+
+int ts4_stop_selected(int busy, int clock, int event_tick, int doubles, int partner_playing)
+{
+    return busy ? clock == event_tick : doubles && partner_playing;
+}
+
+Ts4InterruptActions ts4_swing_interrupt(Ts4RunningSwing *s, int busy, int selected,
+                                       int doubles, int after_zone_fbc, int human,
+                                       float timing, int aiming)
+{
+    Ts4InterruptActions actions = {0};
+    actions.receiver = busy || (selected && doubles);
+    actions.update_zone = !actions.receiver;
+    actions.notify = actions.update_zone && after_zone_fbc;
+    if (s->state == TS4_SWING_RUNNING) {
+        if (human && !s->charge.committed)
+            commit_timing(s, timing);
+        actions.copy_state = 1;
+        actions.plan = 1;
+        actions.release_aiming = aiming != 0;
+    } else if (s->state == 0xafaf1093u || s->state == 0xf6eb6636u) {
+        actions.clear_channels = 1;
+    }
+    return actions;
+}
+
 Ts4SwingActions ts4_running_swing_step(Ts4RunningSwing *s, const Ts4SwingFrame *f)
 {
     Ts4SwingActions actions = {0};
@@ -355,9 +387,7 @@ Ts4SwingActions ts4_running_swing_step(Ts4RunningSwing *s, const Ts4SwingFrame *
         actions.sample_release = !due;
         if (!due)
             ts4_capture_release(&s->offsets, &f->stamps, f->latched_shot, f->last_launch, 1);
-        s->manual_timing = f->timing;
-        s->grade = 0xccb6e1acu; /* Good, PlayerInfo[slot]+0xB4 */
-        s->charge.committed = 1;
+        commit_timing(s, f->timing);
     }
 
     /* 0x886B4684..0x886B46EC tests the new commit flag before incrementing

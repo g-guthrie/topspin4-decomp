@@ -262,6 +262,19 @@ typedef struct Ts4SwingActions {
 } Ts4SwingActions;
 Ts4SwingActions ts4_running_swing_step(Ts4RunningSwing *s, const Ts4SwingFrame *frame);
 
+/* Controller stop checks, fn_8866BAE0 and fn_886B3AE8. */
+int ts4_stop_selected(int busy, int clock, int event_tick, int doubles, int partner_playing);
+
+typedef struct {
+    int receiver, update_zone, notify, copy_state, plan, release_aiming, clear_channels;
+} Ts4InterruptActions;
+
+/* Inputs describe the state at the interrupt. The zone callback may
+ * change +0xFBC, so supply its resulting flag when that callback runs. */
+Ts4InterruptActions ts4_swing_interrupt(Ts4RunningSwing *s, int busy, int selected,
+                                       int doubles, int after_zone_fbc, int human,
+                                       float timing, int aiming);
+
 /* --- serve ----------------------------------------------------------------- */
 
 /* fn_886723A8: serve Request from the toss inputs.  Stroke = Classic.Throw{Flat,Slice,

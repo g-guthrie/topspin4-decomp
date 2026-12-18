@@ -231,7 +231,23 @@ which matches the 2011 patch note "Directional buttons player control added".
     committed, `fn_886783B0`, then the planner **`fn_886B0490`**, next state `0xA1903341`. Else, if
     the human releases: commit.
   - In the three states above the charge counters advance while not committed (s5).
-  - `fn_886B3AE8` (interrupt path) also commits and runs the planner.
+  - On interrupt, `fn_886B3AE8` copies shot state and calls the planner
+    for a running swing even if already committed or AI-controlled. Only
+    an uncommitted human swing copies +0xD08 to +0x544, writes Good to
+    the slot grade and sets controller +0x58C. Aiming is checked and
+    released if present after planning. States 0xAFAF1093 and 0xF6EB6636
+    instead zero +0x24 and +0x28 in both animation channels. Aborted
+    and completed requests skip both paths.
+  - The second stop predicate (`0x8866BAE0`) tests clock equality with
+    the event tick when flow +0x328 is set. Otherwise it requires doubles
+    and a playing partner clip. On interrupt, flow +0x328 or a positive
+    second predicate in doubles sets state +0xFBA and clears +0xFBC.
+    Otherwise the inverse flags are written, the zone callback runs,
+    and +0xFBC is read again before deciding whether to notify.
+    Run `python3 tools/check_swing_interrupt.py` with the local Swing
+    image to compare the predicate and interrupt writes. The replay
+    supplies the zone and registry results and records outgoing calls.
+    It does not execute the shot planner.
   - In state `0x93E5E96D` it runs one of three analysers (`this+0x328` when `Context.IsVolley`, else
     `+0x3B0`/`+0x36C`) and requests the swing if `S+0x5DD && S+0x7C4 > 0.5`, `S+0x5DF && S+0x7C0 > 0.5`
     or `S+0x5D9 && S+0x5DE && team mode != 2 && S+0x7BC > 0.5`.

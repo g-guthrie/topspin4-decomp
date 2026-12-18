@@ -59,8 +59,35 @@ static void check_button_stamps(void)
     assert(o.release == 1);
 }
 
+static void check_interrupt(void)
+{
+    assert(ts4_stop_selected(1, 90, 90, 0, 0));
+    assert(!ts4_stop_selected(1, 90, 91, 1, 1));
+    assert(ts4_stop_selected(0, 90, 91, 1, 1));
+    assert(!ts4_stop_selected(0, 90, 90, 0, 1));
+
+    Ts4RunningSwing s = {.state = TS4_SWING_RUNNING};
+    Ts4InterruptActions a = ts4_swing_interrupt(&s, 0, 0, 1, 1, 1, -0.25f, 1);
+    assert(!a.receiver && a.update_zone && a.notify);
+    assert(a.copy_state && a.plan && a.release_aiming && !a.clear_channels);
+    assert(s.charge.committed && s.manual_timing == -0.25f && s.grade == ts4_crc32("Good"));
+    a = ts4_swing_interrupt(&s, 0, 1, 1, 1, 1, 0.75f, 0);
+    assert(a.receiver && !a.update_zone && !a.notify);
+    assert(a.plan && !a.release_aiming && s.manual_timing == -0.25f);
+    s.charge.committed = 0;
+    a = ts4_swing_interrupt(&s, 1, 0, 0, 1, 0, 0.75f, 1);
+    assert(a.plan && !s.charge.committed);
+    s.state = 0xafaf1093u;
+    a = ts4_swing_interrupt(&s, 0, 0, 0, 0, 1, 0, 1);
+    assert(a.clear_channels && !a.copy_state && !a.plan && !a.release_aiming);
+    s.state = TS4_SWING_ABORT;
+    a = ts4_swing_interrupt(&s, 0, 0, 0, 0, 1, 0, 1);
+    assert(!a.clear_channels && !a.plan);
+}
+
 int main(void)
 {
+    check_interrupt();
     compare_trigger();
     check_button_stamps();
     Ts4RunningSwing s = {.state = TS4_SWING_RUNNING};
