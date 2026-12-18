@@ -62124,3 +62124,7 @@ src/xbox360/scoring_display.c:
 
 src/xbox360/scoring_next_game.c:
 	.text       start:0x88676898 end:0x88676950
+
+src/xbox360/analyser_dispatch.c:
+	.pdata      start:0x88130238 end:0x88130240
+	.text       start:0x8890E8B0 end:0x8890E984

@@ -21,6 +21,7 @@ typedef struct {
     const Ts4AimSkill *skills;
     int skill_count;
     float state_a00;
+    const Ts4Range *difficulty_curves; /* six graph 24 ranges, or NULL if unbound */
 } Ts4EvalInput;
 
 typedef struct {
@@ -29,10 +30,13 @@ typedef struct {
     Ts4ReachDemand demand;
     float poisoned, noise[3][2], copied_a00, scratch[6];
     float shortfall, deviation, d94, d98;
+    float difficulty;
 } Ts4EvalOutput;
 
+float ts4_shot_difficulty(float ball, Ts4ReachDemand demand, const Ts4Range curves[6]);
+
 /* Preserves fields skipped by the original. Supplies the contact
- * callback value through input and exposes the analyser inputs only. */
+ * callback value through input and evaluates graph 24 when bound. */
 int ts4_evaluate_shot(Ts4EvalOutput *out, const Ts4EvalInput *in,
                       ball_rng *player, ball_rng *match);
 #endif

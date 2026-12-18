@@ -54785,6 +54785,12 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"fn_88676898": 184},
     },
+    {
+        "source": "src/xbox360/analyser_dispatch.c",
+        "object": "analyser_dispatch.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"fn_8890E8B0": 212},
+    },
 )
 
 

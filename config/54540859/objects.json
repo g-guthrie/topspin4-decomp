@@ -20972,6 +20972,10 @@
       "src/xbox360/scoring_next_game.c": {
         "status": "Matching",
         "source": "xbox360/scoring_next_game.c"
+      },
+      "src/xbox360/analyser_dispatch.c": {
+        "status": "Matching",
+        "source": "xbox360/analyser_dispatch.c"
       }
     }
   }

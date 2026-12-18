@@ -171,10 +171,28 @@ and clears six floats from S+0x720 along with S+0xD78, +0xD94 and +0xD98.
 Run `python3 tools/check_shot_eval.py` with the local Swing image and
 Unicorn. The replay runs 0x8869565C through the last field write at
 0x88695C28 with synthetic inputs, comparing the output fields and both
-generator states. It tests shared and distinct generator pointers. The
-virtual callback result is supplied and the analyser call is recorded
-without executing its graph. This checks the inputs to subsequent shot
-resolution, not the outgoing ball trajectory.
+generator states. It tests shared and distinct generator pointers. The virtual callback
+result at 0x886957AC is supplied. The ShotDifficulty graph runs through
+the original port wrapper and node dispatcher. This verifies inputs to
+subsequent shot resolution. The outgoing trajectory is outside this check.
+
+**ShotDifficulty (graph 24).** The portable evaluator accepts six curve
+ranges from the caller. It evaluates two speed responses and blends
+them by a distance curve. A fifth curve transforms the blend before
+adding the ball response, and the final curve maps that sum to S+0x7A8.
+On skipped contact evaluations the old output survives.
+
+The replay rebuilds graph 24 from the decoded `data/gameplay/graphs.yaml`
+using runtime slope fixup and synthetic register storage. It executes
+0x8890E988, 0x8890E8B0 and the original curve, LERP and SUM kernels.
+The 448 direct comparisons exercise endpoints and intermediate values.
+This checks the decoded graph, not the original file loader.
+
+`src/xbox360/analyser_dispatch.c` matches all 212 bytes at 0x8890E8B0.
+The segment lookup takes the input float first, then the curve pointer.
+The dispatcher saves the destination index and register base before
+the call. It skips negative curve destinations and null handlers while
+advancing both the node and handler cursors.
 
 ### 4.2 Grade block `S+0x66C` (`fn_886629C8`, run per planned shot via `fn_88662B60 -> fn_886629C8`, and from `fn_886AE528 +0x430`)
 

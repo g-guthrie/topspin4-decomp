@@ -1,5 +1,27 @@
 #include "shot_eval.h"
 
+#include <math.h>
+
+/* The analyser precomputes the slope when binding each curve, then
+ * evaluates 8817A688 with a single fused multiply-add. */
+static float ramp(Ts4Range r, float x)
+{
+    float width = r.in_stop - r.in_start;
+    float slope = width == 0 ? 0 : (r.out_stop - r.out_start) / width;
+    return fmaf(fmaxf(0, fminf(width, x - r.in_start)), slope, r.out_start);
+}
+
+/* Expressions graph 24: two speed responses blended by distance. */
+float ts4_shot_difficulty(float ball, Ts4ReachDemand demand, const Ts4Range curves[6])
+{
+    float base = ramp(curves[0], ball);
+    float near_speed = ramp(curves[1], demand.metres_per_second);
+    float weight = ramp(curves[2], demand.metres);
+    float far_speed = ramp(curves[3], demand.metres_per_second);
+    float blend = fmaf(fminf(1, fmaxf(0, weight)), far_speed - near_speed, near_speed);
+    return ramp(curves[5], base + ramp(curves[4], blend));
+}
+
 int ts4_evaluate_shot(Ts4EvalOutput *out, const Ts4EvalInput *in,
                       ball_rng *player, ball_rng *match)
 {
@@ -13,6 +35,9 @@ int ts4_evaluate_shot(Ts4EvalOutput *out, const Ts4EvalInput *in,
                          sign * in->local_position[2]};
         float launch[] = {in->contact.launch_x, in->launch_y, in->launch_z};
         out->demand = ts4_reach_demand(launch, world, in->frame, in->launch_frame);
+        if (in->difficulty_curves)
+            out->difficulty = ts4_shot_difficulty(out->contact.callback_value, out->demand,
+                                                  in->difficulty_curves);
     }
 
     /* 88695AC8 is also reached on serves and missing predictions. */
