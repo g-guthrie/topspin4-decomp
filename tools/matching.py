@@ -54779,6 +54779,12 @@ MATCHING_UNITS = (
         "extra_flags": ["/Oc"],
         "symbols": {"fn_8865C648": 328},
     },
+    {
+        "source": "src/xbox360/scoring_next_game.c",
+        "object": "scoring_next_game.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"fn_88676898": 184},
+    },
 )
 
 

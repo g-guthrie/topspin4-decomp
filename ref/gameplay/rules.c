@@ -33,6 +33,25 @@ int rules_total_games(const rules_state *rs)
     return total;
 }
 
+/* 8865C3D8 uses the configured set count, not the majority required
+ * to win. Only the current game uses the active point target. */
+float rules_progress(const rules_state *rs)
+{
+    int games = rs->cfg.games_per_set;
+    int total = rs->cfg.num_sets * games * 4;
+    int remaining = 0;
+    for (int i = 0; i < 2; ++i) {
+        const rules_player *p = &rs->p[i];
+        int opponent = rs->p[other(i)].points;
+        int target = opponent >= rs->point_target - 1 ? opponent + 2 : rs->point_target;
+        int left = (rs->cfg.num_sets - p->sets_won) * games - p->sets[rs->cur_set].games;
+        int cost = (left - 1) * 4 + target - p->points;
+        if (i == 0 || cost < remaining)
+            remaining = cost > 0 ? cost : 0;
+    }
+    return (float)(total - remaining) / (float)total;
+}
+
 /* ---- display score ----------------------------------------------------- */
 
 static int point_label(int count)

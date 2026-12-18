@@ -1,6 +1,7 @@
-/* Swing 88676898. Five scheduling differences at +0x94 with /Oc.
- * The target loads the score destination before comparing the format. */
-#include "../rt1_scoring.h"
+/* Swing 88676898. Preserve the existing point target when StartSet
+ * already selected a super tie-break. Separate stores in the ordinary
+ * branch reproduce the early load of the score destination. */
+#include "rt1_scoring.h"
 
 extern void ts4_reset_shot_records_88674D58(void *stats);
 
@@ -27,11 +28,11 @@ void fn_88676898(struct Rt1Scoring *self)
             self->owner->b44->point_target = 7;
         }
     } else {
-        int target = 1;
         s->tiebreak = 0;
-        if (self->owner->config->format != RT1_FORMAT_SHORT)
-            target = 4;
-        self->owner->b44->point_target = target;
+        if (self->owner->config->format == RT1_FORMAT_SHORT)
+            self->owner->b44->point_target = 1;
+        else
+            self->owner->b44->point_target = 4;
     }
     ts4_reset_shot_records_88674D58(*(void **)((char *)self->owner + 0x4c));
 }

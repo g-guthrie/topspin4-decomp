@@ -348,9 +348,25 @@ static void test_reason_scoring(void)
     CHECK(rs.match_over && rs.server == last_server);
 }
 
+static void test_progress(void)
+{
+    rules_state rs;
+    rules_init(&rs, &best_of_three, 0);
+    CHECK(rules_progress(&rs) == 0.0f);
+    rally(&rs, 0);
+    CHECK(rules_progress(&rs) == 1.0f / 72);
+    rs.p[0].points = rs.p[1].points = 3;
+    CHECK(rules_progress(&rs) == 2.0f / 72);
+    rally(&rs, 0);
+    CHECK(rules_progress(&rs) == 3.0f / 72);
+    rally(&rs, 1);
+    CHECK(rules_progress(&rs) == 2.0f / 72);
+}
+
 int main(void)
 {
     test_reason_scoring();
+    test_progress();
     test_end_tick();
     test_point_judge();
     {

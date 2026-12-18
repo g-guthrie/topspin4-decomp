@@ -196,7 +196,7 @@ The hash names for these four constants were not found.
 | +0x327 | doubles (team size 2) |
 | +0x328 | judging disabled/forced mode; when set the fault logic is skipped [I] |
 | +0x32A | the point ended in the serve phase |
-| +0x32C | match progress fraction (written by `0x8865C3D8`) [I] |
+| +0x32C | match progress fraction (written by `0x8865C3D8`) [V] |
 
 ### 3.6 Match rules configuration (`Match+0x40`)
 
@@ -398,24 +398,34 @@ a net cord for a let.
 Run `python3 tools/check_point_score.py` with Unicorn and the local
 Swing image. The replay executes the original winner, point, game, set,
 server rotation, display and publication routines. It supplies storage
-and skips the progress fraction and two unrelated shot-record resets.
+and skips two unrelated shot-record resets.
 It compares individual outcomes and consecutive synthetic rally results
-through six completed best-of-three scoring sequences. Withdrawal is
+through nine completed best-of-three scoring sequences, including three
+with a deciding super tie-break. Withdrawal is
 checked at winner selection only. These are scoring tests without live
 players or rendering.
 
-**Xbox scoring drafts.** Run `python3 tools/check_point_score.py --drafts`
+**Xbox scoring replay.** Run `python3 tools/check_point_score.py --drafts`
 with the local compiler to repeat the replay using the recompiled point
-award (0x88676DB0) and next-game setup (0x88676898). The checker resolves
-the drafts' relative branches to the same call targets in a fresh emulator
-instance. The sequence cases include a tie-break decided at 99–98. Each
-point checks the raw and displayed score, games by set, sets won, server,
-serve side, changeovers and match completion against the portable model.
-The 108 direct setup cases check the point target across three set indices.
-At equal games matching the set target, an existing tie-break keeps its
-point target. Only a newly entered tie-break sets it to seven. These
-drafts still differ from the original instructions and receive no exact
-credit.
+award (0x88676DB0), progress calculation (0x8865C3D8) and next-game setup
+(0x88676898). The checker resolves relative branches to the same call
+targets in a fresh emulator instance. The 184-byte next-game routine must
+match the original bytes after linking. The other two remain drafts.
+
+Each point checks raw and displayed scores, games by set, sets won, server,
+serve side, changeovers, match completion, point targets, super tie-break
+status and the progress fraction. The 108 direct setup cases test three
+set indices. At equal games matching the set target, an existing tie-break
+keeps its point target. This preserves the deciding set's ten-point target.
+Only a newly entered tie-break sets the target to seven.
+
+**Progress fraction.** 0x8865C3D8 uses four points per configured game
+and the full configured number of sets. For each player, subtract completed
+sets and current-set games. Replace the current game's four points with
+the actual points needed, accounting for the active target and win-by-two.
+Clamp each remaining cost at zero. Subtract the smaller cost from the
+configured total and divide by that total. This can decrease when advantage
+returns to deuce. It is not a match-completion flag.
 
 #### Controller stop and point-end priority
 
@@ -550,8 +560,7 @@ Each also implements a forced-end `OnPointEnd` (`0x8865C920`, `0x8865CCD0`,
   server; a toss/choice step (if any) must happen outside these functions [U].
 - The rally judge `0x886A84C0` (out / net / double bounce reasons) was only skimmed.
 - Statistics updates (`0x88674ED0`, `0x88674D58` = per-player reset of S+0xF80 and counters; doubles rotation now decoded in 4.6),
-  `0x886764A0`, and the match-progress fraction `0x8865C3D8` are low confidence.
-- Whether the quirk in section 4.6 is a genuine game behaviour; no ITF correction was found.
+  and `0x886764A0` are low confidence.
 - No no-ad scoring, no final-set advantage, and no foot-fault logic exists in the
   standard class [V for the first two; foot fault: not found].
 

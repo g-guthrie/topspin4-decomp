@@ -138,6 +138,9 @@ unsigned rules_score_reason(rules_state *rs, uint32_t reason, int last_hitter,
 /* fn_8866A1C8 withdrawal branch (reason "Withdrawal"). */
 unsigned rules_withdraw(rules_state *rs, int loser);
 
+/* Flow +0x32C, for a positive configured set count and games per set. */
+float rules_progress(const rules_state *rs);
+
 /* fn_8865C648 (RefreshDisplayScore) results. */
 int rules_display(const rules_state *rs, int player);
 

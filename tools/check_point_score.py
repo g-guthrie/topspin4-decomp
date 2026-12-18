@@ -15,7 +15,7 @@ from check_movement_miss import ROOT, setup
 from decomp_survey import Image
 
 WIN, SCORE, PUBLISH = 0x8865C308, 0x8866A1C8, 0x88669878
-BLOCKS = [(WIN, 0xB4), (SCORE, 0x418), (PUBLISH, 0x21C), (0x8856AC60, 0x88),
+BLOCKS = [(0x8865C3D8, 0x17C), (WIN, 0xB4), (SCORE, 0x418), (PUBLISH, 0x21C), (0x8856AC60, 0x88),
           (0x8865C648, 0x148), (0x88676AF0, 0x2BC), (0x88676DB0, 0x1FC),
           (0x88669F30, 0xE8), (0x88676960, 0x18C), (0x88676898, 0xB8),
           (0x8866A060, 0x124), (0x8865C578, 0xD0)]
@@ -69,12 +69,13 @@ void score(int *out, unsigned reason, int hitter, int serve, int disabled,
 }
 
 static rules_state match;
-void begin(void)
+void begin(int super)
 {
     rules_config cfg = {6, 3, false, false, false, false};
+    cfg.final_set_super_tb = super;
     rules_init(&match, &cfg, 0);
 }
-void advance(int *out, int hitter)
+float advance(int *out, int hitter)
 {
     rules_score_reason(&match, 0x5E11F1A7u, hitter, 0, false, false, 0);
     *out++ = match.winner;
@@ -87,6 +88,9 @@ void advance(int *out, int hitter)
     *out++ = match.tb_changeovers;
     *out++ = match.ends_swapped;
     *out++ = match.serve_side;
+    *out++ = match.point_target;
+    *out++ = match.super_tiebreak;
+    *out++ = match.games_to_win_set;
     for (int i = 0; i < 2; ++i) {
         *out++ = match.p[i].points;
         *out++ = match.p[i].display;
@@ -94,6 +98,7 @@ void advance(int *out, int hitter)
         for (int j = 0; j < 3; ++j)
             *out++ = match.p[i].sets[j].games;
     }
+    return rules_progress(&match);
 }
 """
 
@@ -102,14 +107,16 @@ def compile_drafts():
     from fn_check import compile_candidate
     from xcoff import read_coff
 
-    targets = {'ts4_scoring_add_game_88676960': 0x88676960,
+    targets = {'__savegprlr_27': 0x8856AC74, '__restgprlr_27': 0x8856ACC4,
+               'ts4_scoring_add_game_88676960': 0x88676960,
                'ts4_scoring_reset_88674ED0': 0x88674ED0,
                'ts4_reset_shot_records_88674D58': 0x88674D58}
     draft = {}
     for addr, source, name in [
-            (0x88676DB0, 'me_88676DB0_nearmiss.c', 'ts4_scoring_add_point_88676DB0'),
-            (0x88676898, 'scoring_next_game_88676898.c', 'fn_88676898')]:
-        obj = compile_candidate(ROOT/'src/xbox360/drafts'/source, ['/Oc'], 60)
+            (0x8865C3D8, 'drafts/me_8865C3D8_nearmiss.c', 'ts4_scoring_match_progress_8865C3D8'),
+            (0x88676DB0, 'drafts/me_88676DB0_nearmiss.c', 'ts4_scoring_add_point_88676DB0'),
+            (0x88676898, 'scoring_next_game.c', 'fn_88676898')]:
+        obj = compile_candidate(ROOT/'src/xbox360'/source, ['/Oc'], 60)
         code, refs = read_coff(obj).function(name)
         if len(code) != dict(BLOCKS)[addr]:
             raise ValueError(f'Unexpected size for {name}')
@@ -130,14 +137,17 @@ def check(lib, drafts):
     for page in {a & ~4095 for a, _ in BLOCKS} | {0x88674000}:
         cpu.mem_map(page, 4096)
     for addr, size in BLOCKS:
-        code = drafts.get(addr) or b''.join(struct.pack('>I', w) for w in image.words(addr, size))
+        original = b''.join(struct.pack('>I', w) for w in image.words(addr, size))
+        code = drafts.get(addr, original)
+        if addr == 0x88676898 and code != original:
+            raise AssertionError('Linked next-game code differs from Swing')
         cpu.mem_write(addr, code)
 
     def skip(cpu, addr, size, _):
         cpu.reg_write(ppc.UC_PPC_REG_PC, cpu.reg_read(ppc.UC_PPC_REG_LR))
 
-    # Display progress fraction and unrelated per-shot record resets.
-    for addr in (0x8865C3D8, 0x88674ED0, 0x88674D58):
+    # Unrelated per-shot record resets.
+    for addr in (0x88674ED0, 0x88674D58):
         cpu.hook_add(uc.UC_HOOK_CODE, skip, None, addr, addr)
     obj, vtable, owner, flow, b44 = 0x10000, 0x10100, 0x11000, 0x12000, 0x13000
     rules, players, sets = b44+0x90, 0x14000, 0x15000
@@ -254,9 +264,14 @@ def check(lib, drafts):
     sequences = ['0000'*12, '1111'*12, split + '0000'*6,
                  (games*6 + '01010101010100')*2, split + games*6 + '10'*8 + '11',
                  games*6 + '01'*98 + '0' + '0000'*6]
+    matches = [(seq, False) for seq in sequences]
+    matches += [(split + finish, True) for finish in ['0'*10, '1'*10, '01'*10+'11']]
+    lib.advance.restype = ct.c_float
     total = 0
-    for seq in sequences:
-        lib.begin()
+    for seq, super_tb in matches:
+        lib.begin(super_tb)
+        byte(obj+21, super_tb)
+        word(obj+12, 6)
         cpu.mem_write(flow+145, bytes(5))
         byte(flow+808, 0)
         byte(flow+810, 0)
@@ -284,13 +299,16 @@ def check(lib, drafts):
             actual = [read(rules+72), read(b44+84), read(rules+48), cpu.mem_read(obj+32, 1)[0],
                       cpu.mem_read(rules+52, 1)[0], cpu.mem_read(rules+54, 1)[0],
                       read(obj+28), read(obj+24), int(read(b44+1028) != 0x317C51B7),
-                      int((read(b44+88) & 0xFFFFFFFF) == 0xD826E563)]
+                      int((read(b44+88) & 0xFFFFFFFF) == 0xD826E563),
+                      read(b44+224), cpu.mem_read(rules+53, 1)[0], read(obj+12)]
             for i in range(2):
                 rec = players+24*i
                 actual.extend([read(rec+12), read(rec+20), read(rec+16)])
                 actual.extend(read(sets+64*i+j*12) for j in range(3))
-            out = (ct.c_int*22)()
-            lib.advance(out, int(hitter))
+            out = (ct.c_int*25)()
+            progress = lib.advance(out, int(hitter))
+            if cpu.mem_read(flow+0x32C, 4) != struct.pack('>f', progress):
+                raise AssertionError((index, progress, struct.unpack('>f', cpu.mem_read(flow+0x32C, 4))))
             if bool(actual[3]) != (index == len(seq)-1):
                 raise AssertionError(('Unexpected match end', index, len(seq)))
             if actual != list(out):
@@ -298,7 +316,7 @@ def check(lib, drafts):
             total += 1
         if not actual[3]:
             raise AssertionError('Incomplete match')
-    print(f'{total} successive point states matched across {len(sequences)} matches')
+    print(f'{total} successive point states matched across {len(matches)} matches')
 
 
 if __name__ == '__main__':
@@ -315,5 +333,5 @@ if __name__ == '__main__':
         model = ct.CDLL(str(path))
         check(model, {})
         if args.drafts:
-            print('Xbox drafts for point award and next game:')
+            print('Xbox point-award and progress drafts with exact next-game routine:')
             check(model, compile_drafts())
