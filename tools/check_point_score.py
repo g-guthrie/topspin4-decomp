@@ -20,6 +20,29 @@ BLOCKS = [(WIN, 0xB4), (SCORE, 0x418), (PUBLISH, 0x21C), (0x8856AC60, 0x88),
           (0x8866A060, 0x124), (0x8865C578, 0xD0)]
 ADAPTER = """
 #include "rules.h"
+#include "rt1_scoring.h"
+
+void fn_8865C648(struct Rt1Scoring *);
+void display(int *out, int a, int b, int tiebreak)
+{
+    struct {
+        struct Rt1RulesInfo info;
+        struct Rt1ScorePlayer players[2];
+    } data = {0};
+    struct Rt1Scoring scoring = {0};
+    scoring.rules = &data.info;
+    data.info.score.players_rel = (int)((char *)data.players - (char *)&data.info.score);
+    data.info.score.tiebreak = tiebreak;
+    data.info.score.deuce = data.info.score.first_deuce = 7;
+    data.players[0].points = a;
+    data.players[1].points = b;
+    fn_8865C648(&scoring);
+    out[0] = data.players[0].display;
+    out[1] = data.players[1].display;
+    out[2] = data.info.score.deuce;
+    out[3] = data.info.score.first_deuce;
+}
+
 void score(int *out, unsigned reason, int hitter, int serve, int disabled,
            int second, int single, unsigned mode, int a, int b)
 {
@@ -119,6 +142,25 @@ def check(lib):
             raise RuntimeError(hex(cpu.reg_read(ppc.UC_PPC_REG_PC)))
         return ct.c_int(cpu.reg_read(ppc.UC_PPC_REG_3)).value
 
+    displays = 0
+    for a, b, tie in product([*range(11), 98, 99], [*range(11), 98, 99], range(2)):
+        word(players+12, a)
+        word(players+36, b)
+        word(players+20, -2)
+        word(players+44, -2)
+        byte(rules+52, tie)
+        byte(rules+54, 7)
+        byte(rules+55, 7)
+        run(0x8865C648, obj)
+        expected = [read(players+20), read(players+44), *cpu.mem_read(rules+54, 2)]
+        out = (ct.c_int*4)()
+        lib.display(out, a, b, tie)
+        if list(out) != expected:
+            raise AssertionError((a, b, tie, list(out), expected))
+        displays += 1
+    word(rules+52, 0)
+    print(f'{displays} display and deuce flag combinations matched')
+
     reasons = (0xC9238771, 0xC222A5E0, 0x79EE9B03, 0x3C1D5115, 0x5E11F1A7, 0x7DDEC718, 0xA03CA0ED)
     for reason, hitter, loser in product((*reasons, 0x22703895), range(2), range(2)):
         word(info, reason)
@@ -216,6 +258,7 @@ if __name__ == '__main__':
         path = Path(tmp)/'score.so'
         ref = ROOT/'ref/gameplay'
         subprocess.run(['cc', '-std=c11', '-O2', '-shared', '-fPIC', '-I', str(ref),
+                        '-I', str(ROOT/'src/xbox360'), str(ROOT/'src/xbox360/scoring_display.c'),
                         str(ref/'rules.c'), '-x', 'c', '-', '-o', str(path)],
                        input=ADAPTER, text=True, check=True)
         check(ct.CDLL(str(path)))

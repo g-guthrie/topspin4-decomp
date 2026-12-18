@@ -62118,3 +62118,6 @@ src/xbox360/swing_idle_window.c:
 src/xbox360/swing_request_step.c:
 	.pdata      start:0x88124948 end:0x88124950
 	.text       start:0x886BF260 end:0x886BF35C
+
+src/xbox360/scoring_display.c:
+	.text       start:0x8865C648 end:0x8865C790

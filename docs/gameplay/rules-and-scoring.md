@@ -31,8 +31,8 @@ Confidence tags used in this document:
 2. Those functions read score fields out of a block reached as `ctx+0x30` /
    `ctx+0x44`. Searching all `.text` for the instruction pattern that writes the
    display values (`li 0x28` / `li 0x1E` / `li 0x0F` in one small function) finds
-   `0x8865C648`, the 0/15/30/40 converter. Its unit
-   (`auto_03_8865C578_text.obj`) and the vtables that reference it
+   `0x8865C648`, the 0/15/30/40 converter. Its matched unit
+   (`scoring_display.obj`) and the vtables that reference it
    (`0x880F4900..0x880F4A60`) are the scoring classes.
 3. The code compares 32-bit constants everywhere. They are **zlib CRC-32 of
    case-sensitive names**: `python3 -c "import zlib;print(hex(zlib.crc32(b'Standard')))"`
@@ -249,6 +249,18 @@ else:
     display = tiebreak ? raw count : {0:0, 1:15, 2:30, 3:40}[count]
     if c0 == 3 and c1 == 3: deuce flag and first-deuce flag
 ```
+
+The 328-byte display routine matches in `src/xbox360/scoring_display.c`.
+The explicit zero guard leaves three switch cases, which produces the
+original compare chain. The second count is retained across publication
+while the first count is reloaded. The 3–3 test also runs in a tie-break,
+where the displayed values remain 3 and 3. Equal counts above three
+set only the deuce flag in ordinary play and neither flag in a tie-break.
+
+Reproduce the instruction check with
+`python3 tools/fn_check.py src/xbox360/scoring_display.c fn_8865C648=0x8865C648 --flags /Oc`.
+`python3 tools/check_point_score.py` compares both display fields and both
+flags with Swing for 338 combinations, including counts 98 and 99.
 
 The umpire calls the score as "Deuce" only when the counts are equal and the
 player count is >= 4; at the first 3-3 it calls the plain score `40-40` [V].

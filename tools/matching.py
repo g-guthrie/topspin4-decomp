@@ -54773,6 +54773,12 @@ MATCHING_UNITS = (
         "object": "recovered_89.obj",
         "symbols": {"fn_8864EAB8": 164},
     },
+    {
+        "source": "src/xbox360/scoring_display.c",
+        "object": "scoring_display.obj",
+        "extra_flags": ["/Oc"],
+        "symbols": {"fn_8865C648": 328},
+    },
 )
 
 
