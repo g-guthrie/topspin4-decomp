@@ -399,10 +399,27 @@ the result of 0x8867AD58, or argument plus one on direct calls during
 the locked phase. Except for 0x79EE9B03, the writer clears animation
 byte +0x8C on the player and, in doubles, the partner.
 
-Run `python3 tools/check_point_judge.py` with the local Swing image and
-Unicorn. The replay uses the original scheduled-frame scan, deadline
-check, judge and registration routine. It supplies 0x8867AD58's result,
-records notification calls and leaves the descriptor sink absent.
+**Effective point-end tick (0x8867AD58).** The initial deadline is
+the event argument plus one. The following calculations can only
+shorten that deadline. Mode 2 reads the classification from the team's
+side slot. Other modes use In. The special path applies if ball +0x30
+is set or the classification is OutFar or 0x280AE84D.
+
+* With player state +0x5E3 set, cap at the planned contact frame
+  (player → +0x78 → +0x464) if the special path applies or the contact
+  frame is at least ball +0xE0. Otherwise keep the initial deadline.
+* With +0x5E3 clear, the special path caps at the later of clock + 1
+  and initial deadline minus the lead from player → +0x44 → +0x6C
+  → +0x14C. Ordinary In and Out classifications cap at clock + 10.
+* Reason 0xA03CA0ED always applies an additional clock + 10 cap on the
+  unlocked path. This reason is tested by direct registration. It is
+  separate from the five reasons emitted by 0x886A8170.
+
+Run `python3 tools/check_point_judge.py` with the local Swing image,
+Xbox compiler and Unicorn. The replay uses the original scheduled-frame
+scan, deadline check, judge, registration and tick calculation. It
+also compares the separately compiled tick draft. It records notification
+calls and leaves the descriptor sink absent.
 The portable model covers the point-end record and animation flags.
 It does not advance the score or reproduce notification side effects.
 

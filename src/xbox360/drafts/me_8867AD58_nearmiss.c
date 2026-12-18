@@ -1,9 +1,7 @@
-/* me_8867AD58 near-miss: 36 off (plain /Oc and LTCG same). Structure/control flow match; residue: target reloads
-   s->m (0x48) for rules->limit in the fl->on arm, and the m/kind registers are r8/r9 swapped vs ours.
-   Tried 8 variants (bool/?: flag, volatile m field, inline accessor, local placement, volatile self cast). */
-
+/* Swing 8867AD58: point-end tick. /Oc has 26 register differences,
+ * all from the allocation of r8 and r9. No exact-match credit. */
 typedef struct Clock { char p[0x310]; int frame; } Clock;
-typedef struct Rules { char p[0x30]; unsigned char tiebreak; char q[0xaf]; int limit; } Rules;
+typedef struct Rules { char p[0x30]; unsigned char ball_flag; char q[0xaf]; int limit; } Rules;
 typedef struct RulesRef { char p[0x20]; Rules *r; } RulesRef;
 typedef struct Kind { int v; } Kind;
 typedef struct Shot { char p[0x84]; unsigned int id; } Shot;
@@ -24,15 +22,16 @@ int fn_8867AD58(Self *s)
     Req *rq = s->req;
     int r = rq->frame;
     unsigned int id = 0xCA68AAECu;
-    unsigned char flag; int t;
+    int flag, t;
     if (m->kind->v == 2)
         id = m->players[s->ir->idx->i]->shot->id;
-    flag = m->rules->r->tiebreak || id == 0x280AE84Du || id == 0x2C59FAEAu;
+    flag = m->rules->r->ball_flag || id == 0x280AE84Du || id == 0x2C59FAEAu;
     if (s->fl->on) {
         t = s->cnt->n;
-        if (t < s->m->rules->r->limit && !flag) goto tail;
+        /* Reload the match pointer as Swing does at 8867ADF0. */
+        if (t < ((volatile Self *)s)->m->rules->r->limit && !(flag & 255u)) goto tail;
         if (t < r) r = t;
-    } else if (flag) {
+    } else if (flag & 255u) {
         t = m->clock->frame + 1;
         if (t < r - s->hist->h->base) t = r - s->hist->h->base;
         if (t < r) r = t;

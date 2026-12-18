@@ -374,17 +374,38 @@ int rules_judge_stop(const rules_judge_input *in, rules_judge_event *event)
     return 1;
 }
 
-/* 886A5718. Repeated registration leaves the first record intact.
- * resolved_tick is the result of 8867AD58 on the unlocked path. */
+/* 8867AD58. Preserve the signed comparisons after 32-bit tick arithmetic. */
+int32_t rules_end_tick(const rules_end_timing *t, uint32_t reason, int32_t next_tick)
+{
+    uint32_t kind = t->mode == 2 ? t->classification : 0xCA68AAECu;
+    int far = t->ball_flag || kind == 0x280AE84Du || kind == 0x2C59FAEAu;
+    int32_t cap = next_tick;
+    int32_t ten = (int32_t)((uint32_t)t->clock + 10u);
+    if (t->use_contact) {
+        if (far || t->contact_tick >= t->limit_tick)
+            cap = t->contact_tick;
+    } else if (far) {
+        int32_t first = (int32_t)((uint32_t)t->clock + 1u);
+        int32_t early = (int32_t)((uint32_t)next_tick - (uint32_t)t->lead);
+        cap = first > early ? first : early;
+    } else if (kind == 0x81A72B79u || kind == 0xCA68AAECu) {
+        cap = ten;
+    }
+    if (reason == 0xA03CA0EDu && ten < cap)
+        cap = ten;
+    return cap < next_tick ? cap : next_tick;
+}
+
+/* 886A5718. Repeated registration leaves the first record intact. */
 int rules_register_end(rules_end_record *record, rules_judge_event event,
-                       int locked, int doubles, int32_t resolved_tick)
+                       int locked, int doubles, const rules_end_timing *timing)
 {
     if (record->posted || !event.reason)
         return 0;
     record->posted = 1;
     record->reason = event.reason;
     record->next_tick = (int32_t)((uint32_t)event.argument + 1u);
-    record->tick = locked ? record->next_tick : resolved_tick;
+    record->tick = locked ? record->next_tick : rules_end_tick(timing, event.reason, record->next_tick);
     if (event.reason != 0x79EE9B03u) {
         record->animation_flag = 0;
         if (doubles)

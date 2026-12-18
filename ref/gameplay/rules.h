@@ -101,8 +101,19 @@ typedef struct {
     uint8_t posted, animation_flag, partner_flag;
 } rules_end_record;
 
+/* 8867AD58. In mode 2 the ball classification comes from the team's
+ * side slot. The remaining modes use In regardless of the slot value. */
+typedef struct {
+    int32_t clock, mode;
+    uint32_t classification;
+    int ball_flag, use_contact;
+    int32_t contact_tick, limit_tick, lead;
+} rules_end_timing;
+
+int32_t rules_end_tick(const rules_end_timing *timing, uint32_t reason, int32_t next_tick);
+
 int rules_register_end(rules_end_record *record, rules_judge_event event,
-                       int locked, int doubles, int32_t resolved_tick);
+                       int locked, int doubles, const rules_end_timing *timing);
 
 /* Kind of point end reported by the judges. */
 typedef enum {

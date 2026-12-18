@@ -261,6 +261,27 @@ static void test_withdrawal_and_short_format(void)
     CHECK((ev & RULES_EV_MATCH) && rs.match_winner == 1);
 }
 
+static void test_end_tick(void)
+{
+    rules_end_timing t = {.clock = 100, .mode = 2, .classification = 0xCAA7531Fu,
+                          .contact_tick = 108, .limit_tick = 109, .lead = 12};
+    CHECK(rules_end_tick(&t, 1, 151) == 151);
+    CHECK(rules_end_tick(&t, 0xA03CA0EDu, 151) == 110);
+    t.mode = 1;
+    CHECK(rules_end_tick(&t, 1, 151) == 110);
+    t.use_contact = 1;
+    CHECK(rules_end_tick(&t, 1, 151) == 151);
+    t.contact_tick = 109;
+    CHECK(rules_end_tick(&t, 1, 151) == 109);
+    t.ball_flag = 1;
+    t.contact_tick = 105;
+    CHECK(rules_end_tick(&t, 1, 151) == 105);
+    t.use_contact = 0;
+    CHECK(rules_end_tick(&t, 1, 151) == 139);
+    CHECK(rules_end_tick(&t, 1, 105) == 101);
+    CHECK(rules_end_tick(&t, 1, 99) == 99);
+}
+
 static void test_point_judge(void)
 {
     rules_judge_input in = {.own_turn = 1, .server_check = 1, .server_id = 1,
@@ -268,16 +289,17 @@ static void test_point_judge(void)
         .net_tick = 100, .net_argument = 42, .fault_tick = 100, .miss_tick = 95,
         .extra_tick = 100, .ball_mode = 0x8F903DFBu};
     rules_judge_event e;
+    rules_end_timing timing = {.clock = 75};
     rules_end_record record = {.animation_flag = 1, .partner_flag = 1};
     CHECK(rules_judge_stop(&in, &e) && e.reason == 0x79EE9B03u);
-    CHECK(rules_register_end(&record, e, 0, 1, 123));
-    CHECK(record.animation_flag && record.partner_flag && record.tick == 123);
+    CHECK(rules_register_end(&record, e, 0, 1, &timing));
+    CHECK(record.animation_flag && record.partner_flag && record.tick == 85);
     in.partner_playing = 1;
     CHECK(rules_judge_stop(&in, &e) && e.reason == 0xC9238771u && e.argument == 42);
-    CHECK(!rules_register_end(&record, e, 1, 1, 124));
+    CHECK(!rules_register_end(&record, e, 1, 1, &timing));
     CHECK(record.reason == 0x79EE9B03u && record.next_tick == 101);
     record.posted = 0;
-    CHECK(rules_register_end(&record, e, 1, 1, 124));
+    CHECK(rules_register_end(&record, e, 1, 1, &timing));
     CHECK(record.tick == 43 && !record.animation_flag && !record.partner_flag);
     in.net_tick = 99;
     CHECK(rules_judge_stop(&in, &e) && e.reason == 0x5E11F1A7u && e.argument == 100);
@@ -293,6 +315,7 @@ static void test_point_judge(void)
 
 int main(void)
 {
+    test_end_tick();
     test_point_judge();
     {
         int team, srv, rcv;
