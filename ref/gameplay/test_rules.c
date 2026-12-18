@@ -363,9 +363,29 @@ static void test_progress(void)
     CHECK(rules_progress(&rs) == 2.0f / 72);
 }
 
+static void test_shot_resets(void)
+{
+    rules_shot_state s = {.counters = {8, 9}, .collector_74a = 1, .flag_37f = 1};
+    int32_t values[] = {-1, 0};
+    s.player[1][1] = (rules_shot_record){5, 6, 7};
+    rules_reset_shots(&s, true, false, 2, false, values);
+    CHECK(s.player[1][1].timer == 5 && s.player[1][1].point_value == 0);
+    CHECK(s.player[1][1].side_value == 7 && s.player[1][0].side_value == 1);
+    CHECK(!s.collector_74a && s.flag_37d && !s.flag_37f && s.counters[1] == 9);
+    rules_reset_shots(&s, true, true, 2, true, values);
+    CHECK(s.player[1][1].timer == 0 && s.player[1][1].side_value == 1);
+    CHECK(!s.counters[0] && !s.counters[1]);
+    values[0] = 0;
+    rules_reset_shots(&s, true, false, 2, true, values);
+    CHECK(s.player[1][1].side_value == 1);
+    rules_reset_shots(&s, true, false, 1, true, values);
+    CHECK(s.player[1][1].side_value == 0);
+}
+
 int main(void)
 {
     test_reason_scoring();
+    test_shot_resets();
     test_progress();
     test_end_tick();
     test_point_judge();

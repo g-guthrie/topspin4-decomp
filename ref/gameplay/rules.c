@@ -396,6 +396,35 @@ void rules_doubles_rotation(int t, int points, bool doubles,
     *receiver_partner = (t + points) % d;
 }
 
+void rules_reset_shots(rules_shot_state *state, bool point, bool next_game,
+                       int mode, bool doubles, const int32_t side_values[2])
+{
+    if (next_game)
+        state->counters[0] = state->counters[1] = 0;
+    if (point) {
+        state->collector_74a = 0;
+        state->counter_378 = 0;
+        state->flag_37d = 1;
+        state->flag_37f = 0;
+    }
+    for (int team = 0; team < 2; ++team) {
+        for (int member = 0; member < 2; ++member) {
+            rules_shot_record *p = &state->player[team][member];
+            if (next_game)
+                p->timer = 0;
+            if (!point)
+                continue;
+            p->point_value = 0;
+            if (mode == 1) {
+                p->timer = 0;
+                p->side_value = 0;
+            } else if ((member == 0 || doubles) && side_values[0] != side_values[1]) {
+                p->side_value = side_values[team] > side_values[1-team] ? 1.0f : 0.0f;
+            }
+        }
+    }
+}
+
 /* 886A8170. The first applicable reason wins. In particular, a net
  * event carries its own frame argument rather than the current clock. */
 int rules_judge_stop(const rules_judge_input *in, rules_judge_event *event)

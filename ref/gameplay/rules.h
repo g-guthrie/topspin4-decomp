@@ -77,6 +77,23 @@ typedef struct {
     int serve_side;             /* B44 +0x58 (S+0x10): points played this game, mod 2 */
 } rules_state;
 
+/* Match analyser fields beginning at player state +0xF80. */
+typedef struct {
+    float timer, point_value, side_value;
+} rules_shot_record;
+
+typedef struct {
+    rules_shot_record player[2][2]; /* team, member */
+    int32_t counters[2];
+    uint8_t collector_74a, flag_37d, flag_37f;
+    uint32_t counter_378;
+} rules_shot_state;
+
+/* Apply the resets of 88674D58 and 88674ED0 to resolved player records.
+ * side_values are the signed words at side record +0x0C. */
+void rules_reset_shots(rules_shot_state *state, bool point, bool next_game,
+                       int mode, bool doubles, const int32_t side_values[2]);
+
 /* Controller stop predicate and point-end registration. Inputs are the
  * resolved match, player and ball timeline fields from Swing 886A8170. */
 typedef struct {

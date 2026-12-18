@@ -397,13 +397,29 @@ a net cord for a let.
 
 Run `python3 tools/check_point_score.py` with Unicorn and the local
 Swing image. The replay executes the original winner, point, game, set,
-server rotation, display and publication routines. It supplies storage
-and skips two unrelated shot-record resets.
+server rotation, display, publication and shot-record reset routines.
+It supplies synthetic storage for four players and the statistics tables.
 It compares individual outcomes and consecutive synthetic rally results
 through nine completed best-of-three scoring sequences, including three
 with a deciding super tie-break. Withdrawal is
 checked at winner selection only. These are scoring tests without live
 players or rendering.
+
+**Shot records at scoring boundaries.** Every awarded point runs
+0x88674ED0, including match point. A first fault or let that awards no
+point skips it. This clears collector +0x74A, counter +0x378 and byte
++0x37F, sets +0x37D, and snapshots each non-null player's local position
+into the slot-indexed array at +0x320. Mode 1 clears all three floats
+at player state +0xF80, +0xF84 and +0xF88. Other modes clear +0xF84.
+When the two signed side statistics at +0x0C differ, the larger side
+gets 1 at +0xF88 and the smaller gets 0, including both members in
+doubles. A tie leaves +0xF88 unchanged.
+
+Starting the next game first calls 0x88674D58 to clear +0xF80, the two
+counters at +0x39C and +0x3A0, and marker bytes +0x0C and +0x0D.
+Match point skips that next-game reset. The replay compares the player
+floats and counters to `rules_reset_shots`, and checks the snapshots and
+markers directly. The meaning of the side statistic remains uncertain.
 
 **Xbox scoring replay.** Run `python3 tools/check_point_score.py --drafts`
 with the local compiler to repeat the replay using the recompiled point
@@ -559,8 +575,7 @@ Each also implements a forced-end `OnPointEnd` (`0x8865C920`, `0x8865CCD0`,
 - How the initial server is chosen: the formula above uses player slot 0 as the first
   server; a toss/choice step (if any) must happen outside these functions [U].
 - The rally judge `0x886A84C0` (out / net / double bounce reasons) was only skimmed.
-- Statistics updates (`0x88674ED0`, `0x88674D58` = per-player reset of S+0xF80 and counters; doubles rotation now decoded in 4.6),
-  and `0x886764A0` are low confidence.
+- The meaning of the side statistics and the role of `0x886764A0` are low confidence.
 - No no-ad scoring, no final-set advantage, and no foot-fault logic exists in the
   standard class [V for the first two; foot fault: not found].
 
