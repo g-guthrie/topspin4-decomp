@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compare winner, point award, display, server and serve flags with Swing."""
+import argparse
 import ctypes as ct
 from itertools import product
 from pathlib import Path
@@ -97,13 +98,40 @@ void advance(int *out, int hitter)
 """
 
 
-def check(lib):
+def compile_drafts():
+    from fn_check import compile_candidate
+    from xcoff import read_coff
+
+    targets = {'ts4_scoring_add_game_88676960': 0x88676960,
+               'ts4_scoring_reset_88674ED0': 0x88674ED0,
+               'ts4_reset_shot_records_88674D58': 0x88674D58}
+    draft = {}
+    for addr, source, name in [
+            (0x88676DB0, 'me_88676DB0_nearmiss.c', 'ts4_scoring_add_point_88676DB0'),
+            (0x88676898, 'scoring_next_game_88676898.c', 'fn_88676898')]:
+        obj = compile_candidate(ROOT/'src/xbox360/drafts'/source, ['/Oc'], 60)
+        code, refs = read_coff(obj).function(name)
+        if len(code) != dict(BLOCKS)[addr]:
+            raise ValueError(f'Unexpected size for {name}')
+        linked = bytearray(code)
+        for ref in refs:
+            opcode, = struct.unpack_from('>I', code, ref.offset)
+            delta = targets[ref.symbol] - (addr + ref.offset)
+            if ref.kind_name != 'REL24' or opcode >> 26 != 18 or opcode & 2 or delta % 4 or not -(1<<25) <= delta < 1<<25:
+                raise ValueError(ref)
+            struct.pack_into('>I', linked, ref.offset, (opcode & 0xFC000003) | (delta & 0x03FFFFFC))
+        draft[addr] = bytes(linked)
+    return draft
+
+
+def check(lib, drafts):
     cpu, word = setup()
     image = Image(ROOT/'orig/54540859/Swing_DLL.dll')
     for page in {a & ~4095 for a, _ in BLOCKS} | {0x88674000}:
         cpu.mem_map(page, 4096)
     for addr, size in BLOCKS:
-        cpu.mem_write(addr, b''.join(struct.pack('>I', w) for w in image.words(addr, size)))
+        code = drafts.get(addr) or b''.join(struct.pack('>I', w) for w in image.words(addr, size))
+        cpu.mem_write(addr, code)
 
     def skip(cpu, addr, size, _):
         cpu.reg_write(ppc.UC_PPC_REG_PC, cpu.reg_read(ppc.UC_PPC_REG_LR))
@@ -204,10 +232,28 @@ def check(lib):
         cases += 1
     print(f'32 winner decisions and {cases} point outcomes matched')
 
+    # Standard game, start of a tie-break, already active tie-break,
+    # and short format. Nonzero set indices check the 12-byte stride.
+    for cur, a, b, tie, short in product(range(3), [5, 6, 7], [5, 6, 7], range(2), range(2)):
+        word(rules+48, cur)
+        word(sets+cur*12, a)
+        word(sets+64+cur*12, b)
+        word(cfg+120, 0x4035E2DF if short else 0)
+        byte(rules+52, tie)
+        word(b44+224, 10)
+        run(0x88676898, obj)
+        expected_tie = a == b == 6
+        target = (10 if tie else 7) if expected_tie else (1 if short else 4)
+        if cpu.mem_read(rules+52, 1)[0] != expected_tie or read(b44+224) != target:
+            raise AssertionError((cur, a, b, tie, short))
+    word(cfg+120, 0)
+    print('108 next-game target cases matched')
+
     games = '00001111'
     split = '0000'*6 + '1111'*6
     sequences = ['0000'*12, '1111'*12, split + '0000'*6,
-                 (games*6 + '01010101010100')*2, split + games*6 + '10'*8 + '11']
+                 (games*6 + '01010101010100')*2, split + games*6 + '10'*8 + '11',
+                 games*6 + '01'*98 + '0' + '0000'*6]
     total = 0
     for seq in sequences:
         lib.begin()
@@ -245,6 +291,8 @@ def check(lib):
                 actual.extend(read(sets+64*i+j*12) for j in range(3))
             out = (ct.c_int*22)()
             lib.advance(out, int(hitter))
+            if bool(actual[3]) != (index == len(seq)-1):
+                raise AssertionError(('Unexpected match end', index, len(seq)))
             if actual != list(out):
                 raise AssertionError((index, seq[:index+1], actual, list(out)))
             total += 1
@@ -254,6 +302,9 @@ def check(lib):
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--drafts', action='store_true', help='Also run the Xbox-compiled scoring drafts')
+    args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp)/'score.so'
         ref = ROOT/'ref/gameplay'
@@ -261,4 +312,8 @@ if __name__ == '__main__':
                         '-I', str(ROOT/'src/xbox360'), str(ROOT/'src/xbox360/scoring_display.c'),
                         str(ref/'rules.c'), '-x', 'c', '-', '-o', str(path)],
                        input=ADAPTER, text=True, check=True)
-        check(ct.CDLL(str(path)))
+        model = ct.CDLL(str(path))
+        check(model, {})
+        if args.drafts:
+            print('Xbox drafts for point award and next game:')
+            check(model, compile_drafts())

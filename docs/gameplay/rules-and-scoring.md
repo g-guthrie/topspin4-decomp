@@ -400,9 +400,22 @@ Swing image. The replay executes the original winner, point, game, set,
 server rotation, display and publication routines. It supplies storage
 and skips the progress fraction and two unrelated shot-record resets.
 It compares individual outcomes and consecutive synthetic rally results
-through five completed best-of-three scoring sequences. Withdrawal is
+through six completed best-of-three scoring sequences. Withdrawal is
 checked at winner selection only. These are scoring tests without live
 players or rendering.
+
+**Xbox scoring drafts.** Run `python3 tools/check_point_score.py --drafts`
+with the local compiler to repeat the replay using the recompiled point
+award (0x88676DB0) and next-game setup (0x88676898). The checker resolves
+the drafts' relative branches to the same call targets in a fresh emulator
+instance. The sequence cases include a tie-break decided at 99–98. Each
+point checks the raw and displayed score, games by set, sets won, server,
+serve side, changeovers and match completion against the portable model.
+The 108 direct setup cases check the point target across three set indices.
+At equal games matching the set target, an existing tie-break keeps its
+point target. Only a newly entered tie-break sets it to seven. These
+drafts still differ from the original instructions and receive no exact
+credit.
 
 #### Controller stop and point-end priority
 

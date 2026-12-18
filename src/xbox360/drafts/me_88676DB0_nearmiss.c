@@ -1,14 +1,6 @@
-/* agentB 2026-11-18: fn_equiv EQUIVALENT (seed 1, /Oc, 57 valid of 1214, 15/15 blocks; work/equiv/rt1_88676DB0.json), ported as
- * port_eq_scoring_point_won_88676DB0.c. Still 35 off; also tried cap via && (81), helper returning bool with || / | / else-if (81),
- * int flags (81), nested ternary literal (35 with |, 81 with ||). */
-/* UPDATE (agentB, 2026-11-18): 35 off. Behaviour fix from the target: the stats update 0x88674ED0 runs on every
- * point (the blt past the game check and the beq past AddGame both land on it), not only when the game is won.
- * C++ rewrite (Rt1Scoring as a class with real virtuals, slot 8 point_winner) did not help: with C++ `bool` the
- * three flags are no longer all evaluated first (`||` 80-89 off, `|` 81, helper/else-if/goto forms 80-88). */
-/* NEAR MISS fn_88676DB0 StdScoring_AddPoint (ME, 2026-11-18), fn_check /Oc: 39 off with `lead | cap | short_format`
- * (size matches); the `||` form is 81 off (0x1F8 vs 0x1FC). Open: the target evaluates all three flags first,
- * cap = tiebreak ? (pts == 99) via li/beq, the format test as subis/addi/cntlzw, then branches on each flag;
- * player 1 set-entry store addresses players+0x18 (addi) before its loads. ~60 variants. Not fn_equiv-checked. */
+/* Swing 88676DB0. With /Oc, 16 instruction differences remain in
+ * player address calculations and register allocation. The three game
+ * conditions are computed before the first branch on their low bytes. */
 /*
  * ME: StdScoring_AddPoint (0x88676DB0). Gives the point to the point winner, mirrors both players'
  * point counts into the current set entry, awards the game (AddGame 0x88676960, then the stats
@@ -53,10 +45,10 @@ void ts4_scoring_add_point_88676DB0(struct Rt1Scoring *self)
     ts4_set_at(&ts4_score_players(s)[0], s->cur_set)->points = ts4_score_players(s)[0].points;
     ts4_set_at(&ts4_score_players(s)[1], s->cur_set)->points = ts4_score_players(s)[1].points;
     if (win->points >= self->owner->b44->point_target) {
-        ts4_bool lead = win->points - lose->points >= 2;
-        ts4_bool cap = s->tiebreak ? win->points == 99 : 0;
-        ts4_bool short_format = self->owner->config->format == RT1_FORMAT_SHORT;
-        if (lead | cap | short_format)
+        int lead = win->points - lose->points >= 2;
+        int cap = s->tiebreak && win->points == 99;
+        int short_format = ((volatile struct Rt1MatchRules *)self->owner->config)->format - RT1_FORMAT_SHORT == 0;
+        if ((lead & 255u) || (cap & 255u) || (short_format & 255u))
             ts4_scoring_add_game_88676960(self);
     }
     ts4_scoring_reset_88674ED0(ts4_owner_stats(self->owner));
