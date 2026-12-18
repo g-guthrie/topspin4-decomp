@@ -376,6 +376,36 @@ Consequences:
   `ServiceMissBall` (`0x3C1D5115`, the last-hitter value is inverted first),
   `Withdrawal` (winner = 1 - loser stored at `B44+0x64`) and `Let` (-1) [V].
 
+#### Controller stop and point-end priority
+
+At 0x886A8170 the locked phase (+0x328) returns false first. Otherwise
+a scheduled record on the current team or a busy flag returns true
+without calling the point-end writer. The remaining checks require the
+player's team to have the turn. The first successful check wins.
+
+1. When the server check is enabled, the player or doubles partner is
+   the server, and neither applicable clip is playing, emit 0x79EE9B03.
+2. At the exact +0xD8 tick with phase flag +0x32A set, LetIn emits Let
+   and LetOut emits Fault. Both pass +0xE0 as the frame argument.
+3. At the exact +0xB0 tick emit Fault.
+4. A valid +0xE8 tick at or before the clock emits Miss. Negative ticks
+   and INT32_MAX are invalid.
+5. At the exact +0xB8 tick emit 0x7DDEC718.
+
+Outside the net branch the argument is the current clock. At 0x886A5718
+an already posted record is left unchanged. Otherwise +4 gets argument
+plus one, +8 gets the reason and +0xC becomes one. The first word takes
+the result of 0x8867AD58, or argument plus one on direct calls during
+the locked phase. Except for 0x79EE9B03, the writer clears animation
+byte +0x8C on the player and, in doubles, the partner.
+
+Run `python3 tools/check_point_judge.py` with the local Swing image and
+Unicorn. The replay uses the original scheduled-frame scan, deadline
+check, judge and registration routine. It supplies 0x8867AD58's result,
+records notification calls and leaves the descriptor sink absent.
+The portable model covers the point-end record and animation flags.
+It does not advance the score or reproduce notification side effects.
+
 ### 4.8 Forced end / withdrawal (`0x8866A1C8` branch) [V]
 
 Taken when the reason is `Withdrawal`, or the game mode object requests it

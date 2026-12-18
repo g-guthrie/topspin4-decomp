@@ -261,8 +261,39 @@ static void test_withdrawal_and_short_format(void)
     CHECK((ev & RULES_EV_MATCH) && rs.match_winner == 1);
 }
 
+static void test_point_judge(void)
+{
+    rules_judge_input in = {.own_turn = 1, .server_check = 1, .server_id = 1,
+        .partner_id = 1, .doubles = 1, .allow_net = 1, .clock = 100,
+        .net_tick = 100, .net_argument = 42, .fault_tick = 100, .miss_tick = 95,
+        .extra_tick = 100, .ball_mode = 0x8F903DFBu};
+    rules_judge_event e;
+    rules_end_record record = {.animation_flag = 1, .partner_flag = 1};
+    CHECK(rules_judge_stop(&in, &e) && e.reason == 0x79EE9B03u);
+    CHECK(rules_register_end(&record, e, 0, 1, 123));
+    CHECK(record.animation_flag && record.partner_flag && record.tick == 123);
+    in.partner_playing = 1;
+    CHECK(rules_judge_stop(&in, &e) && e.reason == 0xC9238771u && e.argument == 42);
+    CHECK(!rules_register_end(&record, e, 1, 1, 124));
+    CHECK(record.reason == 0x79EE9B03u && record.next_tick == 101);
+    record.posted = 0;
+    CHECK(rules_register_end(&record, e, 1, 1, 124));
+    CHECK(record.tick == 43 && !record.animation_flag && !record.partner_flag);
+    in.net_tick = 99;
+    CHECK(rules_judge_stop(&in, &e) && e.reason == 0x5E11F1A7u && e.argument == 100);
+    in.fault_tick = 99;
+    CHECK(rules_judge_stop(&in, &e) && e.reason == 0xC222A5E0u);
+    in.miss_tick = INT32_MAX;
+    CHECK(rules_judge_stop(&in, &e) && e.reason == 0x7DDEC718u);
+    in.scheduled = 1;
+    CHECK(rules_judge_stop(&in, &e) && !e.reason);
+    in.locked = 1;
+    CHECK(!rules_judge_stop(&in, &e) && !e.reason);
+}
+
 int main(void)
 {
+    test_point_judge();
     {
         int team, srv, rcv;
         rules_doubles_rotation(0, 0, true, &team, &srv, &rcv);

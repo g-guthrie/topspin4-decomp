@@ -338,3 +338,57 @@ void rules_doubles_rotation(int t, int points, bool doubles,
     *server_partner = (t / 2) % d;
     *receiver_partner = (t + points) % d;
 }
+
+/* 886A8170. The first applicable reason wins. In particular, a net
+ * event carries its own frame argument rather than the current clock. */
+int rules_judge_stop(const rules_judge_input *in, rules_judge_event *event)
+{
+    *event = (rules_judge_event){0};
+    if (in->locked)
+        return 0;
+    if (in->scheduled || in->busy)
+        return 1;
+    if (!in->own_turn)
+        return 0;
+
+    int server = in->server_id == in->player_id ||
+                 (in->doubles && in->server_id == in->partner_id);
+    if (in->server_check && server && !in->playing &&
+        (!in->doubles || !in->partner_playing)) {
+        event->reason = 0x79EE9B03u;
+    } else if (in->allow_net && in->clock == in->net_tick &&
+               (in->ball_mode == 0x8F903DFBu || in->ball_mode == 0x02315629u)) {
+        event->reason = in->ball_mode == 0x8F903DFBu ? 0xC9238771u : 0x5E11F1A7u;
+        event->argument = in->net_argument;
+        return 1;
+    } else if (in->clock == in->fault_tick) {
+        event->reason = 0x5E11F1A7u;
+    } else if (in->miss_tick >= 0 && in->miss_tick != INT32_MAX && in->clock >= in->miss_tick) {
+        event->reason = 0xC222A5E0u;
+    } else if (in->clock == in->extra_tick) {
+        event->reason = 0x7DDEC718u;
+    } else {
+        return 0;
+    }
+    event->argument = in->clock;
+    return 1;
+}
+
+/* 886A5718. Repeated registration leaves the first record intact.
+ * resolved_tick is the result of 8867AD58 on the unlocked path. */
+int rules_register_end(rules_end_record *record, rules_judge_event event,
+                       int locked, int doubles, int32_t resolved_tick)
+{
+    if (record->posted || !event.reason)
+        return 0;
+    record->posted = 1;
+    record->reason = event.reason;
+    record->next_tick = (int32_t)((uint32_t)event.argument + 1u);
+    record->tick = locked ? record->next_tick : resolved_tick;
+    if (event.reason != 0x79EE9B03u) {
+        record->animation_flag = 0;
+        if (doubles)
+            record->partner_flag = 0;
+    }
+    return 1;
+}

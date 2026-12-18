@@ -13,6 +13,7 @@
 #define TS4_REF_RULES_H
 
 #include <stdbool.h>
+#include <stdint.h>
 
 #define RULES_MAX_SETS 5
 #define RULES_GAME_TARGET 4        /* points to win an ordinary game          */
@@ -75,6 +76,33 @@ typedef struct {
     int server;                 /* B44 +0x54 (S+0xC): current server           */
     int serve_side;             /* B44 +0x58 (S+0x10): points played this game, mod 2 */
 } rules_state;
+
+/* Controller stop predicate and point-end registration. Inputs are the
+ * resolved match, player and ball timeline fields from Swing 886A8170. */
+typedef struct {
+    int locked, scheduled, busy, own_turn;
+    int server_check, server_id, player_id, partner_id, doubles;
+    int playing, partner_playing, allow_net;
+    int32_t clock, net_tick, net_argument, fault_tick, miss_tick, extra_tick;
+    uint32_t ball_mode;
+} rules_judge_input;
+
+typedef struct {
+    uint32_t reason;
+    int32_t argument;
+} rules_judge_event;
+
+/* A true result with reason zero stops the controller without a new event. */
+int rules_judge_stop(const rules_judge_input *in, rules_judge_event *event);
+
+typedef struct {
+    int32_t tick, next_tick;
+    uint32_t reason;
+    uint8_t posted, animation_flag, partner_flag;
+} rules_end_record;
+
+int rules_register_end(rules_end_record *record, rules_judge_event event,
+                       int locked, int doubles, int32_t resolved_tick);
 
 /* Kind of point end reported by the judges. */
 typedef enum {
