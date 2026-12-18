@@ -11,6 +11,34 @@ static int fails;
 #define CHECK(c) do { if (!(c)) { printf("FAIL %s:%d %s\n", __FILE__, __LINE__, #c); fails++; } } while (0)
 static int near(float a, float b) { return fabsf(a - b) < 1e-4f; }
 
+static void test_contact_inputs(void)
+{
+    ball_sample samples[] = {
+        {.tick = 50, .pos_cm = {-899, 25, 8}},
+        {.tick = 51, .pos_cm = {900, 31, 17}, .vel = {6, -9, 18}}
+    };
+    float values[] = {2, 3};
+    Ts4ContactInput in = {.contact_tick = 50, .launch_x = -599, .baseline = 1,
+                          .smash = 1, .prediction_tick = 90, .clip_tick = 89};
+    Ts4ContactOutput out = {.elapsed = 44};
+    CHECK(ts4_contact_inputs(&out, &in, samples, values, 2) == 0);
+    CHECK(!out.flag_57d && out.elapsed == 44 && out.speed_kmh == 0);
+    in.contact_tick = 51;
+    in.court_side = 0xA2EDA1E7u;
+    in.playing = 1;
+    CHECK(ts4_contact_inputs(&out, &in, samples, values, 2) == 1);
+    CHECK(out.flag_57d && out.elapsed == 1000 && near(out.speed_kmh, 75.6f));
+    CHECK(out.from[0] == 900 && out.sample_value == 3);
+    in.clip_tick = 91;
+    in.contact_tick = 50;
+    CHECK(ts4_contact_inputs(&out, &in, samples, values, 2) == 0);
+    CHECK(out.flag_57d && out.elapsed == 1);
+    in.serving = 1;
+    in.contact_tick = 51;
+    CHECK(ts4_contact_inputs(&out, &in, samples, values, 2) == -1);
+    CHECK(out.from[0] == -899 && out.elapsed == 1);
+}
+
 static void test_receiver(void)
 {
     ball_sample samples[] = {
@@ -39,6 +67,7 @@ static void test_receiver(void)
 int main(void)
 {
     test_receiver();
+    test_contact_inputs();
     const Ts4Range *b = ts4_timing_baseline, *v = ts4_timing_volley;
     Ts4Fatigue f;
     /* timing curve: perfect at 20 frames, clamps outside 10..40 */

@@ -95,6 +95,27 @@ fn_8890E988(PC+0x154)                // ShotDifficulty analyser; its output (rea
 The incoming-ball difficulty therefore depends on (distance to reach, available time) only (plus whatever the graph adds); the same value feeds swing selection
 (`gp2.md`: "Ball Difficulty"). I found no direct store of this difficulty into `S.718/0x564`; it can only reach them inside a graph that reads `S.7A8` (binding data).
 
+### Incoming contact sample (0x8869565C through 0x88695898)
+
+The planner selects the contact tick by subtracting the first predicted
+tick. Serving, an empty list, or an index outside the list skips this
+block. A hit copies the unmirrored sample position to ball +0x340.
+For a baseline smash without either serve button, S+0x57D latches if
+launch X is strictly above −600 cm and exceeds side-adjusted contact X
+by more than 300 cm. Mirroring affects the test, not the copied origin.
+
+The planner then publishes the callback value, team field +0x64,
+sample field +0x20 and velocity magnitude in km/h. With clip playback
+active it also writes S+0x7D8 as described in
+[runtime answers R1](runtime-answers-a.md). The physical meaning of
+sample +0x20 remains unconfirmed.
+
+Run `python3 tools/check_contact_inputs.py` with the local Swing image.
+The replay executes the original tick lookup and mirroring helper.
+It supplies the virtual callback result, verifies its arguments and
+compares the incoming fields with `ts4_contact_inputs` on synthetic
+samples. It stops before the stick direction tests.
+
 ### 4.2 Grade block `S+0x66C` (`fn_886629C8`, run per planned shot via `fn_88662B60 -> fn_886629C8`, and from `fn_886AE528 +0x430`)
 
 The portable `ts4_fill_shot` in `ref/gameplay/shot_select.c` takes resolved

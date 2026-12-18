@@ -2,6 +2,17 @@
 
 #include <math.h>
 
+static float incoming_speed(const float v[3])
+{
+    float length2 = v[0]*v[0] + v[1]*v[1] + v[2]*v[2];
+    if (length2 > 0) {
+        float r = 1.0f / sqrtf(length2);
+        r = fmaf(r, fmaf(-0.5f * length2, r*r, 0.5f), r);
+        return (length2 * r) * 3.6f;
+    }
+    return 0;
+}
+
 /* 8865EC70 mirrors both horizontal coordinates. 886600E0 returns a
  * tick difference used as an index, equivalent to i for ball_predict. */
 int ts4_receiver_timing(Ts4ReceiverTiming *out, const ball_sample *samples, int count,
@@ -25,14 +36,35 @@ int ts4_receiver_timing(Ts4ReceiverTiming *out, const ball_sample *samples, int 
     const ball_sample *hit = &samples[i];
     out->frames_left = (float)(int32_t)((uint32_t)hit->tick - (uint32_t)clock);
     out->lateral_gap_cm = fabsf(hit->pos_cm[2] - local_z);
-    const float *v = hit->vel;
-    float length2 = v[0]*v[0] + v[1]*v[1] + v[2]*v[2];
-    if (length2 > 0) {
-        float r = 1.0f / sqrtf(length2);
-        r = fmaf(r, fmaf(-0.5f * length2, r*r, 0.5f), r);
-        out->speed_kmh = (length2 * r) * 3.6f;
-    }
+    out->speed_kmh = incoming_speed(hit->vel);
     return i;
+}
+
+int ts4_contact_inputs(Ts4ContactOutput *out, const Ts4ContactInput *in,
+                       const ball_sample *samples, const float *sample_values, int count)
+{
+    if (in->serving || count <= 0)
+        return -1;
+    uint32_t i = (uint32_t)in->contact_tick - (uint32_t)samples[0].tick;
+    if (i >= (uint32_t)count)
+        return -1;
+
+    const ball_sample *hit = &samples[i];
+    for (int k = 0; k < 3; ++k)
+        out->from[k] = hit->pos_cm[k];
+    float x = in->court_side == 0xA2EDA1E7u ? -hit->pos_cm[0] : hit->pos_cm[0];
+    if (!out->flag_57d && !in->classic && !in->advanced && in->baseline && in->smash &&
+        in->launch_x > -600 && in->launch_x - x > 300)
+        out->flag_57d = 1;
+    out->callback_value = in->callback_value;
+    out->team_value = in->team_value;
+    out->sample_value = sample_values[i];
+    out->speed_kmh = incoming_speed(hit->vel);
+    if (in->playing) {
+        int32_t elapsed = (int32_t)((uint32_t)in->clip_tick - (uint32_t)in->prediction_tick);
+        out->elapsed = elapsed >= 0 ? (float)elapsed : 1000.0f;
+    }
+    return (int)i;
 }
 
 const Ts4Range ts4_timing_baseline[6] = {

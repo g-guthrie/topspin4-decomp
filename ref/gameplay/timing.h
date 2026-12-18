@@ -19,6 +19,25 @@ typedef struct {
 int ts4_receiver_timing(Ts4ReceiverTiming *out, const ball_sample *samples, int count,
                         float local_x, float local_z, uint32_t court_side, int32_t clock);
 
+/* 8869565C..88695898. The caller supplies the player callback result,
+ * the secondary prediction's current tick and the raw sample +0x20 lane. */
+typedef struct {
+    int32_t contact_tick, clip_tick, prediction_tick;
+    uint32_t court_side;
+    float launch_x, callback_value, team_value;
+    uint8_t serving, classic, advanced, baseline, smash, playing;
+} Ts4ContactInput;
+
+typedef struct {
+    float from[3], callback_value, team_value, sample_value, speed_kmh, elapsed;
+    uint8_t flag_57d;
+} Ts4ContactOutput;
+
+/* Returns -1 without writes on a serve or invalid tick. The samples
+ * and sample_values arrays have count entries with consecutive ticks. */
+int ts4_contact_inputs(Ts4ContactOutput *out, const Ts4ContactInput *in,
+                       const ball_sample *samples, const float *sample_values, int count);
+
 typedef struct { float in_start, in_stop, out_start, out_stop; } Ts4Range;
 
 /* fn_881899D8: last range with in_start <= x (else the first), clamped ramp. */

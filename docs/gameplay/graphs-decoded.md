@@ -726,8 +726,8 @@ Still open:
   (VeryGood/Good/Normal/Bad/VeryBad) of `Settings` `761fdece.ShotDef[i].9b182896`. The copy code and the
   grade that selects the row were not traced (section 11, step 4).
 - **Code-written inputs.** *Located (runtime-answers-a R1, C):* `fn_88695640` writes `#1407106c` (S+0x770, the
-  incoming ball speed in km/h), `#be5d458f` (0x768) and `#693eedbe` (0x7D8, frames since the bounce, else 1000) on
-  every non-serve shot, and `#aee2d90b` (0x7D0, PoisonedSlices 1/0) on every shot; `#3c6beee9` (S+0xD84) is set to
+  incoming ball speed in km/h), `#be5d458f` (0x768) on non-serve prediction hits,
+  `#693eedbe` (0x7D8, clip minus prediction tick, negative becomes 1000) only during playback, and `#aee2d90b` (0x7D0, PoisonedSlices 1/0) on every shot; `#3c6beee9` (S+0xD84) is set to
   0 by `fn_886612E0`. `HandAttributeQuality`
   (S+0x74C) has literal stores in `fn_88699xxx`, `fn_886BA254` and `fn_886BD4F0`. Its exact rule (forehand
   or backhand, volley) was not read.

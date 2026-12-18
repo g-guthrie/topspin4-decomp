@@ -12,7 +12,7 @@ Confidence tags: **C** means read from code or data. **I** means inferred.
 
 | item | answer | confidence |
 |---|---|---|
-| R1 (1.10) | **Written.** `fn_88695640` writes S+0x770 (incoming ball speed in km/h), S+0x768, S+0x76C and S+0x7D8 on every non-serve shot evaluation, and S+0x7D0 on every evaluation. The fast-ball term is live. | C |
+| R1 (1.10) | **Written.** `fn_88695640` writes S+0x770 (incoming ball speed in km/h), S+0x768, S+0x76C on non-serve contact hits, S+0x7D8 only with an active clip, and S+0x7D0 on every evaluation. The fast-ball term is live. | C |
 | R2 (3.5) | The clip query **does not filter** on Power/Control. Qualifier sources are outputs: a started clip writes its qualifier values back through bound pointers. The Fatality clips are gated by SwingCategory, the procedures and the fit, not by S+0x3B4/0x3B8. | C (code); I (the exact bound field) |
 | R3 (3.6) | Tolerancy **Up/Down are read** by the swing candidate builder `fn_886C9AC0`, as the box around the clip contact point. XPos/XNeg/ZPos/ZNeg: no reader found. | C (Up/Down read); C scan, I conclusion (X/Z unread) |
 | R4 (1.16) | AimingConfig `+0x94` (`5ed23100`) is **never read**. | C (all access paths enumerated); small residual I |
@@ -84,8 +84,13 @@ term is live.
   | `0x88695818` | `stfs f11,0x104(r31)` | S+0x770 `#1407106c` | \|record velocity (record+0x10)\| × 3.6 (constant at `0x880D1214`): the incoming ball speed in km/h |
   | `0x88695820` | `stfs f10,0xFC(r31)` | S+0x768 `#be5d458f` | `*(*(PC+0x4C)+0x24)+0x64` |
   | `0x88695828` | `stfs f9,0x100(r31)` | S+0x76C | record+0x20 |
-  | `0x88695878` | `stfs f0,0x16C(r31)` | S+0x7D8 `#693eedbe` | frames since the bounce: `*(PC+0x84)+0x10 - sample[*(pred+0x5BC)].tick`. Used when the flag `*(PC+0x84)+0x14` is set. |
-  | `0x88695894` | `stfs f12,0x16C(r31)` | S+0x7D8 | 1000.0 (constant at `0x880D0FAC`), when that flag is clear |
+  | `0x88695878` | `stfs f0,0x16C(r31)` | S+0x7D8 `#693eedbe` | 1000.0 when the signed tick difference is negative |
+  | `0x88695894` | `stfs f12,0x16C(r31)` | S+0x7D8 | nonnegative clip tick minus the current prediction sample tick |
+
+At 0x88695834 a clear clip-playing byte skips **both** stores. The
+previous value survives. The tick comes from the secondary prediction
+at player +0xB8 → +0x88, indexed by +0x5BC. The code does not establish
+that the indexed sample always corresponds to a bounce.
 
 * Writes outside that block, so they also run on serves:
   * `0x88695B60` `stfs f12,0x164(r31)` writes S+0x7D0 `#aee2d90b` = 1.0.
