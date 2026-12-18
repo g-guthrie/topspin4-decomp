@@ -911,7 +911,7 @@ float ball_rng_range(ball_rng *r, float lo, float hi)
     v = r->s2 ^ r->s1;
     u = (float)v * 2.3283064e-10f;                         /* 2^-32 */
     if (u > 1.0f) u = 1.0f;
-    return lo + u * (hi - lo);
+    return fmaf(u, hi - lo, lo);
 }
 
 uint32_t ball_outcome_decide(const ball_outcome_inputs *in, const float target[3], const ball_bounds *bb, ball_rng *rng)

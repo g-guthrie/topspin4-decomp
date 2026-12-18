@@ -2,15 +2,28 @@
 
 #include <math.h>
 
-static float incoming_speed(const float v[3])
+static float vector_length(const float v[3])
 {
     float length2 = v[0]*v[0] + v[1]*v[1] + v[2]*v[2];
     if (length2 > 0) {
         float r = 1.0f / sqrtf(length2);
         r = fmaf(r, fmaf(-0.5f * length2, r*r, 0.5f), r);
-        return (length2 * r) * 3.6f;
+        return length2 * r;
     }
     return 0;
+}
+
+/* 8868E248. A zero tick difference uses one second. Negative times
+ * are not clamped. Both positions are already in world coordinates. */
+Ts4ReachDemand ts4_reach_demand(const float launch[3], const float position[3],
+                                int32_t frame, int32_t launch_frame)
+{
+    float delta[3];
+    for (int i = 0; i < 3; ++i)
+        delta[i] = launch[i] - position[i];
+    float seconds = (float)(int32_t)((uint32_t)frame - (uint32_t)launch_frame) * (1.0f / 60.0f);
+    float metres = vector_length(delta) * 0.01f;
+    return (Ts4ReachDemand){metres, metres / (seconds == 0 ? 1.0f : seconds)};
 }
 
 /* 8865EC70 mirrors both horizontal coordinates. 886600E0 returns a
@@ -36,7 +49,7 @@ int ts4_receiver_timing(Ts4ReceiverTiming *out, const ball_sample *samples, int 
     const ball_sample *hit = &samples[i];
     out->frames_left = (float)(int32_t)((uint32_t)hit->tick - (uint32_t)clock);
     out->lateral_gap_cm = fabsf(hit->pos_cm[2] - local_z);
-    out->speed_kmh = incoming_speed(hit->vel);
+    out->speed_kmh = vector_length(hit->vel) * 3.6f;
     return i;
 }
 
@@ -59,7 +72,7 @@ int ts4_contact_inputs(Ts4ContactOutput *out, const Ts4ContactInput *in,
     out->callback_value = in->callback_value;
     out->team_value = in->team_value;
     out->sample_value = sample_values[i];
-    out->speed_kmh = incoming_speed(hit->vel);
+    out->speed_kmh = vector_length(hit->vel) * 3.6f;
     if (in->playing) {
         int32_t elapsed = (int32_t)((uint32_t)in->clip_tick - (uint32_t)in->prediction_tick);
         out->elapsed = elapsed >= 0 ? (float)elapsed : 1000.0f;

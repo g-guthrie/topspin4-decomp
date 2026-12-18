@@ -31,12 +31,14 @@ class Output(ct.Structure):
     _fields_ += [('flag', ct.c_uint8)]
 
 
-def machine():
+def machine(extra=(), stop=END):
     cpu, word = setup()
     image = Image(ROOT/'orig/54540859/Swing_DLL.dll')
     vectors = Vectors(cpu)
-    for base, size in [(START, END-START), (0x8866FC18, 80), (0x8865E730, 80)]:
-        cpu.mem_map(base & ~4095, 4096)
+    blocks = [(START, stop-START), (0x8866FC18, 80), (0x8865E730, 80), *extra]
+    for page in {p for a, size in blocks for p in range(a & ~4095, a+size, 4096)}:
+        cpu.mem_map(page, 4096)
+    for base, size in blocks:
         for addr in range(base, base+size, 4):
             opcode, = image.words(addr, 4)
             word(addr, opcode)
@@ -65,7 +67,7 @@ def machine():
         cpu.mem_write(args[3], struct.pack('>f', callback_value))
         cpu.reg_write(ppc.UC_PPC_REG_PC, addr+4)
 
-    for a in (CALLBACK, SKIP):
+    for a in ((CALLBACK, SKIP) if stop == END else (CALLBACK,)):
         cpu.hook_add(uc.UC_HOOK_CODE, hook, None, a, a)
 
     callback_value = 0
@@ -91,8 +93,8 @@ def machine():
             cpu.mem_write(addr, struct.pack('>f', -77)*n)
         for reg, val in [(1, 0x1F000), (3, ctx), (4, state+0x66C), (5, world), (6, x.tick)]:
             cpu.reg_write(ppc.UC_PPC_REG_0+reg, val)
-        cpu.emu_start(START, END, count=300)
-        if cpu.reg_read(ppc.UC_PPC_REG_PC) != END:
+        cpu.emu_start(START, stop, count=2500)
+        if cpu.reg_read(ppc.UC_PPC_REG_PC) != stop:
             raise RuntimeError('Unexpected exit')
         origin = struct.unpack('>4f', cpu.mem_read(ball+0x340, 16))
         result = (*origin[:3], *struct.unpack('>4f', cpu.mem_read(state+0x764, 16)),
@@ -102,11 +104,11 @@ def machine():
             if visits != [[obj, samples+48*i, link, 0x1F060, state, x.tick]] or origin[3] != 1:
                 raise AssertionError((visits, origin))
         return result, bool(visits)
-    return replay
+    return replay, cpu, word, image
 
 
 def main(lib):
-    replay = machine()
+    replay, *_ = machine()
     fill = lib.ts4_contact_inputs
     fill.argtypes = [ct.POINTER(Output), ct.POINTER(Input), ct.POINTER(Sample),
                      ct.POINTER(ct.c_float), ct.c_int]

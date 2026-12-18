@@ -147,6 +147,35 @@ angle computation follows the vector polynomial grouping. The replay
 models reciprocal square root with division and does not establish
 hardware rounding on every possible boundary.
 
+### Combined evaluation and random draws (0x88695640)
+
+`ref/gameplay/shot_eval.c` connects the contact lookup, stick flags,
+reach demand and PoisonedSlices checks. On a valid non-serve sample,
+0x8868E320 feeds the player's current world position and frame into
+0x8868E248. It measures displacement from the launch position. Zero
+elapsed ticks use one second, while a negative difference remains signed.
+On serves or invalid samples the earlier contact, stick and demand fields
+survive. The skill check and random draws still run.
+
+| Draw | Generator | Range | Destination |
+|---|---|---|---|
+| 1 | player +0x44 → +0xB4 | −0.3 to 0.3 | S+0x790 |
+| 2 | same | −0.3 to 0.3 | S+0x788 |
+| 3 | same | −0.3 to 0.3 | S+0x780 |
+| 4 | match +0x1C → +0xB4 | 0 to 1 | S+0xD7C |
+
+Each of the first three floats is followed by 1500. The range mapping
+uses a fused multiply-add. The function also copies S+0xA00 to S+0x75C
+and clears six floats from S+0x720 along with S+0xD78, +0xD94 and +0xD98.
+
+Run `python3 tools/check_shot_eval.py` with the local Swing image and
+Unicorn. The replay runs 0x8869565C through the last field write at
+0x88695C28 with synthetic inputs, comparing the output fields and both
+generator states. It tests shared and distinct generator pointers. The
+virtual callback result is supplied and the analyser call is recorded
+without executing its graph. This checks the inputs to subsequent shot
+resolution, not the outgoing ball trajectory.
+
 ### 4.2 Grade block `S+0x66C` (`fn_886629C8`, run per planned shot via `fn_88662B60 -> fn_886629C8`, and from `fn_886AE528 +0x430`)
 
 The portable `ts4_fill_shot` in `ref/gameplay/shot_select.c` takes resolved

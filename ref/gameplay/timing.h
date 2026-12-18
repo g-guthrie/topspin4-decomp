@@ -5,6 +5,10 @@
 
 #include "ball.h"
 
+typedef struct { float metres, metres_per_second; } Ts4ReachDemand;
+Ts4ReachDemand ts4_reach_demand(const float launch[3], const float position[3],
+                                int32_t frame, int32_t launch_frame);
+
 /* Swing 88661B60, state +0xCE0 through +0xD10. */
 typedef struct {
     float basis[4];

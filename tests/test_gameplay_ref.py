@@ -17,6 +17,7 @@ MODELS = {
     "player": ["player.c", "test_player.c"],
     "ball": ["ball.c", "test_ball.c"],
     "shot_select": ["shot_select.c", "test_shot_select.c"],
+    "shot_eval": ["shot_eval.c", "timing.c", "aim.c", "ball.c", "test_shot_eval.c"],
     "player_update": ["shot_select.c", "test_player_update.c"],
     "request_step": ["test_request_step.c"],
     "running_swing": ["shot_select.c", "test_running_swing.c"],
