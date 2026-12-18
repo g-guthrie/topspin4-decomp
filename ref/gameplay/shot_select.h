@@ -359,6 +359,35 @@ int ts4_wood_down(float target[3], const float ref[3], int is_wood);
  * of fn_886872A0.  out[0] = Finesse, out[1] = Medium, out[2] = Powerful. */
 void ts4_tier_flags(const Ts4ShotTree *tree, float power, int out[3]);
 
+/* Swing 886629C8: resolved shot tables, ordered VeryGood to VeryBad. */
+typedef struct {
+    float power[5][2], aiming[5][4], error[5][2];
+    uint32_t config, return_config;
+} Ts4Resolution;
+
+typedef struct {
+    float min_timing, min_angle, max_angle, min_speed, max_speed;
+    uint32_t config;
+} Ts4ServeSpecific;
+
+typedef struct {
+    Ts4ServeSpecific serve;
+    float power[2], aiming[4], error[2];
+    uint32_t config, chosen_shot;
+    float power_factor, control_factor;
+} Ts4ShotBlock;
+
+typedef struct {
+    uint32_t shot, power_grade, control_grade;
+    int serve_phase, serving_team, team, receiver_slot, slot;
+} Ts4GradeInput;
+
+/* Update only the active fields. A null stroke table selects the serve
+ * path. Return the first matching evaluation index, or -1. */
+int ts4_fill_shot(Ts4ShotBlock *block, const Ts4GradeInput *input,
+                  const Ts4Resolution *stroke, const Ts4ServeSpecific *serve,
+                  const uint32_t *evaluation_keys, int count);
+
 /* --- aim ------------------------------------------------------------------ */
 
 /* fn_8869C010, stick mode (0x9E51242B): v = (Stick_Move.Y, 0, -Stick_Move.X);

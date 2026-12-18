@@ -665,3 +665,45 @@ Ts4Aim ts4_aim_auto(const float player_xz[2], const float target_xz[2], const fl
     }
     return a;
 }
+
+/* 8826DD20 / 8826DDF8. Unknown grades get zeros, not the VeryBad row. */
+static int grade_row(uint32_t grade)
+{
+    switch (grade) {
+    case 0x703F56AEu: return 0;
+    case 0xCCB6E1ACu: return 1;
+    case 0x26296DD2u: return 2;
+    case 0xBA667F1Bu: return 3;
+    case 0x555267AAu: return 4;
+    default: return -1;
+    }
+}
+
+int ts4_fill_shot(Ts4ShotBlock *block, const Ts4GradeInput *input,
+                  const Ts4Resolution *stroke, const Ts4ServeSpecific *serve,
+                  const uint32_t *evaluation_keys, int count)
+{
+    if (stroke) {
+        int power = grade_row(input->power_grade);
+        int control = grade_row(input->control_grade);
+        for (int i = 0; i < 2; ++i) {
+            block->power[i] = power < 0 ? 0 : stroke->power[power][i];
+            block->error[i] = control < 0 ? 0 : stroke->error[control][i];
+        }
+        for (int i = 0; i < 4; ++i)
+            block->aiming[i] = control < 0 ? 0 : stroke->aiming[control][i];
+        block->power_factor = power < 0 ? 0 : 1 - 0.25f * power;
+        block->control_factor = control < 0 ? 0 : 1 - 0.25f * control;
+        int returning = input->serve_phase && input->serving_team != input->team &&
+                        input->receiver_slot == input->slot;
+        block->config = returning ? stroke->return_config : stroke->config;
+    } else if (serve) {
+        block->serve = *serve;
+        block->config = serve->config;
+    }
+    block->chosen_shot = input->shot;
+    for (int i = 0; i < count; ++i)
+        if (evaluation_keys[i] == block->config)
+            return i;
+    return -1;
+}

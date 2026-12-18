@@ -96,6 +96,26 @@ The incoming-ball difficulty therefore depends on (distance to reach, available 
 (`gp2.md`: "Ball Difficulty"). I found no direct store of this difficulty into `S.718/0x564`; it can only reach them inside a graph that reads `S.7A8` (binding data).
 
 ### 4.2 Grade block `S+0x66C` (`fn_886629C8`, run per planned shot via `fn_88662B60 -> fn_886629C8`, and from `fn_886AE528 +0x430`)
+
+The portable `ts4_fill_shot` in `ref/gameplay/shot_select.c` takes resolved
+tables. The stroke branch reads Power for the power range and Control for
+both aiming and error. VeryGood, Good, Normal, Bad and VeryBad select
+rows 0–4 and factors 1, 0.75, 0.5, 0.25 and 0. Medium and unknown keys
+write zero ranges and zero factors. VeryBad still copies row 4.
+
+On a serve, only the serve fields and configuration are replaced. If
+the serve record is absent too, the previous configuration survives.
+Both paths update the chosen shot and select the first matching
+evaluation key, clearing the pointer if the search fails.
+
+Run `python3 tools/check_shot_grades.py` with the local Swing image and
+Unicorn. The replay executes 0x886629C8 and all three original lookup
+helpers, comparing the entire 0x188-byte block and evaluation pointer
+for 3,528 synthetic combinations. It stops before the evaluation graph
+runs. The return configuration requires serve phase, an opposing serving
+team and the designated receiver slot simultaneously.
+
+
 `B = S + 0x66C`, `rec = shot_record` (`PC+0xB0`), `T = *(rec+0x10)` (XData record, else self-relative record at `rec+4+0x10`):
 ```
 B+0x50 (2 floats) = pair_lookup(T+0x00,  grade_A = S.3B4)       // fn_8826DD20

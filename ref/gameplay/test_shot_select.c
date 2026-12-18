@@ -42,8 +42,35 @@ static void synth(char *buf, size_t n)
              ts4_crc32("IsSmash"), smash, volley, top_p, top, flat, drop, slice);
 }
 
+static void test_grade_resolution(void)
+{
+    Ts4GradeInput in = {.shot = TS4_ID_SLICE, .power_grade = ts4_crc32("Good"),
+                        .control_grade = ts4_crc32("VeryBad"), .serve_phase = 1,
+                        .serving_team = 1, .receiver_slot = 1, .slot = 1};
+    Ts4Resolution stroke = {.config = 12, .return_config = 13};
+    Ts4ServeSpecific serve = {.max_speed = 200, .config = 14};
+    Ts4ShotBlock block = {0};
+    uint32_t keys[] = {13, 12, 13, 14};
+    stroke.power[1][0] = 25;
+    stroke.aiming[4][2] = 30;
+    stroke.error[4][1] = 35;
+    CHECK(ts4_fill_shot(&block, &in, &stroke, NULL, keys, 4) == 0);
+    CHECK(block.chosen_shot == TS4_ID_SLICE && block.power[0] == 25);
+    CHECK(block.aiming[2] == 30 && block.error[1] == 35);
+    CHECK(block.power_factor == 0.75f && block.control_factor == 0);
+    in.slot = 0;
+    in.control_grade = ts4_crc32("Medium");
+    CHECK(ts4_fill_shot(&block, &in, &stroke, NULL, keys, 4) == 1);
+    CHECK(block.aiming[2] == 0 && block.error[1] == 0 && block.control_factor == 0);
+    CHECK(ts4_fill_shot(&block, &in, NULL, &serve, keys, 4) == 3);
+    CHECK(block.serve.max_speed == 200 && block.power[0] == 25 && block.config == 14);
+    CHECK(ts4_fill_shot(&block, &in, NULL, NULL, keys, 3) == -1);
+    CHECK(block.config == 14 && block.serve.max_speed == 200);
+}
+
 int main(int argc, char **argv)
 {
+    test_grade_resolution();
     CHECK(ts4_crc32("IsTopSpin") == 0xf271f3c8u);
     CHECK(ts4_crc32("DropShot") == TS4_ID_DROPSHOT);
     CHECK(ts4_crc32("IsBaseLine") == 0x82747a4bu);
