@@ -198,6 +198,25 @@ the player recovers (repositions) and while he chases the ball?
    and final trim. It checks dispatch and cursor movement, not which clip
    wins or how it plays.
 
+   **Inside the writers.** A paired request can produce fewer than two
+   records. With an empty layer stack, `0x886E4B70` clears both slots and
+   delegates only the first to `0x886E08E8`. If the group lookup fails,
+   neither slot is valid. The queue replay above supplies writer results,
+   so its two accepted writes are a test input.
+
+   Both writers can call the [matched fallback](../../src/xbox360/animation_layer_fallback.c)
+   at `0x886E0328`. Starting at the top, it saves each layer's slot
+   (+0x6C), releases the layer and shortens the list. It stops at the
+   first time (+0x24) at or below the host limit (+0x18), or the first
+   clip ID other than `0xFFFF`. Older layers below that boundary survive.
+   The calls to `0x886DF020` and `0x886CD668` follow even if nothing was removed.
+
+   `python3 tools/check_animation_layers.py` runs the empty-stack case through
+   both original writers and the group lookup. It separately replays the
+   fallback with synthetic stacks of up to four layers, intercepting its
+   four outgoing calls to check arguments and order. This leaves successful
+   clip assignment and playback unverified.
+
 3. **Behaviour → AmplitudeConfig → type, decoded from Settings.bin (C).** Each AmplitudeConfig
    record starts with a 4-byte prefix: +4 Id, +8 ActionType, +0xC RushRatio, +0x10 bool.
 

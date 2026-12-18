@@ -20192,5 +20192,20 @@
   "symbols": {
    "fn_886BF1C0": 156
   }
+ },
+ {
+  "source": "src/xbox360/animation_layer_fallback.c",
+  "object": "animation_layer_fallback.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "fn_886E0328": 280
+  }
  }
 ]

@@ -21000,6 +21000,10 @@
       "src/xbox360/animation_queue_refresh.c": {
         "status": "Matching",
         "source": "xbox360/animation_queue_refresh.c"
+      },
+      "src/xbox360/animation_layer_fallback.c": {
+        "status": "Matching",
+        "source": "xbox360/animation_layer_fallback.c"
       }
     }
   }

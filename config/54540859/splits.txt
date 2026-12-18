@@ -62154,3 +62154,7 @@ src/xbox360/reposition_behaviour.c:
 src/xbox360/animation_queue_refresh.c:
 	.pdata      start:0x88124940 end:0x88124948
 	.text       start:0x886BF1C0 end:0x886BF25C
+
+src/xbox360/animation_layer_fallback.c:
+	.pdata      start:0x881251A8 end:0x881251B0
+	.text       start:0x886E0328 end:0x886E0440
