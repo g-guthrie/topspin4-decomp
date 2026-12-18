@@ -62150,3 +62150,7 @@ src/xbox360/shot_difficulty_inputs.cpp:
 src/xbox360/reposition_behaviour.c:
 	.pdata      start:0x88123DB0 end:0x88123DB8
 	.text       start:0x8868C218 end:0x8868C394
+
+src/xbox360/animation_queue_refresh.c:
+	.pdata      start:0x88124940 end:0x88124948
+	.text       start:0x886BF1C0 end:0x886BF25C

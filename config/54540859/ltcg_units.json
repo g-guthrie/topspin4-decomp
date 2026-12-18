@@ -20177,5 +20177,20 @@
   "symbols": {
    "fn_8868C218": 380
   }
+ },
+ {
+  "source": "src/xbox360/animation_queue_refresh.c",
+  "object": "animation_queue_refresh.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "fn_886BF1C0": 156
+  }
  }
 ]

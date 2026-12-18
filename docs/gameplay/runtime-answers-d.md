@@ -179,6 +179,25 @@ the player recovers (repositions) and while he chases the ball?
    * `0xA396BE25`: nothing is set (valid = 0).
 2. **The caller `fn_886BEEE8` (C).** At 0x886BEFA4 it calls `fn_88691B38` only when sprint == 0 and
    r28 < r27. For Repositioning it uses obj+0x2C instead of +0x28 when S+0xA2D is clear.
+   **Queue dispatch.** The [matched caller](../../src/xbox360/animation_queue_refresh.c)
+   at `0x886BF1C0` always refreshes the queue. A change to either S+0x38C or
+   S+0x394 (baseline/volley) requests a paired write unless the **AnimationBehavior**
+   ID is `0x13F624D9` (entry 0). Rush entries 10 and 13 use `0x550171D1` here.
+   These are distinct from the outer behaviour IDs below. Both fields are
+   sampled again after refresh to update the cached pair.
+
+   With a valid table index, a paired request or a nonzero queue byte +5
+   calls `0x886E4B70` once with adjacent slots, wrapping slot 19 to 0.
+   Otherwise `0x886E08E8` runs twice. A rejected single write leaves the
+   cursor unchanged, so the second attempt uses the same slot. Sprint skips
+   the amplitude clamp but does not itself request a paired write.
+
+   Run `python3 tools/check_animation_queue.py` with the local Swing image.
+   The replay runs the gate, dispatch and speed selection with a synthetic
+   ActionRepositioning configuration. It substitutes the clamp, clip writers
+   and final trim. It checks dispatch and cursor movement, not which clip
+   wins or how it plays.
+
 3. **Behaviour → AmplitudeConfig → type, decoded from Settings.bin (C).** Each AmplitudeConfig
    record starts with a 4-byte prefix: +4 Id, +8 ActionType, +0xC RushRatio, +0x10 bool.
 

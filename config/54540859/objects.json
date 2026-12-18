@@ -20996,6 +20996,10 @@
       "src/xbox360/reposition_behaviour.c": {
         "status": "Matching",
         "source": "xbox360/reposition_behaviour.c"
+      },
+      "src/xbox360/animation_queue_refresh.c": {
+        "status": "Matching",
+        "source": "xbox360/animation_queue_refresh.c"
       }
     }
   }

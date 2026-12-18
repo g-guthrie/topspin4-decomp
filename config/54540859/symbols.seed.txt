@@ -36029,3 +36029,4 @@ fn_881795F0 = .text:0x881795F0; // type:function size:0xA4
 fn_88179698 = .text:0x88179698; // type:function size:0xA8
 fn_8868E248 = .text:0x8868E248; // type:function size:0xD8
 fn_8868C218 = .text:0x8868C218; // type:function size:0x17C
+fn_886BF1C0 = .text:0x886BF1C0; // type:function size:0x9C
