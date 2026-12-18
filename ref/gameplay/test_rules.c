@@ -313,8 +313,44 @@ static void test_point_judge(void)
     CHECK(!rules_judge_stop(&in, &e) && !e.reason);
 }
 
+static void test_reason_scoring(void)
+{
+    rules_state rs;
+    rules_init(&rs, &best_of_three, 0);
+    CHECK(rules_point_winner(0xC9238771u, 1, 0) == -1);
+    CHECK(rules_point_winner(0x3C1D5115u, 0, 0) == 1);
+    CHECK(rules_point_winner(0x22703895u, 1, 1) == 0);
+    unsigned ev = rules_score_reason(&rs, 0xC222A5E0u, 0, 0, true, false, 0);
+    CHECK(ev == RULES_EV_FAULT && rs.second_serve);
+    ev = rules_score_reason(&rs, 0xC9238771u, 0, 0, true, false, 0x8F903DFBu);
+    CHECK(ev == RULES_EV_LET && rs.second_serve);
+    ev = rules_score_reason(&rs, 0xC9238771u, 0, 0, true, false, 0);
+    CHECK(ev == RULES_EV_LET && !rs.second_serve);
+    ev = rules_score_reason(&rs, 0xC222A5E0u, 0, 0, true, true, 0);
+    CHECK((ev & RULES_EV_POINT) && !(ev & RULES_EV_FAULT) && rs.winner == 1);
+
+    rules_init(&rs, &best_of_three, 0);
+    for (int i = 0; i < 6; ++i) {
+        win_game(&rs, 0);
+        win_game(&rs, 1);
+    }
+    for (int i = 0; i < 12; ++i)
+        rally(&rs, i & 1);
+    rally(&rs, 0);
+    CHECK(rs.tb_serve_switches == 7);
+    rally(&rs, 0);
+    CHECK(rs.cur_set == 1 && rs.server == 1 && rs.tb_serve_switches == 0);
+    CHECK(rs.tb_changeovers == 2);
+    for (int i = 0; i < 5; ++i)
+        win_game(&rs, 0);
+    int last_server = rs.server;
+    win_game(&rs, 0);
+    CHECK(rs.match_over && rs.server == last_server);
+}
+
 int main(void)
 {
+    test_reason_scoring();
     test_end_tick();
     test_point_judge();
     {

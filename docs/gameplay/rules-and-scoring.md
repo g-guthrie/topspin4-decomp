@@ -322,11 +322,11 @@ endsChanged = ends != previous ends                              # B30+0x94
   alternate point by point; since that team receives every other game, `t` changes by 2 and each
   partner keeps the same court for the set). This is the standard doubles order.
 
-**Quirk [V formula, U whether intended]:** the last point of a game is never counted
-in the switch counter (points are already reset), so the first server of the next
-set after a tie-break depends on how many points the tie-break lasted, and does
-not always equal "the player who received first in the tie-break". The reference
-implementation reproduces the decoded formula.
+**Set boundary.** StartSet clears the serve-switch count at 0x8865C63C
+but preserves the ends-change count. After an 8–6 tie-break the seventh
+serve switch therefore no longer contributes to the next set's first
+server. At match end 0x88676AF0 returns before rotating the server or
+changing ends. The last server and serve side remain visible.
 
 ### 4.7 Serve rules (`0x8866A1C8` + `0x88669878`) [V]
 
@@ -375,6 +375,22 @@ Consequences:
   `B30+0x7C`, except reasons `Miss` and `0x79EE9B03` (winner = the other player),
   `ServiceMissBall` (`0x3C1D5115`, the last-hitter value is inverted first),
   `Withdrawal` (winner = 1 - loser stored at `B44+0x64`) and `Let` (-1) [V].
+
+**Reason-to-score replay.** `rules_score_reason` takes the point-end
+reason and last hitter, plus the serve phase, judging-disabled byte
+and ball mode. The fault check uses the judging-disabled byte. The
+second-serve carryover uses the net-cord state independently of the
+reason. The simpler `rules_end_point` API assumes normal judging and
+a net cord for a let.
+
+Run `python3 tools/check_point_score.py` with Unicorn and the local
+Swing image. The replay executes the original winner, point, game, set,
+server rotation, display and publication routines. It supplies storage
+and skips the progress fraction and two unrelated shot-record resets.
+It compares individual outcomes and consecutive synthetic rally results
+through five completed best-of-three scoring sequences. Withdrawal is
+checked at winner selection only. These are scoring tests without live
+players or rendering.
 
 #### Controller stop and point-end priority
 

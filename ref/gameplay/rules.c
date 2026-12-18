@@ -74,6 +74,7 @@ int rules_display(const rules_state *rs, int player) { return rs->p[player].disp
 /* fn_8865C578: begin the set rs->cur_set. */
 static void start_set(rules_state *rs)
 {
+    rs->tb_serve_switches = 0;  /* 8865C63C resets +0x1C only. */
     if (rs->cfg.final_set_super_tb && rs->cfg.num_sets - 1 == rs->cur_set) {
         rs->tiebreak = true;
         rs->super_tiebreak = true;
@@ -213,7 +214,8 @@ void rules_init(rules_state *rs, const rules_config *cfg, int first_server)
 }
 
 /* fn_8866A1C8 + fn_88669878: handle the end of a point. */
-unsigned rules_end_point(rules_state *rs, rules_end_kind kind, int winner)
+static unsigned score_point(rules_state *rs, rules_end_kind kind, int winner,
+                            bool judging_disabled, bool net_cord)
 {
     unsigned ev = 0;
     bool award = true;
@@ -224,7 +226,7 @@ unsigned rules_end_point(rules_state *rs, rules_end_kind kind, int winner)
         return 0;
 
     if (kind == RULES_END_SERVE || let) {
-        fault = !let && winner != -1 && winner != rs->server;
+        fault = !judging_disabled && !let && winner != -1 && winner != rs->server;
         if (fault)
             award = rs->second_serve || rs->cfg.single_serve;
         else
@@ -233,7 +235,7 @@ unsigned rules_end_point(rules_state *rs, rules_end_kind kind, int winner)
 
     if (award) {
         ev |= add_point(rs, winner);
-        if (update_server_and_ends(rs))
+        if (!rs->match_over && update_server_and_ends(rs))
             ev |= RULES_EV_CHANGE_ENDS;
         refresh_display(rs);
         rs->winner = winner;
@@ -250,11 +252,47 @@ unsigned rules_end_point(rules_state *rs, rules_end_kind kind, int winner)
     /* fn_88669878: serve-number bookkeeping */
     if (fault && !rs->second_serve && !rs->cfg.single_serve)
         rs->second_serve = true;
-    else if (rs->second_serve && let && !fault && !rs->cfg.single_serve)
+    else if (rs->second_serve && net_cord && !fault && !rs->cfg.single_serve)
         rs->second_serve = true;
     else
         rs->second_serve = false;
     return ev;
+}
+
+unsigned rules_end_point(rules_state *rs, rules_end_kind kind, int winner)
+{
+    return score_point(rs, kind, winner, false, kind == RULES_END_LET);
+}
+
+int rules_point_winner(uint32_t reason, int last_hitter, int withdrawal_loser)
+{
+    switch (reason) {
+    case 0x22703895u: return other(withdrawal_loser);
+    case 0xC9238771u: return -1;
+    case 0xC222A5E0u: /* Miss */
+    case 0x79EE9B03u:
+    case 0x3C1D5115u: /* ServiceMissBall */
+        return other(last_hitter);
+    default: return last_hitter;
+    }
+}
+
+unsigned rules_score_reason(rules_state *rs, uint32_t reason, int last_hitter,
+                            int withdrawal_loser, bool serve_phase,
+                            bool judging_disabled, uint32_t ball_mode)
+{
+    if (reason == 0x22703895u) {
+        if (withdrawal_loser != 0 && withdrawal_loser != 1)
+            return 0;
+        return rules_withdraw(rs, withdrawal_loser);
+    }
+    if (last_hitter != 0 && last_hitter != 1)
+        return 0;
+    int winner = rules_point_winner(reason, last_hitter, withdrawal_loser);
+    rules_end_kind kind = winner == -1 ? RULES_END_LET :
+                          (serve_phase ? RULES_END_SERVE : RULES_END_RALLY);
+    bool cord = serve_phase && (ball_mode == 0x8F903DFBu || ball_mode == 0x02315629u);
+    return score_point(rs, kind, winner, judging_disabled, cord);
 }
 
 /* fn_8866A1C8, forced-end branch: the loser forfeits the whole match. */

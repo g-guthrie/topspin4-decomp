@@ -128,6 +128,13 @@ void rules_init(rules_state *rs, const rules_config *cfg, int first_server);
 /* fn_8866A1C8 (OnPointEnd). Returns RULES_EV_* bits. */
 unsigned rules_end_point(rules_state *rs, rules_end_kind kind, int winner);
 
+/* 8865C308 and ordinary 8866A1C8 scoring. Let has no winner.
+ * Supply the reason and ball mode independently for serve bookkeeping. */
+int rules_point_winner(uint32_t reason, int last_hitter, int withdrawal_loser);
+unsigned rules_score_reason(rules_state *rs, uint32_t reason, int last_hitter,
+                            int withdrawal_loser, bool serve_phase,
+                            bool judging_disabled, uint32_t ball_mode);
+
 /* fn_8866A1C8 withdrawal branch (reason "Withdrawal"). */
 unsigned rules_withdraw(rules_state *rs, int loser);
 
