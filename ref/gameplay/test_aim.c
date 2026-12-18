@@ -16,8 +16,28 @@ static void square(Ts4Quad *q, float x0, float x1, float h)
     q->c[2] = (Ts4Pt){x1, -h}; q->c[3] = (Ts4Pt){x1, h};
 }
 
+static void test_shot_flags(void)
+{
+    Ts4StickArc arcs[] = {{0, 100}, {90, 100}, {-90, 100}, {180, 100}};
+    Ts4StickFlags f = ts4_stick_flags(0, 0.49f, 0, arcs, 0.5f);
+    CHECK(f.neutral && !f.side && !f.long_shot && !f.short_shot);
+    f = ts4_stick_flags(0, 0.5f, 0, arcs, 0.5f);
+    CHECK(!f.neutral && f.long_shot && !f.short_shot);
+    f = ts4_stick_flags(0, 0.5f, 0xA2EDA1E7u, arcs, 0.5f);
+    CHECK(!f.neutral && !f.long_shot && f.short_shot);
+    f = ts4_stick_flags(1, 1, 0, arcs, 0.5f);
+    CHECK(f.long_shot && f.side && f.side_a && !f.side_b);
+    f = ts4_stick_flags(-1, 1, 0, arcs, 0.5f);
+    CHECK(f.long_shot && f.side && !f.side_a && f.side_b);
+    Ts4AimSkill skills[] = {{0x55568E39u, 0.5f}, {0x55568E39u, 0.75f}};
+    CHECK(!ts4_poisoned_slices(2, 0, 0xFC6F57A1u, skills, 1));
+    CHECK(ts4_poisoned_slices(2, 0, 0xFC6F57A1u, skills, 2));
+    CHECK(!ts4_poisoned_slices(2, 0x029EAAF4u, 0xFC6F57A1u, skills, 2));
+}
+
 int main(int argc, char **argv)
 {
+    test_shot_flags();
     static Ts4AimConfig cfg;
     Ts4Pt p;
     float ax, ay;

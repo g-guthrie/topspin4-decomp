@@ -18,6 +18,20 @@
 
 typedef struct { float x, z; } Ts4Pt;
 
+/* 88695898: four independent arc tests in degrees. Width is the
+ * entire arc, not the angle on either side of the centre. */
+typedef struct { float centre, width; } Ts4StickArc;
+typedef struct {
+    float long_shot, short_shot, side, neutral, side_a, side_b;
+} Ts4StickFlags;
+
+Ts4StickFlags ts4_stick_flags(float x, float y, uint32_t court_side,
+                              const Ts4StickArc arcs[4], float dead_zone);
+
+typedef struct { uint32_t key; float value; } Ts4AimSkill;
+int ts4_poisoned_slices(int mode, uint32_t phase, uint32_t shot,
+                        const Ts4AimSkill *skills, int count);
+
 /* One aim quad: c0 short/z-, c1 short/z+, c2 deep/z-, c3 deep/z+. */
 typedef struct { Ts4Pt c[4]; } Ts4Quad;
 

@@ -161,3 +161,100 @@ int ts4_aim_load(const char *path, Ts4AimConfig *out, int max)
     fclose(f);
     return n;
 }
+
+/* 8817B3F8 / 8817B500. Group the Taylor terms like the three VMX dot
+ * products. Rounding at each multiply matters near the arc boundaries. */
+static float rounded_product(float a, float b)
+{
+    volatile float result = a * b;
+    return result;
+}
+
+static float dot4(const float a[4], const float b[4])
+{
+    float sum = 0;
+    for (int i = 0; i < 4; ++i)
+        sum += rounded_product(a[i], b[i]);
+    return sum;
+}
+
+static float stick_trig(float angle, int sine)
+{
+    static const float terms[2][12] = {
+        {1, -0.5f, 0.0416666679f, -0.00138888892f, 2.48015876e-5f, -2.755732e-7f,
+         2.08767581e-9f, -1.14707454e-11f, 4.77947726e-14f, -1.56192068e-16f,
+         4.11031759e-19f, -8.89679096e-22f},
+        {1, -0.166666672f, 0.00833333377f, -0.000198412701f, 2.75573188e-6f, -2.50521079e-8f,
+         1.60590444e-10f, -7.64716361e-13f, 2.81145736e-15f, -8.22063508e-18f,
+         1.95729415e-20f, -3.8681703e-23f}
+    };
+    float shifted = angle + 3.14159274f;
+    float turns = truncf(fabsf(shifted) * 0.15915494f);
+    float x = fmaf(-turns, 6.28318548f, fabsf(shifted)) - 3.14159274f;
+    if (shifted < 0)
+        x = -x;
+    float p[4] = {1, x, x*x, x*x*x};
+    for (int i = 0; i < 4; ++i) {
+        p[i] *= p[i];
+        if (sine)
+            p[i] *= x;
+    }
+    float eighth = p[3] * (sine ? x : x*x);
+    float part[3];
+    for (int j = 0; j < 3; ++j) {
+        part[j] = dot4(p, terms[sine]+4*j);
+        for (int i = 0; i < 4; ++i)
+            p[i] *= eighth;
+    }
+    return part[0] + (part[1] + part[2]);
+}
+
+/* 88189630. The small offset in the square root is present in Swing. */
+static float stick_angle(float x)
+{
+    static const float a[] = {-0.058063675f, -0.41861972f, 0.22480115f, 2.1733725f};
+    static const float b[] = {0.61657274f, 4.2969651f, -1.1894282f, -6.5378485f};
+    static const float c[] = {-1.3692656f, -4.481793f, 1.4181067f, 5.4817924f};
+    float u = fabsf(x), square = x*u, cube = square*x;
+    float d = (x-square) / sqrtf(1.0f + TS4_FLT_EPSILON - u);
+    float weights[] = {d*cube, d, x*cube, x}, poly[4];
+    for (int i = 0; i < 4; ++i)
+        poly[i] = fmaf(u, fmaf(u, a[i], b[i]), c[i]);
+    return 1.57079637f - dot4(poly, weights);
+}
+
+Ts4StickFlags ts4_stick_flags(float x, float y, uint32_t court_side,
+                              const Ts4StickArc arcs[4], float dead_zone)
+{
+    if (court_side == 0xA2EDA1E7u)
+        y = -y;
+    if (fmaf(y, y, x*x) < dead_zone*dead_zone)
+        return (Ts4StickFlags){.neutral = 1};
+    float length2 = rounded_product(x, x) + rounded_product(y, y);
+    if (length2 > 0) {
+        float r = 1.0f / sqrtf(length2);
+        r = fmaf(r, fmaf(-0.5f * length2, r*r, 0.5f), r);
+        x *= r;
+        y *= r;
+    }
+    const float radians = 0.0174532924f;
+    int hit[4];
+    for (int i = 0; i < 4; ++i) {
+        float angle = arcs[i].centre * radians;
+        float dot = rounded_product(x, stick_trig(angle, 1)) + rounded_product(y, stick_trig(angle, 0));
+        hit[i] = 2 * stick_angle(dot) < arcs[i].width * radians;
+    }
+    return (Ts4StickFlags){hit[0], hit[3], hit[1] || hit[2], 0, hit[1], hit[2]};
+}
+
+/* Swing 88695AC8. The skill lookup keeps scanning after a weak match. */
+int ts4_poisoned_slices(int mode, uint32_t phase, uint32_t shot,
+                        const Ts4AimSkill *skills, int count)
+{
+    if (mode != 2 || phase == 0x029EAAF4u || shot != 0xFC6F57A1u)
+        return 0;
+    for (int i = 0; i < count; ++i)
+        if (skills[i].key == 0x55568E39u && skills[i].value > 0.5f)
+            return 1;
+    return 0;
+}

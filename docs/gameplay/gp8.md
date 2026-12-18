@@ -116,6 +116,37 @@ It supplies the virtual callback result, verifies its arguments and
 compares the incoming fields with `ts4_contact_inputs` on synthetic
 samples. It stops before the stick direction tests.
 
+### Stick direction and PoisonedSlices flags
+
+After a successful contact lookup, 0x88695898 reads S+0x430 and S+0x434.
+Court tag 0xA2EDA1E7 negates the second component. A squared magnitude
+strictly below the squared radius at tuning +0x5C sets only S+0x700.
+Equality still runs the four angle tests. Each centre and full width
+pair at +0x3C through +0x58 is in degrees. The reference direction is
+(sin centre, cos centre). Twice the angular separation must be strictly
+less than the width. Overlapping arcs can therefore set multiple flags.
+
+| Arc | Output |
+|---|---|
+| 0 | Long at S+0x6F4 |
+| 1 | Side at S+0x6FC and S+0x704 |
+| 2 | Side at S+0x6FC and S+0x708 |
+| 3 | Short at S+0x6F8 |
+
+At 0x88695AC8, S+0x7D0 becomes one only in mode 2 outside EndOfPoint
+when the team shot is Slice and the indexed player's PoisonedSlices
+skill exceeds 0.5. A weak duplicate does not prevent a later match.
+All other cases write zero. This check also runs when the earlier
+incoming-ball and stick tests were skipped.
+
+Run `python3 tools/check_stick_flags.py` with Unicorn and the local
+Swing image. It replays the two blocks separately, including the three
+angle helpers and the skill lookup. It supplies synthetic tuning and
+does not execute the intervening world-position update. The portable
+angle computation follows the vector polynomial grouping. The replay
+models reciprocal square root with division and does not establish
+hardware rounding on every possible boundary.
+
 ### 4.2 Grade block `S+0x66C` (`fn_886629C8`, run per planned shot via `fn_88662B60 -> fn_886629C8`, and from `fn_886AE528 +0x430`)
 
 The portable `ts4_fill_shot` in `ref/gameplay/shot_select.c` takes resolved
