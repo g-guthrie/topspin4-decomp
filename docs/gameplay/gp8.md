@@ -87,11 +87,17 @@ Unnamed loaded hashes remain (about 25, list reproducible with `anhash.pkl`-styl
 
 ### 4.1 ShotDifficulty analyser inputs (`fn_8868E248`, called per ball sample from `fn_8868FCC0` and from `fn_8868E320` for the current one)
 ```
-d_m   = | S.player_pos(+0xE30 vec4) - sample_pos | * pool[0x1BC]          // pool+0x1BC = 0.01   (cm -> m)
-t     = (sample_tick - clock->0x68 ... as int) * pool[0xE0]               // pool+0xE0  = 1/60   (ticks -> s); if t == 0 then t = pool[0] = 1.0
+d_m   = | S.launch_pos(+0xE30 vec4) - sample_pos | * pool[0x1BC]          // pool+0x1BC = 0.01   (cm -> m)
+t     = (sample_tick - team->state->launch_frame) * pool[0xE0]               // pool+0xE0  = 1/60   (ticks -> s); if t == 0 then t = pool[0] = 1.0
 S.7A0 = d_m;  S.7A4 = d_m / t        // distance (m) and required speed (m/s)
 fn_8890E988(PC+0x154)                // ShotDifficulty analyser; its output (read back at S.7A8, S.764 by fn_8868FCC0) is "Ball Difficulty"
 ```
+The 216-byte routine matches in `src/xbox360/shot_difficulty_inputs.cpp`.
+It uses the first three components, refines a reciprocal square root once
+and selects zero for a zero squared distance. The time fallback applies
+only to equality with zero. The combined replay below checks elapsed
+ticks of −1, 0, 1, 30 and 60 against the original code.
+
 The incoming-ball difficulty therefore depends on (distance to reach, available time) only (plus whatever the graph adds); the same value feeds swing selection
 (`gp2.md`: "Ball Difficulty"). I found no direct store of this difficulty into `S.718/0x564`; it can only reach them inside a graph that reads `S.7A8` (binding data).
 

@@ -20147,5 +20147,20 @@
    "fn_881795F0": 164,
    "fn_88179698": 168
   }
+ },
+ {
+  "source": "src/xbox360/shot_difficulty_inputs.cpp",
+  "object": "shot_difficulty_inputs.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "fn_8868E248": 216
+  }
  }
 ]

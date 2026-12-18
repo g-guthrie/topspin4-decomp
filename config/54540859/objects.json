@@ -20988,6 +20988,10 @@
       "src/xbox360/analyser_interpolate.c": {
         "status": "Matching",
         "source": "xbox360/analyser_interpolate.c"
+      },
+      "src/xbox360/shot_difficulty_inputs.cpp": {
+        "status": "Matching",
+        "source": "xbox360/shot_difficulty_inputs.cpp"
       }
     }
   }

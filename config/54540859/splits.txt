@@ -62142,3 +62142,7 @@ src/xbox360/analyser_extrema.c:
 src/xbox360/analyser_interpolate.c:
 	.text       start:0x881795F0 end:0x88179694
 	.text       start:0x88179698 end:0x88179740
+
+src/xbox360/shot_difficulty_inputs.cpp:
+	.pdata      start:0x88123E90 end:0x88123E98
+	.text       start:0x8868E248 end:0x8868E320

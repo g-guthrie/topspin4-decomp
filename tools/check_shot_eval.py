@@ -140,7 +140,7 @@ def check(lib):
     cases = 0
     for tick, serving, side, stick, frames, shared, seed, skill_value in product(
             [101, 104], [0, 1], [0, 0xA2EDA1E7], [(0, 0), (1, 1), (0, -1)],
-            [-1, 0, 60], [False, True], [(0, 0), (0x12345678, 0x9ABCDEF1), (0xFFFFFFFF, 3)], [0.5, 0.75]):
+            [-1, 0, 1, 30, 60], [False, True], [(0, 0), (0x12345678, 0x9ABCDEF1), (0xFFFFFFFF, 3)], [0.5, 0.75]):
         visits.clear()
         data = (Sample*2)(Sample(100, (7, 8, 9)), Sample(101, (-900, 11, 12), (3, 4, 0)))
         values = (F*2)(1, 2)
