@@ -20162,5 +20162,20 @@
   "symbols": {
    "fn_8868E248": 216
   }
+ },
+ {
+  "source": "src/xbox360/reposition_behaviour.c",
+  "object": "reposition_behaviour.obj",
+  "context": [
+   "src/xbox360/pp1_pool_primer.c"
+  ],
+  "flags": [
+   "/Oc"
+  ],
+  "no_include": false,
+  "include": [],
+  "symbols": {
+   "fn_8868C218": 380
+  }
  }
 ]

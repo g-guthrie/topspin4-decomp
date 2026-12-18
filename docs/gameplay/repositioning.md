@@ -80,11 +80,18 @@ court) while mode 2 lasts.
 
 `fn_8868C218(R, mode)` (called by both singles deciders): the locomotion scale `anim+0x41C` = 1.0,
 or, at the net (x > -500) with RB, graph `R+0x128` runs and `anim+0x41C = S+0x39C`
-(`AnimationSelection.Movement.#98bb2ce3`, VolleySpeedCoef 1.15; OPEN 3.1, GE1). Behind -500 the
-behaviour is 2 for mode 2 and 0 otherwise; at the net it is 0. When the behaviour changes, at most
-once every **5 frames** (`/7440a9da`), it raises one `BehaviorTransitionState` flag: 0 ->
-`#65e3cf11` (S+0xFA0), 1 -> `#7582f708` (S+0xFA1), 2 -> **`Rush`** (S+0xFBD). That flag drives the
-animation behaviour graph (BehaviorSettings).
+(`AnimationSelection.Movement.#98bb2ce3`, VolleySpeedCoef 1.15; OPEN 3.1, GE1). At or behind −500 cm, mode 2 selects Rush. Every other case
+selects base, including mode 1. The speed adjustment runs even when a transition is blocked.
+
+The matched [behaviour switch](../../src/xbox360/reposition_behaviour.c) requires a changed
+behaviour and `current_frame > last_change + delay`. With `/7440a9da` set to 5, a change
+at frame 100 permits the next change at **106**. It records the frame and raises
+`#65e3cf11` (S+0xFA0) for base or `Rush` (S+0xFBD) for mode 2. The store for mode 1
+(S+0xFA1) is unreachable through this selector. This function does not clear previous flags.
+
+Run `python3 tools/check_reposition_behaviour.py` to replay the original switch with
+synthetic inputs. It supplies the speed graph result and checks the graph call, locomotion
+scale, transition flags, behaviour and timestamp. It does not test downstream clip playback.
 
 ### 3.2 AI: fn_886BADA0 + fn_886A3DF0 (C + D)
 

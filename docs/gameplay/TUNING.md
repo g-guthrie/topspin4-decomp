@@ -126,7 +126,7 @@ Surfaces do not change ball physics; a per-surface bounce needs a code hook (sur
 | walk vs run override | table PT+0x34C | `02_PlayerSettings.yaml` |
 | reach | `ReachBall` 8.0 / 300.0 (GE2: no code reader of DoubleSettings 0xC24..0xC54 found, repositioning.md s4; I: unused) | `08_DoubleSettings.yaml` |
 | no-drift-wide rule | 40 frames, 100 cm off centre (x 1.0), sideways 60-120 deg | `04_RepositioningSettings.yaml` `/29eac4a0/35f11e7b` (0xAA4), `/29eac4a0/d446f64c` (0xAA8); TU1 adds `/29eac4a0/e26ae391` (latched form); angles are code constants (OPEN 6.5) |
-| RB fast reposition zone | x > -500 cm, events every 5 frames | `04_RepositioningSettings.yaml` `/RepositioningPointSettings/8154a27b` (0xA98), `/7440a9da` (0xA8C) |
+| RB fast reposition zone | x > -500 cm, transition gap > 5 frames | `04_RepositioningSettings.yaml` `/RepositioningPointSettings/8154a27b` (0xA98), `/7440a9da` (0xA8C) |
 | RB near-net speed scale | 1.15 | graph 37 `VolleySpeedCoef` (CONST; writes S+0x39C, whose State image starts at 1.0) |
 | repositioning points (singles) | net (300, hit_z/6), baseline (1300, -hit_z/12); play mode 1: x from `/RepositioningPointSettings/00fb8872`, `/2c987b2e` | graph 116 `RepositioningPointSingle`; `04_RepositioningSettings.yaml` (file 0xA64/0xA68); `data/gameplay/repositioning.yaml` |
 | human net-rush rule | baseline box x -1100..-700, z -400..400; stick within 40 deg; net point farther than 175 cm (AI: arrived within 175 cm); no event under 20 frames | `04_RepositioningSettings.yaml` `/bad7533a/*`, `/324f5246`, `/0081913b`, `/98294782` (file 0x9E4..0xAAC) |

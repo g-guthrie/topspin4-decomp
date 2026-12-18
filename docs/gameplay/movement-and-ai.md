@@ -483,7 +483,7 @@ a free frame: he leaves the volley clip on whatever direction was latched at N-2
 | stick → RequiredMove → request | 0 frames | code order | `fn_886C15A0` | C |
 | input sampling vs. gameplay step | 0 frames inside the module (mapper before step); pad driver order open | code order | `fn_886C27F8` | C / open (R18) |
 | speed override hysteresis | 0.4 | hard-coded | pool+0x118, `lo_override_update` | C |
-| behaviour (Rush) flag | at most every 5 frames | data `7440a9da` | repositioning s3.1 | C + D |
+| behaviour (Rush) flag | minimum 6 frames between changes | data `7440a9da` | repositioning s3.1 | C + D |
 | Mover velocity | 3-frame mean (planner's view only) | hard-coded | `fn_8866CDC8` | C |
 | root track | one sample about every 4 frames, linear in between | clip data | `fn_88644CE8` | C + D |
 | pose cross-fade | linear, 30 clip frames | hard-coded (0x880D139C) | `fn_886D89E8`, writer `fn_886D1490` | C (R16) |

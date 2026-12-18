@@ -1,22 +1,10 @@
-/* nmo8 2026-12-02: still 2 off on LTCG (fneg vs lwz). Tried Z pointer copies, a vector pointer, a pc local, address-taken lim, pos first, negate at the compare. /O1 and /Os give 78; /Ob0 gives 2. */
-/* agP 2026-11-19: pointer locals for at_net_depth / pc->state (no volatile): 3 off both routes; volatile version stays 2. */
-/* agentA2 2026-11-18: still 2 (LTCG): lim=0 init then assign, block-local d with lim=-d, pc copy local; volatile lim 78. */
-/* NEAR MISS fn_8868C218 repositioning behaviour switch: 2 off (same size 0x17C), LTCG + pp1_pool_primer.c, /Oc.
- * Volatile reads of at_net_depth and of r->pc->state fix the load order (was 3 off); the target still schedules
- * the fneg before the state-pointer lwz, ours after. Behaviour unchanged by the volatile casts. */
-/* Swing_DLL.xex 0x8868C218: switch the repositioning behaviour (0 base, 2 net rush) and raise its one-shot flag. */
 typedef unsigned char ts4_u8;
 typedef unsigned int ts4_u32;
-typedef struct { float v[4]; } Ts4V4;
-#include "../ts4_vector.h"
+#include "ts4_vector.h"
 
 extern const float g_ts4_script_constants[];
 void ts4_loop_call_seq_u32_off2c_8890E988(void *list);
 
-struct Ts4BhState {
-    ts4_u8 pad_000[0x39C]; float speed_39c;
-    ts4_u8 pad_3a0[0x540]; ts4_u8 req_fast_repos_dummy[0];
-};
 struct Ts4BhPS {
     ts4_u8 pad_000[0x39C]; float speed_39c;
     ts4_u8 pad_3a0[0x4E2 - 0x3A0]; ts4_u8 req_fast_repos;
@@ -39,7 +27,14 @@ struct Ts4BhRepos {
     ts4_u8 pad_04c[0xDC]; ts4_u8 list_128[4];
 };
 
-void ts4_repositioning_set_behaviour_8868C218(struct Ts4BhRepos *r, int mode)
+#ifdef _MSC_VER
+void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#endif
+
+/* Set the locomotion scale on each call. Only a delayed change of
+ * behaviour raises a transition flag (base or net rush). */
+void fn_8868C218(struct Ts4BhRepos *r, int mode)
 {
     struct Ts4BhPC *pc = r->pc;
     struct Ts4BhSettings *set;
@@ -56,8 +51,13 @@ void ts4_repositioning_set_behaviour_8868C218(struct Ts4BhRepos *r, int mode)
         set = world->settings;
     }
     {
-        float lim = -*(volatile float *)&set->at_net_depth;
-        pos = (*(struct Ts4BhPS *volatile *)&r->pc->state)->local_position;
+        struct Ts4BhPC *owner = r->pc;
+        float lim = -set->at_net_depth;
+#ifdef _MSC_VER
+        /* Keep the depth negation ahead of the state load. No CPU fence. */
+        _ReadWriteBarrier();
+#endif
+        pos = owner->state->local_position;
         at_net = pos.v[0] > lim;
     }
     if (at_net) {

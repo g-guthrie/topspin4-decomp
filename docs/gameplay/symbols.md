@@ -65,7 +65,7 @@ use seen in the code, written as C; argument names are ours. Older symbol tables
 | `fn_886BB0A8` | `Repositioning_Update` | `void (PlayerController *)` | mode dispatch R+0x40, doubles points team+0x160..0x190, AI post-swing hold `#6e33662f` | C | repositioning s1 |
 | `fn_8868C090` | `Repositioning_Points` | `void (PlayerController *)` | net / baseline points (graph 116 or play-mode-1 settings) | C | repositioning s2 |
 | `fn_8869B928` | `Repositioning_HumanMode` | `void (PlayerController *)` | human net-rush rule (box, stick 40 deg, RB, 175 cm, 20 frames) | C | repositioning s3.1 |
-| `fn_8868C218` | `Repositioning_BehaviorFlags` | `void (PlayerController *)` | raises behaviour flags (S+0xFBD Rush) every PT 0xA8C frames | C | repositioning s3.1 |
+| `fn_8868C218` | `Repositioning_BehaviorFlags` | `void (Repositioning *, int mode)` | raises behaviour flags (S+0xFBD Rush) on changes after more than PT 0xA8C frames | C | repositioning s3.1 |
 | `fn_8866CBE0` | `RepositioningDoubles_Nearest` | `int (Team *, Vec4 *pos)` | mode of the strictly nearest doubles point | C | repositioning s4 |
 | `fn_886A40A8` | `RepositioningDoubles_AISwap` | `void (AIController *)` | half away from the partner; baseline when behind -900 | C | repositioning s4 |
 | `fn_8866D368` | `Team_OtherHitter` | `PlayerCtx *(Team *)` | the other team's hitter | C | repositioning s1 |

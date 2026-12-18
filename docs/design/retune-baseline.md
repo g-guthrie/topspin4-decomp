@@ -1304,7 +1304,7 @@ In order from the commit to free movement:
 | from the opponent's hit plan (opponent C24 > 0) | human repositioning decider `fn_8869B928`: stick power < 0.1 → no mode; stick within 40° of the net direction → net rush (rules in 8e) | a forward stick is **reinterpreted** as "go to the net" (direction overridden with the heading to the net point while mode 2 lasts) | repositioning s1, s3.1 [code] |
 | 0 → +40 after the stamp `(ctx+0x84)+0x10` (disc) | sideways-push cancel: while the rally count is non-zero, a push at 60-120° outward from more than 100 cm off centre zeroes the three move powers | sideways stick **cancelled** | `fn_886795C8`, Settings RepositioningSettings 29eac4a0 (int 40, float 1.0) [code + data] |
 | same window, TU1 | the cancel applies only on the stamp frame and while a push held since the stamp never lets go (latch `this+0x16E`); releasing the stick frees the player for the rest of the window | cancelled only for a carried-over push | TU1 `0x88679CD8`, flag `e26ae391` (title-update-balance s3.4) [code] |
-| any | behaviour flag changes at most every 5 frames | the animation behaviour (incl. Rush) can lag the stick by up to 5 frames | repositioning s3.1 [code + data] |
+| any | behaviour flag changes at least 6 frames apart | the animation behaviour (incl. Rush) can lag the stick by up to 5 frames | repositioning s3.1 [code + data] |
 | any, sprint | RB sprint acts only during repositioning runs and only at vigor ≥ 0.1 | RB ignored while chasing a ball and when exhausted | repositioning s5; timing-and-fatigue [code] |
 | AI only | post-swing hold 16-24 frames (graph 117) | not applied to humans | repositioning s3.3 |
 
@@ -1350,7 +1350,7 @@ disc cancel covers contact to +40 frames, overlapping the clip's Out tail.
 | distance | net point more than 175 cm away (`0081913b`) | otherwise no rush |
 | position or RB | inside the box -1100 < x < -700, \|z\| < 400 (outside play mode 1), **or** RB (`@ReqFastRepos` S+0x4E2) held | otherwise refused |
 | event timing | refused while the opponent's planned hit is fewer than 20 frames away (`98294782`) | delay up to 20 frames |
-| behaviour flag | changes at most every 5 frames (`7440a9da`) | the Rush animation behaviour can start up to 5 frames late |
+| behaviour flag | changes at least 6 frames apart (`7440a9da`) | the Rush animation behaviour can start up to 5 frames late |
 | sideways-push cancel | (8c) zeroes move powers for outward sideways pushes | a diagonal rush toward the side can be cut in the first 40 frames |
 | swing Out window | (8a) median 36 frames after a groundstroke | the run cannot start before the clip's Out window opens |
 | sprint | RB sprint only during repositioning, vigor ≥ 0.1 | an exhausted player rushes at normal speed |
